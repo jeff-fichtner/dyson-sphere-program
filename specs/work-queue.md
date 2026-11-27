@@ -39,9 +39,12 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
    stretching them needs belt rerouting, the same ability item 6 needs; do it with item 6. Two-area
    blueprints (6) stay refused.
 5. Building geometry from the game: port positions, footprints, sorter reach, from each prefab
-   (needed only for generating from nothing).
+   (needed only for generating from nothing). Blocked: waits on the in-game checks G1 to G4 (open
+   items); generating layouts before written blueprints are known to paste and run would pile up
+   unverified work. The prefabs hold mostly meshes; the slots are on SlotConfig transforms, in
+   metres, and blueprint positions are in grid cells.
 6. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
-   belts, sorters and power poles, written as a blueprint to paste.
+   belts, sorters and power poles, written as a blueprint to paste. Blocked with item 5.
 
 ## Done
 
@@ -104,3 +107,5 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   game's windows (10 seconds to 100 hours, and in all), and power generated and used. Tool
   `production_rates` (rates per minute over a window, shortages, power). Per planet needs the
   factory blocks further on, which are not read yet.
+- Compare saves: `compare_saves` shows play time, research finished, recipes unlocked, production
+  and power changes per minute over a window, factories and scanned planets between two saves.

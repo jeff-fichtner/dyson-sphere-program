@@ -79,6 +79,7 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | `save_screenshot` | The picture a save carries, as the load menu shows it |
 | `save_progress` | What a save has researched: research done, current research and queue, unlocked recipes, the best machine of each kind it can build, and what is still locked with the research that unlocks it |
 | `production_rates` | What a save's factories made and used per minute over a recent window (the game's own statistics), items used faster than made, and power generated against used |
+| `compare_saves` | What changed between two saves: research finished, recipes unlocked, production and power per minute, factories, scanned planets |
 | `resources` | What each scanned planet in a save holds: vein groups by kind, veins and ore left (oil as oil a second), with totals |
 | `research_path` | The research still needed to make an item from raw materials or to finish a research, in order, with matrices left (from a save, or from a new game) |
 | `write_blueprint` | Writes a preview as a new file in the `AI` folder of the game's blueprint folder, checked by the game's own blueprint code first |

@@ -287,6 +287,30 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task CompareSaves_ShowsWhatChangedBetweenTheTwoNewestSaves()
+    {
+        var two = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").OrderByDescending(File.GetLastWriteTimeUtc).Take(2).Select(Path.GetFileNameWithoutExtension).ToList();
+
+        var (isError, json, text) = await Call("compare_saves", new() { ["from"] = two[1], ["to"] = two[0] });
+
+        Assert.False(isError, text);
+        Assert.Equal(two[1], json.GetProperty("from").GetProperty("name").GetString());
+        Assert.Equal(two[0], json.GetProperty("to").GetProperty("name").GetString());
+        Assert.True(json.GetProperty("playTimeHours").GetProperty("after").GetDouble() >= json.GetProperty("playTimeHours").GetProperty("before").GetDouble());
+    }
+
+    [Fact]
+    public async Task CompareSaves_OfASaveWithItself_ChangesNothing()
+    {
+        var (isError, json, text) = await Call("compare_saves", new() { ["from"] = "newest", ["to"] = "newest" });
+
+        Assert.False(isError, text);
+        Assert.Equal(0, json.GetProperty("researchFinished").GetArrayLength());
+        Assert.Equal(0, json.GetProperty("recipesUnlocked").GetArrayLength());
+        Assert.Equal(0, json.GetProperty("production").GetArrayLength());
+    }
+
+    [Fact]
     public async Task ProductionRates_NamesAWindowThatIsNotOne()
     {
         var (isError, _, text) = await Call("production_rates", new() { ["window"] = "fortnight" });

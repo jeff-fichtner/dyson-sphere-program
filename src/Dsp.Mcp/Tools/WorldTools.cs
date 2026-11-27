@@ -70,6 +70,92 @@ public sealed class WorldTools(GameContext context)
         });
     }
 
+    [McpServerTool(Name = "compare_saves", ReadOnly = true, Idempotent = true)]
+    [Description("What changed from one save to another: play time, research finished, recipes unlocked, the change in " +
+        "each item's production and use per minute over a window (the game's own statistics), power, factories and " +
+        "scanned planets. Both saves are only read.")]
+    public string CompareSaves(
+        [Description("The earlier save's name as list_saves shows it.")] string from,
+        [Description("The later save's name, or \"newest\".")] string to = "newest",
+        [Description("The window production is averaged over: minute, 10 minutes, hour (the default), 10 hours or 100 hours.")] string window = "hour")
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            var level = Array.FindIndex(Windows, w => string.Equals(w, window.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (level < 1)
+            {
+                throw new ArgumentException($"\"{window}\" is not a window; use minute, 10 minutes, hour, 10 hours or 100 hours");
+            }
+            var a = context.Progress(from);
+            var b = context.Progress(to);
+            var minutes = Dsp.Extract.ItemFlow.WindowMinutes[level];
+            string Tech(int id)
+            {
+                return data.TechsById.TryGetValue(id, out var t) ? t.Name : $"[research {id}]";
+            }
+            var finished = b.Research.Where(r => r.Value.Unlocked && !(a.Research.TryGetValue(r.Key, out var s) && s.Unlocked)).Select(r => Tech(r.Key)).ToList();
+            var unfinished = a.Research.Where(r => r.Value.Unlocked && !(b.Research.TryGetValue(r.Key, out var s) && s.Unlocked)).Select(r => Tech(r.Key)).ToList();
+            var items = a.Production.Keys.Union(b.Production.Keys)
+                .Select(id =>
+                {
+                    var before = a.Production.GetValueOrDefault(id);
+                    var after = b.Production.GetValueOrDefault(id);
+                    double Rate(Dsp.Extract.ItemFlow? f, bool made)
+                    {
+                        return f is null ? 0 : Math.Round((made ? f.Made[level] : f.Used[level]) / minutes, 1);
+                    }
+                    return new
+                    {
+                        itemId = id,
+                        item = data.ItemName(id),
+                        madeBefore = Rate(before, true),
+                        madeAfter = Rate(after, true),
+                        usedBefore = Rate(before, false),
+                        usedAfter = Rate(after, false),
+                    };
+                })
+                .Where(i => i.madeBefore != i.madeAfter || i.usedBefore != i.usedAfter)
+                .OrderByDescending(i => Math.Abs(i.madeAfter - i.madeBefore) + Math.Abs(i.usedAfter - i.usedBefore))
+                .ToList();
+            double Power(Dsp.Extract.ItemFlow f, bool made)
+            {
+                return Math.Round((made ? f.Made[level] : f.Used[level]) / (minutes * 60) / 1e6, 1);
+            }
+            var notes = new List<string>();
+            if (a.Header.Galaxy!.Seed != b.Header.Galaxy!.Seed)
+            {
+                notes.Add($"The saves are of different games (seeds {a.Header.Galaxy.Seed} and {b.Header.Galaxy.Seed})");
+            }
+            if (b.Header.SavedAt < a.Header.SavedAt)
+            {
+                notes.Add($"\"{b.Header.Name}\" was saved before \"{a.Header.Name}\"");
+            }
+            return new
+            {
+                gameBuild = data.GameVersion,
+                from = GameTools.SaveLabel(a),
+                to = GameTools.SaveLabel(b),
+                window = Windows[level],
+                playTimeHours = new { before = Math.Round(a.Header.PlayTime.TotalHours, 1), after = Math.Round(b.Header.PlayTime.TotalHours, 1) },
+                researchFinished = finished,
+                researchNoLongerDone = unfinished.Count > 0 ? unfinished : null,
+                recipesUnlocked = b.RecipesUnlocked.Except(a.RecipesUnlocked).Select(data.RecipeName).ToList(),
+                factories = new { before = a.Factories, after = b.Factories },
+                scannedPlanets = new { before = a.ScannedPlanets.Count, after = b.ScannedPlanets.Count },
+                powerMW = new
+                {
+                    generatedBefore = Power(a.Power, true),
+                    generatedAfter = Power(b.Power, true),
+                    consumedBefore = Power(a.Power, false),
+                    consumedAfter = Power(b.Power, false),
+                },
+                production = items,
+                notes = notes.Count > 0 ? notes : null,
+            };
+        });
+    }
+
     [McpServerTool(Name = "resources", ReadOnly = true, Idempotent = true)]
     [Description("What each scanned planet in a save holds: its vein groups by kind (iron, copper, stone, coal, oil, the rare " +
         "veins), how many veins and how much ore is left (crude oil as oil a second). Planets are named by their place in " +
