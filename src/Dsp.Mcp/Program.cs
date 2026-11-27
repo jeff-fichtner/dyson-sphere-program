@@ -46,10 +46,37 @@ switch (args.FirstOrDefault())
             Console.WriteLine(JsonSerializer.Serialize(new ProductionPlanner(data).Make(targets), GameData.Json));
             return;
         }
+    case "sync":
+        {
+            var plan = BlueprintSync.Plan(settings.GameBlueprints, settings.RepoBlueprints);
+            var apply = args.Contains("--apply");
+            foreach (var copy in plan.Copies)
+            {
+                Console.WriteLine($"{(apply ? "copied" : "to copy")}: {copy.RelativePath} -> {copy.To}");
+            }
+            foreach (var conflict in plan.Conflicts)
+            {
+                Console.WriteLine($"differs, left alone: {conflict.RelativePath} ({string.Join(", ", conflict.Sides.Select(s => $"{s.Where} saved {s.Saved:yyyy-MM-dd HH:mm}"))})");
+            }
+            foreach (var path in plan.RepoOnly)
+            {
+                Console.WriteLine($"only in the repo: {path}");
+            }
+            foreach (var problem in plan.Unreadable)
+            {
+                Console.WriteLine($"unreadable: {problem}");
+            }
+            if (apply)
+            {
+                BlueprintSync.Apply(plan);
+            }
+            Console.WriteLine($"{plan.InStep} in step, {plan.Copies.Count} {(apply ? "copied" : "to copy (run with --apply)")}, {plan.Conflicts.Count} differ, {plan.RepoOnly.Count} only in the repo");
+            return;
+        }
     case null:
         break;
     default:
-        Console.Error.WriteLine($"Unknown command \"{args[0]}\". Run with no arguments to serve MCP over stdio, or: extract | inspect <file>... | plan <item> <per minute>...");
+        Console.Error.WriteLine($"Unknown command \"{args[0]}\". Run with no arguments to serve MCP over stdio, or: extract | inspect <file>... | plan <item> <per minute>... | sync [--apply]");
         Environment.Exit(2);
         break;
 }

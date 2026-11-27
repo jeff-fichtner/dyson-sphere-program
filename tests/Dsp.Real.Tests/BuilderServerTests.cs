@@ -6,13 +6,14 @@ using ModelContextProtocol.Protocol;
 namespace Dsp.Real.Tests;
 
 /// <summary>
-/// The server with its game blueprint folder pointed at a temporary copy holding one of the
-/// user's blueprints, so writing never touches the real folder.
+/// The server with its game blueprint folder and repo blueprint folder pointed at temporary
+/// copies holding a few of the user's blueprints, so writing never touches the real folders.
 /// </summary>
 public sealed class BuilderServerFixture : IAsyncLifetime
 {
     public McpClient Client { get; private set; } = null!;
     public DirectoryInfo BlueprintFolder { get; } = Directory.CreateTempSubdirectory("dsp-game-blueprints-");
+    public DirectoryInfo RepoBlueprints { get; } = Directory.CreateTempSubdirectory("dsp-repo-blueprints-");
 
     public async ValueTask InitializeAsync()
     {
@@ -20,8 +21,11 @@ public sealed class BuilderServerFixture : IAsyncLifetime
         {
             File.Copy(Path.Combine(Machine.Settings.GameBlueprints, name), Path.Combine(BlueprintFolder.FullName, name));
         }
+        var library = Directory.CreateDirectory(Path.Combine(RepoBlueprints.FullName, "library"));
+        File.Copy(Path.Combine(Machine.Settings.GameBlueprints, "Circuits 360.txt"), Path.Combine(library.FullName, "Circuits 360.txt"));
         var environment = ServerFixture.Environment();
         environment["DSP_BLUEPRINT_DIR"] = BlueprintFolder.FullName;
+        environment["DSP_REPO_BLUEPRINTS"] = RepoBlueprints.FullName;
         Client = await McpClient.CreateAsync(new StdioClientTransport(new StdioClientTransportOptions
         {
             Name = "dsp-builder",
@@ -35,6 +39,7 @@ public sealed class BuilderServerFixture : IAsyncLifetime
     {
         await Client.DisposeAsync();
         BlueprintFolder.Delete(recursive: true);
+        RepoBlueprints.Delete(recursive: true);
     }
 }
 
@@ -87,6 +92,23 @@ public sealed class BuilderServerTests(BuilderServerFixture server) : IClassFixt
         Assert.False(isError, text);
         Assert.False(json.TryGetProperty("previewId", out _));
         Assert.Contains("no chemical plant", json.GetProperty("refusals")[0].GetString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task SyncBlueprints_ReportsFirst_ThenCopiesOnlyWhenAsked()
+    {
+        var target = Path.Combine(server.RepoBlueprints.FullName, "library", "Assembler 12 mk3.txt");
+
+        var (reportError, report, reportText) = await Call("sync_blueprints", new());
+        Assert.False(reportError, reportText);
+        Assert.Contains(report.GetProperty("toCopy").EnumerateArray(), c => c.GetProperty("path").GetString() == "Assembler 12 mk3.txt");
+        Assert.False(File.Exists(target));
+
+        var (applyError, applied, applyText) = await Call("sync_blueprints", new() { ["apply"] = true });
+        Assert.False(applyError, applyText);
+        Assert.True(applied.GetProperty("applied").GetBoolean());
+        Assert.True(File.Exists(target));
+        Assert.Equal(File.ReadAllText(Path.Combine(server.BlueprintFolder.FullName, "Assembler 12 mk3.txt")), File.ReadAllText(target));
     }
 
     [Fact]

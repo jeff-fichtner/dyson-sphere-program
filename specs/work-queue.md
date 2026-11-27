@@ -33,8 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-3. Blueprint sync script: report differences between the game's folder and the library, copy
-   blueprints that exist only in the game into the library; never overwrite or delete.
 4. Building geometry from the game: port positions, footprints, sorter reach, from each prefab.
 5. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
    belts, sorters and power poles, written as a blueprint to paste.
@@ -63,3 +61,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   `write_blueprint` writes into the game's `AI` folder, checked by our code and the game's own;
   every library blueprint as rewritten by our code is read by the game's code. Two samples wait
   in the game (open items G1, G2).
+- Blueprint sync: `sync_blueprints` and `dsp-mcp sync [--apply]` report, then copy game-only
+  blueprints into the repo (AI into wip/AI); never overwrite, delete, or write into the game.
+  Not applied to the real repo yet: the only game-only files are the two AI test samples.

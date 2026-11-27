@@ -67,6 +67,7 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | Tool | What it does |
 |---|---|
 | `list_blueprints` | Every blueprint in the game's folder and the repo: where each copy is, whether they match, what it mainly makes per minute |
+| `sync_blueprints` | Reports, then (with `apply`) copies blueprints only in the game into the repo; never overwrites, deletes, or writes into the game's folder |
 | `inspect_blueprint` | One blueprint: buildings, recipes, outputs, inputs and internal flows per minute, power, cost, size, scores, notes |
 | `lookup` | The game's items, recipes, buildings and research by name or id, unlocked or not |
 | `plan_goal` | Production for one or more items per minute: recipes, machines, raw inputs, by-products, power, research |
@@ -78,7 +79,8 @@ game's own files the first time it is needed for a build, in a few seconds, and 
 `data/`.
 
 The same program has commands for trying things from a terminal, with the settings set:
-`dsp-mcp extract`, `dsp-mcp inspect <file>...`, `dsp-mcp plan <item> <per minute>...`.
+`dsp-mcp extract`, `dsp-mcp inspect <file>...`, `dsp-mcp plan <item> <per minute>...`,
+`dsp-mcp sync [--apply]`.
 
 ## Checks
 

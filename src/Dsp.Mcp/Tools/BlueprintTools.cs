@@ -60,6 +60,31 @@ public sealed class BlueprintTools(GameContext context)
         });
     }
 
+    [McpServerTool(Name = "sync_blueprints", Destructive = false)]
+    [Description("Keeps the repo's blueprints in step with the game's blueprint folder without overwriting or deleting " +
+        "anything. Without apply it only reports: blueprints only in the game (to be copied into the repo: the AI folder " +
+        "into wip/AI, the rest into library at the same path), paths whose copies differ (left for you to settle), and " +
+        "blueprints only in the repo (never written into the game's folder). With apply it makes the copies.")]
+    public string SyncBlueprints(
+        [Description("Make the copies; without it nothing is written.")] bool apply = false)
+    {
+        return GameContext.Answer(() =>
+        {
+            var plan = BlueprintSync.Plan(context.Settings.GameBlueprints, context.Settings.RepoBlueprints);
+            var written = apply ? BlueprintSync.Apply(plan) : null;
+            return new
+            {
+                applied = apply,
+                toCopy = plan.Copies.Select(c => new { path = c.RelativePath, to = c.To }),
+                written,
+                differ = plan.Conflicts,
+                repoOnly = plan.RepoOnly,
+                unreadable = plan.Unreadable,
+                inStep = plan.InStep,
+            };
+        });
+    }
+
     [McpServerTool(Name = "inspect_blueprint", ReadOnly = true, Idempotent = true)]
     [Description("Everything about one blueprint: its buildings, the recipes they run, what it makes, uses and passes " +
         "around inside per minute at full speed, power, build cost, size, scores, and notes (belts too slow, recipes on the " +

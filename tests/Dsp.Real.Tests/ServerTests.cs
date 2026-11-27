@@ -79,9 +79,9 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
 
         Assert.False(isError, text);
         Assert.Matches(@"^\d+\.\d+\.\d+\.\d+$", json.GetProperty("gameBuild").GetString());
-        var first = json.GetProperty("blueprints")[0];
-        Assert.Equal("Circuits 360.txt", first.GetProperty("path").GetString());
-        Assert.Equal("Circuit Board", first.GetProperty("makes").GetString());
+        var circuits = json.GetProperty("blueprints").EnumerateArray().Single(b => b.GetProperty("path").GetString() == "Circuits 360.txt");
+        Assert.Equal("Circuit Board", circuits.GetProperty("makes").GetString());
+        Assert.All(json.GetProperty("blueprints").EnumerateArray(), b => Assert.Contains("Circuits 360", b.GetProperty("path").GetString(), StringComparison.Ordinal));
     }
 
     [Fact]
