@@ -119,3 +119,9 @@ Cron job: `d4108a87` (hourly at :17), started 2026-11-27 for item 7. The first j
   player's inventory and logistics package. Tool `stock`: items carried, stored and in stations,
   per planet and in all; with a blueprint (a file or a preview), whether the player carries its
   buildings, what is short, and how many are stored on the planets.
+- Whats built, more: `compare_saves` lists buildings added and removed on each planet; `whats_built`
+  shows each machine group's share of its full speed where it is the planet's only maker.
+- Power: generator kinds, fuel draw and item fuel types from the game (extractor format 7). Tool
+  `plan_power`: each generator with the count for an amount of power, fuelled ones once per fuel
+  with the fuel burned per minute; with a save, only what it can build, its power now, and how much
+  of each fuel it makes.

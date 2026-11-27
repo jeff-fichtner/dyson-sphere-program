@@ -86,6 +86,60 @@ public sealed class GameTools(GameContext context)
             : new { name = progress.Header.Name, savedAt = progress.Header.SavedAt.ToLocalTime(), recipesUnlocked = progress.RecipesUnlocked.Count };
     }
 
+    [McpServerTool(Name = "plan_power", ReadOnly = true, Idempotent = true)]
+    [Description("The ways to make an amount of power: each kind of generator with how many make it at full output, and for " +
+        "fuelled ones (thermal plants, mini fusion, artificial stars) each fuel they take with how much burns per minute. " +
+        "Wind, solar, geothermal and ray receivers say what their output depends on. With a save: only the generators it " +
+        "can build, its power generated and used over the last hour, and how much of each fuel it makes per minute.")]
+    public string PlanPower(
+        [Description("The power to make, in megawatts.")] double megawatts,
+        [Description("A save's name as list_saves shows it, or \"newest\"; leave out to use the whole game.")] string? save = null,
+        [Description("Only this fuel, by name or id.")] string? fuel = null)
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            var progress = save is null ? null : context.Progress(save);
+            var planner = new ProductionPlanner(data);
+            Func<int, bool>? canBuild = progress is null ? null : id => planner.CanBuild(id, progress.RecipesUnlocked);
+            int? onlyFuel = fuel is null ? null : data.FindItem(fuel).Id;
+            const int Hour = 3;
+            var minutes = ItemFlow.WindowMinutes[Hour];
+            var options = PowerPlanner.Plan(data, megawatts * 1e6, canBuild)
+                .Where(o => onlyFuel is null || o.FuelItemId == onlyFuel)
+                .Select(o => new
+                {
+                    generator = o.Generator,
+                    megawattsEach = o.MegawattsEach,
+                    count = o.Count,
+                    fuel = o.Fuel,
+                    fuelPerMinute = o.FuelPerMinute,
+                    saveMakesPerMinute = progress is null || o.FuelItemId is null
+                        ? (double?)null
+                        : Math.Round(progress.Production.TryGetValue(o.FuelItemId.Value, out var flow) ? flow.Made[Hour] / minutes : 0, 1),
+                    note = o.Note,
+                })
+                .ToList();
+            if (onlyFuel is not null && options.Count == 0)
+            {
+                throw new PlanException($"No generator{(progress is null ? "" : " the save can build")} burns {data.ItemName(onlyFuel.Value)}");
+            }
+            return new
+            {
+                gameBuild = data.GameVersion,
+                save = SaveLabel(progress),
+                megawatts,
+                powerMW = progress is null ? null : new
+                {
+                    window = "hour",
+                    generated = Math.Round(progress.Power.Made[Hour] / (minutes * 60) / 1e6, 1),
+                    consumed = Math.Round(progress.Power.Used[Hour] / (minutes * 60) / 1e6, 1),
+                },
+                options,
+            };
+        });
+    }
+
     [McpServerTool(Name = "research_path", ReadOnly = true, Idempotent = true)]
     [Description("The research still needed to make an item from raw materials (every recipe a plan for it uses, with the " +
         "first machine of each kind, and the recipes for those machines) or to finish a given research: each step after " +

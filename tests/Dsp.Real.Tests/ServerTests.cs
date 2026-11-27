@@ -417,6 +417,39 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task PlanPower_ListsGeneratorsAndFuels()
+    {
+        var (isError, json, text) = await Call("plan_power", new() { ["megawatts"] = 60.0 });
+
+        Assert.False(isError, text);
+        var options = json.GetProperty("options").EnumerateArray().ToList();
+        var coal = options.Single(o => o.GetProperty("generator").GetString() == "Thermal Power Plant" && o.TryGetProperty("fuel", out var f) && f.GetString() == "Coal");
+        Assert.Equal(28, coal.GetProperty("count").GetInt32());
+        Assert.Contains(options, o => o.GetProperty("generator").GetString() == "Wind Turbine" && o.GetProperty("count").GetInt32() == 200);
+    }
+
+    [Fact]
+    public async Task PlanPower_WithASave_ListsOnlyWhatItCanBuildAndWhatFuelItMakes()
+    {
+        var (isError, json, text) = await Call("plan_power", new() { ["megawatts"] = 20.0, ["save"] = "newest" });
+
+        Assert.False(isError, text);
+        Assert.True(json.GetProperty("powerMW").GetProperty("generated").GetDouble() > 0);
+        var options = json.GetProperty("options").EnumerateArray().ToList();
+        Assert.NotEmpty(options);
+        Assert.All(options.Where(o => o.TryGetProperty("fuel", out _)), o => Assert.True(o.GetProperty("saveMakesPerMinute").GetDouble() >= 0));
+    }
+
+    [Fact]
+    public async Task PlanPower_WithAFuelNoGeneratorBurns_IsNamed()
+    {
+        var (isError, _, text) = await Call("plan_power", new() { ["megawatts"] = 10.0, ["fuel"] = "Iron Ore" });
+
+        Assert.True(isError);
+        Assert.Contains("No generator burns Iron Ore", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task ProductionRates_NamesAWindowThatIsNotOne()
     {
         var (isError, _, text) = await Call("production_rates", new() { ["window"] = "fortnight" });

@@ -83,6 +83,7 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | `resources` | What each scanned planet in a save holds: vein groups by kind, veins and ore left (oil as oil a second), with totals |
 | `whats_built` | What stands on each planet in a save: buildings by kind, those planned, machines by recipe with their full-speed output, and the planet's own production and power per minute |
 | `stock` | What a save holds by item: carried (inventory and logistics package), in storage boxes and tanks, in logistics stations, per planet and in all; with a blueprint, whether you carry its buildings and what is short |
+| `plan_power` | The ways to make an amount of power: each generator with the count for it, fuelled ones once per fuel with the fuel burned per minute; with a save, only what it can build, its power now and the fuel it makes |
 | `research_path` | The research still needed to make an item from raw materials or to finish a research, in order, with matrices left (from a save, or from a new game) |
 | `write_blueprint` | Writes a preview as a new file in the `AI` folder of the game's blueprint folder, checked by the game's own blueprint code first |
 

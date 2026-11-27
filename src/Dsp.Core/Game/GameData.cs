@@ -13,7 +13,7 @@ public sealed class GameData
     /// The version of the extractor's output. A file written by another version is extracted
     /// again, so a change to what is extracted reaches the cache.
     /// </summary>
-    public const int CurrentFormat = 6;
+    public const int CurrentFormat = 7;
 
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
@@ -142,7 +142,14 @@ public sealed record Item
     public required bool IsFluid { get; init; }
     public required bool CanBuild { get; init; }
     public required int ModelIndex { get; init; }
+    /// <summary>The energy one of it gives as fuel, in joules; 0 for an item that isn't fuel.</summary>
     public required long HeatValue { get; init; }
+
+    /// <summary>
+    /// The kinds of generator it fuels, as bits the generators' fuel masks match: 1 chemical (thermal
+    /// power plants), 2 nuclear (mini fusion), 4 antimatter (artificial stars); 0 for none.
+    /// </summary>
+    public int FuelType { get; init; }
 
     /// <summary>Whether a recipe using this item as an input can yield extra products when it is sprayed.</summary>
     public required bool Productive { get; init; }
@@ -263,6 +270,24 @@ public sealed record PowerStats
     public long IdleEnergyPerTick { get; init; }
     public long GenEnergyPerTick { get; init; }
     public bool Generator { get; init; }
+
+    /// <summary>A solar panel: its output scales with the star's light, and stops at night.</summary>
+    public bool Photovoltaic { get; init; }
+
+    /// <summary>A wind turbine: its output scales with the planet's wind.</summary>
+    public bool Wind { get; init; }
+
+    /// <summary>A ray receiver: its output comes from a Dyson sphere.</summary>
+    public bool Gamma { get; init; }
+
+    /// <summary>A geothermal station: its output scales with the planet's heat where it stands.</summary>
+    public bool Geothermal { get; init; }
+
+    /// <summary>The fuel energy a fuelled generator burns each tick at full output.</summary>
+    public long UseFuelPerTick { get; init; }
+
+    /// <summary>The fuel kinds a fuelled generator takes, matched against items' <see cref="Item.FuelType"/>; 0 for none.</summary>
+    public int FuelMask { get; init; }
     public bool Node { get; init; }
     public double ConnectDistance { get; init; }
     public double CoverRadius { get; init; }
