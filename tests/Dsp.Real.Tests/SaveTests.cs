@@ -29,6 +29,36 @@ public class SaveTests
         Assert.True(h.Galaxy.ResourceMultiplier > 0);
     }
 
+    [Theory]
+    [MemberData(nameof(Saves))]
+    public void EverySaveOnThisMachine_ReadsAsFarAsItsUnlockedRecipes(string file)
+    {
+        var data = Machine.Fresh;
+        var reader = Dsp.Extract.SaveProgressReader.For(Machine.Settings.Install, data.AchievementData);
+
+        var progress = reader.Read(Path.Combine(Machine.Settings.Saves, file));
+
+        Assert.InRange(progress.RecipesUnlocked.Count, 1, data.Recipes.Count);
+        Assert.All(progress.RecipesUnlocked, id => Assert.True(data.RecipesById.ContainsKey(id), $"recipe {id}"));
+        Assert.Contains(data.FindRecipe("Iron Ingot").Id, progress.RecipesUnlocked);
+        Assert.True(progress.GameTick > 0);
+    }
+
+    [Fact]
+    public void ReadingProgress_ChangesNothing()
+    {
+        var data = Machine.Fresh;
+        var reader = Dsp.Extract.SaveProgressReader.For(Machine.Settings.Install, data.AchievementData);
+        var before = Directory.EnumerateFiles(Machine.Settings.Saves).ToDictionary(f => f, f => (new FileInfo(f).Length, File.GetLastWriteTimeUtc(f)));
+
+        foreach (var path in before.Keys.Where(p => p.EndsWith(".dsv", StringComparison.Ordinal)))
+        {
+            reader.Read(path);
+        }
+
+        Assert.Equal(before, Directory.EnumerateFiles(Machine.Settings.Saves).ToDictionary(f => f, f => (new FileInfo(f).Length, File.GetLastWriteTimeUtc(f))));
+    }
+
     [Fact]
     public void TheNewestSave_IsNoNewerThanTheInstalledGame()
     {

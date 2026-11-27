@@ -23,9 +23,19 @@ public static class SaveHeaderReader
 
     private static SaveHeader Read(string path, out byte[]? screenshot, bool withScreenshot)
     {
-        screenshot = null;
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         using var r = new BinaryReader(stream, Encoding.UTF8);
+        return Read(r, path, out screenshot, withScreenshot);
+    }
+
+    /// <summary>
+    /// Reads a save's header and galaxy description from an open reader at the file's start, and
+    /// leaves the reader just past the galaxy description (at the game tick).
+    /// </summary>
+    public static SaveHeader Read(BinaryReader r, string path, out byte[]? screenshot, bool withScreenshot)
+    {
+        screenshot = null;
+        var stream = r.BaseStream;
         var magic = new string(r.ReadChars(Magic.Length));
         if (magic != Magic)
         {

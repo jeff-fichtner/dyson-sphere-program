@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Dsp.Core.Game;
+using Dsp.Extract;
 using Dsp.Core.Planning;
 using ModelContextProtocol.Server;
 
@@ -66,12 +67,50 @@ public sealed class GameTools(GameContext context)
         [Description("Recipes to use instead of the usual one, as item → recipe, by name or id (for example \"Graphene\": \"Graphene (advanced)\").")] Dictionary<string, string>? recipes = null,
         [Description("Machines to use instead of the defaults, as recipe type → building, by name or id. Recipe types: Smelt, Assemble, Chemical, Refine, Particle, Research, Fractionate.")] Dictionary<string, string>? machines = null,
         [Description("A proliferator to spray on every recipe's inputs, by name or id (Proliferator Mk.I, Mk.II or Mk.III).")] string? proliferator = null,
-        [Description("How the proliferator is used: \"extra\" for extra products where allowed (the default), or \"speed\".")] string? spray = null)
+        [Description("How the proliferator is used: \"extra\" for extra products where allowed (the default), or \"speed\".")] string? spray = null,
+        [Description("Plan with only what this save has unlocked, and its best machines: a save's name, or \"newest\". Without it the whole game is used.")] string? save = null)
     {
         return GameContext.Answer(() =>
         {
-            var plan = MakePlan(context.Data, targets, raw, recipes, machines, proliferator, spray);
-            return new { gameBuild = context.Data.GameVersion, plan };
+            var progress = save is null ? null : context.Progress(save);
+            var plan = MakePlan(context.Data, targets, raw, recipes, machines, proliferator, spray, progress?.RecipesUnlocked);
+            return new { gameBuild = context.Data.GameVersion, save = SaveLabel(progress), plan };
+        });
+    }
+
+    /// <summary>The save an answer came from, or null when it used the whole game.</summary>
+    internal static object? SaveLabel(SaveProgress? progress)
+    {
+        return progress is null
+            ? null
+            : new { name = progress.Header.Name, savedAt = progress.Header.SavedAt.ToLocalTime(), recipesUnlocked = progress.RecipesUnlocked.Count };
+    }
+
+    [McpServerTool(Name = "save_progress", ReadOnly = true, Idempotent = true)]
+    [Description("What a save has researched: the recipes it has unlocked, the best machine of each kind it can build, and " +
+        "the recipes still locked with the research that unlocks each. Reads the save as far as its research and changes nothing.")]
+    public string SaveProgressTool(
+        [Description("A save's name as list_saves shows it, or \"newest\".")] string save = "newest")
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            var progress = context.Progress(save);
+            var unlocked = progress.RecipesUnlocked;
+            var planner = new ProductionPlanner(data);
+            var kinds = new[] { RecipeType.Smelt, RecipeType.Assemble, RecipeType.Chemical, RecipeType.Refine, RecipeType.Particle, RecipeType.Research, RecipeType.Fractionate };
+            return new
+            {
+                gameBuild = data.GameVersion,
+                save = SaveLabel(progress),
+                playTimeHours = Math.Round(progress.Header.PlayTime.TotalHours, 1),
+                bestMachines = kinds.ToDictionary(k => RecipeTypes.MachineKind(k), k => planner.BestUnlockedMachine(k, unlocked)?.Name),
+                unlocked = data.Recipes.Where(r => unlocked.Contains(r.Id)).Select(r => r.Name),
+                locked = data.Recipes
+                    .Where(r => !unlocked.Contains(r.Id))
+                    .Select(r => new { recipe = r.Name, research = r.UnlockedBy is { } t && data.TechsById.TryGetValue(t, out var tech) ? tech.Name : null }),
+                unknownRecipes = unlocked.Where(id => !data.RecipesById.ContainsKey(id)).Select(id => $"[recipe {id}]").ToList() is { Count: > 0 } u ? u : null,
+            };
         });
     }
 
@@ -83,7 +122,8 @@ public sealed class GameTools(GameContext context)
         Dictionary<string, string>? recipes,
         Dictionary<string, string>? machines,
         string? proliferator,
-        string? spray)
+        string? spray,
+        IReadOnlySet<int>? unlocked = null)
     {
         if (targets.Length == 0)
         {
@@ -110,6 +150,7 @@ public sealed class GameTools(GameContext context)
                     "speed" => ProliferatorMode.Speedup,
                     _ => throw new ArgumentException($"\"{spray}\" is not a way to spray; use extra or speed"),
                 }),
+            Unlocked = unlocked,
         };
         return new ProductionPlanner(data).Make(
             targets.Select(t => new PlanTarget(data.FindItem(t.Item).Id, t.PerMinute)).ToList(),

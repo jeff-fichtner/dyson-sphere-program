@@ -209,6 +209,48 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task SaveProgress_ShowsTheNewestSavesResearch()
+    {
+        var (isError, json, text) = await Call("save_progress", new() { ["save"] = "newest" });
+
+        Assert.False(isError, text);
+        var newest = Path.GetFileNameWithoutExtension(Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc));
+        Assert.Equal(newest, json.GetProperty("save").GetProperty("name").GetString());
+        Assert.False(string.IsNullOrEmpty(json.GetProperty("bestMachines").GetProperty("smelter").GetString()));
+        Assert.Contains(json.GetProperty("unlocked").EnumerateArray(), r => r.GetString() == "Iron Ingot");
+    }
+
+    [Fact]
+    public async Task PlanGoal_WithASave_UsesItsBestUnlockedMachine_AndNamesTheSave()
+    {
+        var (_, progress, _) = await Call("save_progress", new() { ["save"] = "newest" });
+        var smelter = progress.GetProperty("bestMachines").GetProperty("smelter").GetString();
+
+        var (isError, json, text) = await Call("plan_goal", new()
+        {
+            ["targets"] = new[] { new { item = "Iron Ingot", perMinute = 60 } },
+            ["save"] = "newest",
+        });
+
+        Assert.False(isError, text);
+        Assert.Equal(progress.GetProperty("save").GetProperty("name").GetString(), json.GetProperty("save").GetProperty("name").GetString());
+        Assert.Equal(smelter, json.GetProperty("plan").GetProperty("steps")[0].GetProperty("machine").GetString());
+    }
+
+    [Fact]
+    public async Task PlanGoal_WithASaveThatIsNotThere_IsNamed()
+    {
+        var (isError, _, text) = await Call("plan_goal", new()
+        {
+            ["targets"] = new[] { new { item = "Iron Ingot", perMinute = 60 } },
+            ["save"] = "no-such-save",
+        });
+
+        Assert.True(isError);
+        Assert.Contains("No save named \"no-such-save\"", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task PlanGoal_NamesAnUnknownItem()
     {
         var (isError, _, text) = await Call("plan_goal", new() { ["targets"] = new[] { new { item = "Unobtainium", perMinute = 1 } } });

@@ -71,12 +71,13 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | `sync_blueprints` | Reports, then (with `apply`) copies blueprints only in the game into the repo; never overwrites, deletes, or writes into the game's folder |
 | `inspect_blueprint` | One blueprint: buildings, recipes, outputs, inputs and internal flows per minute, power, cost, size, scores, notes |
 | `lookup` | The game's items, recipes, buildings and research by name or id, unlocked or not |
-| `plan_goal` | Production for one or more items per minute: recipes, machines, raw inputs, by-products, power, research |
+| `plan_goal` | Production for one or more items per minute: recipes, machines, raw inputs, by-products, power, research; with `save`, only what that save has unlocked and its best machines |
 | `retarget_blueprint` | Previews a new blueprint from one of yours (or from a preview) with its machines on another recipe (and optionally another tier): what changed, warnings, what it makes |
 | `stretch_blueprint` | Previews a row blueprint with more or fewer machines per row: belts rebuilt, each machine's sorters on the same slots, poles repeated; refuses what it can't stretch |
 | `build_plan` | Plans like `plan_goal`, then makes a blueprint preview for each step from your own row blueprints, stretched and set to the step's recipe and machine |
 | `list_saves` | Your saves, newest first: game build, play time, Dark Fog or peaceful, seed, stars, resources; reads no world data |
 | `save_screenshot` | The picture a save carries, as the load menu shows it |
+| `save_progress` | What a save has researched: unlocked recipes, the best machine of each kind it can build, and what is still locked with the research that unlocks it |
 | `write_blueprint` | Writes a preview as a new file in the `AI` folder of the game's blueprint folder, checked by the game's own blueprint code first |
 
 Every answer names the game build its data came from. The game data is read from the installed

@@ -40,6 +40,9 @@ public sealed class GameDataExtractor
             var recipes = ReadTable("prototypes/recipeprotoset").Select(ToRecipe).ToList();
             var techs = ReadTable("prototypes/techprotoset").Select(ToTech).ToList();
             var models = ReadTable("prototypes/modelprotoset").ToDictionary(m => m["ID"].AsInt);
+            var achievementData = ReadTable("prototypes/achievementprotoset")
+                .Where(a => a["RuntimeDataName"].AsString.Length > 0)
+                .ToDictionary(a => a["ID"].AsInt, a => a["RuntimeDataName"].AsString);
             var buildings = ReadBuildings(items, models);
 
             // The game's own rule: extra products need the recipe to allow them and every input to.
@@ -69,6 +72,7 @@ public sealed class GameDataExtractor
                 Recipes = recipes,
                 Techs = techs,
                 Buildings = buildings,
+                AchievementData = achievementData,
             };
         }
         finally

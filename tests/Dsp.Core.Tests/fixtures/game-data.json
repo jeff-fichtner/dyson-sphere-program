@@ -1,5 +1,5 @@
 {
- "format": 3,
+ "format": 4,
  "gameVersion": "0.10.35.29151",
  "items": [
   {
@@ -12174,5 +12174,9 @@
     "genWatts": 0
    }
   }
- ]
+ ],
+ "achievementData": {
+  "73": "AchievementRuntimeData_Fractinator",
+  "116": "AchievementRuntimeData_MechaShieldResist"
+ }
 }

@@ -13,7 +13,7 @@ public sealed class GameData
     /// The version of the extractor's output. A file written by another version is extracted
     /// again, so a change to what is extracted reaches the cache.
     /// </summary>
-    public const int CurrentFormat = 3;
+    public const int CurrentFormat = 4;
 
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
@@ -25,6 +25,12 @@ public sealed class GameData
     public required List<Recipe> Recipes { get; init; }
     public required List<Tech> Techs { get; init; }
     public required List<Building> Buildings { get; init; }
+
+    /// <summary>
+    /// The game class holding each achievement's saved data, by achievement id, for the few that
+    /// save any; a save's reader needs it to read past them.
+    /// </summary>
+    public required Dictionary<int, string> AchievementData { get; init; }
 
     private Dictionary<int, Item>? _items;
     private Dictionary<int, Recipe>? _recipes;

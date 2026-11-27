@@ -85,3 +85,7 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   read past and never kept. New required setting `DSP_SAVE_DIR`.
 - Stretch grouped rows: machines in equal groups with gaps between (3, 3, 3 with a pole in each
   gap) stretch by group; 21 library blueprints stretch now (was 10). Sample G4 waits in the game.
+- Save research: every save on this machine reads as far as its unlocked recipes (achievements and
+  preferences read by the game's own code); `save_progress` shows unlocked and locked recipes with
+  the research that unlocks them and the best machine of each kind; `plan_goal` and `build_plan`
+  take `save` to plan with only what it has unlocked, naming the save in the answer.

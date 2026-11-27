@@ -16,6 +16,27 @@ public sealed class GameContext(Settings settings)
 
     public Settings Settings => settings;
 
+    /// <summary>A save's research progress, by its name, or the newest save for "newest".</summary>
+    public SaveProgress Progress(string save)
+    {
+        var path = save.Trim().Equals("newest", StringComparison.OrdinalIgnoreCase)
+            ? Directory.EnumerateFiles(settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc)
+                ?? throw new FileNotFoundException($"No saves in {settings.Saves}")
+            : Path.Combine(settings.Saves, save.Trim() + ".dsv");
+        if (!File.Exists(path))
+        {
+            throw new FileNotFoundException($"No save named \"{save}\" in {settings.Saves}; list_saves shows the names");
+        }
+        try
+        {
+            return SaveProgressReader.For(settings.Install, Data.AchievementData).Read(path);
+        }
+        catch (InvalidDataException ex)
+        {
+            throw new InvalidOperationException(ex.Message, ex);
+        }
+    }
+
     /// <summary>Where the builder writes: the AI folder inside the game's blueprint folder.</summary>
     public string BuilderFolder => Path.Combine(settings.GameBlueprints, "AI");
 

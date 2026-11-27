@@ -241,6 +241,63 @@ public class ProductionPlannerTests
         Assert.Equal("Iron Ingot is not a proliferator", ex.Message);
     }
 
+    /// <summary>The 14 recipes an early save on this machine has unlocked (save-dark-6).</summary>
+    private static readonly HashSet<int> EarlySave = [1, 2, 3, 4, 5, 6, 50, 7, 8, 48, 9, 10, 56, 57];
+
+    private static Plan Unlocked(IReadOnlySet<int> unlocked, string item, double perMinute, PlanOptions? options = null)
+    {
+        return Planner.Make([new PlanTarget(Id(item), perMinute)], (options ?? new PlanOptions()) with { Unlocked = unlocked });
+    }
+
+    [Fact]
+    public void WithASavesRecipes_TheBestMachineItCanBuildIsUsed()
+    {
+        var plan = Unlocked(EarlySave, "Iron Ingot", 60);
+
+        var step = plan.Steps.Single();
+        Assert.Equal("Arc Smelter", step.Machine);
+        Assert.Equal(1, step.Machines);
+    }
+
+    [Fact]
+    public void WithEveryRecipe_TheFastestMachinesAreUsed()
+    {
+        var all = Fixtures.Data.Recipes.Select(r => r.Id).ToHashSet();
+
+        Assert.Equal("Negentropy Smelter", Planner.BestUnlockedMachine(RecipeType.Smelt, all)!.Name);
+        Assert.Equal("Re-composing Assembler", Planner.BestUnlockedMachine(RecipeType.Assemble, all)!.Name);
+        Assert.Equal("Negentropy Smelter", Unlocked(all, "Iron Ingot", 60).Steps.Single().Machine);
+    }
+
+    [Fact]
+    public void AKindOfMachineTheSaveCannotBuild_StopsThePlanByName()
+    {
+        var ex = Assert.Throws<PlanException>(() => Unlocked(EarlySave, "Circuit Board", 60));
+
+        Assert.Equal("No assembler is unlocked in this save", ex.Message);
+    }
+
+    [Fact]
+    public void AnItemWithNoUnlockedRecipe_IsTakenAsAnInput_WithTheResearchNamed()
+    {
+        var plan = Unlocked(EarlySave, "Plastic", 60);
+
+        Assert.Empty(plan.Steps);
+        Assert.Equal(60, Raw(plan, "Plastic"));
+        var note = Assert.Single(plan.Notes, n => n.StartsWith("No recipe for Plastic is unlocked", StringComparison.Ordinal));
+        Assert.Contains("unlocks Plastic", note, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ANamedRecipeOrMachineTheSaveHasNotUnlocked_IsRefused()
+    {
+        var recipe = new PlanOptions { RecipeFor = { [Id("Graphene")] = Fixtures.Data.FindRecipe("Graphene (advanced)").Id } };
+        var machine = new PlanOptions { MachineFor = { [RecipeType.Smelt] = Id("Plane Smelter") } };
+
+        Assert.Equal("Graphene (advanced) isn't unlocked in this save", Assert.Throws<PlanException>(() => Unlocked(EarlySave, "Graphene", 60, recipe)).Message);
+        Assert.Equal("Plane Smelter isn't unlocked in this save", Assert.Throws<PlanException>(() => Unlocked(EarlySave, "Iron Ingot", 60, machine)).Message);
+    }
+
     [Theory]
     [InlineData("Electromagnetic Matrix")]
     [InlineData("Energy Matrix")]

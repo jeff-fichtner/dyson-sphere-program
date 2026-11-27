@@ -73,12 +73,14 @@ public sealed class BuilderTools(GameContext context)
         [Description("Recipes to use instead of the usual one, as item → recipe, by name or id.")] Dictionary<string, string>? recipes = null,
         [Description("Machines to use instead of the defaults, as recipe type → building, by name or id.")] Dictionary<string, string>? machines = null,
         [Description("A proliferator to spray on every recipe's inputs, by name or id.")] string? proliferator = null,
-        [Description("How the proliferator is used: \"extra\" (the default) or \"speed\".")] string? spray = null)
+        [Description("How the proliferator is used: \"extra\" (the default) or \"speed\".")] string? spray = null,
+        [Description("Plan with only what this save has unlocked, and its best machines: a save's name, or \"newest\".")] string? save = null)
     {
         return GameContext.Answer(() =>
         {
             var data = context.Data;
-            var plan = GameTools.MakePlan(data, targets, raw, recipes, machines, proliferator, spray);
+            var progress = save is null ? null : context.Progress(save);
+            var plan = GameTools.MakePlan(data, targets, raw, recipes, machines, proliferator, spray, progress?.RecipesUnlocked);
             var templates = BlueprintLocations.Scan(context.Settings.GameBlueprints, context.Settings.RepoBlueprints)
                 .Where(e => e.Status != CopyStatus.Unreadable)
                 .Where(e => !e.RelativePath.StartsWith(BlueprintSync.BuilderFolder + "/", StringComparison.OrdinalIgnoreCase))
@@ -88,6 +90,7 @@ public sealed class BuilderTools(GameContext context)
             return new
             {
                 gameBuild = data.GameVersion,
+                save = GameTools.SaveLabel(progress),
                 targets = plan.Targets,
                 rawInputs = plan.RawInputs,
                 powerMW = plan.PowerMW,

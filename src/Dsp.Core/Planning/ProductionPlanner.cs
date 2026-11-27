@@ -18,6 +18,12 @@ public sealed record PlanOptions
 
     /// <summary>A proliferator sprayed on every recipe's inputs; null sprays nothing.</summary>
     public ProliferatorUse? Proliferator { get; init; }
+
+    /// <summary>
+    /// The recipes a save has unlocked: the plan uses only these, and the best machine of each kind
+    /// they can build. Null plans with the whole game.
+    /// </summary>
+    public IReadOnlySet<int>? Unlocked { get; init; }
 }
 
 /// <summary>The proliferator a plan sprays and how much of it the plan uses.</summary>
@@ -130,6 +136,17 @@ public sealed class ProductionPlanner(GameData data)
             && (!data.ItemsById.TryGetValue(spray.ItemId, out var sprayItem) || !Proliferation.IsProliferator(sprayItem)))
         {
             throw new PlanException($"{data.ItemName(spray.ItemId)} is not a proliferator");
+        }
+        if (options.Unlocked is { } unlocked)
+        {
+            foreach (var recipeId in options.RecipeFor.Values.Where(r => !unlocked.Contains(r)))
+            {
+                throw new PlanException($"{data.RecipeName(recipeId)} isn't unlocked in this save");
+            }
+            foreach (var machine in options.MachineFor.Values.Where(m => !CanBuild(m, unlocked)))
+            {
+                throw new PlanException($"{data.ItemName(machine)} isn't unlocked in this save");
+            }
         }
         if (options.Proliferator is null)
         {
@@ -350,6 +367,7 @@ public sealed class ProductionPlanner(GameData data)
         }
         var candidates = data.Recipes
             .Where(r => r.Type is not (RecipeType.Exchange or RecipeType.PhotonStore or RecipeType.None))
+            .Where(r => options.Unlocked is null || options.Unlocked.Contains(r.Id))
             .Where(r => !r.Inputs.Any(i => i.Item == item))
             .Select(r => (Recipe: r, Index: r.Outputs.FindIndex(o => o.Item == item)))
             .Where(x => x.Index >= 0)
@@ -365,15 +383,49 @@ public sealed class ProductionPlanner(GameData data)
             .FirstOrDefault();
     }
 
+    /// <summary>The recipe the planner would use for an item with the whole game unlocked.</summary>
+    private Recipe? LockedRecipeFor(int item, PlanOptions options)
+    {
+        return RecipeFor(item, options with { Unlocked = null });
+    }
+
+    /// <summary>Whether a save with these recipes unlocked can make an item.</summary>
+    public bool CanBuild(int itemId, IReadOnlySet<int> unlocked)
+    {
+        return data.Recipes.Any(r => unlocked.Contains(r.Id) && r.Outputs.Any(o => o.Item == itemId));
+    }
+
+    /// <summary>The fastest building of a kind a save can make; null when it can make none.</summary>
+    public Building? BestUnlockedMachine(RecipeType type, IReadOnlySet<int> unlocked)
+    {
+        return data.Buildings
+            .Where(b => Runs(b) == type && CanBuild(b.ItemId, unlocked))
+            .OrderByDescending(b => b.Assembler?.Speed ?? b.Lab?.AssembleSpeed ?? 1)
+            .FirstOrDefault();
+    }
+
+    private static RecipeType Runs(Building building)
+    {
+        return building.Assembler?.RecipeType ?? building.Fractionator?.RecipeType ?? (building.Lab is not null ? RecipeType.Research : RecipeType.None);
+    }
+
     private Building Machine(RecipeType type, PlanOptions options)
     {
-        if (!options.MachineFor.TryGetValue(type, out var itemId) && !DefaultMachines.TryGetValue(type, out itemId))
+        if (!options.MachineFor.TryGetValue(type, out var itemId))
         {
-            throw new PlanException($"No machine is set for {type} recipes");
+            if (options.Unlocked is { } unlocked)
+            {
+                return BestUnlockedMachine(type, unlocked)
+                    ?? throw new PlanException($"No {RecipeTypes.MachineKind(type)} is unlocked in this save");
+            }
+            if (!DefaultMachines.TryGetValue(type, out itemId))
+            {
+                throw new PlanException($"No machine is set for {type} recipes");
+            }
         }
         var building = data.BuildingsByItem[itemId].FirstOrDefault()
             ?? throw new PlanException($"{data.ItemName(itemId)} is not a building");
-        var runs = building.Assembler?.RecipeType ?? building.Fractionator?.RecipeType ?? (building.Lab is not null ? RecipeType.Research : RecipeType.None);
+        var runs = Runs(building);
         if (runs != type)
         {
             throw new PlanException($"{building.Name} can't run {type} recipes (it needs {RecipeTypes.AMachineKind(type)})");
@@ -416,6 +468,11 @@ public sealed class ProductionPlanner(GameData data)
             if (!chosen.ContainsKey(item))
             {
                 chosen[item] = RecipeFor(item, options);
+                if (chosen[item] is null && options.Unlocked is not null && !asByProduct && LockedRecipeFor(item, options) is { } locked)
+                {
+                    var research = locked.UnlockedBy is { } t && data.TechsById.TryGetValue(t, out var tech) ? $" ({tech.Name} unlocks {locked.Name})" : "";
+                    notes.Add($"No recipe for {data.ItemName(item)} is unlocked in this save, so it is taken as an input{research}");
+                }
             }
             if (chosen[item] is { } recipe)
             {
