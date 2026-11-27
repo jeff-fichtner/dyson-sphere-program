@@ -1,0 +1,6 @@
+# Blueprint files are one line ending in a checksum, with no trailing newline:
+# don't diff them or normalize their line endings
+blueprints/**/*.txt binary
+*.dsv binary
+*.png binary
+*.jpg binary

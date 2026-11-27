@@ -1,0 +1,82 @@
+# Decisions
+
+Choices for this repo. Every question under **Open** was answered for Satisfactory (in its
+`decisions.md`, constitution, and the advisor and builder specs), and every one is open again
+here. Satisfactory's answer is shown for reference only. It is not a default.
+
+When a question is answered, move it to **Decided** with the date, what was chosen, and
+what was passed over.
+
+## Open
+
+### The AI and the player
+
+| # | Question | Satisfactory's answer (reference only) |
+|---|---|---|
+| Q1 | What counts as the end of the run? | Launching the space elevator's final phase |
+| Q2 | Does the AI get a body in the game (a bot), or does it only build? | No body: the AI builds, it doesn't walk around. Passed over: a visible companion character |
+| Q3 | Which stages does the AI grow through, in what order, and does mod work start alongside the first one? | One server: advisor (reads saves), then live view (reads the running game), then builder. Passed over: starting the mod setup in parallel with the advisor |
+| Q4 | How does the AI build? | It edits a copy of the save, and the user loads the copy. Passed over: a builder mod first (live, but a large Unreal setup before anything is built) |
+| Q5 | How do you talk to the AI while playing? | The live-view mod relays in-game chat to the AI and shows its replies. Passed over: talking only through Claude Code |
+
+### The repo and the stack
+
+| # | Question | Satisfactory's answer (reference only) |
+|---|---|---|
+| Q6 | Repo visibility | Private now, public once it builds something; check imported work first |
+| Q7 | Language and runtime | TypeScript on pinned Node, chosen because the save parser was a TypeScript library. DSP saves and mods are C# |
+| Q8 | How saves and blueprints are read and written | A community parser library (`@etothepii/satisfactory-file-parser`) |
+| Q9 | Where item, recipe and research data come from | The game's own data export shipped in the install, not wikis or calculators |
+| Q10 | Where world data (every resource spot) comes from | Extracted from the installed game by a tool in the repo, one file per game build |
+| Q11 | Where a mod project lives | Outside the repo, on a drive with room (the Unreal project is large) |
+| Q12 | How blueprints fit together | Start from the existing in-game blueprints and standardize later. Passed over: a standard grid of same-size blocks from the start; custom builds per product |
+
+### Reading the game (the advisor)
+
+| # | Question | Satisfactory's answer (reference only) |
+|---|---|---|
+| Q13 | When several recipes make an item, how does a plan choose? | By goal: fewest raw resources by default; fewest machines or least power on request |
+| Q14 | Which recipes does a plan use by default? | Every recipe; only the save's unlocked ones when asked |
+| Q15 | Does the AI know content the player hasn't unlocked? | Yes: the whole game, with costs and prerequisites |
+| Q16 | Does it understand what installed mods add? | Yes: base game plus installed mods, labelled by mod |
+| Q17 | Does it know every resource spot in the world, or only tapped ones? | Every one, with type, purity, and tapped or free |
+| Q18 | Does it know what the player holds? | Yes: storage, inventory, the dimensional depot, deliveries |
+| Q19 | While you play, does it move to the newest save on its own? | Yes: the newest save of the same session; each answer names its save |
+| Q20 | Does it flag belts too slow for what's meant to flow through them? | Yes, and pipes too |
+| Q21 | Power: totals, or grid by grid? | Grid by grid, with how close each is to tripping |
+| Q22 | What does the map show? | Everything placed, in categories that can be shown or hidden |
+| Q23 | How does the map handle builds stacked in height? | Top views limited to one floor or height range, plus side views |
+| Q24 | Does it understand vehicle and long-distance logistics? | Yes: routes, stations, cargo, estimated rate per minute |
+| Q25 | Does it know where the uncollected pickups are? | Yes: every collectible, on the map and searchable by distance |
+| Q26 | Does blueprint search cover the game's folders, the repo's library, or both? | Both, marking where each blueprint lives |
+| Q27 | When picking a blueprint, scores or just facts? | Facts plus three scores: output per foundation, machine capacity left unused, build cost per unit of output |
+| Q28 | Where are free resource spots marked? | On the AI's map images; markers in the game's own map wait for a later stage |
+| Q29 | Is turning a goal into a build plan part of the first stage? | No: it is the next feature |
+| Q30 | How does a past run become the model build order? | The first stage compares two saves; a later one walks the whole save history |
+| Q31 | In what order do the first stage's abilities arrive? | By game stage: early game first (including starting loot and coupon sinks), then mid game (fluids, vehicles, side views), late game (trains, nuclear), mods last |
+| Q32 | What build style does planning start from? | The style of the user's latest run: stage-by-stage vertical builds, good-looking and optimized from the start, drawn from blueprints, with local resources as options rather than rules |
+
+### Building (the builder)
+
+| # | Question | Satisfactory's answer (reference only) |
+|---|---|---|
+| Q33 | When something isn't unlocked, or the player lacks the materials? | Build only what is unlocked; take the cost from what the player holds; say what is missing |
+| Q34 | Which buildings does the builder handle first? | What the run uses, as it reaches it: everything through Tier 2 first, then tier by tier |
+| Q35 | How is a row of machines fed? | One belt past every machine, a splitter at each input, outputs joined through mergers |
+| Q36 | How much structure does a build get, and how does it look? | Every structural piece the save has unlocked (walls, roofs), gaps where belts pass; storeys in whole walls clearing the tallest machine, a flat roof only when asked |
+| Q37 | Where does power for a new line come from? | Connect to existing power and add generators beside the existing ones when short; later, a power plant sized ahead for the factory |
+
+### New in Dyson Sphere Program
+
+These have no Satisfactory counterpart.
+
+| # | Question |
+|---|---|
+| Q38 | Does the AI work across planets and star systems, or one planet at a time? |
+| Q39 | Does the AI account for the Dark Fog, or assume games without combat? |
+| Q40 | Does the AI plan the Dyson swarms and spheres themselves? |
+
+## Decided
+
+| Date | Decision | Chosen | Passed over |
+|---|---|---|---|
