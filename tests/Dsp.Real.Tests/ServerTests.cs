@@ -238,6 +238,29 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task ResearchPath_LeavesOutWhatTheSaveHasDone()
+    {
+        var (isError, json, text) = await Call("research_path", new() { ["item"] = "Universe Matrix", ["save"] = "newest" });
+
+        Assert.False(isError, text);
+        var data = Machine.Fresh;
+        var newest = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc)!;
+        var progress = Dsp.Extract.SaveProgressReader.For(Machine.Settings.Install, data.AchievementData).Read(newest);
+        var steps = json.GetProperty("steps").EnumerateArray().ToList();
+        Assert.All(steps, s => Assert.False(progress.Research.TryGetValue(s.GetProperty("id").GetInt32(), out var state) && state.Unlocked));
+        Assert.Contains(steps, s => s.GetProperty("name").GetString() == "Universe Matrix" || progress.Research.Any(r => r.Value.Unlocked && data.TechsById.TryGetValue(r.Key, out var t) && t.Name == "Universe Matrix"));
+    }
+
+    [Fact]
+    public async Task ResearchPath_NamesAnUnknownResearch()
+    {
+        var (isError, _, text) = await Call("research_path", new() { ["research"] = "Warp Drive Deluxe" });
+
+        Assert.True(isError);
+        Assert.Contains("No research is named \"Warp Drive Deluxe\"", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task PlanGoal_WithASaveThatIsNotThere_IsNamed()
     {
         var (isError, _, text) = await Call("plan_goal", new()

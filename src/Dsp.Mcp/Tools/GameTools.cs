@@ -86,6 +86,47 @@ public sealed class GameTools(GameContext context)
             : new { name = progress.Header.Name, savedAt = progress.Header.SavedAt.ToLocalTime(), recipesUnlocked = progress.RecipesUnlocked.Count };
     }
 
+    [McpServerTool(Name = "research_path", ReadOnly = true, Idempotent = true)]
+    [Description("The research still needed to make an item from raw materials (every recipe a plan for it uses, with the " +
+        "first machine of each kind, and the recipes for those machines) or to finish a given research: each step after " +
+        "everything it requires, with the matrices it still costs and the recipes it unlocks that are needed, and the total. " +
+        "With a save, research it has done is left out and research it has started costs only what is left.")]
+    public string ResearchPathTool(
+        [Description("The item to be able to make, by name or id (or give research).")] string? item = null,
+        [Description("A research to finish, by its name (or give item).")] string? research = null,
+        [Description("Leave out what this save has researched: a save's name, or \"newest\". Without it the path starts from a new game.")] string? save = null)
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            if ((item is null) == (research is null))
+            {
+                throw new ArgumentException("Give either an item or a research");
+            }
+            var progress = save is null ? null : context.Progress(save);
+            ResearchPlan plan;
+            if (item is not null)
+            {
+                plan = ResearchPath.ToMake(data, data.FindItem(item).Id, progress?.Research);
+            }
+            else
+            {
+                var tech = data.Techs.FirstOrDefault(t => t.Published && string.Equals(t.Name, research!.Trim(), StringComparison.OrdinalIgnoreCase))
+                    ?? throw new KeyNotFoundException($"No research is named \"{research}\"; lookup with kind research finds names");
+                plan = ResearchPath.ToFinish(data, tech.Id, progress?.Research);
+            }
+            return new
+            {
+                gameBuild = data.GameVersion,
+                save = SaveLabel(progress),
+                researching = progress is not null && data.TechsById.TryGetValue(progress.CurrentResearch, out var current) ? current.Name : null,
+                plan.Steps,
+                plan.TotalCost,
+                plan.Notes,
+            };
+        });
+    }
+
     [McpServerTool(Name = "save_progress", ReadOnly = true, Idempotent = true)]
     [Description("What a save has researched: the recipes it has unlocked, the best machine of each kind it can build, and " +
         "the recipes still locked with the research that unlocks each. Reads the save as far as its research and changes nothing.")]
@@ -104,6 +145,9 @@ public sealed class GameTools(GameContext context)
                 gameBuild = data.GameVersion,
                 save = SaveLabel(progress),
                 playTimeHours = Math.Round(progress.Header.PlayTime.TotalHours, 1),
+                researchDone = progress.Research.Count(r => r.Value.Unlocked),
+                researching = data.TechsById.TryGetValue(progress.CurrentResearch, out var current) ? current.Name : null,
+                queue = progress.ResearchQueue.Select(q => data.TechsById.TryGetValue(q, out var t) ? t.Name : $"[research {q}]"),
                 bestMachines = kinds.ToDictionary(k => RecipeTypes.MachineKind(k), k => planner.BestUnlockedMachine(k, unlocked)?.Name),
                 unlocked = data.Recipes.Where(r => unlocked.Contains(r.Id)).Select(r => r.Name),
                 locked = data.Recipes

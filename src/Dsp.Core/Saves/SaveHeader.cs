@@ -57,3 +57,6 @@ public sealed record CombatDescription(
     double PowerThreat,
     double BattleThreat,
     double BattleExperience);
+
+/// <summary>One research as a save holds it: done or not, its level, and its hashes.</summary>
+public sealed record ResearchState(bool Unlocked, int Level, int MaxLevel, long HashUploaded, long HashNeeded);

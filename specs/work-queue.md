@@ -89,3 +89,7 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   preferences read by the game's own code); `save_progress` shows unlocked and locked recipes with
   the research that unlocks them and the best machine of each kind; `plan_goal` and `build_plan`
   take `save` to plan with only what it has unlocked, naming the save in the answer.
+- Research: the save's research states, current research and queue are read (the rest of the
+  history ported, journal entries included); `research_path` lists the research still needed to
+  make an item from raw materials or finish a research, prerequisites first, with matrices left by
+  the game's own rule; `save_progress` shows research done, current and queued.

@@ -4,8 +4,16 @@ using Dsp.Core.Saves;
 
 namespace Dsp.Extract;
 
-/// <summary>What a save has researched: the recipes it has unlocked.</summary>
-public sealed record SaveProgress(SaveHeader Header, long GameTick, int HistoryVersion, IReadOnlySet<int> RecipesUnlocked);
+/// <summary>What a save has researched: the recipes it has unlocked, each research's state, and what is being researched.</summary>
+public sealed record SaveProgress(
+    SaveHeader Header,
+    long GameTick,
+    int HistoryVersion,
+    IReadOnlySet<int> RecipesUnlocked,
+    IReadOnlyDictionary<int, ResearchState> Research,
+    int CurrentResearch,
+    IReadOnlyList<int> ResearchQueue);
+
 
 /// <summary>
 /// Reads a save as far as its research history, past the achievements and preferences that come
@@ -117,7 +125,94 @@ public sealed class SaveProgressReader
         {
             recipes.Add(r.ReadInt32());
         }
-        return new SaveProgress(header, gameTick, historyVersion, recipes);
+        var (research, current, queue) = ReadResearch(r, historyVersion, header.Name);
+        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue);
+    }
+
+    /// <summary>The rest of the history up to the research queue, as the game's own history reader lays it out.</summary>
+    private static (Dictionary<int, ResearchState> Research, int Current, List<int> Queue) ReadResearch(BinaryReader r, int version, string save)
+    {
+        if (version >= 11)
+        {
+            SkipInts(r, save, "dropped items unlocked");
+        }
+        if (version >= 2)
+        {
+            SkipInts(r, save, "tutorials unlocked");
+        }
+        SkipInts(r, save, "features unlocked");
+        if (version >= 5)
+        {
+            var values = Count(r, save, "feature values");
+            for (var i = 0; i < values; i++)
+            {
+                r.ReadInt32();
+                r.ReadInt32();
+            }
+        }
+        if (version >= 6)
+        {
+            r.ReadInt32();
+            var journals = Count(r, save, "journal entries");
+            for (var i = 0; i < journals; i++)
+            {
+                r.ReadInt32();
+                r.ReadInt32();
+                var parameters = Count(r, save, "journal parameters");
+                for (var j = 0; j < parameters; j++)
+                {
+                    r.ReadInt64();
+                }
+            }
+        }
+        var research = new Dictionary<int, ResearchState>();
+        var techs = Count(r, save, "research states");
+        for (var i = 0; i < techs; i++)
+        {
+            var id = r.ReadInt32();
+            var state = new ResearchState(r.ReadBoolean(), r.ReadInt32(), r.ReadInt32(), r.ReadInt64(), r.ReadInt64());
+            if (version >= 17)
+            {
+                r.ReadInt64();
+            }
+            research[id] = state;
+        }
+        r.ReadBoolean();
+        var current = r.ReadInt32();
+        var queue = new List<int>();
+        if (version >= 1)
+        {
+            var queued = Count(r, save, "queued research");
+            for (var i = 0; i < queued; i++)
+            {
+                var id = r.ReadInt32();
+                if (id > 0)
+                {
+                    queue.Add(id);
+                }
+            }
+        }
+        return (research, current, queue);
+    }
+
+    private static void SkipInts(BinaryReader r, string save, string what)
+    {
+        var count = Count(r, save, what);
+        for (var i = 0; i < count; i++)
+        {
+            r.ReadInt32();
+        }
+    }
+
+    /// <summary>A list's length, refused when it can't be one, so a misread stops here by name.</summary>
+    private static int Count(BinaryReader r, string save, string what)
+    {
+        var count = r.ReadInt32();
+        if (count is < 0 or > 100000)
+        {
+            throw new InvalidDataException($"{save}: its history lists {count} {what}, which isn't plausible; the save's layout isn't what this reader expects");
+        }
+        return count;
     }
 
     private void SkipAchievements(BinaryReader r, string save)

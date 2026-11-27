@@ -8006,6 +8006,20 @@
  ],
  "techs": [
   {
+   "id": 1,
+   "name": "Dyson Sphere Program",
+   "internalName": "T戴森球计划",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [],
+   "preTechsImplicit": [],
+   "cost": [],
+   "hashNeeded": 1,
+   "unlockRecipes": []
+  },
+  {
    "id": 1001,
    "name": "Electromagnetism",
    "internalName": "T电磁学",
@@ -9493,6 +9507,41 @@
    ]
   },
   {
+   "id": 1505,
+   "name": "Planetary Ionosphere Utilization",
+   "internalName": "T行星电离层利用",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1504
+   ],
+   "preTechsImplicit": [
+    1704
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
    "id": 1506,
    "name": "Dirac Inversion Mechanism",
    "internalName": "T狄拉克逆变机制",
@@ -9569,6 +9618,27 @@
    "unlockRecipes": [
     75
    ]
+  },
+  {
+   "id": 1508,
+   "name": "Mission Completed !",
+   "internalName": "T任务完成",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1507
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 3600000,
+   "unlockRecipes": []
   },
   {
    "id": 1509,
@@ -9751,6 +9821,43 @@
     82,
     83
    ]
+  },
+  {
+   "id": 1523,
+   "name": "Dyson Sphere Stress System",
+   "internalName": "T戴森球应力系统",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 6,
+   "preTechs": [
+    1522
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
   },
   {
    "id": 1601,
@@ -11074,6 +11181,5997 @@
    "unlockRecipes": [
     156
    ]
+  },
+  {
+   "id": 2101,
+   "name": "Mecha Core",
+   "internalName": "T机甲核心",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 1101,
+     "count": 20
+    },
+    {
+     "item": 1104,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 3600,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2102,
+   "name": "Mecha Core",
+   "internalName": "T机甲核心",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2103,
+   "name": "Mecha Core",
+   "internalName": "T机甲核心",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2104,
+   "name": "Mecha Core",
+   "internalName": "T机甲核心",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2103
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2105,
+   "name": "Mecha Core",
+   "internalName": "T机甲核心",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2104
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 2
+    },
+    {
+     "item": 6002,
+     "count": 2
+    },
+    {
+     "item": 6003,
+     "count": 2
+    },
+    {
+     "item": 6004,
+     "count": 2
+    },
+    {
+     "item": 6005,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2106,
+   "name": "Mecha Core",
+   "internalName": "T机甲核心",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 10000,
+   "preTechs": [
+    2105
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 18000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2201,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 1203,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 7200,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2202,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2201
+   ],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2203,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2202
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2204,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2203
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2205,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2204
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2206,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    2205
+   ],
+   "preTechsImplicit": [
+    2104
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2207,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 7,
+   "preTechs": [
+    2206
+   ],
+   "preTechsImplicit": [
+    2104
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2208,
+   "name": "Mechanical Frame",
+   "internalName": "T机械骨骼",
+   "published": true,
+   "hidden": false,
+   "level": 8,
+   "maxLevel": 8,
+   "preTechs": [
+    2207
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    },
+    {
+     "item": 6005,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 1200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2301,
+   "name": "Inventory Capacity",
+   "internalName": "T机舱容量",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 1103,
+     "count": 60
+    },
+    {
+     "item": 1301,
+     "count": 60
+    }
+   ],
+   "hashNeeded": 7200,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2302,
+   "name": "Inventory Capacity",
+   "internalName": "T机舱容量",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2301
+   ],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2303,
+   "name": "Inventory Capacity",
+   "internalName": "T机舱容量",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2302
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2304,
+   "name": "Inventory Capacity",
+   "internalName": "T机舱容量",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2303
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2305,
+   "name": "Inventory Capacity",
+   "internalName": "T机舱容量",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2304
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2306,
+   "name": "Inventory Capacity",
+   "internalName": "T机舱容量",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    2305
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    },
+    {
+     "item": 6005,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 600000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2307,
+   "name": "Inventory Capacity",
+   "internalName": "T机舱容量",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 7,
+   "preTechs": [
+    2306
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 900000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2401,
+   "name": "Communication Control",
+   "internalName": "T通讯控制",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 9000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2402,
+   "name": "Communication Control",
+   "internalName": "T通讯控制",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2401
+   ],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2403,
+   "name": "Communication Control",
+   "internalName": "T通讯控制",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2402
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2404,
+   "name": "Communication Control",
+   "internalName": "T通讯控制",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2403
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2405,
+   "name": "Communication Control",
+   "internalName": "T通讯控制",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2404
+   ],
+   "preTechsImplicit": [
+    2104
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2406,
+   "name": "Communication Control",
+   "internalName": "T通讯控制",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    2405
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 4
+    },
+    {
+     "item": 6002,
+     "count": 4
+    },
+    {
+     "item": 6003,
+     "count": 4
+    },
+    {
+     "item": 6004,
+     "count": 4
+    },
+    {
+     "item": 6005,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2407,
+   "name": "Communication Control",
+   "internalName": "T通讯控制",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 88,
+   "preTechs": [
+    2406
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 64800000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2501,
+   "name": "Energy Circuit",
+   "internalName": "T能量回路",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 1030,
+     "count": 30
+    },
+    {
+     "item": 1006,
+     "count": 30
+    },
+    {
+     "item": 1109,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 7200,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2502,
+   "name": "Energy Circuit",
+   "internalName": "T能量回路",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2501
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2503,
+   "name": "Energy Circuit",
+   "internalName": "T能量回路",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2502
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2504,
+   "name": "Energy Circuit",
+   "internalName": "T能量回路",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2503
+   ],
+   "preTechsImplicit": [
+    2104
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 600000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2505,
+   "name": "Energy Circuit",
+   "internalName": "T能量回路",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2504
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 4
+    },
+    {
+     "item": 6002,
+     "count": 4
+    },
+    {
+     "item": 6003,
+     "count": 4
+    },
+    {
+     "item": 6004,
+     "count": 4
+    },
+    {
+     "item": 6005,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 2700000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2506,
+   "name": "Energy Circuit",
+   "internalName": "T能量回路",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 10000,
+   "preTechs": [
+    2505
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 36000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2601,
+   "name": "Drone Engine",
+   "internalName": "T无人机引擎",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2602,
+   "name": "Drone Engine",
+   "internalName": "T无人机引擎",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2601
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2603,
+   "name": "Drone Engine",
+   "internalName": "T无人机引擎",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2602
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2604,
+   "name": "Drone Engine",
+   "internalName": "T无人机引擎",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2603
+   ],
+   "preTechsImplicit": [
+    2104
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2605,
+   "name": "Drone Engine",
+   "internalName": "T无人机引擎",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2604
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 4
+    },
+    {
+     "item": 6002,
+     "count": 4
+    },
+    {
+     "item": 6003,
+     "count": 4
+    },
+    {
+     "item": 6004,
+     "count": 4
+    },
+    {
+     "item": 6005,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2606,
+   "name": "Drone Engine",
+   "internalName": "T无人机引擎",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 24,
+   "preTechs": [
+    2605
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 45000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2701,
+   "name": "Mass Construction",
+   "internalName": "T批量建造",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 1301,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 12000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2702,
+   "name": "Mass Construction",
+   "internalName": "T批量建造",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2701
+   ],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2703,
+   "name": "Mass Construction",
+   "internalName": "T批量建造",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2702
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 30
+    },
+    {
+     "item": 6002,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 60000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2704,
+   "name": "Mass Construction",
+   "internalName": "T批量建造",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2703
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 15
+    },
+    {
+     "item": 6002,
+     "count": 15
+    },
+    {
+     "item": 6003,
+     "count": 15
+    }
+   ],
+   "hashNeeded": 192000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2705,
+   "name": "Mass Construction",
+   "internalName": "T批量建造",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2704
+   ],
+   "preTechsImplicit": [
+    2104
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 15
+    },
+    {
+     "item": 6002,
+     "count": 15
+    },
+    {
+     "item": 6003,
+     "count": 15
+    },
+    {
+     "item": 6004,
+     "count": 15
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2706,
+   "name": "Mass Construction",
+   "internalName": "T批量建造",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    2705
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 15
+    },
+    {
+     "item": 6002,
+     "count": 15
+    },
+    {
+     "item": 6003,
+     "count": 15
+    },
+    {
+     "item": 6004,
+     "count": 15
+    },
+    {
+     "item": 6005,
+     "count": 15
+    }
+   ],
+   "hashNeeded": 480000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2801,
+   "name": "Energy Shield",
+   "internalName": "T能量护盾",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1001
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 9000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2802,
+   "name": "Energy Shield",
+   "internalName": "T能量护盾",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2801
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2803,
+   "name": "Energy Shield",
+   "internalName": "T能量护盾",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2802
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2804,
+   "name": "Energy Shield",
+   "internalName": "T能量护盾",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2803
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2805,
+   "name": "Energy Shield",
+   "internalName": "T能量护盾",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2804
+   ],
+   "preTechsImplicit": [
+    2104
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    },
+    {
+     "item": 6004,
+     "count": 5
+    },
+    {
+     "item": 6005,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2806,
+   "name": "Energy Shield",
+   "internalName": "T能量护盾",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 25,
+   "preTechs": [
+    2805
+   ],
+   "preTechsImplicit": [
+    2105
+   ],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 18000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2807,
+   "name": "Energy Shield",
+   "internalName": "T能量护盾",
+   "published": true,
+   "hidden": false,
+   "level": 26,
+   "maxLevel": 10000,
+   "preTechs": [
+    2806
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 18000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2901,
+   "name": "Drive Engine",
+   "internalName": "T驱动引擎",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 1006,
+     "count": 30
+    },
+    {
+     "item": 1407,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2902,
+   "name": "Drive Engine",
+   "internalName": "T驱动引擎",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2901
+   ],
+   "preTechsImplicit": [
+    2102
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2903,
+   "name": "Drive Engine",
+   "internalName": "T驱动引擎",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2902
+   ],
+   "preTechsImplicit": [
+    2103
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2904,
+   "name": "Drive Engine",
+   "internalName": "T驱动引擎",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2903
+   ],
+   "preTechsImplicit": [
+    2104,
+    1704
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2905,
+   "name": "Drive Engine",
+   "internalName": "T驱动引擎",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2904
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 1080000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2906,
+   "name": "Drive Engine",
+   "internalName": "T驱动引擎",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 100,
+   "preTechs": [
+    2905
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 0,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2951,
+   "name": "Auto Reconstruction Marking",
+   "internalName": "T自动重建",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2952,
+   "name": "Auto Reconstruction Marking",
+   "internalName": "T自动重建",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    2951
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2953,
+   "name": "Auto Reconstruction Marking",
+   "internalName": "T自动重建",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    2952
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2954,
+   "name": "Auto Reconstruction Marking",
+   "internalName": "T自动重建",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    2953
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2955,
+   "name": "Auto Reconstruction Marking",
+   "internalName": "T自动重建",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    2954
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 8
+    },
+    {
+     "item": 6002,
+     "count": 8
+    },
+    {
+     "item": 6003,
+     "count": 8
+    },
+    {
+     "item": 6004,
+     "count": 8
+    },
+    {
+     "item": 6005,
+     "count": 8
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 2956,
+   "name": "Auto Reconstruction Marking",
+   "internalName": "T自动重建",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    2955
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 8
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3101,
+   "name": "Solar Sail Life",
+   "internalName": "T太阳帆寿命",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1503
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    },
+    {
+     "item": 6002,
+     "count": 40
+    },
+    {
+     "item": 6003,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3102,
+   "name": "Solar Sail Life",
+   "internalName": "T太阳帆寿命",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3103,
+   "name": "Solar Sail Life",
+   "internalName": "T太阳帆寿命",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3104,
+   "name": "Solar Sail Life",
+   "internalName": "T太阳帆寿命",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3103
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3105,
+   "name": "Solar Sail Life",
+   "internalName": "T太阳帆寿命",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3104
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 480000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3106,
+   "name": "Solar Sail Life",
+   "internalName": "T太阳帆寿命",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    3105
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 1200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4201,
+   "name": "Solar Sail Attaching Speed",
+   "internalName": "T戴森球吸附速度",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1522
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4202,
+   "name": "Solar Sail Attaching Speed",
+   "internalName": "T戴森球吸附速度",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    4201
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4203,
+   "name": "Solar Sail Attaching Speed",
+   "internalName": "T戴森球吸附速度",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    4202
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 30
+    },
+    {
+     "item": 6002,
+     "count": 30
+    },
+    {
+     "item": 6003,
+     "count": 30
+    },
+    {
+     "item": 6004,
+     "count": 30
+    },
+    {
+     "item": 6005,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4204,
+   "name": "Solar Sail Attaching Speed",
+   "internalName": "T戴森球吸附速度",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    4203
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4205,
+   "name": "Solar Sail Attaching Speed",
+   "internalName": "T戴森球吸附速度",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    4204
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4206,
+   "name": "Solar Sail Attaching Speed",
+   "internalName": "T戴森球吸附速度",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    4205
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 2160000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3201,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1504
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    },
+    {
+     "item": 6002,
+     "count": 40
+    },
+    {
+     "item": 6003,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 54000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3202,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3201
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3203,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3202
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3204,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3203
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3205,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3204
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 420000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3206,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    3205
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    },
+    {
+     "item": 6005,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 480000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3207,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 7,
+   "preTechs": [
+    3206
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 4
+    },
+    {
+     "item": 6002,
+     "count": 4
+    },
+    {
+     "item": 6003,
+     "count": 4
+    },
+    {
+     "item": 6004,
+     "count": 4
+    },
+    {
+     "item": 6005,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1620000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3208,
+   "name": "Ray Transmission Efficiency",
+   "internalName": "T射线传输效率",
+   "published": true,
+   "hidden": false,
+   "level": 8,
+   "maxLevel": 10000,
+   "preTechs": [
+    3207
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": -12600000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3301,
+   "name": "Sorter Cargo Stacking",
+   "internalName": "T分拣器货物叠加",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1607
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    },
+    {
+     "item": 6002,
+     "count": 40
+    },
+    {
+     "item": 6003,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3302,
+   "name": "Sorter Cargo Stacking",
+   "internalName": "T分拣器货物叠加",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3301
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3303,
+   "name": "Sorter Cargo Stacking",
+   "internalName": "T分拣器货物叠加",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3302
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3304,
+   "name": "Sorter Cargo Stacking",
+   "internalName": "T分拣器货物叠加",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3303
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3305,
+   "name": "Sorter Cargo Stacking",
+   "internalName": "T分拣器货物叠加",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3304
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 900000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3306,
+   "name": "Sorter Cargo Integration",
+   "internalName": "T分拣器货物集装",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [
+    3305
+   ],
+   "preTechsImplicit": [
+    1607
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 1080000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3311,
+   "name": "Pile Sorter Upgrade",
+   "internalName": "T集装分拣器叠加",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1607
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 30
+    },
+    {
+     "item": 6002,
+     "count": 30
+    },
+    {
+     "item": 6003,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 60000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3312,
+   "name": "Pile Sorter Upgrade",
+   "internalName": "T集装分拣器叠加",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3311
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 30
+    },
+    {
+     "item": 6002,
+     "count": 30
+    },
+    {
+     "item": 6003,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 96000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3313,
+   "name": "Pile Sorter Upgrade",
+   "internalName": "T集装分拣器叠加",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3312
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 30
+    },
+    {
+     "item": 6002,
+     "count": 30
+    },
+    {
+     "item": 6003,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 120000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3314,
+   "name": "Pile Sorter Upgrade",
+   "internalName": "T集装分拣器叠加",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3313
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 15
+    },
+    {
+     "item": 6002,
+     "count": 15
+    },
+    {
+     "item": 6003,
+     "count": 15
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3315,
+   "name": "Pile Sorter Upgrade",
+   "internalName": "T集装分拣器叠加",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3314
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 15
+    },
+    {
+     "item": 6002,
+     "count": 15
+    },
+    {
+     "item": 6003,
+     "count": 15
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3316,
+   "name": "Pile Sorter Upgrade",
+   "internalName": "T集装分拣器叠加",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    3315
+   ],
+   "preTechsImplicit": [
+    1607
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6005,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 1200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4001,
+   "name": "Distribution Range",
+   "internalName": "T配送范围",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1608
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    },
+    {
+     "item": 6002,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4002,
+   "name": "Distribution Range",
+   "internalName": "T配送范围",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    4001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4003,
+   "name": "Distribution Range",
+   "internalName": "T配送范围",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    4002
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4004,
+   "name": "Distribution Range",
+   "internalName": "T配送范围",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    4003
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4005,
+   "name": "Distribution Range",
+   "internalName": "T配送范围",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    4004
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    },
+    {
+     "item": 6005,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3401,
+   "name": "Logistics Carrier Engine",
+   "internalName": "T运输船引擎",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1604
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    },
+    {
+     "item": 6002,
+     "count": 40
+    },
+    {
+     "item": 6003,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3402,
+   "name": "Logistics Carrier Engine",
+   "internalName": "T运输船引擎",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3401
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3403,
+   "name": "Logistics Carrier Engine",
+   "internalName": "T运输船引擎",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3402
+   ],
+   "preTechsImplicit": [
+    1605
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3404,
+   "name": "Logistics Carrier Engine",
+   "internalName": "T运输船引擎",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3403
+   ],
+   "preTechsImplicit": [
+    2904
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3405,
+   "name": "Logistics Carrier Engine",
+   "internalName": "T运输船引擎",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3404
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    },
+    {
+     "item": 6005,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3406,
+   "name": "Logistics Carrier Engine",
+   "internalName": "T运输船引擎",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    3405
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 4
+    },
+    {
+     "item": 6002,
+     "count": 4
+    },
+    {
+     "item": 6003,
+     "count": 4
+    },
+    {
+     "item": 6004,
+     "count": 4
+    },
+    {
+     "item": 6005,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3407,
+   "name": "Logistics Carrier Engine",
+   "internalName": "T运输船引擎",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 10000,
+   "preTechs": [
+    3406
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 64800000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3501,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1604
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    },
+    {
+     "item": 6002,
+     "count": 40
+    },
+    {
+     "item": 6003,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3502,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3501
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3503,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3502
+   ],
+   "preTechsImplicit": [
+    1605
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3504,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3503
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3505,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3504
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3506,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    3505
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 960000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3507,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 7,
+   "preTechs": [
+    3506
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 3
+    },
+    {
+     "item": 6002,
+     "count": 3
+    },
+    {
+     "item": 6003,
+     "count": 3
+    },
+    {
+     "item": 6004,
+     "count": 3
+    },
+    {
+     "item": 6005,
+     "count": 3
+    }
+   ],
+   "hashNeeded": 2400000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3508,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 8,
+   "maxLevel": 8,
+   "preTechs": [
+    3507
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 3
+    },
+    {
+     "item": 6002,
+     "count": 3
+    },
+    {
+     "item": 6003,
+     "count": 3
+    },
+    {
+     "item": 6004,
+     "count": 3
+    },
+    {
+     "item": 6005,
+     "count": 3
+    }
+   ],
+   "hashNeeded": 4800000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3509,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 9,
+   "maxLevel": 11,
+   "preTechs": [
+    3508
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 3
+    }
+   ],
+   "hashNeeded": -14400000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3510,
+   "name": "Logistics Carrier Capacity",
+   "internalName": "T运输机舱扩容",
+   "published": true,
+   "hidden": false,
+   "level": 12,
+   "maxLevel": 13,
+   "preTechs": [
+    3509
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 3
+    }
+   ],
+   "hashNeeded": -43200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3801,
+   "name": "Station Integrated Logistics",
+   "internalName": "T运输站集装物流",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    3508
+   ],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 3
+    }
+   ],
+   "hashNeeded": 9600000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3802,
+   "name": "Station Integrated Logistics",
+   "internalName": "T运输站集装物流",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3801
+   ],
+   "preTechsImplicit": [
+    3509
+   ],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 28800000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3803,
+   "name": "Station Integrated Logistics",
+   "internalName": "T运输站集装物流",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3802
+   ],
+   "preTechsImplicit": [
+    3510
+   ],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 43200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3601,
+   "name": "Vein Utilization",
+   "internalName": "T矿物利用",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1001
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    },
+    {
+     "item": 6002,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3602,
+   "name": "Vein Utilization",
+   "internalName": "T矿物利用",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3601
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3603,
+   "name": "Vein Utilization",
+   "internalName": "T矿物利用",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3602
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3604,
+   "name": "Vein Utilization",
+   "internalName": "T矿物利用",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3603
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 480000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3605,
+   "name": "Vein Utilization",
+   "internalName": "T矿物利用",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3604
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 4
+    },
+    {
+     "item": 6002,
+     "count": 4
+    },
+    {
+     "item": 6003,
+     "count": 4
+    },
+    {
+     "item": 6004,
+     "count": 4
+    },
+    {
+     "item": 6005,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1800000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3606,
+   "name": "Vein Utilization",
+   "internalName": "T矿物利用",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 10000,
+   "preTechs": [
+    3605
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": -18000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3701,
+   "name": "Vertical Construction",
+   "internalName": "T垂直建造",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1601
+   ],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3702,
+   "name": "Vertical Construction",
+   "internalName": "T垂直建造",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3701
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3703,
+   "name": "Vertical Construction",
+   "internalName": "T垂直建造",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3702
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3704,
+   "name": "Vertical Construction",
+   "internalName": "T垂直建造",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    3703
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3705,
+   "name": "Vertical Construction",
+   "internalName": "T垂直建造",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    3704
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 480000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3706,
+   "name": "Vertical Construction",
+   "internalName": "T垂直建造",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    3705
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6005,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 1200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3901,
+   "name": "Research Speed",
+   "internalName": "T研究速度",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1312
+   ],
+   "cost": [
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 600000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3902,
+   "name": "Research Speed",
+   "internalName": "T研究速度",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    3901
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 1200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3903,
+   "name": "Research Speed",
+   "internalName": "T研究速度",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    3902
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 2400000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 3904,
+   "name": "Research Speed",
+   "internalName": "T研究速度",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 10000,
+   "preTechs": [
+    3903
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 2
+    }
+   ],
+   "hashNeeded": -43200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4101,
+   "name": "Cosmic Exploration",
+   "internalName": "T宇宙探索",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1800,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4102,
+   "name": "Cosmic Exploration",
+   "internalName": "T宇宙探索",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    4101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4103,
+   "name": "Cosmic Exploration",
+   "internalName": "T宇宙探索",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    4102
+   ],
+   "preTechsImplicit": [
+    2902
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 4104,
+   "name": "Cosmic Exploration",
+   "internalName": "T宇宙探索",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    4103
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    },
+    {
+     "item": 6005,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 1200000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5001,
+   "name": "Kinetic Weapon Damage",
+   "internalName": "T动能武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1801
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5002,
+   "name": "Kinetic Weapon Damage",
+   "internalName": "T动能武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5003,
+   "name": "Kinetic Weapon Damage",
+   "internalName": "T动能武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5002
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5004,
+   "name": "Kinetic Weapon Damage",
+   "internalName": "T动能武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5003
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5005,
+   "name": "Kinetic Weapon Damage",
+   "internalName": "T动能武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5004
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    },
+    {
+     "item": 6004,
+     "count": 5
+    },
+    {
+     "item": 6005,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5006,
+   "name": "Kinetic Weapon Damage",
+   "internalName": "T动能武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 10000,
+   "preTechs": [
+    5005
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 36000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5101,
+   "name": "Energy Weapon Damage",
+   "internalName": "T能量武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1801
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5102,
+   "name": "Energy Weapon Damage",
+   "internalName": "T能量武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5103,
+   "name": "Energy Weapon Damage",
+   "internalName": "T能量武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5104,
+   "name": "Energy Weapon Damage",
+   "internalName": "T能量武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5103
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 480000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5105,
+   "name": "Energy Weapon Damage",
+   "internalName": "T能量武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5104
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    },
+    {
+     "item": 6004,
+     "count": 5
+    },
+    {
+     "item": 6005,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5106,
+   "name": "Energy Weapon Damage",
+   "internalName": "T能量武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 10000,
+   "preTechs": [
+    5105
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 135000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5201,
+   "name": "Explosive Weapon Damage",
+   "internalName": "T爆炸武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1802
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5202,
+   "name": "Explosive Weapon Damage",
+   "internalName": "T爆炸武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5201
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5203,
+   "name": "Explosive Weapon Damage",
+   "internalName": "T爆炸武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5202
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5204,
+   "name": "Explosive Weapon Damage",
+   "internalName": "T爆炸武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5203
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5205,
+   "name": "Explosive Weapon Damage",
+   "internalName": "T爆炸武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5204
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    },
+    {
+     "item": 6004,
+     "count": 5
+    },
+    {
+     "item": 6005,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5206,
+   "name": "Explosive Weapon Damage",
+   "internalName": "T爆炸武器伤害",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 10000,
+   "preTechs": [
+    5205
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 36000000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5301,
+   "name": "Combat Drone Damage",
+   "internalName": "T战斗无人机伤害",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1819
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5302,
+   "name": "Combat Drone Damage",
+   "internalName": "T战斗无人机伤害",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5301
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5303,
+   "name": "Combat Drone Damage",
+   "internalName": "T战斗无人机伤害",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5302
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 480000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5304,
+   "name": "Combat Drone Damage",
+   "internalName": "T战斗无人机伤害",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5303
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    },
+    {
+     "item": 6004,
+     "count": 5
+    },
+    {
+     "item": 6005,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5305,
+   "name": "Combat Drone Damage",
+   "internalName": "T战斗无人机伤害",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 10000,
+   "preTechs": [
+    5304
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 84600000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5401,
+   "name": "Combat Drone Attack Speed",
+   "internalName": "T战斗无人机攻击速度",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1819
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5402,
+   "name": "Combat Drone Attack Speed",
+   "internalName": "T战斗无人机攻击速度",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5401
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5403,
+   "name": "Combat Drone Attack Speed",
+   "internalName": "T战斗无人机攻击速度",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5402
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5404,
+   "name": "Combat Drone Attack Speed",
+   "internalName": "T战斗无人机攻击速度",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5403
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5405,
+   "name": "Combat Drone Attack Speed",
+   "internalName": "T战斗无人机攻击速度",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5404
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5601,
+   "name": "Combat Drone Durability",
+   "internalName": "T战斗无人机耐久",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1819
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5602,
+   "name": "Combat Drone Durability",
+   "internalName": "T战斗无人机耐久",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5601
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5603,
+   "name": "Combat Drone Durability",
+   "internalName": "T战斗无人机耐久",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5602
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5604,
+   "name": "Combat Drone Durability",
+   "internalName": "T战斗无人机耐久",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5603
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5605,
+   "name": "Combat Drone Durability",
+   "internalName": "T战斗无人机耐久",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5604
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1800000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5701,
+   "name": "Planetary Shield",
+   "internalName": "T行星护盾",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1809
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5702,
+   "name": "Planetary Shield",
+   "internalName": "T行星护盾",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5701
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5703,
+   "name": "Planetary Shield",
+   "internalName": "T行星护盾",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5702
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5704,
+   "name": "Planetary Shield",
+   "internalName": "T行星护盾",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5703
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5705,
+   "name": "Planetary Shield",
+   "internalName": "T行星护盾",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5704
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 1800000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5801,
+   "name": "Ground Squadron Expansion",
+   "internalName": "T地面编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1819
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5802,
+   "name": "Ground Squadron Expansion",
+   "internalName": "T地面编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5801
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5803,
+   "name": "Ground Squadron Expansion",
+   "internalName": "T地面编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5802
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5804,
+   "name": "Ground Squadron Expansion",
+   "internalName": "T地面编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5803
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 432000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5805,
+   "name": "Ground Squadron Expansion",
+   "internalName": "T地面编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5804
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5806,
+   "name": "Ground Squadron Expansion",
+   "internalName": "T地面编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    5805
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1080000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5807,
+   "name": "Ground Squadron Expansion",
+   "internalName": "T地面编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 7,
+   "preTechs": [
+    5806
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5901,
+   "name": "Space Fleet Expansion",
+   "internalName": "T太空编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1822
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5902,
+   "name": "Space Fleet Expansion",
+   "internalName": "T太空编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    5901
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5903,
+   "name": "Space Fleet Expansion",
+   "internalName": "T太空编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    5902
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 15
+    },
+    {
+     "item": 6002,
+     "count": 15
+    },
+    {
+     "item": 6003,
+     "count": 15
+    },
+    {
+     "item": 6004,
+     "count": 15
+    }
+   ],
+   "hashNeeded": 432000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5904,
+   "name": "Space Fleet Expansion",
+   "internalName": "T太空编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    5903
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5905,
+   "name": "Space Fleet Expansion",
+   "internalName": "T太空编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    5904
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1080000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5906,
+   "name": "Space Fleet Expansion",
+   "internalName": "T太空编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    5905
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1440000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 5907,
+   "name": "Space Fleet Expansion",
+   "internalName": "T太空编队扩容",
+   "published": true,
+   "hidden": false,
+   "level": 7,
+   "maxLevel": 7,
+   "preTechs": [
+    5906
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 2160000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6001,
+   "name": "Enhanced Structure",
+   "internalName": "T全局耐久度提升",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    2101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6002,
+   "name": "Enhanced Structure",
+   "internalName": "T全局耐久度提升",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    6001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6003,
+   "name": "Enhanced Structure",
+   "internalName": "T全局耐久度提升",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    6002
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6004,
+   "name": "Enhanced Structure",
+   "internalName": "T全局耐久度提升",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    6003
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6005,
+   "name": "Enhanced Structure",
+   "internalName": "T全局耐久度提升",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    6004
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    },
+    {
+     "item": 6005,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 900000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6006,
+   "name": "Enhanced Structure",
+   "internalName": "T全局耐久度提升",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 10000,
+   "preTechs": [
+    6005
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 4500000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6101,
+   "name": "EM Weapon Strength",
+   "internalName": "T干扰塔效果",
+   "published": true,
+   "hidden": false,
+   "level": 1,
+   "maxLevel": 1,
+   "preTechs": [],
+   "preTechsImplicit": [
+    1810
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6102,
+   "name": "EM Weapon Strength",
+   "internalName": "T干扰塔效果",
+   "published": true,
+   "hidden": false,
+   "level": 2,
+   "maxLevel": 2,
+   "preTechs": [
+    6101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6103,
+   "name": "EM Weapon Strength",
+   "internalName": "T干扰塔效果",
+   "published": true,
+   "hidden": false,
+   "level": 3,
+   "maxLevel": 3,
+   "preTechs": [
+    6102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6104,
+   "name": "EM Weapon Strength",
+   "internalName": "T干扰塔效果",
+   "published": true,
+   "hidden": false,
+   "level": 4,
+   "maxLevel": 4,
+   "preTechs": [
+    6103
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 6
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 6
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6105,
+   "name": "EM Weapon Strength",
+   "internalName": "T干扰塔效果",
+   "published": true,
+   "hidden": false,
+   "level": 5,
+   "maxLevel": 5,
+   "preTechs": [
+    6104
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 5
+    },
+    {
+     "item": 6002,
+     "count": 5
+    },
+    {
+     "item": 6003,
+     "count": 5
+    },
+    {
+     "item": 6004,
+     "count": 5
+    },
+    {
+     "item": 6005,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": []
+  },
+  {
+   "id": 6106,
+   "name": "EM Weapon Strength",
+   "internalName": "T干扰塔效果",
+   "published": true,
+   "hidden": false,
+   "level": 6,
+   "maxLevel": 6,
+   "preTechs": [
+    6105
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6006,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 3600000,
+   "unlockRecipes": []
   }
  ],
  "buildings": [

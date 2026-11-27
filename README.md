@@ -77,7 +77,8 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | `build_plan` | Plans like `plan_goal`, then makes a blueprint preview for each step from your own row blueprints, stretched and set to the step's recipe and machine |
 | `list_saves` | Your saves, newest first: game build, play time, Dark Fog or peaceful, seed, stars, resources; reads no world data |
 | `save_screenshot` | The picture a save carries, as the load menu shows it |
-| `save_progress` | What a save has researched: unlocked recipes, the best machine of each kind it can build, and what is still locked with the research that unlocks it |
+| `save_progress` | What a save has researched: research done, current research and queue, unlocked recipes, the best machine of each kind it can build, and what is still locked with the research that unlocks it |
+| `research_path` | The research still needed to make an item from raw materials or to finish a research, in order, with matrices left (from a save, or from a new game) |
 | `write_blueprint` | Writes a preview as a new file in the `AI` folder of the game's blueprint folder, checked by the game's own blueprint code first |
 
 Every answer names the game build its data came from. The game data is read from the installed
