@@ -110,6 +110,7 @@ public class GameDataTests
                 GameBlueprints = Machine.Settings.GameBlueprints,
                 RepoBlueprints = Machine.Settings.RepoBlueprints,
                 GameData = folder.FullName,
+                Saves = Machine.Settings.Saves,
             };
 
             var extracted = GameDataStore.Load(settings);

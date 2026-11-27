@@ -18,6 +18,9 @@ public sealed class Settings
     /// <summary>Where extracted game data is written and read.</summary>
     public required string GameData { get; init; }
 
+    /// <summary>The game's save folder (.dsv files).</summary>
+    public required string Saves { get; init; }
+
     public string DataFolder => Path.Combine(Install, "DSPGAME_Data");
 
     public static Settings FromEnvironment()
@@ -38,6 +41,7 @@ public sealed class Settings
             GameBlueprints = RequiredFolder(variable, "DSP_BLUEPRINT_DIR"),
             RepoBlueprints = RequiredFolder(variable, "DSP_REPO_BLUEPRINTS"),
             GameData = RequiredFolder(variable, "DSP_GAME_DATA"),
+            Saves = RequiredFolder(variable, "DSP_SAVE_DIR"),
         };
     }
 

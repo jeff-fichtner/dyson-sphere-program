@@ -33,8 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-3. Saves, first look: list saves with their header (name, game version, play time, the
-   screenshot) without reading the world.
 4. Stretch more layouts: find why 18 library blueprints read as unevenly spaced and 6 have two
    areas, and stretch those that can be.
 5. Building geometry from the game: port positions, footprints, sorter reach, from each prefab
@@ -80,3 +78,7 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   your own row blueprints of the right kind (fewest warnings, already on the recipe, least
   stretching, same tier), as previews to write; steps without a template say why (no lab or
   fractionator templates yet). The AI folder is never a template.
+- Saves, first look: `list_saves` reads each save's header and galaxy description as the game's
+  load menu does (build, play time, Dark Fog or peaceful and its settings, sandbox, seed, stars,
+  resources, complete or not); `save_screenshot` returns the save's picture. Account fields are
+  read past and never kept. New required setting `DSP_SAVE_DIR`.

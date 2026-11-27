@@ -46,6 +46,7 @@ it to `.env` (gitignored) with this machine's values for the check script.
 | `DSP_BLUEPRINT_DIR` | The game's blueprint folder |
 | `DSP_REPO_BLUEPRINTS` | This repo's `blueprints` folder |
 | `DSP_GAME_DATA` | Where extracted game data is written and read (`data/`) |
+| `DSP_SAVE_DIR` | The game's save folder (`.dsv` files) |
 
 ### Running it
 
@@ -59,7 +60,7 @@ pwsh ./publish-server.ps1
 Register it once (user scope), with this machine's locations:
 
 ```
-claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/steamapps/common/Dyson Sphere Program" -e "DSP_BLUEPRINT_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Blueprint" -e "DSP_REPO_BLUEPRINTS=C:/dev/games/dyson-sphere-program/blueprints" -e "DSP_GAME_DATA=C:/dev/games/dyson-sphere-program/data" -- C:/dev/games/dyson-sphere-program/server/dsp-mcp.exe
+claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/steamapps/common/Dyson Sphere Program" -e "DSP_BLUEPRINT_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Blueprint" -e "DSP_REPO_BLUEPRINTS=C:/dev/games/dyson-sphere-program/blueprints" -e "DSP_GAME_DATA=C:/dev/games/dyson-sphere-program/data" -e "DSP_SAVE_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Save" -- C:/dev/games/dyson-sphere-program/server/dsp-mcp.exe
 ```
 
 ### Tools
@@ -74,6 +75,8 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | `retarget_blueprint` | Previews a new blueprint from one of yours (or from a preview) with its machines on another recipe (and optionally another tier): what changed, warnings, what it makes |
 | `stretch_blueprint` | Previews a row blueprint with more or fewer machines per row: belts rebuilt, each machine's sorters on the same slots, poles repeated; refuses what it can't stretch |
 | `build_plan` | Plans like `plan_goal`, then makes a blueprint preview for each step from your own row blueprints, stretched and set to the step's recipe and machine |
+| `list_saves` | Your saves, newest first: game build, play time, Dark Fog or peaceful, seed, stars, resources; reads no world data |
+| `save_screenshot` | The picture a save carries, as the load menu shows it |
 | `write_blueprint` | Writes a preview as a new file in the `AI` folder of the game's blueprint folder, checked by the game's own blueprint code first |
 
 Every answer names the game build its data came from. The game data is read from the installed

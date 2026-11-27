@@ -33,6 +33,7 @@ public sealed class ServerFixture : IAsyncLifetime
             ["DSP_BLUEPRINT_DIR"] = s.GameBlueprints,
             ["DSP_REPO_BLUEPRINTS"] = s.RepoBlueprints,
             ["DSP_GAME_DATA"] = s.GameData,
+            ["DSP_SAVE_DIR"] = s.Saves,
         };
     }
 
@@ -180,6 +181,31 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.False(string.IsNullOrEmpty(circuits.GetProperty("from").GetString()));
         Assert.DoesNotContain("AI/", circuits.GetProperty("from").GetString(), StringComparison.Ordinal);
         Assert.True(circuits.GetProperty("machines").GetInt32() >= circuits.GetProperty("machinesNeeded").GetInt32());
+    }
+
+    [Fact]
+    public async Task ListSaves_ShowsTheNewestSaveFirst()
+    {
+        var (isError, json, text) = await Call("list_saves", new());
+
+        Assert.False(isError, text);
+        var newest = Path.GetFileNameWithoutExtension(Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc));
+        var first = json.GetProperty("saves")[0];
+        Assert.Equal(newest, first.GetProperty("name").GetString());
+        Assert.True(first.GetProperty("stars").GetInt32() > 0);
+    }
+
+    [Fact]
+    public async Task SaveScreenshot_ReturnsThePicture()
+    {
+        var newest = Path.GetFileNameWithoutExtension(Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc))!;
+
+        var result = await server.Client.CallToolAsync("save_screenshot", new Dictionary<string, object?> { ["name"] = newest }, cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.NotEqual(true, result.IsError);
+        var image = Assert.Single(result.Content.OfType<ImageContentBlock>());
+        Assert.Equal("image/png", image.MimeType);
+        Assert.Equal([0x89, 0x50, 0x4E, 0x47], image.DecodedData.ToArray().Take(4));
     }
 
     [Fact]
