@@ -53,6 +53,28 @@ public sealed class GameData
         return ItemsById.TryGetValue(id, out var item) ? item.Name : $"[item {id}]";
     }
 
+    /// <summary>An item by its English name (any case) or its id.</summary>
+    public Item FindItem(string nameOrId)
+    {
+        if (int.TryParse(nameOrId, System.Globalization.CultureInfo.InvariantCulture, out var id))
+        {
+            return ItemsById.TryGetValue(id, out var byId) ? byId : throw new KeyNotFoundException($"No item has id {id}");
+        }
+        return Items.FirstOrDefault(i => string.Equals(i.Name, nameOrId.Trim(), StringComparison.OrdinalIgnoreCase))
+            ?? throw new KeyNotFoundException($"No item is named \"{nameOrId}\"");
+    }
+
+    /// <summary>A recipe by its English name (any case) or its id.</summary>
+    public Recipe FindRecipe(string nameOrId)
+    {
+        if (int.TryParse(nameOrId, System.Globalization.CultureInfo.InvariantCulture, out var id))
+        {
+            return RecipesById.TryGetValue(id, out var byId) ? byId : throw new KeyNotFoundException($"No recipe has id {id}");
+        }
+        return Recipes.FirstOrDefault(r => string.Equals(r.Name, nameOrId.Trim(), StringComparison.OrdinalIgnoreCase))
+            ?? throw new KeyNotFoundException($"No recipe is named \"{nameOrId}\"");
+    }
+
     public string RecipeName(int id)
     {
         return RecipesById.TryGetValue(id, out var recipe) ? recipe.Name : $"[recipe {id}]";

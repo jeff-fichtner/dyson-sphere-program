@@ -3,6 +3,7 @@ using Dsp.Core;
 using Dsp.Core.Analysis;
 using Dsp.Core.Blueprints;
 using Dsp.Core.Game;
+using Dsp.Core.Planning;
 using Dsp.Extract;
 
 var settings = Settings.FromEnvironment();
@@ -24,5 +25,17 @@ if (args.Length > 1 && args[0] == "inspect")
         var report = BlueprintAnalysis.Analyze(BlueprintCodec.Parse(File.ReadAllText(file)), data);
         Console.WriteLine(JsonSerializer.Serialize(report, GameData.Json));
     }
+    return;
+}
+
+if (args.Length > 2 && args[0] == "plan")
+{
+    var data = GameDataStore.Load(settings);
+    var targets = new List<PlanTarget>();
+    for (var i = 1; i + 1 < args.Length; i += 2)
+    {
+        targets.Add(new PlanTarget(data.FindItem(args[i]).Id, double.Parse(args[i + 1], System.Globalization.CultureInfo.InvariantCulture)));
+    }
+    Console.WriteLine(JsonSerializer.Serialize(new ProductionPlanner(data).Make(targets), GameData.Json));
     return;
 }

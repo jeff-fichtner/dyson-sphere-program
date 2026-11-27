@@ -26,34 +26,27 @@ Spec Kit for this first stretch ([decisions.md](../decisions.md)).
   "Waiting on you in the game", with the file to paste.
 - Restarts: this session's cron job fires hourly while idle (job id below). When nothing
   buildable is left, delete it with CronDelete and stop.
+- Shell scripts: text with apostrophes breaks single-quoted `node -e` and `perl -e` one-liners;
+  edit files with the editor instead.
 
 Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after 30 days).
 
 ## Queue
 
-1. Game data: real tests for the extractor and the store (items, recipes, buildings, names),
-   recipe unlocks checked against the tech tree.
-2. Blueprint analysis: what each blueprint holds (buildings, recipes), what it makes and uses per
-   minute at full speed, power, build cost, size; simple scores. Unit tests on library fixtures.
-3. Blueprint locations: the game's folder and the repo's library, wip and imported, matched by
-   path and content; which copies are the same, differ, or exist on one side only.
-4. Production planner (`plan_goal`): one or more targets per minute → recipes, machines (with a
-   default machine per recipe type, overridable), raw inputs, power, by-products; shared
-   intermediates planned together.
-5. MCP server over stdio: `list_blueprints`, `inspect_blueprint`, `lookup` (items, recipes,
+1. MCP server over stdio: `list_blueprints`, `inspect_blueprint`, `lookup` (items, recipes,
    buildings, research), `plan_goal`; README with settings and the `claude mcp add` command; an
    end-to-end test that drives the server over stdio.
-6. Builder v1 (`retarget_blueprint`): take a library blueprint, set a new recipe on its machines
+2. Builder v1 (`retarget_blueprint`): take a library blueprint, set a new recipe on its machines
    (and sorter filters, icons, name), write it as a new file under the game's blueprint folder
    `AI/`, read it back and check it; check it with the game's own blueprint code too.
-7. Blueprint sync script: report differences between the game's folder and the library, copy
+3. Blueprint sync script: report differences between the game's folder and the library, copy
    blueprints that exist only in the game into the library; never overwrite or delete.
-8. Building geometry from the game: port positions, footprints, sorter reach, from each prefab.
-9. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
+4. Building geometry from the game: port positions, footprints, sorter reach, from each prefab.
+5. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
    belts, sorters and power poles, written as a blueprint to paste.
-10. Proliferator in analysis and plans (extra products or speed per recipe).
-11. Saves, first look: list saves with their header (name, game version, play time, the
-    screenshot) without reading the world.
+6. Proliferator in analysis and plans (extra products or speed per recipe).
+7. Saves, first look: list saves with their header (name, game version, play time, the
+   screenshot) without reading the world.
 
 ## Done
 
@@ -61,4 +54,11 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   blueprints parse, round-trip, and the three in the current format export byte for byte.
 - Library imported from the game's blueprint folder (180 files, unchanged).
 - Game data extractor: items, recipes, research, buildings with stats, English names, in under
-  3 seconds; cached per game build in `data/`.
+  3 seconds; cached per game build in `data/`, refreshed when the extractor's format changes.
+- Game data real tests: names, ids, recipes against items, machine and belt speeds, unlocks, the
+  cache.
+- Blueprint analysis: outputs, inputs and internal flows per minute, power, cost, size, scores,
+  notes.
+- Blueprint locations: every copy in the game's folder and the repo, by path and by content.
+- Production planner: targets together, shared intermediates, by-products credited, raw inputs,
+  machines, power, research; options for raw items, recipes and machines.
