@@ -17,7 +17,7 @@ public sealed class BuilderServerFixture : IAsyncLifetime
 
     public async ValueTask InitializeAsync()
     {
-        foreach (var name in new[] { "Circuits 360.txt", "Assembler 12 mk3.txt" })
+        foreach (var name in new[] { "Circuits 360.txt", "Assembler 12 mk3.txt", "Assembler 2.txt" })
         {
             File.Copy(Path.Combine(Machine.Settings.GameBlueprints, name), Path.Combine(BlueprintFolder.FullName, name));
         }
@@ -68,7 +68,7 @@ public sealed class BuilderServerTests(BuilderServerFixture server) : IClassFixt
         Assert.False(previewError, previewText);
         var id = preview.GetProperty("previewId").GetString()!;
         Assert.Equal(0, preview.GetProperty("refusals").GetArrayLength());
-        Assert.Empty(Directory.GetDirectories(server.BlueprintFolder.FullName));
+        Assert.False(File.Exists(Path.Combine(server.BlueprintFolder.FullName, "AI", "Motors 12.txt")));
 
         var (writeError, written, writeText) = await Call("write_blueprint", new() { ["previewId"] = id });
         Assert.False(writeError, writeText);
@@ -82,6 +82,39 @@ public sealed class BuilderServerTests(BuilderServerFixture server) : IClassFixt
         Assert.EndsWith("Motors 12 2.txt", again.GetProperty("written").GetString(), StringComparison.Ordinal);
 
         Assert.Equal(real, Snapshot(Machine.Settings.GameBlueprints));
+    }
+
+    [Fact]
+    public async Task StretchThenRetargetThenWrite_MakesTwelveMk3GearMachines()
+    {
+        var (stretchError, stretched, stretchText) = await Call("stretch_blueprint", new() { ["path"] = "Assembler 2.txt", ["machines"] = 12 });
+        Assert.False(stretchError, stretchText);
+        var stretchId = stretched.GetProperty("previewId").GetString()!;
+
+        var (retargetError, retargeted, retargetText) = await Call("retarget_blueprint", new()
+        {
+            ["preview"] = stretchId,
+            ["recipe"] = "Gear",
+            ["machine"] = "Assembling Machine Mk.III",
+            ["name"] = "Gears 12 mk3",
+        });
+        Assert.False(retargetError, retargetText);
+        var gears = retargeted.GetProperty("report").GetProperty("outputs").EnumerateArray().Single(o => o.GetProperty("item").GetString() == "Gear");
+        Assert.Equal(12 * 90, gears.GetProperty("perMinute").GetDouble());
+
+        var (writeError, written, writeText) = await Call("write_blueprint", new() { ["previewId"] = retargeted.GetProperty("previewId").GetString()! });
+        Assert.False(writeError, writeText);
+        var bp = BlueprintCodec.Parse(File.ReadAllText(written.GetProperty("written").GetString()!));
+        Assert.Equal(12, bp.Buildings.Count(b => b.ItemId == 2305));
+    }
+
+    [Fact]
+    public async Task StartingFromBothAFileAndAPreview_IsRefused()
+    {
+        var (isError, _, text) = await Call("stretch_blueprint", new() { ["path"] = "Assembler 2.txt", ["preview"] = "p1", ["machines"] = 3 });
+
+        Assert.True(isError);
+        Assert.Contains("either a blueprint path or a preview id", text, StringComparison.Ordinal);
     }
 
     [Fact]

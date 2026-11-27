@@ -27,6 +27,24 @@ public sealed class GameContext(Settings settings)
         return id;
     }
 
+    /// <summary>
+    /// The blueprint a builder tool starts from: a file by its path, or an earlier preview by its id.
+    /// Exactly one of the two is given.
+    /// </summary>
+    public (Blueprint Blueprint, object Source) StartFrom(string? path, string? previewId, string? where)
+    {
+        if ((path is null) == (previewId is null))
+        {
+            throw new ArgumentException("Give either a blueprint path or a preview id to start from");
+        }
+        if (previewId is not null)
+        {
+            return (Preview(previewId), new { previewId });
+        }
+        var copy = FindCopy(path!, where);
+        return (BlueprintCodec.Parse(File.ReadAllText(copy.FullPath)), new { path = path!.Replace('\\', '/'), readFrom = copy.Root.ToString().ToLowerInvariant() });
+    }
+
     public Blueprint Preview(string id)
     {
         return _previews.TryGetValue(id.Trim(), out var blueprint)

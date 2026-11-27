@@ -46,6 +46,24 @@ public class GameCodeTests
         Assert.Null(Check.Problem(BlueprintCodec.Write(result.Blueprint!), result.Blueprint!.Buildings.Count));
     }
 
+    [Theory]
+    [MemberData(nameof(LibraryFiles))]
+    public void EveryStretchableLibraryBlueprint_StretchedEitherWay_IsReadByTheGame(string file)
+    {
+        var path = Path.Combine(Machine.Settings.RepoBlueprints, "library", file);
+        var source = BlueprintCodec.Parse(File.ReadAllText(path));
+
+        foreach (var machines in new[] { 1, 10 })
+        {
+            var result = BlueprintStretch.Stretch(source, Machine.Fresh, machines, null, DateTime.Now);
+            if (result.Blueprint is null)
+            {
+                continue;
+            }
+            Assert.Null(Check.Problem(BlueprintCodec.Write(result.Blueprint), result.Blueprint.Buildings.Count));
+        }
+    }
+
     [Fact]
     public void ATamperedBlueprint_IsRefusedByTheGame()
     {

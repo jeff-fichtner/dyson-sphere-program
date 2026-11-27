@@ -40,6 +40,8 @@ Revisit any of these; each names what was passed over.
 | G1 | A retargeted blueprint pastes, and its 12 machines are Mk.III assemblers set to Electric Motor | `AI test - Motors 12 mk3` (from your "Assembler 12 mk3") |
 | G2 | A retargeted blueprint with recipes already set pastes with gears in place of circuit boards | `AI test - Gears from Circuits 360` (from your "Circuits 360") |
 
-Both are checked by the game's own blueprint code already; what's left is that the game places
-them and the machines run the new recipe. Delete the two files once checked, or say and they'll
+| G3 | A stretched blueprint pastes as one row of 8 Mk.III assemblers on gears, each with its 3 sorters on the same slots as in your "Assembler 2", belts unbroken. It has no power poles (the source has none), and its Mk.I belts carry only half of what 8 Mk.III machines can use | `AI test - Gears 8 mk3 (stretched Assembler 2)` |
+
+All three are checked by the game's own blueprint code already; what's left is that the game places
+them and the machines run the new recipe. Delete the files once checked, or say and they'll
 be removed.

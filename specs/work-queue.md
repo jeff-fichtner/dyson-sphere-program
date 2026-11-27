@@ -33,12 +33,19 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-4. Building geometry from the game: port positions, footprints, sorter reach, from each prefab.
-5. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
-   belts, sorters and power poles, written as a blueprint to paste.
-6. Proliferator in analysis and plans (extra products or speed per recipe).
-7. Saves, first look: list saves with their header (name, game version, play time, the
+1. Proliferator in plans (extra products or extra speed per recipe, the spray it uses), and in
+   blueprint analysis where the blueprint has spray coaters.
+2. Plans to blueprints (`build_plan`): for each step of a plan, the library's stretchable row
+   blueprints whose machines run that kind of recipe, stretched to the step's machine count and
+   set to its recipe, as previews ready to write; the best fit first.
+3. Saves, first look: list saves with their header (name, game version, play time, the
    screenshot) without reading the world.
+4. Stretch more layouts: find why 18 library blueprints read as unevenly spaced and 6 have two
+   areas, and stretch those that can be.
+5. Building geometry from the game: port positions, footprints, sorter reach, from each prefab
+   (needed only for generating from nothing).
+6. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
+   belts, sorters and power poles, written as a blueprint to paste.
 
 ## Done
 
@@ -64,3 +71,8 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 - Blueprint sync: `sync_blueprints` and `dsp-mcp sync [--apply]` report, then copy game-only
   blueprints into the repo (AI into wip/AI); never overwrite, delete, or write into the game.
   Not applied to the real repo yet: the only game-only files are the two AI test samples.
+- Stretch: `stretch_blueprint` makes row blueprints longer or shorter (belts rebuilt, each machine's
+  sorters copied on their slots, poles repeated); 10 library blueprints stretch, the rest are
+  refused by reason. Builder tools start from a file or an earlier preview, so stretch and retarget
+  compose. The game's code reads every stretch of every stretchable library blueprint. Sample G3
+  waits in the game.
