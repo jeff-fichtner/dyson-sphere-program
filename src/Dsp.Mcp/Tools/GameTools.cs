@@ -70,38 +70,50 @@ public sealed class GameTools(GameContext context)
     {
         return GameContext.Answer(() =>
         {
-            var data = context.Data;
-            if (targets.Length == 0)
-            {
-                throw new ArgumentException("Give at least one target");
-            }
-            var options = new PlanOptions
-            {
-                Raw = (raw ?? []).Select(r => data.FindItem(r).Id).ToHashSet(),
-                RecipeFor = (recipes ?? []).ToDictionary(p => data.FindItem(p.Key).Id, p => data.FindRecipe(p.Value).Id),
-                MachineFor = (machines ?? []).ToDictionary(
-                    p => Enum.TryParse<RecipeType>(p.Key, ignoreCase: true, out var type)
-                        ? type
-                        : throw new ArgumentException($"\"{p.Key}\" is not a recipe type; use Smelt, Assemble, Chemical, Refine, Particle, Research or Fractionate"),
-                    p => data.FindItem(p.Value).Id),
-                Proliferator = proliferator is null
-                    ? null
-                    : new ProliferatorUse(data.FindItem(proliferator).Id, spray?.Trim().ToLowerInvariant() switch
-                    {
-                        null or "extra" => ProliferatorMode.ExtraProducts,
-                        "speed" => ProliferatorMode.Speedup,
-                        _ => throw new ArgumentException($"\"{spray}\" is not a way to spray; use extra or speed"),
-                    }),
-            };
-            if (spray is not null && proliferator is null)
-            {
-                throw new ArgumentException("A spray mode needs a proliferator to spray");
-            }
-            var plan = new ProductionPlanner(data).Make(
-                targets.Select(t => new PlanTarget(data.FindItem(t.Item).Id, t.PerMinute)).ToList(),
-                options);
-            return new { gameBuild = data.GameVersion, plan };
+            var plan = MakePlan(context.Data, targets, raw, recipes, machines, proliferator, spray);
+            return new { gameBuild = context.Data.GameVersion, plan };
         });
+    }
+
+    /// <summary>A plan from the inputs plan_goal and build_plan share, by names or ids.</summary>
+    internal static Plan MakePlan(
+        GameData data,
+        GoalTarget[] targets,
+        string[]? raw,
+        Dictionary<string, string>? recipes,
+        Dictionary<string, string>? machines,
+        string? proliferator,
+        string? spray)
+    {
+        if (targets.Length == 0)
+        {
+            throw new ArgumentException("Give at least one target");
+        }
+        if (spray is not null && proliferator is null)
+        {
+            throw new ArgumentException("A spray mode needs a proliferator to spray");
+        }
+        var options = new PlanOptions
+        {
+            Raw = (raw ?? []).Select(r => data.FindItem(r).Id).ToHashSet(),
+            RecipeFor = (recipes ?? []).ToDictionary(p => data.FindItem(p.Key).Id, p => data.FindRecipe(p.Value).Id),
+            MachineFor = (machines ?? []).ToDictionary(
+                p => Enum.TryParse<RecipeType>(p.Key, ignoreCase: true, out var type)
+                    ? type
+                    : throw new ArgumentException($"\"{p.Key}\" is not a recipe type; use Smelt, Assemble, Chemical, Refine, Particle, Research or Fractionate"),
+                p => data.FindItem(p.Value).Id),
+            Proliferator = proliferator is null
+                ? null
+                : new ProliferatorUse(data.FindItem(proliferator).Id, spray?.Trim().ToLowerInvariant() switch
+                {
+                    null or "extra" => ProliferatorMode.ExtraProducts,
+                    "speed" => ProliferatorMode.Speedup,
+                    _ => throw new ArgumentException($"\"{spray}\" is not a way to spray; use extra or speed"),
+                }),
+        };
+        return new ProductionPlanner(data).Make(
+            targets.Select(t => new PlanTarget(data.FindItem(t.Item).Id, t.PerMinute)).ToList(),
+            options);
     }
 
     private static IEnumerable<T> Matches<T>(IEnumerable<T> all, Func<T, string> name, Func<T, int> id, string query, int limit)

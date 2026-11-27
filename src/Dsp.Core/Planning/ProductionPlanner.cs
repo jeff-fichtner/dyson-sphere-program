@@ -32,6 +32,9 @@ public sealed record PlanStep
     public required string Recipe { get; init; }
     public required string Machine { get; init; }
 
+    /// <summary>The item that places the machine.</summary>
+    public required int MachineItemId { get; init; }
+
     /// <summary>Machines needed at full speed, exactly.</summary>
     public required double Machines { get; init; }
 
@@ -269,6 +272,7 @@ public sealed class ProductionPlanner(GameData data)
                 RecipeId = recipe.Id,
                 Recipe = recipe.Name,
                 Machine = building.Name,
+                MachineItemId = building.ItemId,
                 Machines = Round(machineCount),
                 MachinesToBuild = toBuild,
                 CyclesPerMinute = Round(cycles),

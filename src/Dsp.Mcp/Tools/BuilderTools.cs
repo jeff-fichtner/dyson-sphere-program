@@ -61,6 +61,62 @@ public sealed class BuilderTools(GameContext context)
         });
     }
 
+    [McpServerTool(Name = "build_plan", ReadOnly = true)]
+    [Description("Plans production like plan_goal, then makes a blueprint for each step from your own blueprints: of the " +
+        "stretchable row blueprints whose machines all run that kind of recipe, each is stretched to the machines the step " +
+        "needs and set to its recipe and machine, and the best fit is kept (fewest warnings, least stretching, no tier change). " +
+        "Each step comes back with a preview id for write_blueprint, what the blueprint makes, warnings, and other templates " +
+        "that fit; a step with no fitting template says why. The builder's own AI folder is not used as templates. Writes nothing.")]
+    public string BuildPlan(
+        [Description("What to make, each with an item and a rate per minute.")] GoalTarget[] targets,
+        [Description("Items to take as inputs instead of making them, by name or id.")] string[]? raw = null,
+        [Description("Recipes to use instead of the usual one, as item → recipe, by name or id.")] Dictionary<string, string>? recipes = null,
+        [Description("Machines to use instead of the defaults, as recipe type → building, by name or id.")] Dictionary<string, string>? machines = null,
+        [Description("A proliferator to spray on every recipe's inputs, by name or id.")] string? proliferator = null,
+        [Description("How the proliferator is used: \"extra\" (the default) or \"speed\".")] string? spray = null)
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            var plan = GameTools.MakePlan(data, targets, raw, recipes, machines, proliferator, spray);
+            var templates = BlueprintLocations.Scan(context.Settings.GameBlueprints, context.Settings.RepoBlueprints)
+                .Where(e => e.Status != CopyStatus.Unreadable)
+                .Where(e => !e.RelativePath.StartsWith(BlueprintSync.BuilderFolder + "/", StringComparison.OrdinalIgnoreCase))
+                .Select(e => new BlueprintTemplate(e.RelativePath, BlueprintCodec.Parse(File.ReadAllText(e.Copies[0].FullPath))))
+                .ToList();
+            var steps = PlanBlueprints.ForPlan(plan, data, templates, DateTime.Now);
+            return new
+            {
+                gameBuild = data.GameVersion,
+                targets = plan.Targets,
+                rawInputs = plan.RawInputs,
+                powerMW = plan.PowerMW,
+                proliferator = plan.Proliferator,
+                steps = steps.Select(s =>
+                {
+                    string? previewId = s.Blueprint is null ? null : context.KeepPreview(s.Blueprint);
+                    return new
+                    {
+                        item = s.Item,
+                        recipe = s.Recipe,
+                        machine = s.Machine,
+                        machinesNeeded = s.MachinesNeeded,
+                        from = s.From,
+                        previewId,
+                        name = s.Blueprint?.Header.ShortDescription,
+                        machines = s.Machines,
+                        makes = s.Report?.Outputs.Concat(s.Report.Internal).Where(o => o.Item == s.Item).Sum(o => o.PerMinute),
+                        notes = s.Report?.Notes,
+                        warnings = s.Warnings.Count > 0 ? s.Warnings : null,
+                        alternatives = s.Alternatives.Count > 0 ? s.Alternatives.Take(5) : null,
+                        problem = s.Problem,
+                    };
+                }).ToList(),
+                plan.Notes,
+            };
+        });
+    }
+
     private object Previewed(object origin, Blueprint? blueprint, List<string> refusals, List<string> changes, List<string> warnings, Core.Analysis.BlueprintReport? report)
     {
         string? previewId = null;

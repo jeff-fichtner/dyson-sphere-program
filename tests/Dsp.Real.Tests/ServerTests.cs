@@ -167,6 +167,22 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task BuildPlan_MakesABlueprintPreviewForStepsWithATemplate()
+    {
+        var (isError, json, text) = await Call("build_plan", new()
+        {
+            ["targets"] = new[] { new { item = "Electromagnetic Matrix", perMinute = 120 } },
+        });
+
+        Assert.False(isError, text);
+        var circuits = json.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("item").GetString() == "Circuit Board");
+        Assert.StartsWith("p", circuits.GetProperty("previewId").GetString(), StringComparison.Ordinal);
+        Assert.False(string.IsNullOrEmpty(circuits.GetProperty("from").GetString()));
+        Assert.DoesNotContain("AI/", circuits.GetProperty("from").GetString(), StringComparison.Ordinal);
+        Assert.True(circuits.GetProperty("machines").GetInt32() >= circuits.GetProperty("machinesNeeded").GetInt32());
+    }
+
+    [Fact]
     public async Task PlanGoal_NamesAnUnknownItem()
     {
         var (isError, _, text) = await Call("plan_goal", new() { ["targets"] = new[] { new { item = "Unobtainium", perMinute = 1 } } });

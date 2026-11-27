@@ -33,9 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-2. Plans to blueprints (`build_plan`): for each step of a plan, the library's stretchable row
-   blueprints whose machines run that kind of recipe, stretched to the step's machine count and
-   set to its recipe, as previews ready to write; the best fit first.
 3. Saves, first look: list saves with their header (name, game version, play time, the
    screenshot) without reading the world.
 4. Stretch more layouts: find why 18 library blueprints read as unevenly spaced and 6 have two
@@ -79,3 +76,7 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   speed, count the proliferator used (its own making included, settled by repeating the plan), and
   plan making it unless it is raw. `plan_goal` takes `proliferator` and `spray`. Blueprint
   analysis notes spray coaters.
+- Plans to blueprints: `build_plan` plans, then for each step stretches and retargets the best of
+  your own row blueprints of the right kind (fewest warnings, already on the recipe, least
+  stretching, same tier), as previews to write; steps without a template say why (no lab or
+  fractionator templates yet). The AI folder is never a template.
