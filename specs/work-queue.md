@@ -33,9 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-1. MCP server over stdio: `list_blueprints`, `inspect_blueprint`, `lookup` (items, recipes,
-   buildings, research), `plan_goal`; README with settings and the `claude mcp add` command; an
-   end-to-end test that drives the server over stdio.
 2. Builder v1 (`retarget_blueprint`): take a library blueprint, set a new recipe on its machines
    (and sorter filters, icons, name), write it as a new file under the game's blueprint folder
    `AI/`, read it back and check it; check it with the game's own blueprint code too.
@@ -62,3 +59,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 - Blueprint locations: every copy in the game's folder and the repo, by path and by content.
 - Production planner: targets together, shared intermediates, by-products credited, raw inputs,
   machines, power, research; options for raw items, recipes and machines.
+- MCP server over stdio: `list_blueprints`, `inspect_blueprint`, `lookup`, `plan_goal`; published
+  to `server/` by `publish-server.ps1`; README with settings and the registration command;
+  end-to-end tests drive the built server over stdio.

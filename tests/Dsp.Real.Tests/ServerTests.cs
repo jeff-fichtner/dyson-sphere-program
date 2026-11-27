@@ -1,0 +1,182 @@
+using System.Diagnostics;
+using System.Text.Json;
+using ModelContextProtocol.Client;
+using ModelContextProtocol.Protocol;
+
+namespace Dsp.Real.Tests;
+
+/// <summary>The built server, started over stdio the way Claude Code starts it.</summary>
+public sealed class ServerFixture : IAsyncLifetime
+{
+    public McpClient Client { get; private set; } = null!;
+
+    /// <summary>The server's build output, in the same configuration as these tests.</summary>
+    public static string ServerDll
+    {
+        get
+        {
+            var testBin = new DirectoryInfo(AppContext.BaseDirectory);
+            var framework = testBin.Name;
+            var configuration = testBin.Parent!.Name;
+            var root = testBin.Parent!.Parent!.Parent!.Parent!.Parent!.FullName;
+            var dll = Path.Combine(root, "src", "Dsp.Mcp", "bin", configuration, framework, "dsp-mcp.dll");
+            return File.Exists(dll) ? dll : throw new FileNotFoundException("Build the solution first; the server is not at " + dll);
+        }
+    }
+
+    public static Dictionary<string, string?> Environment()
+    {
+        var s = Machine.Settings;
+        return new()
+        {
+            ["DSP_INSTALL"] = s.Install,
+            ["DSP_BLUEPRINT_DIR"] = s.GameBlueprints,
+            ["DSP_REPO_BLUEPRINTS"] = s.RepoBlueprints,
+            ["DSP_GAME_DATA"] = s.GameData,
+        };
+    }
+
+    public async ValueTask InitializeAsync()
+    {
+        var transport = new StdioClientTransport(new StdioClientTransportOptions
+        {
+            Name = "dsp",
+            Command = "dotnet",
+            Arguments = [ServerDll],
+            EnvironmentVariables = Environment(),
+        });
+        Client = await McpClient.CreateAsync(transport);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await Client.DisposeAsync();
+    }
+}
+
+public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
+{
+    private async Task<(bool IsError, JsonElement Json, string Text)> Call(string tool, Dictionary<string, object?> arguments)
+    {
+        var result = await server.Client.CallToolAsync(tool, arguments, cancellationToken: TestContext.Current.CancellationToken);
+        var text = string.Concat(result.Content.OfType<TextContentBlock>().Select(t => t.Text));
+        var json = result.IsError == true ? default : JsonDocument.Parse(text).RootElement.Clone();
+        return (result.IsError == true, json, text);
+    }
+
+    [Fact]
+    public async Task TheServer_OffersItsTools()
+    {
+        var tools = await server.Client.ListToolsAsync(cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Superset(new HashSet<string> { "list_blueprints", "inspect_blueprint", "lookup", "plan_goal" }, tools.Select(t => t.Name).ToHashSet());
+    }
+
+    [Fact]
+    public async Task ListBlueprints_FindsCircuitBlueprintsAndWhatTheyMake()
+    {
+        var (isError, json, text) = await Call("list_blueprints", new() { ["search"] = "Circuits 360" });
+
+        Assert.False(isError, text);
+        Assert.Matches(@"^\d+\.\d+\.\d+\.\d+$", json.GetProperty("gameBuild").GetString());
+        var first = json.GetProperty("blueprints")[0];
+        Assert.Equal("Circuits 360.txt", first.GetProperty("path").GetString());
+        Assert.Equal("Circuit Board", first.GetProperty("makes").GetString());
+    }
+
+    [Fact]
+    public async Task InspectBlueprint_ReportsRatesFromTheGamesCopy()
+    {
+        var (isError, json, text) = await Call("inspect_blueprint", new() { ["path"] = "Circuits 360.txt" });
+
+        Assert.False(isError, text);
+        Assert.Equal("game", json.GetProperty("readFrom").GetString());
+        var output = json.GetProperty("report").GetProperty("outputs")[0];
+        Assert.Equal("Circuit Board", output.GetProperty("item").GetString());
+        Assert.Equal(540, output.GetProperty("perMinute").GetDouble());
+    }
+
+    [Fact]
+    public async Task InspectBlueprint_NamesAMissingPath()
+    {
+        var (isError, _, text) = await Call("inspect_blueprint", new() { ["path"] = "No Such Blueprint.txt" });
+
+        Assert.True(isError);
+        Assert.Contains("No blueprint at \"No Such Blueprint.txt\"", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Lookup_FindsARecipeAndWhatUnlocksIt()
+    {
+        var (isError, json, text) = await Call("lookup", new() { ["query"] = "Graphene", ["kind"] = "recipe" });
+
+        Assert.False(isError, text);
+        var recipe = json.GetProperty("recipes")[0];
+        Assert.Equal("Graphene", recipe.GetProperty("name").GetString());
+        Assert.Equal("chemical plant", recipe.GetProperty("machine").GetString());
+        Assert.False(string.IsNullOrEmpty(recipe.GetProperty("unlockedBy").GetString()));
+        Assert.False(json.TryGetProperty("items", out _));
+    }
+
+    [Fact]
+    public async Task PlanGoal_PlansPlasticFromCrudeOil()
+    {
+        var (isError, json, text) = await Call("plan_goal", new()
+        {
+            ["targets"] = new[] { new { item = "Plastic", perMinute = 60 } },
+        });
+
+        Assert.False(isError, text);
+        var steps = json.GetProperty("plan").GetProperty("steps").EnumerateArray().ToList();
+        var refining = steps.Single(s => s.GetProperty("item").GetString() == "Refined Oil");
+        Assert.Equal(4, refining.GetProperty("machines").GetDouble());
+    }
+
+    [Fact]
+    public async Task PlanGoal_TakesOptionsByName()
+    {
+        var (isError, json, text) = await Call("plan_goal", new()
+        {
+            ["targets"] = new[] { new { item = "Graphene", perMinute = 60 } },
+            ["recipes"] = new Dictionary<string, string> { ["Graphene"] = "Graphene (advanced)" },
+            ["machines"] = new Dictionary<string, string> { ["Chemical"] = "Quantum Chemical Plant" },
+        });
+
+        Assert.False(isError, text);
+        var step = json.GetProperty("plan").GetProperty("steps")[0];
+        Assert.Equal("Graphene (advanced)", step.GetProperty("recipe").GetString());
+        Assert.Equal("Quantum Chemical Plant", step.GetProperty("machine").GetString());
+    }
+
+    [Fact]
+    public async Task PlanGoal_NamesAnUnknownItem()
+    {
+        var (isError, _, text) = await Call("plan_goal", new() { ["targets"] = new[] { new { item = "Unobtainium", perMinute = 1 } } });
+
+        Assert.True(isError);
+        Assert.Contains("No item is named \"Unobtainium\"", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AMissingSetting_StopsTheServerAtStartWithItsName()
+    {
+        var start = new ProcessStartInfo("dotnet", [ServerFixture.ServerDll])
+        {
+            RedirectStandardError = true,
+            RedirectStandardOutput = true,
+            RedirectStandardInput = true,
+        };
+        foreach (var (name, value) in ServerFixture.Environment())
+        {
+            start.Environment[name] = value;
+        }
+        start.Environment.Remove("DSP_GAME_DATA");
+
+        using var process = Process.Start(start)!;
+        var error = await process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken);
+        await process.WaitForExitAsync(TestContext.Current.CancellationToken);
+
+        Assert.NotEqual(0, process.ExitCode);
+        Assert.Contains("DSP_GAME_DATA is not set", error, StringComparison.Ordinal);
+    }
+}

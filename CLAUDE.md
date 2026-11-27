@@ -28,6 +28,16 @@ one is missing or wrong; it never guesses a default.
   (decisions.md).
 - Published Artifacts live in `artifacts/`.
 
+## Code
+- One C# solution on .NET 10 (`Dsp.slnx`): `src/` and `tests/`, described in [README.md](README.md).
+- `pwsh ./check.ps1` is the gate (format, build with warnings as errors, unit tests) and stays
+  green at every commit. `pwsh ./check.ps1 -Real` adds the suite against this machine's game,
+  reading the locations from `.env`.
+- Claude Code runs the server from `server/` (`pwsh ./publish-server.ps1`), never from a build
+  folder.
+- The work queue and the items waiting on the user are in `specs/work-queue.md` and
+  `specs/open-items.md`.
+
 ## Spec Kit
 Features are specified with Spec Kit and the speckit engine (local plug, no tracker):
 `.specify/`, `specs/`, and the `speckit-*` skills in `.claude/skills/`. The constitution is a

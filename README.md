@@ -1,8 +1,9 @@
 # Dyson Sphere Program
 
-Factory plans and a version-controlled blueprint library. Later, an MCP server that lets
-Claude read the game and build in it. The goal and the ideas behind it are in
-[direction.md](direction.md); the choices still open are in [decisions.md](decisions.md).
+Factory plans, a version-controlled blueprint library, and an MCP server that lets Claude read
+the game's data and your blueprints, plan production, and (next) build by writing blueprints you
+paste in the game. The goal and the ideas behind it are in [direction.md](direction.md); the
+choices still open are in [decisions.md](decisions.md).
 
 ## Layout
 | Folder | What goes there |
@@ -11,7 +12,12 @@ Claude read the game and build in it. The goal and the ideas behind it are in
 | `blueprints/library/` | **Master copies** of your own blueprints, one `.txt` file each. Subfolders are fine; the game's blueprint folder uses them too. |
 | `blueprints/wip/` | Blueprints still being iterated on. |
 | `blueprints/imported/` | Other people's blueprints. Add a line to `imported/CREDITS.md` for each. |
-| `tools/` | Scripts. None yet. |
+| `src/Dsp.Core/` | The blueprint format, the game data model, blueprint analysis and the production planner. |
+| `src/Dsp.Extract/` | Reads the game's own tables out of the installed game. |
+| `src/Dsp.Mcp/` | The MCP server (`dsp-mcp`). |
+| `tests/` | Unit tests (`Dsp.Core.Tests`) and the suite against this machine's game (`Dsp.Real.Tests`). |
+| `specs/` | The work queue and open items; Spec Kit features later. |
+| `data/` | Game data extracted from the installed game, one file per game build (gitignored). |
 | `saves/` | Optional manual save backups (gitignored). |
 | `mods/` | Notes and links about mod work. |
 | `direction.md` | The goal, and the ideas carried over from the Satisfactory project. |
@@ -26,6 +32,54 @@ A blueprint file is a single line: a header, a compressed payload, and a checksu
 made by hand breaks the checksum, so edit blueprints in the game or with a tool that
 re-signs them. Git treats them as binary so line endings are never touched.
 
-## Not here yet
-- A script to sync blueprints between this repo and the game's blueprint folder.
-- The MCP server. Its language, and how it reads saves, are open questions.
+## The MCP server
+
+### Settings
+
+Every location comes from an environment variable; a missing or wrong one stops the server at
+start with the setting's name. Nothing falls back to a default. `.env.example` lists them; copy
+it to `.env` (gitignored) with this machine's values for the check script.
+
+| Setting | What it is |
+|---|---|
+| `DSP_INSTALL` | The game install folder (holds `DSPGAME.exe`) |
+| `DSP_BLUEPRINT_DIR` | The game's blueprint folder |
+| `DSP_REPO_BLUEPRINTS` | This repo's `blueprints` folder |
+| `DSP_GAME_DATA` | Where extracted game data is written and read (`data/`) |
+
+### Running it
+
+Claude Code runs the published copy in `server/`, so building never fights a running session
+over its files. Publish after a change, then start a new Claude Code session:
+
+```
+pwsh ./publish-server.ps1
+```
+
+Register it once (user scope), with this machine's locations:
+
+```
+claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/steamapps/common/Dyson Sphere Program" -e "DSP_BLUEPRINT_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Blueprint" -e "DSP_REPO_BLUEPRINTS=C:/dev/games/dyson-sphere-program/blueprints" -e "DSP_GAME_DATA=C:/dev/games/dyson-sphere-program/data" -- C:/dev/games/dyson-sphere-program/server/dsp-mcp.exe
+```
+
+### Tools
+
+| Tool | What it does |
+|---|---|
+| `list_blueprints` | Every blueprint in the game's folder and the repo: where each copy is, whether they match, what it mainly makes per minute |
+| `inspect_blueprint` | One blueprint: buildings, recipes, outputs, inputs and internal flows per minute, power, cost, size, scores, notes |
+| `lookup` | The game's items, recipes, buildings and research by name or id, unlocked or not |
+| `plan_goal` | Production for one or more items per minute: recipes, machines, raw inputs, by-products, power, research |
+
+Every answer names the game build its data came from. The game data is read from the installed
+game's own files the first time it is needed for a build, in a few seconds, and kept in
+`data/`.
+
+The same program has commands for trying things from a terminal, with the settings set:
+`dsp-mcp extract`, `dsp-mcp inspect <file>...`, `dsp-mcp plan <item> <per minute>...`.
+
+## Checks
+
+`pwsh ./check.ps1` runs formatting, a build with warnings as errors, and the unit tests.
+`pwsh ./check.ps1 -Real` also runs the suite against this machine's game and blueprints (with
+the locations in `.env`), including the server driven over stdio.

@@ -86,6 +86,7 @@ public sealed class GameData
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         Converters = { new JsonStringEnumConverter() },
+        TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver(),
     };
 
     public static GameData Load(string path)
@@ -190,7 +191,7 @@ public sealed record Tech
     public required List<int> PreTechs { get; init; }
     public required List<int> PreTechsImplicit { get; init; }
 
-    /// <summary>Matrices (or items, for early research done by hand) consumed, per point.</summary>
+    /// <summary>The items the research uses, each with the points the game lists for it (its ItemPoints).</summary>
     public required List<ItemCount> Cost { get; init; }
 
     public required long HashNeeded { get; init; }
