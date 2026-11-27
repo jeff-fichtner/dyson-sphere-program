@@ -128,3 +128,17 @@ public class GameDataTests
         }
     }
 }
+
+public class BlueprintLocationTests
+{
+    [Fact]
+    public void EveryBlueprintOnThisMachine_IsReadable_AndEveryFileIsListed()
+    {
+        var entries = Dsp.Core.Blueprints.BlueprintLocations.Scan(Machine.Settings.GameBlueprints, Machine.Settings.RepoBlueprints);
+        var fileCount = Directory.EnumerateFiles(Machine.Settings.GameBlueprints, "*.txt", SearchOption.AllDirectories).Count()
+            + Directory.EnumerateFiles(Machine.Settings.RepoBlueprints, "*.txt", SearchOption.AllDirectories).Count();
+
+        Assert.DoesNotContain(entries, e => e.Status == Dsp.Core.Blueprints.CopyStatus.Unreadable);
+        Assert.Equal(fileCount, entries.Sum(e => e.Copies.Count));
+    }
+}

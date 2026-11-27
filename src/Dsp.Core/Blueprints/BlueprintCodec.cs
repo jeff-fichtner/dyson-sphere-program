@@ -36,7 +36,7 @@ public static class BlueprintCodec
             throw new BlueprintFormatException($"checksum {signature[..32]} does not match its content ({expected})");
         }
 
-        var blueprint = new Blueprint { Header = ParseHeader(text[Prefix.Length..firstQuote]) };
+        var blueprint = new Blueprint { Header = ParseHeaderFields(text[Prefix.Length..firstQuote]) };
         var compressed = Convert.FromBase64String(text[(firstQuote + 1)..lastQuote]);
         using var input = new MemoryStream(compressed);
         using var gzip = new GZipStream(input, CompressionMode.Decompress);
@@ -46,6 +46,28 @@ public static class BlueprintCodec
         using var reader = new BinaryReader(payload);
         ReadContent(reader, blueprint);
         return blueprint;
+    }
+
+    /// <summary>The header alone, without checking the checksum or reading the payload.</summary>
+    public static BlueprintHeader ParseHeader(string text)
+    {
+        if (!text.StartsWith(Prefix, StringComparison.Ordinal))
+        {
+            throw new BlueprintFormatException("does not start with BLUEPRINT:");
+        }
+        var firstQuote = text.IndexOf('"');
+        if (firstQuote < 0)
+        {
+            throw new BlueprintFormatException("has no payload");
+        }
+        return ParseHeaderFields(text[Prefix.Length..firstQuote]);
+    }
+
+    /// <summary>The checksum at the end of a blueprint string; two blueprints with the same one hold the same content.</summary>
+    public static string Signature(string text)
+    {
+        var lastQuote = text.LastIndexOf('"');
+        return lastQuote < 0 ? "" : text[(lastQuote + 1)..].Trim();
     }
 
     public static string Write(Blueprint blueprint)
@@ -88,7 +110,7 @@ public static class BlueprintCodec
         return payload.ToArray();
     }
 
-    private static BlueprintHeader ParseHeader(string fields)
+    private static BlueprintHeader ParseHeaderFields(string fields)
     {
         var parts = fields.Split(',');
         if (parts.Length < 12)
