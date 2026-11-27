@@ -44,6 +44,12 @@ public sealed record GalaxyDescription
 
     /// <summary>The goal set at creation, as the game's goal level number; null for saves from before goals.</summary>
     public int? GoalLevel { get; init; }
+
+    /// <summary>The save data's patch number, written beside the galaxy description; old patches get fix-ups on load.</summary>
+    public int DataPatch { get; init; }
+
+    /// <summary>The save data's format number: which blocks follow (the galaxy's runtime block from 13 on).</summary>
+    public int DataVersion { get; init; }
 }
 
 /// <summary>Dark Fog settings chosen at creation, as the game stores them.</summary>

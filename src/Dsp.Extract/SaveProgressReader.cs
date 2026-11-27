@@ -12,7 +12,26 @@ public sealed record SaveProgress(
     IReadOnlySet<int> RecipesUnlocked,
     IReadOnlyDictionary<int, ResearchState> Research,
     int CurrentResearch,
-    IReadOnlyList<int> ResearchQueue);
+    IReadOnlyList<int> ResearchQueue,
+    SaveUpgrades Upgrades,
+    IReadOnlyDictionary<int, IReadOnlyList<ScannedVeinGroup>> ScannedPlanets);
+
+/// <summary>Numbers research has raised, as the save holds them.</summary>
+public sealed record SaveUpgrades(
+    int UniverseObserveLevel,
+    float MiningCostRate,
+    float MiningSpeedScale,
+    int LabLevel,
+    int TechSpeed,
+    int LogisticDroneCarries,
+    int LogisticShipCarries,
+    bool WarpDrive,
+    int StationPilerLevel,
+    long UniverseMatrixPointsUploaded,
+    bool MissionAccomplished);
+
+/// <summary>A group of veins on a scanned planet: the vein type, how many veins, what they hold, and where.</summary>
+public sealed record ScannedVeinGroup(int Type, int Count, long Amount, float X, float Y, float Z);
 
 
 /// <summary>
@@ -101,17 +120,24 @@ public sealed class SaveProgressReader
             throw new InvalidDataException($"{header.Name} is too old to hold its research where this reader looks (header version {header.HeaderVersion})");
         }
         var gameTick = r.ReadInt64();
+        var dataVersion = header.Galaxy.DataVersion;
         lock (Gate)
         {
-            SkipAchievements(r, header.Name);
-            var prefs = Activator.CreateInstance(_prefs)!;
-            try
+            if (dataVersion >= 7)
             {
-                _prefs.GetMethod("Import", [typeof(BinaryReader)])!.Invoke(prefs, [r]);
+                SkipAchievements(r, header.Name);
             }
-            catch (TargetInvocationException ex) when (ex.InnerException is not null)
+            if (dataVersion >= 1)
             {
-                throw new InvalidDataException($"{header.Name}: the game's own code couldn't read its preferences ({ex.InnerException.GetType().Name}: {ex.InnerException.Message})", ex.InnerException);
+                var prefs = Activator.CreateInstance(_prefs)!;
+                try
+                {
+                    _prefs.GetMethod("Import", [typeof(BinaryReader)])!.Invoke(prefs, [r]);
+                }
+                catch (TargetInvocationException ex) when (ex.InnerException is not null)
+                {
+                    throw new InvalidDataException($"{header.Name}: the game's own code couldn't read its preferences ({ex.InnerException.GetType().Name}: {ex.InnerException.Message})", ex.InnerException);
+                }
             }
         }
         var historyVersion = r.ReadInt32();
@@ -126,7 +152,208 @@ public sealed class SaveProgressReader
             recipes.Add(r.ReadInt32());
         }
         var (research, current, queue) = ReadResearch(r, historyVersion, header.Name);
-        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue);
+        var upgrades = ReadUpgrades(r, historyVersion, header.Galaxy.DataPatch, research, recipes);
+        // Saves before data version 13 don't keep scanned planets; the game scans them again on load.
+        var planets = dataVersion >= 13 ? ReadScannedPlanets(r, header.Name) : [];
+        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue, upgrades, planets);
+    }
+
+    /// <summary>
+    /// The history after the research queue. Old saves get the recipes the game unlocks for them on
+    /// load, from research they had done.
+    /// </summary>
+    private static SaveUpgrades ReadUpgrades(BinaryReader r, int version, int patch, Dictionary<int, ResearchState> research, HashSet<int> recipes)
+    {
+        bool Done(int tech)
+        {
+            return research.TryGetValue(tech, out var s) && s.Unlocked;
+        }
+
+        var observe = r.ReadInt32();
+        if (version >= 4)
+        {
+            r.ReadInt32();
+        }
+        if (version >= 19)
+        {
+            r.ReadInt32();
+        }
+        r.ReadSingle();
+        r.ReadSingle();
+        r.ReadBoolean();
+        r.ReadInt32();
+        if (version >= 14)
+        {
+            r.ReadInt32();
+            r.ReadInt32();
+            r.ReadBoolean();
+        }
+        else if (Done(1607))
+        {
+            recipes.Add(160);
+        }
+        if (version >= 15)
+        {
+            r.ReadBoolean();
+        }
+        if (version >= 11)
+        {
+            r.ReadSingle();
+            r.ReadInt32();
+            r.ReadInt32();
+        }
+        if (version >= 20)
+        {
+            r.ReadBoolean();
+        }
+        r.ReadSingle();
+        r.ReadSingle();
+        var droneCarries = r.ReadInt32();
+        r.ReadSingle();
+        r.ReadSingle();
+        r.ReadSingle();
+        var warpDrive = r.ReadBoolean();
+        var shipCarries = r.ReadInt32();
+        if (version >= 10)
+        {
+            r.ReadSingle();
+            r.ReadSingle();
+            r.ReadInt32();
+            r.ReadSingle();
+        }
+        var miningCost = r.ReadSingle();
+        var miningSpeed = r.ReadSingle();
+        r.ReadInt32();
+        var labLevel = r.ReadInt32();
+        var techSpeed = r.ReadInt32();
+        r.ReadSingle();
+        if (version >= 16)
+        {
+            r.ReadInt32();
+        }
+        var universePoints = r.ReadInt64();
+        var accomplished = r.ReadBoolean();
+        if (patch < 3 && Done(1602))
+        {
+            recipes.Add(117);
+        }
+        if (patch < 16 && Done(1811))
+        {
+            recipes.Add(157);
+        }
+        var piler = 1;
+        if (version >= 7)
+        {
+            piler = r.ReadInt32();
+            r.ReadInt32();
+            r.ReadInt32();
+        }
+        if (version >= 11)
+        {
+            for (var i = 0; i < 4; i++)
+            {
+                r.ReadSingle();
+            }
+            r.ReadInt64();
+            if (version >= 12)
+            {
+                r.ReadSingle();
+            }
+            if (version >= 13)
+            {
+                r.ReadSingle();
+            }
+            r.ReadInt32();
+            r.ReadInt32();
+            for (var i = 0; i < 11; i++)
+            {
+                r.ReadSingle();
+            }
+            r.ReadInt64();
+            r.ReadInt32();
+            for (var i = 0; i < 9; i++)
+            {
+                r.ReadSingle();
+            }
+        }
+        if (version >= 8)
+        {
+            for (var list = 0; list < 2; list++)
+            {
+                var pairs = Count(r, "the save", "lifetime totals");
+                for (var i = 0; i < pairs; i++)
+                {
+                    r.ReadInt32();
+                    r.ReadInt32();
+                }
+            }
+            if (version >= 11)
+            {
+                r.ReadBoolean();
+            }
+        }
+        if (version >= 9)
+        {
+            r.ReadBoolean();
+        }
+        return new SaveUpgrades(observe, miningCost, miningSpeed, labLevel, techSpeed, droneCarries, shipCarries, warpDrive, piler, universePoints, accomplished);
+    }
+
+    /// <summary>The galaxy's runtime block: each scanned planet's vein groups, then each planet's vegetation flag.</summary>
+    private static Dictionary<int, IReadOnlyList<ScannedVeinGroup>> ReadScannedPlanets(BinaryReader r, string save)
+    {
+        var version = r.ReadInt32();
+        var planets = new Dictionary<int, IReadOnlyList<ScannedVeinGroup>>();
+        for (var guard = 0; ; guard++)
+        {
+            var astroId = r.ReadInt32();
+            if (astroId < 0)
+            {
+                break;
+            }
+            if (guard > 25600)
+            {
+                throw new InvalidDataException($"{save}: its galaxy block lists more scanned planets than a galaxy holds");
+            }
+            r.ReadInt32();
+            for (var i = 0; i < 13; i++)
+            {
+                r.ReadSingle();
+            }
+            var groupCount = Count(r, save, "vein groups");
+            var groups = new List<ScannedVeinGroup>();
+            for (var i = 1; i < groupCount; i++)
+            {
+                r.ReadInt32();
+                var type = r.ReadInt32();
+                var (x, y, z) = (r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
+                var count = r.ReadInt32();
+                var amount = r.ReadInt64();
+                groups.Add(new ScannedVeinGroup(type, count, amount, x, y, z));
+            }
+            planets[astroId] = groups;
+        }
+        if (version >= 1)
+        {
+            for (var guard = 0; ; guard++)
+            {
+                var astroId = r.ReadInt32();
+                if (astroId < 0)
+                {
+                    break;
+                }
+                if (guard > 25600)
+                {
+                    throw new InvalidDataException($"{save}: its galaxy block lists more planets than a galaxy holds");
+                }
+                var flag = r.ReadInt32();
+                if (flag is not (0 or 1))
+                {
+                    throw new InvalidDataException($"{save}: planet {astroId} has vegetation flag {flag}; the save's layout isn't what this reader expects");
+                }
+            }
+        }
+        return planets;
     }
 
     /// <summary>The rest of the history up to the research queue, as the game's own history reader lays it out.</summary>

@@ -13,7 +13,7 @@ public sealed class GameData
     /// The version of the extractor's output. A file written by another version is extracted
     /// again, so a change to what is extracted reaches the cache.
     /// </summary>
-    public const int CurrentFormat = 4;
+    public const int CurrentFormat = 5;
 
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
@@ -31,6 +31,9 @@ public sealed class GameData
     /// save any; a save's reader needs it to read past them.
     /// </summary>
     public required Dictionary<int, string> AchievementData { get; init; }
+
+    /// <summary>Kinds of vein, by the vein type number saves use, with the item each is mined for.</summary>
+    public required List<Vein> Veins { get; init; }
 
     private Dictionary<int, Item>? _items;
     private Dictionary<int, Recipe>? _recipes;
@@ -261,3 +264,6 @@ public sealed record PowerStats
     public double IdleWatts => IdleEnergyPerTick * 60.0;
     public double GenWatts => GenEnergyPerTick * 60.0;
 }
+
+/// <summary>A kind of vein: the type number saves use, its name, and the item mining it gives.</summary>
+public sealed record Vein(int Type, string Name, int MiningItem, int MiningTime);

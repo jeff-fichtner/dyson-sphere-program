@@ -261,6 +261,18 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task Resources_ShowsWhatTheNewestSavesPlanetsHold()
+    {
+        var (isError, json, text) = await Call("resources", new() { ["save"] = "newest", ["item"] = "Iron Ore" });
+
+        Assert.False(isError, text);
+        var iron = Assert.Single(json.GetProperty("totals").EnumerateArray());
+        Assert.Equal("Iron Ore", iron.GetProperty("kind").GetString());
+        Assert.True(iron.GetProperty("veins").GetInt32() > 0);
+        Assert.All(json.GetProperty("planets").EnumerateArray(), p => Assert.All(p.GetProperty("veins").EnumerateArray(), v => Assert.Equal("Iron Ore", v.GetProperty("kind").GetString())));
+    }
+
+    [Fact]
     public async Task PlanGoal_WithASaveThatIsNotThere_IsNamed()
     {
         var (isError, _, text) = await Call("plan_goal", new()

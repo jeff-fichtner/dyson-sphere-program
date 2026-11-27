@@ -109,9 +109,10 @@ public static class SaveHeaderReader
     private static GalaxyDescription ReadGalaxy(BinaryReader r)
     {
         var dataVersion = r.ReadInt32();
+        var patch = 0;
         if (dataVersion >= 4)
         {
-            r.ReadInt32();
+            patch = r.ReadInt32();
         }
         if (dataVersion >= 3)
         {
@@ -174,6 +175,8 @@ public static class SaveHeaderReader
             ResourceMultiplier = Round(resources),
             Combat = combat,
             GoalLevel = goal,
+            DataPatch = patch,
+            DataVersion = dataVersion,
         };
     }
 

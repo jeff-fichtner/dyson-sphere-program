@@ -40,6 +40,9 @@ public sealed class GameDataExtractor
             var recipes = ReadTable("prototypes/recipeprotoset").Select(ToRecipe).ToList();
             var techs = ReadTable("prototypes/techprotoset").Select(ToTech).ToList();
             var models = ReadTable("prototypes/modelprotoset").ToDictionary(m => m["ID"].AsInt);
+            var veins = ReadTable("prototypes/veinprotoset")
+                .Select(v => new Vein(v["ID"].AsInt, English(v["Name"].AsString), v["MiningItem"].AsInt, v["MiningTime"].AsInt))
+                .ToList();
             var achievementData = ReadTable("prototypes/achievementprotoset")
                 .Where(a => a["RuntimeDataName"].AsString.Length > 0)
                 .ToDictionary(a => a["ID"].AsInt, a => a["RuntimeDataName"].AsString);
@@ -73,6 +76,7 @@ public sealed class GameDataExtractor
                 Techs = techs,
                 Buildings = buildings,
                 AchievementData = achievementData,
+                Veins = veins,
             };
         }
         finally

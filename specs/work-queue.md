@@ -33,12 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-1. Saves, part 3: finish reading the research history past the research queue (in the game's
-   GameHistoryData.Import: universe observe level, blueprint limits, solar sail, sorter stacking,
-   drones, logistics, mining speed scale, lab and tech speed, station levels, combat, item counts;
-   about 350 version-dependent lines), then the galaxy runtime block (each scanned planet's vein
-   groups: type, position, vein count, amount; then each planet's vegetation flag). Tool:
-   `resources`: what each scanned planet holds. Mining speed from the history goes into rates.
 2. Saves, part 4: production statistics, the block after the galaxy runtime data and two bools
    (GameStatData: tech hash history, then ProductionStatistics with one FactoryProductionStat per
    planet factory: ProductStat ring buffers of 7,200 counts with cursors and totals per time
@@ -104,3 +98,8 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   history ported, journal entries included); `research_path` lists the research still needed to
   make an item from raw materials or finish a research, prerequisites first, with matrices left by
   the game's own rule; `save_progress` shows research done, current and queued.
+- Saves, part 3: the whole research history (upgrades: mining speed and cost, lab and research
+  speed, logistics, station piler level, universe matrix points; old saves get the game's on-load
+  recipe fix-ups), then each scanned planet's vein groups. All 23 saves read; those before save
+  data version 13 keep no scanned planets. Tool `resources`. The vein table comes from the game
+  (extractor format 5).

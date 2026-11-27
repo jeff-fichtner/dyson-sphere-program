@@ -42,6 +42,19 @@ public class SaveTests
         Assert.All(progress.RecipesUnlocked, id => Assert.True(data.RecipesById.ContainsKey(id), $"recipe {id}"));
         Assert.Contains(data.FindRecipe("Iron Ingot").Id, progress.RecipesUnlocked);
         Assert.True(progress.GameTick > 0);
+        Assert.InRange(progress.Upgrades.MiningSpeedScale, 1f, 10f);
+        Assert.InRange(progress.Upgrades.LabLevel, 1, 100);
+        if (progress.Header.Galaxy!.DataVersion >= 13)
+        {
+            Assert.NotEmpty(progress.ScannedPlanets);
+            var veinTypes = data.Veins.Select(v => v.Type).ToHashSet();
+            Assert.All(progress.ScannedPlanets.Values.SelectMany(g => g), g => Assert.Contains(g.Type, veinTypes));
+            Assert.All(progress.ScannedPlanets.Keys, id => Assert.InRange(id % 100, 1, 99));
+        }
+        else
+        {
+            Assert.Empty(progress.ScannedPlanets);
+        }
     }
 
     [Fact]
