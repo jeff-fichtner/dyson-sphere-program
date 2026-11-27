@@ -27,7 +27,7 @@ Spec Kit for this first stretch ([decisions.md](../decisions.md)).
 - Restarts: this session's cron job fires hourly while idle (job id below). When nothing
   buildable is left, delete it with CronDelete and stop.
 
-Cron job: see the line under "Done" written when it was created.
+Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after 30 days).
 
 ## Queue
 

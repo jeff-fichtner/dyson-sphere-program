@@ -57,6 +57,7 @@ public sealed class GameDataExtractor
             return new GameData
             {
                 GameVersion = gameVersion,
+                Format = GameData.CurrentFormat,
                 Items = items,
                 Recipes = recipes,
                 Techs = techs,

@@ -1,0 +1,11491 @@
+{
+ "format": 2,
+ "gameVersion": "0.10.35.29151",
+ "items": [
+  {
+   "id": 1001,
+   "name": "Iron Ore",
+   "internalName": "铁矿",
+   "type": "Resource",
+   "gridIndex": 1101,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Iron Veins"
+  },
+  {
+   "id": 1002,
+   "name": "Copper Ore",
+   "internalName": "铜矿",
+   "type": "Resource",
+   "gridIndex": 1102,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Copper Veins"
+  },
+  {
+   "id": 1003,
+   "name": "Silicon Ore",
+   "internalName": "硅石",
+   "type": "Resource",
+   "gridIndex": 1105,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Silicon Veins"
+  },
+  {
+   "id": 1004,
+   "name": "Titanium Ore",
+   "internalName": "钛石",
+   "type": "Resource",
+   "gridIndex": 1106,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Titanium Veins"
+  },
+  {
+   "id": 1005,
+   "name": "Stone",
+   "internalName": "石矿",
+   "type": "Resource",
+   "gridIndex": 1103,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Stone Veins"
+  },
+  {
+   "id": 1006,
+   "name": "Coal",
+   "internalName": "煤矿",
+   "type": "Resource",
+   "gridIndex": 1104,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 2700000,
+   "miningFrom": "Coal Veins"
+  },
+  {
+   "id": 1030,
+   "name": "Log",
+   "internalName": "木材",
+   "type": "Resource",
+   "gridIndex": 1714,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 1500000,
+   "miningFrom": "Tree"
+  },
+  {
+   "id": 1031,
+   "name": "Plant Fuel",
+   "internalName": "植物燃料",
+   "type": "Resource",
+   "gridIndex": 1814,
+   "stackSize": 500,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 500000,
+   "miningFrom": "Plant"
+  },
+  {
+   "id": 1011,
+   "name": "Fire Ice",
+   "internalName": "可燃冰",
+   "type": "Resource",
+   "gridIndex": 1614,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 4800000,
+   "miningFrom": "Fire ice vein <color=\"#FFFFFFC1\">(rare)</color>"
+  },
+  {
+   "id": 1012,
+   "name": "Kimberlite Ore",
+   "internalName": "金伯利矿石",
+   "type": "Resource",
+   "gridIndex": 1114,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Kimberlite vein <color=\"#B9DFFFC4\">(rare)</color>"
+  },
+  {
+   "id": 1013,
+   "name": "Fractal Silicon",
+   "internalName": "分形硅石",
+   "type": "Resource",
+   "gridIndex": 1214,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Fractal silicium vein <color=\"#43FF89D4\">(rare)</color>"
+  },
+  {
+   "id": 1014,
+   "name": "Grating Crystal",
+   "internalName": "光栅石",
+   "type": "Resource",
+   "gridIndex": 1314,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Grating Crystal vein <color=\"#E37AFFDA\">(rare)</color>"
+  },
+  {
+   "id": 1015,
+   "name": "Stalagmite Crystal",
+   "internalName": "刺笋结晶",
+   "type": "Resource",
+   "gridIndex": 1414,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Stalagmite Crystal Vein <color=\"#7AF0FFC8\">(rare)</color>"
+  },
+  {
+   "id": 1016,
+   "name": "Unipolar Magnet",
+   "internalName": "单极磁石",
+   "type": "Resource",
+   "gridIndex": 1514,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Unipolar magnet vein <color=\"#FFA086C8\">(rare)</color>"
+  },
+  {
+   "id": 1101,
+   "name": "Iron Ingot",
+   "internalName": "铁块",
+   "type": "Material",
+   "gridIndex": 1201,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1104,
+   "name": "Copper Ingot",
+   "internalName": "铜块",
+   "type": "Material",
+   "gridIndex": 1202,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1105,
+   "name": "High-purity Silicon",
+   "internalName": "高纯硅块",
+   "type": "Material",
+   "gridIndex": 1205,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1106,
+   "name": "Titanium Ingot",
+   "internalName": "钛块",
+   "type": "Material",
+   "gridIndex": 1206,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1108,
+   "name": "Stone Brick",
+   "internalName": "石材",
+   "type": "Material",
+   "gridIndex": 1203,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1109,
+   "name": "Energetic Graphite",
+   "internalName": "高能石墨",
+   "type": "Material",
+   "gridIndex": 1204,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 6750000
+  },
+  {
+   "id": 1103,
+   "name": "Steel",
+   "internalName": "钢材",
+   "type": "Material",
+   "gridIndex": 1401,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1107,
+   "name": "Titanium Alloy",
+   "internalName": "钛合金",
+   "type": "Material",
+   "gridIndex": 1306,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1110,
+   "name": "Glass",
+   "internalName": "玻璃",
+   "type": "Material",
+   "gridIndex": 1303,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1119,
+   "name": "Titanium Glass",
+   "internalName": "钛化玻璃",
+   "type": "Material",
+   "gridIndex": 1509,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1111,
+   "name": "Prism",
+   "internalName": "棱镜",
+   "type": "Material",
+   "gridIndex": 1403,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1112,
+   "name": "Diamond",
+   "internalName": "金刚石",
+   "type": "Material",
+   "gridIndex": 1304,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 900000
+  },
+  {
+   "id": 1113,
+   "name": "Crystal Silicon",
+   "internalName": "晶格硅",
+   "type": "Material",
+   "gridIndex": 1305,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1201,
+   "name": "Gear",
+   "internalName": "齿轮",
+   "type": "Component",
+   "gridIndex": 1501,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1102,
+   "name": "Magnet",
+   "internalName": "磁铁",
+   "type": "Material",
+   "gridIndex": 1301,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1202,
+   "name": "Magnetic Coil",
+   "internalName": "磁线圈",
+   "type": "Component",
+   "gridIndex": 1302,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1203,
+   "name": "Electric Motor",
+   "internalName": "电动机",
+   "type": "Component",
+   "gridIndex": 1404,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1204,
+   "name": "Electromagnetic Turbine",
+   "internalName": "电磁涡轮",
+   "type": "Component",
+   "gridIndex": 1504,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1205,
+   "name": "Super-magnetic Ring",
+   "internalName": "超级磁场环",
+   "type": "Component",
+   "gridIndex": 1604,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1206,
+   "name": "Particle Container",
+   "internalName": "粒子容器",
+   "type": "Component",
+   "gridIndex": 1605,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1127,
+   "name": "Strange Matter",
+   "internalName": "奇异物质",
+   "type": "Material",
+   "gridIndex": 1408,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1301,
+   "name": "Circuit Board",
+   "internalName": "电路板",
+   "type": "Component",
+   "gridIndex": 1402,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1303,
+   "name": "Processor",
+   "internalName": "处理器",
+   "type": "Component",
+   "gridIndex": 1505,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1305,
+   "name": "Quantum Chip",
+   "internalName": "量子芯片",
+   "type": "Component",
+   "gridIndex": 1511,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1302,
+   "name": "Microcrystalline Component",
+   "internalName": "微晶元件",
+   "type": "Component",
+   "gridIndex": 1405,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1304,
+   "name": "Plane Filter",
+   "internalName": "位面过滤器",
+   "type": "Component",
+   "gridIndex": 1510,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1402,
+   "name": "Particle Broadband",
+   "internalName": "粒子宽带",
+   "type": "Component",
+   "gridIndex": 1411,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1401,
+   "name": "Plasma Exciter",
+   "internalName": "电浆激发器",
+   "type": "Component",
+   "gridIndex": 1502,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1404,
+   "name": "Photon Combiner",
+   "internalName": "光子合并器",
+   "type": "Component",
+   "gridIndex": 1503,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1501,
+   "name": "Solar Sail",
+   "internalName": "太阳帆",
+   "type": "Product",
+   "gridIndex": 1708,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1000,
+   "name": "Water",
+   "internalName": "水",
+   "type": "Resource",
+   "gridIndex": 1107,
+   "stackSize": 20,
+   "isFluid": true,
+   "canBuild": false,
+   "modelIndex": 494,
+   "heatValue": 0,
+   "miningFrom": "Ocean"
+  },
+  {
+   "id": 1007,
+   "name": "Crude Oil",
+   "internalName": "原油",
+   "type": "Resource",
+   "gridIndex": 1108,
+   "stackSize": 20,
+   "isFluid": true,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 4050000,
+   "miningFrom": "Crude Oil Seep"
+  },
+  {
+   "id": 1114,
+   "name": "Refined Oil",
+   "internalName": "精炼油",
+   "type": "Material",
+   "gridIndex": 1208,
+   "stackSize": 20,
+   "isFluid": true,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 4500000
+  },
+  {
+   "id": 1116,
+   "name": "Sulfuric Acid",
+   "internalName": "硫酸",
+   "type": "Material",
+   "gridIndex": 1207,
+   "stackSize": 20,
+   "isFluid": true,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Sulfuric acid ocean"
+  },
+  {
+   "id": 1120,
+   "name": "Hydrogen",
+   "internalName": "氢",
+   "type": "Material",
+   "gridIndex": 1109,
+   "stackSize": 20,
+   "isFluid": true,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 9000000,
+   "miningFrom": "Gas Giant Orbit"
+  },
+  {
+   "id": 1121,
+   "name": "Deuterium",
+   "internalName": "重氢",
+   "type": "Material",
+   "gridIndex": 1110,
+   "stackSize": 20,
+   "isFluid": true,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 9000000,
+   "miningFrom": "Gas Giant Orbit",
+   "produceFrom": "Fractionator"
+  },
+  {
+   "id": 1122,
+   "name": "Antimatter",
+   "internalName": "反物质",
+   "type": "Material",
+   "gridIndex": 1111,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1208,
+   "name": "Critical Photon",
+   "internalName": "临界光子",
+   "type": "Material",
+   "gridIndex": 1113,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "produceFrom": "Ray Receiver"
+  },
+  {
+   "id": 1801,
+   "name": "Hydrogen Fuel Rod",
+   "internalName": "氢燃料棒",
+   "type": "Product",
+   "gridIndex": 1209,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 54000000
+  },
+  {
+   "id": 1802,
+   "name": "Deuteron Fuel Rod",
+   "internalName": "氘核燃料棒",
+   "type": "Product",
+   "gridIndex": 1210,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 600000000
+  },
+  {
+   "id": 1803,
+   "name": "Antimatter Fuel Rod",
+   "internalName": "反物质燃料棒",
+   "type": "Product",
+   "gridIndex": 1211,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 7200000000
+  },
+  {
+   "id": 1804,
+   "name": "Strange Annihilation Fuel Rod",
+   "internalName": "金色燃料棒",
+   "type": "Product",
+   "gridIndex": 1212,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 72000000000
+  },
+  {
+   "id": 1115,
+   "name": "Plastic",
+   "internalName": "塑料",
+   "type": "Material",
+   "gridIndex": 1308,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1123,
+   "name": "Graphene",
+   "internalName": "石墨烯",
+   "type": "Material",
+   "gridIndex": 1310,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 96000
+  },
+  {
+   "id": 1124,
+   "name": "Carbon Nanotube",
+   "internalName": "碳纳米管",
+   "type": "Material",
+   "gridIndex": 1410,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 84000
+  },
+  {
+   "id": 1117,
+   "name": "Organic Crystal",
+   "internalName": "有机晶体",
+   "type": "Material",
+   "gridIndex": 1309,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 1800000,
+   "miningFrom": "Organic crystal vein <color=\"#F5FF4FC1\">(rare)</color>"
+  },
+  {
+   "id": 1118,
+   "name": "Titanium Crystal",
+   "internalName": "钛晶石",
+   "type": "Material",
+   "gridIndex": 1409,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1126,
+   "name": "Casimir Crystal",
+   "internalName": "卡西米尔晶体",
+   "type": "Material",
+   "gridIndex": 1508,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1128,
+   "name": "Combustible Unit",
+   "internalName": "燃烧单元",
+   "type": "Component",
+   "gridIndex": 1307,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 489,
+   "heatValue": 9720000
+  },
+  {
+   "id": 1129,
+   "name": "Explosive Unit",
+   "internalName": "爆破单元",
+   "type": "Component",
+   "gridIndex": 1407,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 490,
+   "heatValue": 21600000
+  },
+  {
+   "id": 1130,
+   "name": "Crystal Explosive Unit",
+   "internalName": "晶石爆破单元",
+   "type": "Component",
+   "gridIndex": 1507,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 491,
+   "heatValue": 54000000
+  },
+  {
+   "id": 1209,
+   "name": "Graviton Lens",
+   "internalName": "引力透镜",
+   "type": "Component",
+   "gridIndex": 1705,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1210,
+   "name": "Space Warper",
+   "internalName": "空间翘曲器",
+   "type": "Component",
+   "gridIndex": 1704,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1211,
+   "name": "Dark Fog Lens",
+   "internalName": "黑雾引力透镜",
+   "type": "Component",
+   "gridIndex": 1706,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1403,
+   "name": "Annihilation Constraint Sphere",
+   "internalName": "湮灭约束球",
+   "type": "Component",
+   "gridIndex": 1311,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1407,
+   "name": "Engine",
+   "internalName": "动力引擎",
+   "type": "Component",
+   "gridIndex": 1601,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1405,
+   "name": "Thruster",
+   "internalName": "推进器2",
+   "type": "Component",
+   "gridIndex": 1602,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1406,
+   "name": "Reinforced Thruster",
+   "internalName": "加力推进器",
+   "type": "Component",
+   "gridIndex": 1603,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 5003,
+   "name": "Logistics Bot",
+   "internalName": "配送运输机",
+   "type": "Logistics",
+   "gridIndex": 1701,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 372,
+   "heatValue": 0
+  },
+  {
+   "id": 5001,
+   "name": "Logistics Drone",
+   "internalName": "物流运输机",
+   "type": "Logistics",
+   "gridIndex": 1702,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 47,
+   "heatValue": 0
+  },
+  {
+   "id": 5002,
+   "name": "Interstellar Logistics Vessel",
+   "internalName": "星际物流运输船",
+   "type": "Logistics",
+   "gridIndex": 1703,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 48,
+   "heatValue": 0
+  },
+  {
+   "id": 1125,
+   "name": "Frame Material",
+   "internalName": "框架材料",
+   "type": "Material",
+   "gridIndex": 1709,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1502,
+   "name": "Dyson Sphere Component",
+   "internalName": "戴森球组件",
+   "type": "Component",
+   "gridIndex": 1710,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1503,
+   "name": "Small Carrier Rocket",
+   "internalName": "小型运载火箭",
+   "type": "Product",
+   "gridIndex": 1711,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 75,
+   "heatValue": 0
+  },
+  {
+   "id": 1131,
+   "name": "Foundation",
+   "internalName": "地基",
+   "type": "Decoration",
+   "gridIndex": 1707,
+   "stackSize": 1000,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1141,
+   "name": "Proliferator Mk.I",
+   "internalName": "增产剂 Mk.I",
+   "type": "Material",
+   "gridIndex": 1406,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 3240000
+  },
+  {
+   "id": 1142,
+   "name": "Proliferator Mk.II",
+   "internalName": "增产剂 Mk.II",
+   "type": "Material",
+   "gridIndex": 1506,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 8856000
+  },
+  {
+   "id": 1143,
+   "name": "Proliferator Mk.III",
+   "internalName": "增产剂 Mk.III",
+   "type": "Material",
+   "gridIndex": 1606,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 21255000
+  },
+  {
+   "id": 1601,
+   "name": "Magnum Ammo Box",
+   "internalName": "机枪弹箱",
+   "type": "Product",
+   "gridIndex": 1312,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1602,
+   "name": "Titanium Ammo Box",
+   "internalName": "钛化弹箱",
+   "type": "Product",
+   "gridIndex": 1412,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1603,
+   "name": "Superalloy Ammo Box",
+   "internalName": "超合金弹箱",
+   "type": "Product",
+   "gridIndex": 1512,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1604,
+   "name": "Shell Set",
+   "internalName": "炮弹组",
+   "type": "Product",
+   "gridIndex": 1513,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 486,
+   "heatValue": 0
+  },
+  {
+   "id": 1605,
+   "name": "High-Explosive Shell Set",
+   "internalName": "高爆炮弹组",
+   "type": "Product",
+   "gridIndex": 1613,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 487,
+   "heatValue": 0
+  },
+  {
+   "id": 1606,
+   "name": "Crystal Shell Set",
+   "internalName": "晶石炮弹组",
+   "type": "Product",
+   "gridIndex": 1713,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 488,
+   "heatValue": 0
+  },
+  {
+   "id": 1607,
+   "name": "Plasma Capsule",
+   "internalName": "等离子胶囊",
+   "type": "Product",
+   "gridIndex": 1612,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1608,
+   "name": "Antimatter Capsule",
+   "internalName": "反物质胶囊",
+   "type": "Product",
+   "gridIndex": 1712,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1609,
+   "name": "Missile Set",
+   "internalName": "导弹组",
+   "type": "Product",
+   "gridIndex": 1213,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 432,
+   "heatValue": 0
+  },
+  {
+   "id": 1610,
+   "name": "Supersonic Missile Set",
+   "internalName": "超音速导弹组",
+   "type": "Product",
+   "gridIndex": 1313,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 433,
+   "heatValue": 0
+  },
+  {
+   "id": 1611,
+   "name": "Gravity Missile Set",
+   "internalName": "引力导弹组",
+   "type": "Product",
+   "gridIndex": 1413,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 434,
+   "heatValue": 0
+  },
+  {
+   "id": 1612,
+   "name": "Jamming Capsule",
+   "internalName": "电磁干扰胶囊",
+   "type": "Product",
+   "gridIndex": 1812,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 492,
+   "heatValue": 0
+  },
+  {
+   "id": 1613,
+   "name": "Suppressing Capsule",
+   "internalName": "电磁压制胶囊",
+   "type": "Product",
+   "gridIndex": 1813,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 493,
+   "heatValue": 0
+  },
+  {
+   "id": 5101,
+   "name": "Prototype",
+   "internalName": "地面战斗机-E型",
+   "type": "Product",
+   "gridIndex": 1607,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 448,
+   "heatValue": 0
+  },
+  {
+   "id": 5102,
+   "name": "Precision Drone",
+   "internalName": "地面战斗机-A型",
+   "type": "Product",
+   "gridIndex": 1608,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 449,
+   "heatValue": 0
+  },
+  {
+   "id": 5103,
+   "name": "Attack Drone",
+   "internalName": "地面战斗机-F型",
+   "type": "Product",
+   "gridIndex": 1609,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 450,
+   "heatValue": 0
+  },
+  {
+   "id": 5111,
+   "name": "Corvette",
+   "internalName": "太空战斗机-A型",
+   "type": "Product",
+   "gridIndex": 1610,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 451,
+   "heatValue": 0
+  },
+  {
+   "id": 5112,
+   "name": "Destroyer",
+   "internalName": "太空战斗机-F型",
+   "type": "Product",
+   "gridIndex": 1611,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 452,
+   "heatValue": 0
+  },
+  {
+   "id": 5201,
+   "name": "Dark Fog Matrix",
+   "internalName": "存储单元",
+   "type": "DarkFog",
+   "gridIndex": 1807,
+   "stackSize": 1000,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Dark Fog Debris"
+  },
+  {
+   "id": 5202,
+   "name": "Silicon-based Neuron",
+   "internalName": "硅基神经元",
+   "type": "DarkFog",
+   "gridIndex": 1809,
+   "stackSize": 500,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Dark Fog Debris"
+  },
+  {
+   "id": 5203,
+   "name": "Matter Recombinator",
+   "internalName": "物质重组器",
+   "type": "DarkFog",
+   "gridIndex": 1811,
+   "stackSize": 500,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Dark Fog Debris"
+  },
+  {
+   "id": 5204,
+   "name": "Negentropy Singularity",
+   "internalName": "负熵奇点",
+   "type": "DarkFog",
+   "gridIndex": 1810,
+   "stackSize": 500,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Dark Fog Debris"
+  },
+  {
+   "id": 5205,
+   "name": "Core Element",
+   "internalName": "虚粒子",
+   "type": "DarkFog",
+   "gridIndex": 1112,
+   "stackSize": 500,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0,
+   "miningFrom": "Dark Fog Debris"
+  },
+  {
+   "id": 5206,
+   "name": "Energy Shard",
+   "internalName": "能量碎片",
+   "type": "DarkFog",
+   "gridIndex": 1808,
+   "stackSize": 2000,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 3600000,
+   "miningFrom": "Dark Fog Debris"
+  },
+  {
+   "id": 2001,
+   "name": "Conveyor Belt Mk.I",
+   "internalName": "低速传送带",
+   "type": "Logistics",
+   "gridIndex": 2201,
+   "stackSize": 300,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 35,
+   "heatValue": 0
+  },
+  {
+   "id": 2002,
+   "name": "Conveyor Belt Mk.II",
+   "internalName": "高速传送带",
+   "type": "Logistics",
+   "gridIndex": 2202,
+   "stackSize": 300,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 36,
+   "heatValue": 0
+  },
+  {
+   "id": 2003,
+   "name": "Conveyor Belt Mk.III",
+   "internalName": "极速传送带",
+   "type": "Logistics",
+   "gridIndex": 2203,
+   "stackSize": 300,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 37,
+   "heatValue": 0
+  },
+  {
+   "id": 2011,
+   "name": "Sorter Mk.I",
+   "internalName": "低速分拣器",
+   "type": "Logistics",
+   "gridIndex": 2301,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 41,
+   "heatValue": 0
+  },
+  {
+   "id": 2012,
+   "name": "Sorter Mk.II",
+   "internalName": "高速分拣器",
+   "type": "Logistics",
+   "gridIndex": 2302,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 42,
+   "heatValue": 0
+  },
+  {
+   "id": 2013,
+   "name": "Sorter Mk.III",
+   "internalName": "极速分拣器",
+   "type": "Logistics",
+   "gridIndex": 2303,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 43,
+   "heatValue": 0
+  },
+  {
+   "id": 2014,
+   "name": "Pile Sorter",
+   "internalName": "集装分拣器",
+   "type": "Logistics",
+   "gridIndex": 2304,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 483,
+   "heatValue": 0
+  },
+  {
+   "id": 2020,
+   "name": "Splitter",
+   "internalName": "四向分流器",
+   "type": "Logistics",
+   "gridIndex": 2204,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 38,
+   "heatValue": 0
+  },
+  {
+   "id": 2040,
+   "name": "Automatic Piler",
+   "internalName": "自动集装机",
+   "type": "Logistics",
+   "gridIndex": 2205,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 257,
+   "heatValue": 0
+  },
+  {
+   "id": 2030,
+   "name": "Traffic Monitor",
+   "internalName": "流速器",
+   "type": "Logistics",
+   "gridIndex": 2206,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 208,
+   "heatValue": 0
+  },
+  {
+   "id": 2313,
+   "name": "Spray Coater",
+   "internalName": "喷涂机",
+   "type": "Production",
+   "gridIndex": 2207,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 120,
+   "heatValue": 0
+  },
+  {
+   "id": 2107,
+   "name": "Logistics Distributor",
+   "internalName": "物流配送器",
+   "type": "Logistics",
+   "gridIndex": 2211,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 371,
+   "heatValue": 0
+  },
+  {
+   "id": 2101,
+   "name": "Depot Mk.I",
+   "internalName": "小型储物仓",
+   "type": "Logistics",
+   "gridIndex": 2208,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 51,
+   "heatValue": 0
+  },
+  {
+   "id": 2102,
+   "name": "Depot Mk.II",
+   "internalName": "大型储物仓",
+   "type": "Logistics",
+   "gridIndex": 2209,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 52,
+   "heatValue": 0
+  },
+  {
+   "id": 2106,
+   "name": "Storage Tank",
+   "internalName": "储液罐",
+   "type": "Logistics",
+   "gridIndex": 2210,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 121,
+   "heatValue": 0
+  },
+  {
+   "id": 2303,
+   "name": "Assembling Machine Mk.I",
+   "internalName": "制造台 Mk.I",
+   "type": "Production",
+   "gridIndex": 2404,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 65,
+   "heatValue": 0
+  },
+  {
+   "id": 2304,
+   "name": "Assembling Machine Mk.II",
+   "internalName": "制造台 Mk.II",
+   "type": "Production",
+   "gridIndex": 2405,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 66,
+   "heatValue": 0
+  },
+  {
+   "id": 2305,
+   "name": "Assembling Machine Mk.III",
+   "internalName": "制造台 Mk.III",
+   "type": "Production",
+   "gridIndex": 2406,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 67,
+   "heatValue": 0
+  },
+  {
+   "id": 2318,
+   "name": "Re-composing Assembler",
+   "internalName": "制造台 Mk.IV",
+   "type": "Production",
+   "gridIndex": 2407,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 456,
+   "heatValue": 0
+  },
+  {
+   "id": 2201,
+   "name": "Tesla Tower",
+   "internalName": "电力感应塔",
+   "type": "Logistics",
+   "gridIndex": 2101,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 44,
+   "heatValue": 0
+  },
+  {
+   "id": 2202,
+   "name": "Wireless Power Tower",
+   "internalName": "无线输电塔",
+   "type": "Logistics",
+   "gridIndex": 2102,
+   "stackSize": 100,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 71,
+   "heatValue": 0
+  },
+  {
+   "id": 2212,
+   "name": "Satellite Substation",
+   "internalName": "卫星配电站",
+   "type": "Logistics",
+   "gridIndex": 2103,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 68,
+   "heatValue": 0
+  },
+  {
+   "id": 2401,
+   "name": "Holo Beacon",
+   "internalName": "激光灯塔",
+   "type": "Decoration",
+   "gridIndex": 2410,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 664,
+   "heatValue": 0
+  },
+  {
+   "id": 2203,
+   "name": "Wind Turbine",
+   "internalName": "风力涡轮机",
+   "type": "Production",
+   "gridIndex": 2104,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 53,
+   "heatValue": 0
+  },
+  {
+   "id": 2204,
+   "name": "Thermal Power Plant",
+   "internalName": "火力发电厂",
+   "type": "Production",
+   "gridIndex": 2105,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 54,
+   "heatValue": 0
+  },
+  {
+   "id": 2211,
+   "name": "Mini Fusion Power Plant",
+   "internalName": "微型聚变发电站",
+   "type": "Production",
+   "gridIndex": 2108,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 118,
+   "heatValue": 0
+  },
+  {
+   "id": 2213,
+   "name": "Geothermal Power Station",
+   "internalName": "地热发电站",
+   "type": "Production",
+   "gridIndex": 2107,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 255,
+   "heatValue": 0
+  },
+  {
+   "id": 2301,
+   "name": "Mining Machine",
+   "internalName": "采矿机",
+   "type": "Production",
+   "gridIndex": 2305,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 57,
+   "heatValue": 0
+  },
+  {
+   "id": 2316,
+   "name": "Advanced Mining Machine",
+   "internalName": "大型采矿机",
+   "type": "Production",
+   "gridIndex": 2306,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 256,
+   "heatValue": 0
+  },
+  {
+   "id": 2306,
+   "name": "Water Pump",
+   "internalName": "抽水站",
+   "type": "Production",
+   "gridIndex": 2307,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 60,
+   "heatValue": 0
+  },
+  {
+   "id": 2302,
+   "name": "Arc Smelter",
+   "internalName": "电弧熔炉",
+   "type": "Production",
+   "gridIndex": 2401,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 62,
+   "heatValue": 0
+  },
+  {
+   "id": 2315,
+   "name": "Plane Smelter",
+   "internalName": "位面熔炉",
+   "type": "Production",
+   "gridIndex": 2402,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 194,
+   "heatValue": 0
+  },
+  {
+   "id": 2319,
+   "name": "Negentropy Smelter",
+   "internalName": "熔炉 Mk.III",
+   "type": "Production",
+   "gridIndex": 2403,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 457,
+   "heatValue": 0
+  },
+  {
+   "id": 2307,
+   "name": "Oil Extractor",
+   "internalName": "原油萃取站",
+   "type": "Production",
+   "gridIndex": 2308,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 61,
+   "heatValue": 0
+  },
+  {
+   "id": 2308,
+   "name": "Oil Refinery",
+   "internalName": "原油精炼厂",
+   "type": "Production",
+   "gridIndex": 2309,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 63,
+   "heatValue": 0
+  },
+  {
+   "id": 2309,
+   "name": "Chemical Plant",
+   "internalName": "化工厂",
+   "type": "Production",
+   "gridIndex": 2311,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 64,
+   "heatValue": 0
+  },
+  {
+   "id": 2317,
+   "name": "Quantum Chemical Plant",
+   "internalName": "化工厂 Mk.II",
+   "type": "Production",
+   "gridIndex": 2312,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 376,
+   "heatValue": 0
+  },
+  {
+   "id": 2314,
+   "name": "Fractionator",
+   "internalName": "分馏塔",
+   "type": "Production",
+   "gridIndex": 2310,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 119,
+   "heatValue": 0
+  },
+  {
+   "id": 2205,
+   "name": "Solar Panel",
+   "internalName": "太阳能板",
+   "type": "Production",
+   "gridIndex": 2106,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 55,
+   "heatValue": 0
+  },
+  {
+   "id": 2206,
+   "name": "Accumulator",
+   "internalName": "蓄电器",
+   "type": "Logistics",
+   "gridIndex": 2110,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 46,
+   "heatValue": 0
+  },
+  {
+   "id": 2207,
+   "name": "Accumulator (full)",
+   "internalName": "蓄电器（满）",
+   "type": "Logistics",
+   "gridIndex": 2111,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 46,
+   "heatValue": 540000000,
+   "produceFrom": "Energy Exchanger"
+  },
+  {
+   "id": 2311,
+   "name": "EM-Rail Ejector",
+   "internalName": "电磁轨道弹射器",
+   "type": "Production",
+   "gridIndex": 2411,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 72,
+   "heatValue": 0
+  },
+  {
+   "id": 2208,
+   "name": "Ray Receiver",
+   "internalName": "射线接收站",
+   "type": "Production",
+   "gridIndex": 2112,
+   "stackSize": 30,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 73,
+   "heatValue": 0
+  },
+  {
+   "id": 2312,
+   "name": "Vertical Launching Silo",
+   "internalName": "垂直发射井",
+   "type": "Production",
+   "gridIndex": 2412,
+   "stackSize": 10,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 74,
+   "heatValue": 0
+  },
+  {
+   "id": 2209,
+   "name": "Energy Exchanger",
+   "internalName": "能量枢纽",
+   "type": "Logistics",
+   "gridIndex": 2109,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 45,
+   "heatValue": 0
+  },
+  {
+   "id": 2310,
+   "name": "Miniature Particle Collider",
+   "internalName": "微型粒子对撞机",
+   "type": "Production",
+   "gridIndex": 2313,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 69,
+   "heatValue": 0
+  },
+  {
+   "id": 2210,
+   "name": "Artificial Star",
+   "internalName": "人造恒星",
+   "type": "Production",
+   "gridIndex": 2113,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 56,
+   "heatValue": 0
+  },
+  {
+   "id": 2103,
+   "name": "Planetary Logistics Station",
+   "internalName": "物流运输站",
+   "type": "Logistics",
+   "gridIndex": 2212,
+   "stackSize": 10,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 49,
+   "heatValue": 0
+  },
+  {
+   "id": 2104,
+   "name": "Interstellar Logistics Station",
+   "internalName": "星际物流运输站",
+   "type": "Logistics",
+   "gridIndex": 2213,
+   "stackSize": 10,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 50,
+   "heatValue": 0
+  },
+  {
+   "id": 2105,
+   "name": "Orbital Collector",
+   "internalName": "轨道采集器",
+   "type": "Logistics",
+   "gridIndex": 2214,
+   "stackSize": 10,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 117,
+   "heatValue": 0
+  },
+  {
+   "id": 2901,
+   "name": "Matrix Lab",
+   "internalName": "矩阵研究站",
+   "type": "Production",
+   "gridIndex": 2408,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 70,
+   "heatValue": 0
+  },
+  {
+   "id": 2902,
+   "name": "Self-evolution Lab",
+   "internalName": "矩阵研究站 Mk.II",
+   "type": "Production",
+   "gridIndex": 2409,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 455,
+   "heatValue": 0
+  },
+  {
+   "id": 3001,
+   "name": "Gauss Turret",
+   "internalName": "高斯机枪塔",
+   "type": "Turret",
+   "gridIndex": 2501,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 374,
+   "heatValue": 0
+  },
+  {
+   "id": 3002,
+   "name": "Laser Turret",
+   "internalName": "高频激光塔",
+   "type": "Turret",
+   "gridIndex": 2504,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 373,
+   "heatValue": 0
+  },
+  {
+   "id": 3003,
+   "name": "Implosion Cannon",
+   "internalName": "聚爆加农炮",
+   "type": "Turret",
+   "gridIndex": 2503,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 375,
+   "heatValue": 0
+  },
+  {
+   "id": 3004,
+   "name": "Plasma Turret",
+   "internalName": "磁化电浆炮",
+   "type": "Turret",
+   "gridIndex": 2505,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 408,
+   "heatValue": 0
+  },
+  {
+   "id": 3005,
+   "name": "Missile Turret",
+   "internalName": "导弹防御塔",
+   "type": "Turret",
+   "gridIndex": 2502,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 407,
+   "heatValue": 0
+  },
+  {
+   "id": 3006,
+   "name": "Jammer Tower",
+   "internalName": "干扰塔",
+   "type": "Turret",
+   "gridIndex": 2508,
+   "stackSize": 50,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 422,
+   "heatValue": 0
+  },
+  {
+   "id": 3007,
+   "name": "Signal Tower",
+   "internalName": "信标",
+   "type": "Defense",
+   "gridIndex": 2509,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 403,
+   "heatValue": 0
+  },
+  {
+   "id": 3008,
+   "name": "Planetary Shield Generator",
+   "internalName": "护盾发生器",
+   "type": "Defense",
+   "gridIndex": 2510,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 402,
+   "heatValue": 0
+  },
+  {
+   "id": 3009,
+   "name": "Battlefield Analysis Base",
+   "internalName": "战场分析基站",
+   "type": "Defense",
+   "gridIndex": 2507,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 453,
+   "heatValue": 0
+  },
+  {
+   "id": 3010,
+   "name": "SR Plasma Turret",
+   "internalName": "地面电浆炮",
+   "type": "Turret",
+   "gridIndex": 2506,
+   "stackSize": 20,
+   "isFluid": false,
+   "canBuild": true,
+   "modelIndex": 482,
+   "heatValue": 0
+  },
+  {
+   "id": 6001,
+   "name": "Electromagnetic Matrix",
+   "internalName": "电磁矩阵",
+   "type": "Matrix",
+   "gridIndex": 1801,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 6002,
+   "name": "Energy Matrix",
+   "internalName": "能量矩阵",
+   "type": "Matrix",
+   "gridIndex": 1802,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 6003,
+   "name": "Structure Matrix",
+   "internalName": "结构矩阵",
+   "type": "Matrix",
+   "gridIndex": 1803,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 6004,
+   "name": "Information Matrix",
+   "internalName": "信息矩阵",
+   "type": "Matrix",
+   "gridIndex": 1804,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 6005,
+   "name": "Gravity Matrix",
+   "internalName": "引力矩阵",
+   "type": "Matrix",
+   "gridIndex": 1805,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 6006,
+   "name": "Universe Matrix",
+   "internalName": "宇宙矩阵",
+   "type": "Matrix",
+   "gridIndex": 1806,
+   "stackSize": 200,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  },
+  {
+   "id": 1099,
+   "name": "Soil Pile",
+   "internalName": "沙土",
+   "type": "Resource",
+   "gridIndex": 0,
+   "stackSize": 1000000,
+   "isFluid": false,
+   "canBuild": false,
+   "modelIndex": 0,
+   "heatValue": 0
+  }
+ ],
+ "recipes": [
+  {
+   "id": 1,
+   "name": "Iron Ingot",
+   "internalName": "铁块",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1001,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1101,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1101,
+   "nonProductive": false,
+   "seconds": 1
+  },
+  {
+   "id": 2,
+   "name": "Magnet",
+   "internalName": "磁铁",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 90,
+   "inputs": [
+    {
+     "item": 1001,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1102,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1201,
+   "nonProductive": false,
+   "seconds": 1.5
+  },
+  {
+   "id": 3,
+   "name": "Copper Ingot",
+   "internalName": "铜块",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1002,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1104,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1102,
+   "nonProductive": false,
+   "seconds": 1
+  },
+  {
+   "id": 4,
+   "name": "Stone Brick",
+   "internalName": "石材",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1005,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1108,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1105,
+   "nonProductive": false,
+   "seconds": 1
+  },
+  {
+   "id": 5,
+   "name": "Gear",
+   "internalName": "齿轮",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1201,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1401,
+   "nonProductive": false,
+   "seconds": 1
+  },
+  {
+   "id": 6,
+   "name": "Magnetic Coil",
+   "internalName": "磁线圈",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1102,
+     "count": 2
+    },
+    {
+     "item": 1104,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1202,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1202,
+   "nonProductive": false,
+   "seconds": 1
+  },
+  {
+   "id": 7,
+   "name": "Wind Turbine",
+   "internalName": "风力涡轮机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 6
+    },
+    {
+     "item": 1201,
+     "count": 1
+    },
+    {
+     "item": 1202,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2203,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2104,
+   "nonProductive": false,
+   "unlockedBy": 1001,
+   "seconds": 4
+  },
+  {
+   "id": 8,
+   "name": "Tesla Tower",
+   "internalName": "电力感应塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 2
+    },
+    {
+     "item": 1202,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2201,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2101,
+   "nonProductive": false,
+   "unlockedBy": 1001,
+   "seconds": 1
+  },
+  {
+   "id": 9,
+   "name": "Electromagnetic Matrix",
+   "internalName": "电磁矩阵",
+   "type": "Research",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1202,
+     "count": 1
+    },
+    {
+     "item": 1301,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 6001,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1801,
+   "nonProductive": false,
+   "unlockedBy": 1002,
+   "seconds": 3
+  },
+  {
+   "id": 10,
+   "name": "Matrix Lab",
+   "internalName": "矩阵研究站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 8
+    },
+    {
+     "item": 1110,
+     "count": 4
+    },
+    {
+     "item": 1301,
+     "count": 4
+    },
+    {
+     "item": 1202,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2901,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2408,
+   "nonProductive": false,
+   "unlockedBy": 1002,
+   "seconds": 3
+  },
+  {
+   "id": 11,
+   "name": "Prism",
+   "internalName": "棱镜",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1110,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1111,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1305,
+   "nonProductive": false,
+   "unlockedBy": 1101,
+   "seconds": 2
+  },
+  {
+   "id": 12,
+   "name": "Plasma Exciter",
+   "internalName": "电浆激发器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1202,
+     "count": 4
+    },
+    {
+     "item": 1111,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1401,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1501,
+   "nonProductive": false,
+   "unlockedBy": 1101,
+   "seconds": 2
+  },
+  {
+   "id": 13,
+   "name": "Wireless Power Tower",
+   "internalName": "无线输电塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 2201,
+     "count": 1
+    },
+    {
+     "item": 1401,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2202,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2102,
+   "nonProductive": false,
+   "unlockedBy": 1101,
+   "seconds": 3
+  },
+  {
+   "id": 14,
+   "name": "Oil Extractor",
+   "internalName": "原油萃取站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 12
+    },
+    {
+     "item": 1108,
+     "count": 12
+    },
+    {
+     "item": 1301,
+     "count": 6
+    },
+    {
+     "item": 1401,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2307,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2308,
+   "nonProductive": false,
+   "unlockedBy": 1102,
+   "seconds": 8
+  },
+  {
+   "id": 15,
+   "name": "Oil Refinery",
+   "internalName": "原油精炼厂",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 10
+    },
+    {
+     "item": 1108,
+     "count": 10
+    },
+    {
+     "item": 1301,
+     "count": 6
+    },
+    {
+     "item": 1401,
+     "count": 6
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2308,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2309,
+   "nonProductive": false,
+   "unlockedBy": 1102,
+   "seconds": 6
+  },
+  {
+   "id": 16,
+   "name": "Plasma Refining",
+   "internalName": "等离子精炼",
+   "type": "Refine",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1007,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1120,
+     "count": 1
+    },
+    {
+     "item": 1114,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1107,
+   "nonProductive": false,
+   "unlockedBy": 1102,
+   "seconds": 4
+  },
+  {
+   "id": 17,
+   "name": "Energetic Graphite",
+   "internalName": "高能石墨",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1006,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1109,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1106,
+   "nonProductive": false,
+   "unlockedBy": 1402,
+   "seconds": 2
+  },
+  {
+   "id": 18,
+   "name": "Energy Matrix",
+   "internalName": "能量矩阵",
+   "type": "Research",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1109,
+     "count": 2
+    },
+    {
+     "item": 1120,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 6002,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1802,
+   "nonProductive": false,
+   "unlockedBy": 1111,
+   "seconds": 6
+  },
+  {
+   "id": 19,
+   "name": "Hydrogen Fuel Rod",
+   "internalName": "氢燃料棒",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1106,
+     "count": 1
+    },
+    {
+     "item": 1120,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1801,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1609,
+   "nonProductive": false,
+   "unlockedBy": 1112,
+   "seconds": 6
+  },
+  {
+   "id": 20,
+   "name": " - Thruster",
+   "internalName": "推进器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 2
+    },
+    {
+     "item": 1104,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1405,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1311,
+   "nonProductive": false,
+   "unlockedBy": 1113,
+   "seconds": 4
+  },
+  {
+   "id": 21,
+   "name": "Reinforced Thruster",
+   "internalName": "加力推进器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 5
+    },
+    {
+     "item": 1204,
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1406,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1312,
+   "nonProductive": false,
+   "unlockedBy": 1114,
+   "seconds": 6
+  },
+  {
+   "id": 22,
+   "name": "Chemical Plant",
+   "internalName": "化工厂",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 8
+    },
+    {
+     "item": 1108,
+     "count": 8
+    },
+    {
+     "item": 1110,
+     "count": 8
+    },
+    {
+     "item": 1301,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2309,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2311,
+   "nonProductive": false,
+   "unlockedBy": 1121,
+   "seconds": 5
+  },
+  {
+   "id": 23,
+   "name": "Plastic",
+   "internalName": "塑料",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1114,
+     "count": 2
+    },
+    {
+     "item": 1109,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1115,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1109,
+   "nonProductive": false,
+   "unlockedBy": 1121,
+   "seconds": 3
+  },
+  {
+   "id": 24,
+   "name": "Sulfuric Acid",
+   "internalName": "硫酸",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1114,
+     "count": 6
+    },
+    {
+     "item": 1005,
+     "count": 8
+    },
+    {
+     "item": 1000,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1116,
+     "count": 4
+    }
+   ],
+   "gridIndex": 1508,
+   "nonProductive": false,
+   "unlockedBy": 1121,
+   "seconds": 6
+  },
+  {
+   "id": 25,
+   "name": "Organic Crystal",
+   "internalName": "有机晶体",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1115,
+     "count": 2
+    },
+    {
+     "item": 1114,
+     "count": 1
+    },
+    {
+     "item": 1000,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1117,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1209,
+   "nonProductive": false,
+   "unlockedBy": 1122,
+   "seconds": 6
+  },
+  {
+   "id": 26,
+   "name": "Titanium Crystal",
+   "internalName": "钛晶石",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1117,
+     "count": 1
+    },
+    {
+     "item": 1106,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1118,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1308,
+   "nonProductive": false,
+   "unlockedBy": 1123,
+   "seconds": 4
+  },
+  {
+   "id": 27,
+   "name": "Structure Matrix",
+   "internalName": "结构矩阵",
+   "type": "Research",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1112,
+     "count": 1
+    },
+    {
+     "item": 1118,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 6003,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1803,
+   "nonProductive": false,
+   "unlockedBy": 1124,
+   "seconds": 8
+  },
+  {
+   "id": 28,
+   "name": "Casimir Crystal",
+   "internalName": "卡西米尔晶体",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1118,
+     "count": 1
+    },
+    {
+     "item": 1123,
+     "count": 2
+    },
+    {
+     "item": 1120,
+     "count": 12
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1126,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1405,
+   "nonProductive": false,
+   "unlockedBy": 1125,
+   "seconds": 4
+  },
+  {
+   "id": 29,
+   "name": "Casimir Crystal (advanced)",
+   "internalName": "卡西米尔晶体（高效）",
+   "type": "Assemble",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1014,
+     "count": 8
+    },
+    {
+     "item": 1123,
+     "count": 2
+    },
+    {
+     "item": 1120,
+     "count": 12
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1126,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1505,
+   "nonProductive": false,
+   "unlockedBy": 1125,
+   "seconds": 4
+  },
+  {
+   "id": 30,
+   "name": "Titanium Glass",
+   "internalName": "钛化玻璃",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 1110,
+     "count": 2
+    },
+    {
+     "item": 1106,
+     "count": 2
+    },
+    {
+     "item": 1000,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1119,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1304,
+   "nonProductive": false,
+   "unlockedBy": 1126,
+   "seconds": 5
+  },
+  {
+   "id": 31,
+   "name": "Graphene",
+   "internalName": "石墨烯",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1109,
+     "count": 3
+    },
+    {
+     "item": 1116,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1123,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1108,
+   "nonProductive": false,
+   "unlockedBy": 1131,
+   "seconds": 3
+  },
+  {
+   "id": 32,
+   "name": "Graphene (advanced)",
+   "internalName": "石墨烯（高效）",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1011,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1123,
+     "count": 2
+    },
+    {
+     "item": 1120,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1208,
+   "nonProductive": false,
+   "unlockedBy": 1131,
+   "seconds": 2
+  },
+  {
+   "id": 33,
+   "name": "Carbon Nanotube",
+   "internalName": "碳纳米管",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1123,
+     "count": 3
+    },
+    {
+     "item": 1106,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1124,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1408,
+   "nonProductive": false,
+   "unlockedBy": 1132,
+   "seconds": 4
+  },
+  {
+   "id": 34,
+   "name": "Silicon Ore",
+   "internalName": "硅石",
+   "type": "Smelt",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 1005,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1003,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1403,
+   "nonProductive": false,
+   "unlockedBy": 1402,
+   "seconds": 10
+  },
+  {
+   "id": 35,
+   "name": "Carbon Nanotube (advanced)",
+   "internalName": "碳纳米管（高效）",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1015,
+     "count": 6
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1124,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1409,
+   "nonProductive": false,
+   "unlockedBy": 1132,
+   "seconds": 4
+  },
+  {
+   "id": 36,
+   "name": "Particle Broadband",
+   "internalName": "粒子宽带",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1124,
+     "count": 2
+    },
+    {
+     "item": 1113,
+     "count": 2
+    },
+    {
+     "item": 1115,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1402,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1503,
+   "nonProductive": false,
+   "unlockedBy": 1133,
+   "seconds": 8
+  },
+  {
+   "id": 37,
+   "name": "Crystal Silicon",
+   "internalName": "晶格硅",
+   "type": "Smelt",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1105,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1113,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1203,
+   "nonProductive": false,
+   "unlockedBy": 1403,
+   "seconds": 2
+  },
+  {
+   "id": 38,
+   "name": "Plane Filter",
+   "internalName": "位面过滤器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 720,
+   "inputs": [
+    {
+     "item": 1126,
+     "count": 1
+    },
+    {
+     "item": 1119,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1304,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1607,
+   "nonProductive": false,
+   "unlockedBy": 1141,
+   "seconds": 12
+  },
+  {
+   "id": 39,
+   "name": "Miniature Particle Collider",
+   "internalName": "微型粒子对撞机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 900,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 20
+    },
+    {
+     "item": 1125,
+     "count": 20
+    },
+    {
+     "item": 1205,
+     "count": 25
+    },
+    {
+     "item": 1123,
+     "count": 10
+    },
+    {
+     "item": 1303,
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2310,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2313,
+   "nonProductive": false,
+   "unlockedBy": 1142,
+   "seconds": 15
+  },
+  {
+   "id": 40,
+   "name": "Deuterium",
+   "internalName": "重氢",
+   "type": "Particle",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 150,
+   "inputs": [
+    {
+     "item": 1120,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1121,
+     "count": 5
+    }
+   ],
+   "gridIndex": 1507,
+   "nonProductive": true,
+   "unlockedBy": 1142,
+   "seconds": 2.5
+  },
+  {
+   "id": 41,
+   "name": "Deuteron Fuel Rod",
+   "internalName": "氘核燃料棒",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 720,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 1
+    },
+    {
+     "item": 1121,
+     "count": 20
+    },
+    {
+     "item": 1205,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1802,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1610,
+   "nonProductive": false,
+   "unlockedBy": 1416,
+   "seconds": 12
+  },
+  {
+   "id": 42,
+   "name": "Annihilation Constraint Sphere",
+   "internalName": "湮灭约束球",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1200,
+   "inputs": [
+    {
+     "item": 1206,
+     "count": 1
+    },
+    {
+     "item": 1303,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1403,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1608,
+   "nonProductive": false,
+   "unlockedBy": 1145,
+   "seconds": 20
+  },
+  {
+   "id": 43,
+   "name": "Artificial Star",
+   "internalName": "人造恒星",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1800,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 20
+    },
+    {
+     "item": 1125,
+     "count": 20
+    },
+    {
+     "item": 1403,
+     "count": 10
+    },
+    {
+     "item": 1305,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2210,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2112,
+   "nonProductive": false,
+   "unlockedBy": 1144,
+   "seconds": 30
+  },
+  {
+   "id": 44,
+   "name": "Antimatter Fuel Rod",
+   "internalName": "反物质燃料棒",
+   "type": "Assemble",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 1440,
+   "inputs": [
+    {
+     "item": 1122,
+     "count": 12
+    },
+    {
+     "item": 1120,
+     "count": 12
+    },
+    {
+     "item": 1403,
+     "count": 1
+    },
+    {
+     "item": 1107,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1803,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1611,
+   "nonProductive": true,
+   "unlockedBy": 1145,
+   "seconds": 24
+  },
+  {
+   "id": 45,
+   "name": "Assembling Machine Mk.I",
+   "internalName": "制造台 Mk.I",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 4
+    },
+    {
+     "item": 1201,
+     "count": 8
+    },
+    {
+     "item": 1301,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2303,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2404,
+   "nonProductive": false,
+   "unlockedBy": 1201,
+   "seconds": 2
+  },
+  {
+   "id": 46,
+   "name": "Assembling Machine Mk.II",
+   "internalName": "制造台 Mk.II",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 2303,
+     "count": 1
+    },
+    {
+     "item": 1123,
+     "count": 8
+    },
+    {
+     "item": 1303,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2304,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2405,
+   "nonProductive": false,
+   "unlockedBy": 1202,
+   "seconds": 3
+  },
+  {
+   "id": 47,
+   "name": "Assembling Machine Mk.III",
+   "internalName": "制造台 Mk.III",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 2304,
+     "count": 1
+    },
+    {
+     "item": 1402,
+     "count": 8
+    },
+    {
+     "item": 1305,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2305,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2406,
+   "nonProductive": false,
+   "unlockedBy": 1203,
+   "seconds": 4
+  },
+  {
+   "id": 48,
+   "name": "Mining Machine",
+   "internalName": "采矿机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 4
+    },
+    {
+     "item": 1301,
+     "count": 2
+    },
+    {
+     "item": 1202,
+     "count": 2
+    },
+    {
+     "item": 1201,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2301,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2305,
+   "nonProductive": false,
+   "unlockedBy": 1001,
+   "seconds": 3
+  },
+  {
+   "id": 49,
+   "name": "Water Pump",
+   "internalName": "抽水站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 8
+    },
+    {
+     "item": 1108,
+     "count": 4
+    },
+    {
+     "item": 1203,
+     "count": 4
+    },
+    {
+     "item": 1301,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2306,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2307,
+   "nonProductive": false,
+   "unlockedBy": 1120,
+   "seconds": 4
+  },
+  {
+   "id": 50,
+   "name": "Circuit Board",
+   "internalName": "电路板",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 2
+    },
+    {
+     "item": 1104,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1301,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1404,
+   "nonProductive": false,
+   "seconds": 1
+  },
+  {
+   "id": 51,
+   "name": "Processor",
+   "internalName": "处理器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1301,
+     "count": 2
+    },
+    {
+     "item": 1302,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1303,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1504,
+   "nonProductive": false,
+   "unlockedBy": 1302,
+   "seconds": 3
+  },
+  {
+   "id": 52,
+   "name": "Quantum Chip",
+   "internalName": "量子芯片",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1303,
+     "count": 2
+    },
+    {
+     "item": 1304,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1305,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1604,
+   "nonProductive": false,
+   "unlockedBy": 1303,
+   "seconds": 6
+  },
+  {
+   "id": 53,
+   "name": "Microcrystalline Component",
+   "internalName": "微晶元件",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1105,
+     "count": 2
+    },
+    {
+     "item": 1104,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1302,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1603,
+   "nonProductive": false,
+   "unlockedBy": 1311,
+   "seconds": 2
+  },
+  {
+   "id": 54,
+   "name": "Organic Crystal (original)",
+   "internalName": "有机晶体（原始）",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": true,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1030,
+     "count": 20
+    },
+    {
+     "item": 1031,
+     "count": 30
+    },
+    {
+     "item": 1000,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1117,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1309,
+   "nonProductive": false,
+   "unlockedBy": 1122,
+   "seconds": 6
+  },
+  {
+   "id": 55,
+   "name": "Information Matrix",
+   "internalName": "信息矩阵",
+   "type": "Research",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 1303,
+     "count": 2
+    },
+    {
+     "item": 1402,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 6004,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1804,
+   "nonProductive": false,
+   "unlockedBy": 1312,
+   "seconds": 10
+  },
+  {
+   "id": 56,
+   "name": "Arc Smelter",
+   "internalName": "电弧熔炉",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 4
+    },
+    {
+     "item": 1108,
+     "count": 2
+    },
+    {
+     "item": 1301,
+     "count": 4
+    },
+    {
+     "item": 1202,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2302,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2401,
+   "nonProductive": false,
+   "unlockedBy": 1401,
+   "seconds": 3
+  },
+  {
+   "id": 57,
+   "name": "Glass",
+   "internalName": "玻璃",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1005,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1110,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1205,
+   "nonProductive": false,
+   "unlockedBy": 1401,
+   "seconds": 2
+  },
+  {
+   "id": 58,
+   "name": "X-ray Cracking",
+   "internalName": "X射线裂解",
+   "type": "Refine",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1114,
+     "count": 1
+    },
+    {
+     "item": 1120,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1120,
+     "count": 3
+    },
+    {
+     "item": 1109,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1207,
+   "nonProductive": true,
+   "unlockedBy": 1103,
+   "seconds": 4
+  },
+  {
+   "id": 59,
+   "name": "High-purity Silicon",
+   "internalName": "高纯硅块",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1003,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1105,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1103,
+   "nonProductive": false,
+   "unlockedBy": 1402,
+   "seconds": 2
+  },
+  {
+   "id": 60,
+   "name": "Diamond",
+   "internalName": "金刚石",
+   "type": "Smelt",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1109,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1112,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1206,
+   "nonProductive": false,
+   "unlockedBy": 1403,
+   "seconds": 2
+  },
+  {
+   "id": 61,
+   "name": "Diamond (advanced)",
+   "internalName": "金刚石（高效）",
+   "type": "Smelt",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 90,
+   "inputs": [
+    {
+     "item": 1012,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1112,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1306,
+   "nonProductive": false,
+   "unlockedBy": 1403,
+   "seconds": 1.5
+  },
+  {
+   "id": 62,
+   "name": "Crystal Silicon (advanced)",
+   "internalName": "晶格硅（高效）",
+   "type": "Assemble",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 90,
+   "inputs": [
+    {
+     "item": 1013,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1113,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1303,
+   "nonProductive": false,
+   "unlockedBy": 1133,
+   "seconds": 1.5
+  },
+  {
+   "id": 63,
+   "name": "Steel",
+   "internalName": "钢材",
+   "type": "Smelt",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1103,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1301,
+   "nonProductive": false,
+   "unlockedBy": 1411,
+   "seconds": 3
+  },
+  {
+   "id": 64,
+   "name": "Thermal Power Plant",
+   "internalName": "火力发电厂",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 10
+    },
+    {
+     "item": 1108,
+     "count": 4
+    },
+    {
+     "item": 1201,
+     "count": 4
+    },
+    {
+     "item": 1202,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2204,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2105,
+   "nonProductive": false,
+   "unlockedBy": 1412,
+   "seconds": 5
+  },
+  {
+   "id": 65,
+   "name": "Titanium Ingot",
+   "internalName": "钛块",
+   "type": "Smelt",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1004,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1106,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1104,
+   "nonProductive": false,
+   "unlockedBy": 1413,
+   "seconds": 2
+  },
+  {
+   "id": 66,
+   "name": "Titanium Alloy",
+   "internalName": "钛合金",
+   "type": "Smelt",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 720,
+   "inputs": [
+    {
+     "item": 1106,
+     "count": 4
+    },
+    {
+     "item": 1103,
+     "count": 4
+    },
+    {
+     "item": 1116,
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1107,
+     "count": 4
+    }
+   ],
+   "gridIndex": 1204,
+   "nonProductive": false,
+   "unlockedBy": 1414,
+   "seconds": 12
+  },
+  {
+   "id": 67,
+   "name": "Solar Panel",
+   "internalName": "太阳能板",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1104,
+     "count": 10
+    },
+    {
+     "item": 1105,
+     "count": 10
+    },
+    {
+     "item": 1301,
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2205,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2106,
+   "nonProductive": false,
+   "unlockedBy": 1501,
+   "seconds": 6
+  },
+  {
+   "id": 68,
+   "name": "Photon Combiner",
+   "internalName": "光子合并器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1111,
+     "count": 2
+    },
+    {
+     "item": 1301,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1404,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1601,
+   "nonProductive": false,
+   "unlockedBy": 1502,
+   "seconds": 3
+  },
+  {
+   "id": 69,
+   "name": "Photon Combiner (advanced)",
+   "internalName": "光子合并器（高效）",
+   "type": "Assemble",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1014,
+     "count": 1
+    },
+    {
+     "item": 1301,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1404,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1602,
+   "nonProductive": false,
+   "unlockedBy": 1502,
+   "seconds": 3
+  },
+  {
+   "id": 70,
+   "name": "Solar Sail",
+   "internalName": "太阳帆",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1123,
+     "count": 1
+    },
+    {
+     "item": 1404,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1501,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1509,
+   "nonProductive": false,
+   "unlockedBy": 1503,
+   "seconds": 4
+  },
+  {
+   "id": 71,
+   "name": "EM-Rail Ejector",
+   "internalName": "电磁轨道弹射器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 20
+    },
+    {
+     "item": 1201,
+     "count": 20
+    },
+    {
+     "item": 1303,
+     "count": 5
+    },
+    {
+     "item": 1205,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2311,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2411,
+   "nonProductive": false,
+   "unlockedBy": 1503,
+   "seconds": 6
+  },
+  {
+   "id": 72,
+   "name": "Ray Receiver",
+   "internalName": "射线接收站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 20
+    },
+    {
+     "item": 1105,
+     "count": 20
+    },
+    {
+     "item": 1404,
+     "count": 10
+    },
+    {
+     "item": 1303,
+     "count": 5
+    },
+    {
+     "item": 1205,
+     "count": 20
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2208,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2111,
+   "nonProductive": false,
+   "unlockedBy": 1504,
+   "seconds": 8
+  },
+  {
+   "id": 73,
+   "name": "Satellite Substation",
+   "internalName": "卫星配电站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 2202,
+     "count": 1
+    },
+    {
+     "item": 1205,
+     "count": 10
+    },
+    {
+     "item": 1125,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2212,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2103,
+   "nonProductive": false,
+   "unlockedBy": 1712,
+   "seconds": 5
+  },
+  {
+   "id": 74,
+   "name": "Mass-energy Storage",
+   "internalName": "光子物质化",
+   "type": "Particle",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1208,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1122,
+     "count": 2
+    },
+    {
+     "item": 1120,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1709,
+   "nonProductive": true,
+   "unlockedBy": 1506,
+   "seconds": 2
+  },
+  {
+   "id": 75,
+   "name": "Universe Matrix",
+   "internalName": "宇宙矩阵",
+   "type": "Research",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 900,
+   "inputs": [
+    {
+     "item": 6001,
+     "count": 1
+    },
+    {
+     "item": 6002,
+     "count": 1
+    },
+    {
+     "item": 6003,
+     "count": 1
+    },
+    {
+     "item": 6004,
+     "count": 1
+    },
+    {
+     "item": 6005,
+     "count": 1
+    },
+    {
+     "item": 1122,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 6006,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1806,
+   "nonProductive": false,
+   "unlockedBy": 1507,
+   "seconds": 15
+  },
+  {
+   "id": 76,
+   "name": "Accumulator",
+   "internalName": "蓄电器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 6
+    },
+    {
+     "item": 1205,
+     "count": 1
+    },
+    {
+     "item": 1113,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2206,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2107,
+   "nonProductive": false,
+   "unlockedBy": 1511,
+   "seconds": 3
+  },
+  {
+   "id": 77,
+   "name": "Energy Exchanger",
+   "internalName": "能量枢纽",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 900,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 40
+    },
+    {
+     "item": 1103,
+     "count": 40
+    },
+    {
+     "item": 1303,
+     "count": 40
+    },
+    {
+     "item": 1206,
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2209,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2110,
+   "nonProductive": false,
+   "unlockedBy": 1512,
+   "seconds": 15
+  },
+  {
+   "id": 78,
+   "name": "Space Warper",
+   "internalName": "空间翘曲器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 1209,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1210,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1707,
+   "nonProductive": false,
+   "unlockedBy": 1704,
+   "seconds": 10
+  },
+  {
+   "id": 79,
+   "name": "Space Warper (advanced)",
+   "internalName": "空间翘曲器（高级）",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": true,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 6005,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1210,
+     "count": 8
+    }
+   ],
+   "gridIndex": 1708,
+   "nonProductive": false,
+   "unlockedBy": 1705,
+   "seconds": 10
+  },
+  {
+   "id": 80,
+   "name": "Frame Material",
+   "internalName": "框架材料",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1124,
+     "count": 4
+    },
+    {
+     "item": 1107,
+     "count": 1
+    },
+    {
+     "item": 1105,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1125,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1510,
+   "nonProductive": false,
+   "unlockedBy": 1521,
+   "seconds": 6
+  },
+  {
+   "id": 81,
+   "name": "Dyson Sphere Component",
+   "internalName": "戴森球组件",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1125,
+     "count": 3
+    },
+    {
+     "item": 1501,
+     "count": 3
+    },
+    {
+     "item": 1303,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1502,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1511,
+   "nonProductive": false,
+   "unlockedBy": 1521,
+   "seconds": 8
+  },
+  {
+   "id": 82,
+   "name": "Vertical Launching Silo",
+   "internalName": "垂直发射井",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1800,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 80
+    },
+    {
+     "item": 1125,
+     "count": 30
+    },
+    {
+     "item": 1209,
+     "count": 20
+    },
+    {
+     "item": 1305,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2312,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2412,
+   "nonProductive": false,
+   "unlockedBy": 1522,
+   "seconds": 30
+  },
+  {
+   "id": 83,
+   "name": "Small Carrier Rocket",
+   "internalName": "小型运载火箭",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1502,
+     "count": 2
+    },
+    {
+     "item": 1802,
+     "count": 4
+    },
+    {
+     "item": 1305,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1503,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1512,
+   "nonProductive": false,
+   "unlockedBy": 1522,
+   "seconds": 6
+  },
+  {
+   "id": 84,
+   "name": "Conveyor Belt Mk.I",
+   "internalName": "低速传送带",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 2
+    },
+    {
+     "item": 1201,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2001,
+     "count": 3
+    }
+   ],
+   "gridIndex": 2201,
+   "nonProductive": false,
+   "unlockedBy": 1601,
+   "seconds": 1
+  },
+  {
+   "id": 85,
+   "name": "Sorter Mk.I",
+   "internalName": "低速分拣器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 1
+    },
+    {
+     "item": 1301,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2011,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2301,
+   "nonProductive": false,
+   "unlockedBy": 1601,
+   "seconds": 1
+  },
+  {
+   "id": 86,
+   "name": "Depot Mk.I",
+   "internalName": "小型储物仓",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 4
+    },
+    {
+     "item": 1108,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2101,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2208,
+   "nonProductive": false,
+   "unlockedBy": 1601,
+   "seconds": 2
+  },
+  {
+   "id": 87,
+   "name": "Splitter",
+   "internalName": "四向分流器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 3
+    },
+    {
+     "item": 1201,
+     "count": 2
+    },
+    {
+     "item": 1301,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2020,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2204,
+   "nonProductive": false,
+   "unlockedBy": 1602,
+   "seconds": 2
+  },
+  {
+   "id": 88,
+   "name": "Sorter Mk.II",
+   "internalName": "高速分拣器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 2011,
+     "count": 2
+    },
+    {
+     "item": 1203,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2012,
+     "count": 2
+    }
+   ],
+   "gridIndex": 2302,
+   "nonProductive": false,
+   "unlockedBy": 1602,
+   "seconds": 1
+  },
+  {
+   "id": 89,
+   "name": "Conveyor Belt Mk.II",
+   "internalName": "高速传送带",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 2001,
+     "count": 3
+    },
+    {
+     "item": 1204,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2002,
+     "count": 3
+    }
+   ],
+   "gridIndex": 2202,
+   "nonProductive": false,
+   "unlockedBy": 1603,
+   "seconds": 1
+  },
+  {
+   "id": 90,
+   "name": "Sorter Mk.III",
+   "internalName": "极速分拣器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 2012,
+     "count": 2
+    },
+    {
+     "item": 1204,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2013,
+     "count": 2
+    }
+   ],
+   "gridIndex": 2303,
+   "nonProductive": false,
+   "unlockedBy": 1603,
+   "seconds": 1
+  },
+  {
+   "id": 91,
+   "name": "Depot Mk.II",
+   "internalName": "大型储物仓",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 8
+    },
+    {
+     "item": 1108,
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2102,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2209,
+   "nonProductive": false,
+   "unlockedBy": 1603,
+   "seconds": 4
+  },
+  {
+   "id": 92,
+   "name": "Conveyor Belt Mk.III",
+   "internalName": "极速传送带",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 2002,
+     "count": 3
+    },
+    {
+     "item": 1205,
+     "count": 1
+    },
+    {
+     "item": 1123,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2003,
+     "count": 3
+    }
+   ],
+   "gridIndex": 2203,
+   "nonProductive": false,
+   "unlockedBy": 1604,
+   "seconds": 1
+  },
+  {
+   "id": 93,
+   "name": "Planetary Logistics Station",
+   "internalName": "物流运输站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1200,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 40
+    },
+    {
+     "item": 1106,
+     "count": 40
+    },
+    {
+     "item": 1303,
+     "count": 40
+    },
+    {
+     "item": 1206,
+     "count": 20
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2103,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2212,
+   "nonProductive": false,
+   "unlockedBy": 1604,
+   "seconds": 20
+  },
+  {
+   "id": 94,
+   "name": "Logistics Drone",
+   "internalName": "物流运输机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 5
+    },
+    {
+     "item": 1303,
+     "count": 2
+    },
+    {
+     "item": 1405,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5001,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1411,
+   "nonProductive": false,
+   "unlockedBy": 1604,
+   "seconds": 4
+  },
+  {
+   "id": 95,
+   "name": "Interstellar Logistics Station",
+   "internalName": "星际物流运输站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1800,
+   "inputs": [
+    {
+     "item": 2103,
+     "count": 1
+    },
+    {
+     "item": 1107,
+     "count": 40
+    },
+    {
+     "item": 1206,
+     "count": 20
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2104,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2213,
+   "nonProductive": false,
+   "unlockedBy": 1605,
+   "seconds": 30
+  },
+  {
+   "id": 96,
+   "name": "Interstellar Logistics Vessel",
+   "internalName": "星际物流运输船",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 10
+    },
+    {
+     "item": 1303,
+     "count": 10
+    },
+    {
+     "item": 1406,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5002,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1412,
+   "nonProductive": false,
+   "unlockedBy": 1605,
+   "seconds": 6
+  },
+  {
+   "id": 97,
+   "name": "Electric Motor",
+   "internalName": "电动机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 2
+    },
+    {
+     "item": 1201,
+     "count": 1
+    },
+    {
+     "item": 1202,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1203,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1302,
+   "nonProductive": false,
+   "unlockedBy": 1701,
+   "seconds": 2
+  },
+  {
+   "id": 98,
+   "name": "Electromagnetic Turbine",
+   "internalName": "电磁涡轮",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1203,
+     "count": 2
+    },
+    {
+     "item": 1202,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1204,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1402,
+   "nonProductive": false,
+   "unlockedBy": 1702,
+   "seconds": 2
+  },
+  {
+   "id": 99,
+   "name": "Particle Container",
+   "internalName": "粒子容器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1204,
+     "count": 2
+    },
+    {
+     "item": 1104,
+     "count": 2
+    },
+    {
+     "item": 1123,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1206,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1406,
+   "nonProductive": false,
+   "unlockedBy": 1703,
+   "seconds": 4
+  },
+  {
+   "id": 100,
+   "name": "Particle Container (advanced)",
+   "internalName": "粒子容器（高效）",
+   "type": "Assemble",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1016,
+     "count": 10
+    },
+    {
+     "item": 1104,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1206,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1506,
+   "nonProductive": false,
+   "unlockedBy": 1703,
+   "seconds": 4
+  },
+  {
+   "id": 101,
+   "name": "Graviton Lens",
+   "internalName": "引力透镜",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1112,
+     "count": 4
+    },
+    {
+     "item": 1127,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1209,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1605,
+   "nonProductive": false,
+   "unlockedBy": 1704,
+   "seconds": 6
+  },
+  {
+   "id": 102,
+   "name": "Gravity Matrix",
+   "internalName": "引力矩阵",
+   "type": "Research",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1440,
+   "inputs": [
+    {
+     "item": 1209,
+     "count": 1
+    },
+    {
+     "item": 1305,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 6005,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1805,
+   "nonProductive": false,
+   "unlockedBy": 1705,
+   "seconds": 24
+  },
+  {
+   "id": 103,
+   "name": "Super-magnetic Ring",
+   "internalName": "超级磁场环",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1204,
+     "count": 2
+    },
+    {
+     "item": 1102,
+     "count": 3
+    },
+    {
+     "item": 1109,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1205,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1502,
+   "nonProductive": false,
+   "unlockedBy": 1711,
+   "seconds": 3
+  },
+  {
+   "id": 104,
+   "name": "Strange Matter",
+   "internalName": "奇异物质",
+   "type": "Particle",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1206,
+     "count": 2
+    },
+    {
+     "item": 1101,
+     "count": 2
+    },
+    {
+     "item": 1121,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1127,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1706,
+   "nonProductive": false,
+   "unlockedBy": 1143,
+   "seconds": 8
+  },
+  {
+   "id": 106,
+   "name": "Proliferator Mk.I",
+   "internalName": "增产剂 Mk.I",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 30,
+   "inputs": [
+    {
+     "item": 1006,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1141,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1110,
+   "nonProductive": false,
+   "unlockedBy": 1151,
+   "seconds": 0.5
+  },
+  {
+   "id": 107,
+   "name": "Proliferator Mk.II",
+   "internalName": "增产剂 Mk.II",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1141,
+     "count": 2
+    },
+    {
+     "item": 1112,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1142,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1111,
+   "nonProductive": false,
+   "unlockedBy": 1152,
+   "seconds": 1
+  },
+  {
+   "id": 108,
+   "name": "Proliferator Mk.III",
+   "internalName": "增产剂 Mk.III",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1142,
+     "count": 2
+    },
+    {
+     "item": 1124,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1143,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1112,
+   "nonProductive": false,
+   "unlockedBy": 1153,
+   "seconds": 2
+  },
+  {
+   "id": 109,
+   "name": "Spray Coater",
+   "internalName": "喷涂机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 4
+    },
+    {
+     "item": 1401,
+     "count": 2
+    },
+    {
+     "item": 1301,
+     "count": 2
+    },
+    {
+     "item": 1302,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2313,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2207,
+   "nonProductive": false,
+   "unlockedBy": 1151,
+   "seconds": 3
+  },
+  {
+   "id": 110,
+   "name": "Fractionator",
+   "internalName": "分馏塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 8
+    },
+    {
+     "item": 1108,
+     "count": 4
+    },
+    {
+     "item": 1110,
+     "count": 4
+    },
+    {
+     "item": 1303,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2314,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2310,
+   "nonProductive": false,
+   "unlockedBy": 1134,
+   "seconds": 3
+  },
+  {
+   "id": 111,
+   "name": "Orbital Collector",
+   "internalName": "轨道采集器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1800,
+   "inputs": [
+    {
+     "item": 2104,
+     "count": 1
+    },
+    {
+     "item": 1205,
+     "count": 50
+    },
+    {
+     "item": 1406,
+     "count": 20
+    },
+    {
+     "item": 2207,
+     "count": 20
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2105,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2214,
+   "nonProductive": false,
+   "unlockedBy": 1606,
+   "seconds": 30
+  },
+  {
+   "id": 112,
+   "name": "Foundation",
+   "internalName": "地基",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1108,
+     "count": 3
+    },
+    {
+     "item": 1103,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1131,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1714,
+   "nonProductive": false,
+   "unlockedBy": 1415,
+   "seconds": 1
+  },
+  {
+   "id": 113,
+   "name": "Mini Fusion Power Plant",
+   "internalName": "微型聚变发电站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 12
+    },
+    {
+     "item": 1205,
+     "count": 10
+    },
+    {
+     "item": 1124,
+     "count": 8
+    },
+    {
+     "item": 1303,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2211,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2109,
+   "nonProductive": false,
+   "unlockedBy": 1416,
+   "seconds": 10
+  },
+  {
+   "id": 114,
+   "name": "Storage Tank",
+   "internalName": "储液罐",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 8
+    },
+    {
+     "item": 1108,
+     "count": 4
+    },
+    {
+     "item": 1110,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2106,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2210,
+   "nonProductive": false,
+   "unlockedBy": 1120,
+   "seconds": 2
+  },
+  {
+   "id": 115,
+   "name": "Deuterium Fractionation",
+   "internalName": "重氢分馏",
+   "type": "Fractionate",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 1,
+   "inputs": [
+    {
+     "item": 1120,
+     "count": 100
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1121,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1407,
+   "nonProductive": false,
+   "unlockedBy": 1134,
+   "seconds": 0.016666666666666666
+  },
+  {
+   "id": 116,
+   "name": "Plane Smelter",
+   "internalName": "位面熔炉",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 2302,
+     "count": 1
+    },
+    {
+     "item": 1125,
+     "count": 5
+    },
+    {
+     "item": 1304,
+     "count": 4
+    },
+    {
+     "item": 1016,
+     "count": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2315,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2402,
+   "nonProductive": false,
+   "unlockedBy": 1417,
+   "seconds": 5
+  },
+  {
+   "id": 117,
+   "name": "Traffic Monitor",
+   "internalName": "流速器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 3
+    },
+    {
+     "item": 1201,
+     "count": 2
+    },
+    {
+     "item": 1110,
+     "count": 1
+    },
+    {
+     "item": 1301,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2030,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2206,
+   "nonProductive": false,
+   "unlockedBy": 1602,
+   "seconds": 2
+  },
+  {
+   "id": 118,
+   "name": "Geothermal Power Station",
+   "internalName": "地热发电站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 15
+    },
+    {
+     "item": 1104,
+     "count": 20
+    },
+    {
+     "item": 1404,
+     "count": 4
+    },
+    {
+     "item": 1205,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2213,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2108,
+   "nonProductive": false,
+   "unlockedBy": 1513,
+   "seconds": 6
+  },
+  {
+   "id": 119,
+   "name": "Advanced Mining Machine",
+   "internalName": "大型采矿机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 1200,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 20
+    },
+    {
+     "item": 1125,
+     "count": 10
+    },
+    {
+     "item": 1205,
+     "count": 10
+    },
+    {
+     "item": 1305,
+     "count": 4
+    },
+    {
+     "item": 1014,
+     "count": 40
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2316,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2306,
+   "nonProductive": false,
+   "unlockedBy": 1304,
+   "seconds": 20
+  },
+  {
+   "id": 120,
+   "name": "Automatic Piler",
+   "internalName": "自动集装机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 3
+    },
+    {
+     "item": 1201,
+     "count": 4
+    },
+    {
+     "item": 1205,
+     "count": 1
+    },
+    {
+     "item": 1303,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2040,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2205,
+   "nonProductive": false,
+   "unlockedBy": 1607,
+   "seconds": 4
+  },
+  {
+   "id": 121,
+   "name": "Reformed Refinement",
+   "internalName": "重整精炼",
+   "type": "Refine",
+   "handcraft": false,
+   "explicit": true,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1114,
+     "count": 2
+    },
+    {
+     "item": 1120,
+     "count": 1
+    },
+    {
+     "item": 1006,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1114,
+     "count": 3
+    }
+   ],
+   "gridIndex": 1307,
+   "nonProductive": true,
+   "unlockedBy": 1104,
+   "seconds": 4
+  },
+  {
+   "id": 122,
+   "name": "Logistics Distributor",
+   "internalName": "物流配送器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 8
+    },
+    {
+     "item": 1401,
+     "count": 4
+    },
+    {
+     "item": 1303,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2107,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2211,
+   "nonProductive": false,
+   "unlockedBy": 1608,
+   "seconds": 8
+  },
+  {
+   "id": 123,
+   "name": "Logistics Bot",
+   "internalName": "配送运输机",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 2
+    },
+    {
+     "item": 1407,
+     "count": 1
+    },
+    {
+     "item": 1303,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5003,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1410,
+   "nonProductive": false,
+   "unlockedBy": 1608,
+   "seconds": 2
+  },
+  {
+   "id": 124,
+   "name": "Quantum Chemical Plant",
+   "internalName": "化工厂 Mk.II",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 2309,
+     "count": 1
+    },
+    {
+     "item": 1119,
+     "count": 10
+    },
+    {
+     "item": 1127,
+     "count": 3
+    },
+    {
+     "item": 1305,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2317,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2312,
+   "nonProductive": false,
+   "unlockedBy": 1305,
+   "seconds": 10
+  },
+  {
+   "id": 125,
+   "name": "Gauss Turret",
+   "internalName": "高斯机枪塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 8
+    },
+    {
+     "item": 1201,
+     "count": 8
+    },
+    {
+     "item": 1301,
+     "count": 2
+    },
+    {
+     "item": 1202,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3001,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2501,
+   "nonProductive": false,
+   "unlockedBy": 1801,
+   "seconds": 4
+  },
+  {
+   "id": 126,
+   "name": "Laser Turret",
+   "internalName": "高频激光塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 9
+    },
+    {
+     "item": 1401,
+     "count": 6
+    },
+    {
+     "item": 1301,
+     "count": 6
+    },
+    {
+     "item": 1404,
+     "count": 9
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3002,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2504,
+   "nonProductive": false,
+   "unlockedBy": 1809,
+   "seconds": 6
+  },
+  {
+   "id": 127,
+   "name": "Implosion Cannon",
+   "internalName": "聚爆加农炮",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 10
+    },
+    {
+     "item": 1203,
+     "count": 8
+    },
+    {
+     "item": 1301,
+     "count": 10
+    },
+    {
+     "item": 1205,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3003,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2503,
+   "nonProductive": false,
+   "unlockedBy": 1807,
+   "seconds": 5
+  },
+  {
+   "id": 128,
+   "name": "Plasma Turret",
+   "internalName": "磁化电浆炮",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 20
+    },
+    {
+     "item": 1119,
+     "count": 10
+    },
+    {
+     "item": 1205,
+     "count": 10
+    },
+    {
+     "item": 1401,
+     "count": 5
+    },
+    {
+     "item": 1303,
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3004,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2505,
+   "nonProductive": false,
+   "unlockedBy": 1811,
+   "seconds": 10
+  },
+  {
+   "id": 129,
+   "name": "Missile Turret",
+   "internalName": "导弹防御塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 8
+    },
+    {
+     "item": 1203,
+     "count": 6
+    },
+    {
+     "item": 1301,
+     "count": 12
+    },
+    {
+     "item": 1407,
+     "count": 6
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3005,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2502,
+   "nonProductive": false,
+   "unlockedBy": 1806,
+   "seconds": 6
+  },
+  {
+   "id": 130,
+   "name": "Jammer Tower",
+   "internalName": "干扰塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 1104,
+     "count": 12
+    },
+    {
+     "item": 1401,
+     "count": 9
+    },
+    {
+     "item": 1112,
+     "count": 6
+    },
+    {
+     "item": 1303,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3006,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2508,
+   "nonProductive": false,
+   "unlockedBy": 1810,
+   "seconds": 5
+  },
+  {
+   "id": 131,
+   "name": "Signal Tower",
+   "internalName": "信标",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 2202,
+     "count": 2
+    },
+    {
+     "item": 1103,
+     "count": 12
+    },
+    {
+     "item": 1113,
+     "count": 6
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3007,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2509,
+   "nonProductive": false,
+   "unlockedBy": 1808,
+   "seconds": 6
+  },
+  {
+   "id": 132,
+   "name": "Planetary Shield Generator",
+   "internalName": "护盾发生器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 600,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 20
+    },
+    {
+     "item": 1204,
+     "count": 20
+    },
+    {
+     "item": 1205,
+     "count": 5
+    },
+    {
+     "item": 1206,
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3008,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2510,
+   "nonProductive": false,
+   "unlockedBy": 1809,
+   "seconds": 10
+  },
+  {
+   "id": 133,
+   "name": "Combustible Unit",
+   "internalName": "燃烧单元",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1006,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1128,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1210,
+   "nonProductive": false,
+   "unlockedBy": 1802,
+   "seconds": 3
+  },
+  {
+   "id": 134,
+   "name": "Explosive Unit",
+   "internalName": "爆破单元",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1128,
+     "count": 2
+    },
+    {
+     "item": 1115,
+     "count": 2
+    },
+    {
+     "item": 1116,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1129,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1211,
+   "nonProductive": false,
+   "unlockedBy": 1803,
+   "seconds": 6
+  },
+  {
+   "id": 135,
+   "name": "Crystal Explosive Unit",
+   "internalName": "晶石爆破单元",
+   "type": "Chemical",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 1440,
+   "inputs": [
+    {
+     "item": 1129,
+     "count": 8
+    },
+    {
+     "item": 1126,
+     "count": 1
+    },
+    {
+     "item": 1113,
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1130,
+     "count": 8
+    }
+   ],
+   "gridIndex": 1212,
+   "nonProductive": false,
+   "unlockedBy": 1804,
+   "seconds": 24
+  },
+  {
+   "id": 136,
+   "name": "Magnum Ammo Box",
+   "internalName": "机枪弹箱",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 1104,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1601,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1113,
+   "nonProductive": false,
+   "unlockedBy": 1801,
+   "seconds": 1
+  },
+  {
+   "id": 137,
+   "name": "Titanium Ammo Box",
+   "internalName": "钛化弹箱",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1601,
+     "count": 1
+    },
+    {
+     "item": 1106,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1602,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1213,
+   "nonProductive": false,
+   "unlockedBy": 1812,
+   "seconds": 2
+  },
+  {
+   "id": 138,
+   "name": "Superalloy Ammo Box",
+   "internalName": "超合金弹箱",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1602,
+     "count": 1
+    },
+    {
+     "item": 1107,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1603,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1313,
+   "nonProductive": false,
+   "unlockedBy": 1813,
+   "seconds": 3
+  },
+  {
+   "id": 139,
+   "name": "Shell Set",
+   "internalName": "炮弹组",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 90,
+   "inputs": [
+    {
+     "item": 1104,
+     "count": 9
+    },
+    {
+     "item": 1128,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1604,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1414,
+   "nonProductive": false,
+   "unlockedBy": 1807,
+   "seconds": 1.5
+  },
+  {
+   "id": 140,
+   "name": "High-Explosive Shell Set",
+   "internalName": "高爆炮弹组",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1604,
+     "count": 1
+    },
+    {
+     "item": 1106,
+     "count": 6
+    },
+    {
+     "item": 1129,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1605,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1514,
+   "nonProductive": false,
+   "unlockedBy": 1814,
+   "seconds": 3
+  },
+  {
+   "id": 141,
+   "name": "Crystal Shell Set",
+   "internalName": "晶石炮弹组",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1605,
+     "count": 1
+    },
+    {
+     "item": 1107,
+     "count": 3
+    },
+    {
+     "item": 1130,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1606,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1614,
+   "nonProductive": false,
+   "unlockedBy": 1816,
+   "seconds": 6
+  },
+  {
+   "id": 142,
+   "name": "Plasma Capsule",
+   "internalName": "等离子胶囊",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1123,
+     "count": 1
+    },
+    {
+     "item": 1102,
+     "count": 2
+    },
+    {
+     "item": 1121,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1607,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1413,
+   "nonProductive": false,
+   "unlockedBy": 1811,
+   "seconds": 2
+  },
+  {
+   "id": 143,
+   "name": "Antimatter Capsule",
+   "internalName": "反物质胶囊",
+   "type": "Assemble",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1607,
+     "count": 1
+    },
+    {
+     "item": 1206,
+     "count": 1
+    },
+    {
+     "item": 1120,
+     "count": 10
+    },
+    {
+     "item": 1122,
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1608,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1513,
+   "nonProductive": false,
+   "unlockedBy": 1818,
+   "seconds": 2
+  },
+  {
+   "id": 144,
+   "name": "Missile Set",
+   "internalName": "导弹组",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1104,
+     "count": 6
+    },
+    {
+     "item": 1301,
+     "count": 3
+    },
+    {
+     "item": 1128,
+     "count": 2
+    },
+    {
+     "item": 1407,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1609,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1114,
+   "nonProductive": false,
+   "unlockedBy": 1806,
+   "seconds": 2
+  },
+  {
+   "id": 145,
+   "name": "Supersonic Missile Set",
+   "internalName": "超音速导弹组",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1609,
+     "count": 2
+    },
+    {
+     "item": 1303,
+     "count": 4
+    },
+    {
+     "item": 1129,
+     "count": 4
+    },
+    {
+     "item": 1405,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1610,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1214,
+   "nonProductive": false,
+   "unlockedBy": 1815,
+   "seconds": 4
+  },
+  {
+   "id": 146,
+   "name": "Gravity Missile Set",
+   "internalName": "引力导弹组",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1610,
+     "count": 3
+    },
+    {
+     "item": 1130,
+     "count": 6
+    },
+    {
+     "item": 1127,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1611,
+     "count": 3
+    }
+   ],
+   "gridIndex": 1314,
+   "nonProductive": false,
+   "unlockedBy": 1817,
+   "seconds": 6
+  },
+  {
+   "id": 147,
+   "name": "Prototype",
+   "internalName": "地面战斗机-E型",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 3
+    },
+    {
+     "item": 1407,
+     "count": 1
+    },
+    {
+     "item": 1301,
+     "count": 2
+    },
+    {
+     "item": 1401,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5101,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1701,
+   "nonProductive": false,
+   "unlockedBy": 1819,
+   "seconds": 2
+  },
+  {
+   "id": 148,
+   "name": "Precision Drone",
+   "internalName": "地面战斗机-A型",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 5101,
+     "count": 1
+    },
+    {
+     "item": 1204,
+     "count": 1
+    },
+    {
+     "item": 1301,
+     "count": 2
+    },
+    {
+     "item": 1404,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5102,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1702,
+   "nonProductive": false,
+   "unlockedBy": 1820,
+   "seconds": 4
+  },
+  {
+   "id": 149,
+   "name": "Attack Drone",
+   "internalName": "地面战斗机-F型",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 5101,
+     "count": 1
+    },
+    {
+     "item": 1204,
+     "count": 1
+    },
+    {
+     "item": 1303,
+     "count": 1
+    },
+    {
+     "item": 1206,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5103,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1703,
+   "nonProductive": false,
+   "unlockedBy": 1821,
+   "seconds": 4
+  },
+  {
+   "id": 150,
+   "name": "Corvette",
+   "internalName": "太空战斗机-A型",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 1107,
+     "count": 5
+    },
+    {
+     "item": 1406,
+     "count": 1
+    },
+    {
+     "item": 1303,
+     "count": 2
+    },
+    {
+     "item": 1206,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5111,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1704,
+   "nonProductive": false,
+   "unlockedBy": 1822,
+   "seconds": 5
+  },
+  {
+   "id": 151,
+   "name": "Destroyer",
+   "internalName": "太空战斗机-F型",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1125,
+     "count": 20
+    },
+    {
+     "item": 1406,
+     "count": 4
+    },
+    {
+     "item": 1303,
+     "count": 4
+    },
+    {
+     "item": 1127,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 5112,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1705,
+   "nonProductive": false,
+   "unlockedBy": 1823,
+   "seconds": 8
+  },
+  {
+   "id": 105,
+   "name": "Engine",
+   "internalName": "动力引擎",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 180,
+   "inputs": [
+    {
+     "item": 1202,
+     "count": 1
+    },
+    {
+     "item": 1104,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1407,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1310,
+   "nonProductive": false,
+   "unlockedBy": 1805,
+   "seconds": 3
+  },
+  {
+   "id": 152,
+   "name": "Battlefield Analysis Base",
+   "internalName": "战场分析基站",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 12
+    },
+    {
+     "item": 1301,
+     "count": 18
+    },
+    {
+     "item": 1302,
+     "count": 6
+    },
+    {
+     "item": 1407,
+     "count": 12
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3009,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2507,
+   "nonProductive": false,
+   "unlockedBy": 1826,
+   "seconds": 6
+  },
+  {
+   "id": 153,
+   "name": "Self-evolution Lab",
+   "internalName": "矩阵研究站 Mk.II",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 2901,
+     "count": 1
+    },
+    {
+     "item": 5202,
+     "count": 10
+    },
+    {
+     "item": 5201,
+     "count": 20
+    },
+    {
+     "item": 1305,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2902,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2409,
+   "nonProductive": false,
+   "unlockedBy": 1901,
+   "seconds": 4
+  },
+  {
+   "id": 154,
+   "name": "Re-composing Assembler",
+   "internalName": "制造台 Mk.IV",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 300,
+   "inputs": [
+    {
+     "item": 2305,
+     "count": 1
+    },
+    {
+     "item": 5203,
+     "count": 10
+    },
+    {
+     "item": 5206,
+     "count": 30
+    },
+    {
+     "item": 1305,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2318,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2407,
+   "nonProductive": false,
+   "unlockedBy": 1902,
+   "seconds": 5
+  },
+  {
+   "id": 155,
+   "name": "Negentropy Smelter",
+   "internalName": "熔炉 Mk.III",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 2315,
+     "count": 1
+    },
+    {
+     "item": 5204,
+     "count": 10
+    },
+    {
+     "item": 5206,
+     "count": 30
+    },
+    {
+     "item": 1305,
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2319,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2403,
+   "nonProductive": false,
+   "unlockedBy": 1903,
+   "seconds": 6
+  },
+  {
+   "id": 156,
+   "name": "Strange Annihilation Fuel Rod",
+   "internalName": "金色燃料棒",
+   "type": "Assemble",
+   "handcraft": false,
+   "explicit": false,
+   "timeSpend": 1920,
+   "inputs": [
+    {
+     "item": 1803,
+     "count": 8
+    },
+    {
+     "item": 5205,
+     "count": 1
+    },
+    {
+     "item": 1127,
+     "count": 2
+    },
+    {
+     "item": 1125,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1804,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1612,
+   "nonProductive": false,
+   "unlockedBy": 1904,
+   "seconds": 32
+  },
+  {
+   "id": 157,
+   "name": "SR Plasma Turret",
+   "internalName": "地面电浆炮",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1103,
+     "count": 15
+    },
+    {
+     "item": 1205,
+     "count": 5
+    },
+    {
+     "item": 1401,
+     "count": 5
+    },
+    {
+     "item": 1303,
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": 3010,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2506,
+   "nonProductive": false,
+   "unlockedBy": 1811,
+   "seconds": 8
+  },
+  {
+   "id": 158,
+   "name": "Jamming Capsule",
+   "internalName": "电磁干扰胶囊",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 120,
+   "inputs": [
+    {
+     "item": 1204,
+     "count": 1
+    },
+    {
+     "item": 1401,
+     "count": 1
+    },
+    {
+     "item": 1120,
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1612,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1613,
+   "nonProductive": false,
+   "unlockedBy": 1810,
+   "seconds": 2
+  },
+  {
+   "id": 159,
+   "name": "Suppressing Capsule",
+   "internalName": "电磁压制胶囊",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 480,
+   "inputs": [
+    {
+     "item": 1612,
+     "count": 2
+    },
+    {
+     "item": 1205,
+     "count": 1
+    },
+    {
+     "item": 1119,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1613,
+     "count": 2
+    }
+   ],
+   "gridIndex": 1713,
+   "nonProductive": false,
+   "unlockedBy": 1824,
+   "seconds": 8
+  },
+  {
+   "id": 160,
+   "name": "Pile Sorter",
+   "internalName": "集装分拣器",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 60,
+   "inputs": [
+    {
+     "item": 2013,
+     "count": 2
+    },
+    {
+     "item": 1205,
+     "count": 1
+    },
+    {
+     "item": 1303,
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2014,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2304,
+   "nonProductive": false,
+   "unlockedBy": 1607,
+   "seconds": 1
+  },
+  {
+   "id": 161,
+   "name": "Holo Beacon",
+   "internalName": "激光灯塔",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 240,
+   "inputs": [
+    {
+     "item": 1101,
+     "count": 3
+    },
+    {
+     "item": 1111,
+     "count": 4
+    },
+    {
+     "item": 1401,
+     "count": 2
+    },
+    {
+     "item": 1301,
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": 2401,
+     "count": 1
+    }
+   ],
+   "gridIndex": 2410,
+   "nonProductive": false,
+   "unlockedBy": 1105,
+   "seconds": 4
+  },
+  {
+   "id": 162,
+   "name": "Dark Fog Lens",
+   "internalName": "黑雾引力透镜",
+   "type": "Assemble",
+   "handcraft": true,
+   "explicit": false,
+   "timeSpend": 360,
+   "inputs": [
+    {
+     "item": 1209,
+     "count": 1
+    },
+    {
+     "item": 5201,
+     "count": 12
+    }
+   ],
+   "outputs": [
+    {
+     "item": 1211,
+     "count": 1
+    }
+   ],
+   "gridIndex": 1606,
+   "nonProductive": false,
+   "unlockedBy": 1509,
+   "seconds": 6
+  }
+ ],
+ "techs": [
+  {
+   "id": 1001,
+   "name": "Electromagnetism",
+   "internalName": "T电磁学",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 1202,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 1200,
+   "unlockRecipes": [
+    7,
+    8,
+    48
+   ]
+  },
+  {
+   "id": 1002,
+   "name": "Electromagnetic Matrix",
+   "internalName": "T电磁矩阵",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 1202,
+     "count": 20
+    },
+    {
+     "item": 1301,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1800,
+   "unlockRecipes": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": 1101,
+   "name": "High-Efficiency Plasma Control",
+   "internalName": "T高效电浆控制",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 9000,
+   "unlockRecipes": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": 1102,
+   "name": "Plasma Extract Refining",
+   "internalName": "T等离子萃取精炼",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1120,
+    1101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": 1103,
+   "name": "X-Ray Cracking",
+   "internalName": "TX射线裂解",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1121,
+    1102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    58
+   ]
+  },
+  {
+   "id": 1104,
+   "name": "Reformed Refinement",
+   "internalName": "T重整精炼",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1103
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 90000,
+   "unlockRecipes": [
+    121
+   ]
+  },
+  {
+   "id": 1105,
+   "name": "Holo Beacon",
+   "internalName": "T电弧激光",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": [
+    161
+   ]
+  },
+  {
+   "id": 1111,
+   "name": "Energy Matrix",
+   "internalName": "T能量矩阵",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    18
+   ]
+  },
+  {
+   "id": 1112,
+   "name": "Hydrogen Fuel Rod",
+   "internalName": "T氢燃料棒",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1111
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    19
+   ]
+  },
+  {
+   "id": 1113,
+   "name": "Thruster",
+   "internalName": "T推进器",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1112
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    20
+   ]
+  },
+  {
+   "id": 1114,
+   "name": "Reinforced Thruster",
+   "internalName": "T加力推进器",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1113
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": [
+    21
+   ]
+  },
+  {
+   "id": 1120,
+   "name": "Fluid Storage Encapsulation",
+   "internalName": "T流体储存封装",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 9000,
+   "unlockRecipes": [
+    114,
+    49
+   ]
+  },
+  {
+   "id": 1121,
+   "name": "Basic Chemical Engineering",
+   "internalName": "T基础化工",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1120,
+    1102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": 1122,
+   "name": "Polymer Chemical Engineering",
+   "internalName": "T高分子化工",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1121
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    25,
+    54
+   ]
+  },
+  {
+   "id": 1123,
+   "name": "High-Strength Crystal",
+   "internalName": "T高强度晶体",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1122
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": [
+    26
+   ]
+  },
+  {
+   "id": 1124,
+   "name": "Structure Matrix",
+   "internalName": "T结构矩阵",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1123
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": [
+    27
+   ]
+  },
+  {
+   "id": 1125,
+   "name": "Casimir Crystal",
+   "internalName": "T卡西米尔晶体",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1124
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": [
+    28,
+    29
+   ]
+  },
+  {
+   "id": 1126,
+   "name": "High-Strength Glass",
+   "internalName": "T高强度玻璃",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1132
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": [
+    30
+   ]
+  },
+  {
+   "id": 1131,
+   "name": "Applied Superconductor",
+   "internalName": "T应用型超导体",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1121
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    31,
+    32
+   ]
+  },
+  {
+   "id": 1132,
+   "name": "High-Strength Material",
+   "internalName": "T高强度材料",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1131
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 16
+    },
+    {
+     "item": 6003,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 135000,
+   "unlockRecipes": [
+    33,
+    35
+   ]
+  },
+  {
+   "id": 1133,
+   "name": "Particle Control",
+   "internalName": "T粒子可控技术",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1132
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 16
+    },
+    {
+     "item": 6002,
+     "count": 16
+    },
+    {
+     "item": 6003,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    36,
+    62
+   ]
+  },
+  {
+   "id": 1134,
+   "name": "Deuterium Fractionation",
+   "internalName": "T重氢分馏",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1412,
+    1102
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 30
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    110,
+    115
+   ]
+  },
+  {
+   "id": 1141,
+   "name": "Wave Function Interference",
+   "internalName": "T波函数干扰",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1126,
+    1125
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    38
+   ]
+  },
+  {
+   "id": 1142,
+   "name": "Miniature Particle Collider",
+   "internalName": "T微型粒子对撞机",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1124
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": [
+    39,
+    40
+   ]
+  },
+  {
+   "id": 1143,
+   "name": "Strange Matter",
+   "internalName": "T奇异物质",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1142
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": [
+    104
+   ]
+  },
+  {
+   "id": 1144,
+   "name": "Artificial Star",
+   "internalName": "T人造恒星",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1145
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 432000,
+   "unlockRecipes": [
+    43
+   ]
+  },
+  {
+   "id": 1145,
+   "name": "Controlled Annihilation Reaction",
+   "internalName": "T可控湮灭反应",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1506
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6002,
+     "count": 24
+    },
+    {
+     "item": 6005,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 600000,
+   "unlockRecipes": [
+    42,
+    44
+   ]
+  },
+  {
+   "id": 1151,
+   "name": "Proliferator Mk.I",
+   "internalName": "T增产剂 Mk.I",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1311,
+    1101
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    106,
+    109
+   ]
+  },
+  {
+   "id": 1152,
+   "name": "Proliferator Mk.II",
+   "internalName": "T增产剂 Mk.II",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1302,
+    1151
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 16
+    },
+    {
+     "item": 6002,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    107
+   ]
+  },
+  {
+   "id": 1153,
+   "name": "Proliferator Mk.III",
+   "internalName": "T增产剂 Mk.III",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1152,
+    1132
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 8
+    },
+    {
+     "item": 6002,
+     "count": 6
+    },
+    {
+     "item": 6003,
+     "count": 4
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    108
+   ]
+  },
+  {
+   "id": 1201,
+   "name": "Basic Assembling",
+   "internalName": "T基础制造工艺",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 1301,
+     "count": 20
+    },
+    {
+     "item": 1201,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1800,
+   "unlockRecipes": [
+    45
+   ]
+  },
+  {
+   "id": 1202,
+   "name": "High-Speed Assembling",
+   "internalName": "T高速制造工艺",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1201,
+    1302
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": [
+    46
+   ]
+  },
+  {
+   "id": 1203,
+   "name": "Quantum Printing",
+   "internalName": "T量子打印技术",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1202,
+    1303
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": [
+    47
+   ]
+  },
+  {
+   "id": 1302,
+   "name": "Processor",
+   "internalName": "T处理器",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1311
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": [
+    51
+   ]
+  },
+  {
+   "id": 1303,
+   "name": "Quantum Chip",
+   "internalName": "T量子芯片",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1312,
+    1141
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": [
+    52
+   ]
+  },
+  {
+   "id": 1304,
+   "name": "Photon Spotlight Mining",
+   "internalName": "T大型采矿机",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1303
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    119
+   ]
+  },
+  {
+   "id": 1305,
+   "name": "Mesoscopic Quantum Entanglement",
+   "internalName": "T高级化工",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1303,
+    1143
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    124
+   ]
+  },
+  {
+   "id": 1311,
+   "name": "Semiconductor Material",
+   "internalName": "T半导体材料",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1201
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": [
+    53
+   ]
+  },
+  {
+   "id": 1312,
+   "name": "Information Matrix",
+   "internalName": "T信息矩阵",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1302,
+    1133
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": [
+    55
+   ]
+  },
+  {
+   "id": 1401,
+   "name": "Automatic Metallurgy",
+   "internalName": "T自动化冶金",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 1202,
+     "count": 20
+    },
+    {
+     "item": 1301,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1800,
+   "unlockRecipes": [
+    56,
+    57
+   ]
+  },
+  {
+   "id": 1402,
+   "name": "Smelting Purification",
+   "internalName": "T冶炼提纯",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1401
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": [
+    34,
+    17,
+    59
+   ]
+  },
+  {
+   "id": 1403,
+   "name": "Crystal Smelting",
+   "internalName": "T晶体冶炼",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1402
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 90000,
+   "unlockRecipes": [
+    60,
+    61,
+    37
+   ]
+  },
+  {
+   "id": 1411,
+   "name": "Steel Smelting",
+   "internalName": "T钢材冶炼",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1401
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 21600,
+   "unlockRecipes": [
+    63
+   ]
+  },
+  {
+   "id": 1412,
+   "name": "Thermal Power",
+   "internalName": "T火力发电",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1201
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 5400,
+   "unlockRecipes": [
+    64
+   ]
+  },
+  {
+   "id": 1413,
+   "name": "Titanium Smelting",
+   "internalName": "T钛矿冶炼",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1411
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    65
+   ]
+  },
+  {
+   "id": 1414,
+   "name": "High-Strength Titanium Alloy",
+   "internalName": "T高强度钛合金",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1413
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": [
+    66
+   ]
+  },
+  {
+   "id": 1415,
+   "name": "Reclamation",
+   "internalName": "T移山填海工程",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1411
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    112
+   ]
+  },
+  {
+   "id": 1416,
+   "name": "Mini Fusion Power Generation",
+   "internalName": "T微型核聚变发电",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1134
+   ],
+   "preTechsImplicit": [
+    1414
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    113,
+    41
+   ]
+  },
+  {
+   "id": 1417,
+   "name": "Plane-Filter Smelting",
+   "internalName": "T位面冶金",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1141
+   ],
+   "preTechsImplicit": [
+    1403
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    116
+   ]
+  },
+  {
+   "id": 1501,
+   "name": "Solar Collection",
+   "internalName": "T太阳能收集",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1402,
+    1002,
+    1201
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 40
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": [
+    67
+   ]
+  },
+  {
+   "id": 1502,
+   "name": "Photon Frequency Conversion",
+   "internalName": "T光子变频",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1501
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    68,
+    69
+   ]
+  },
+  {
+   "id": 1503,
+   "name": "Solar Sail Orbit System",
+   "internalName": "T太阳帆轨道系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1502
+   ],
+   "preTechsImplicit": [
+    1711
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 54000,
+   "unlockRecipes": [
+    70,
+    71
+   ]
+  },
+  {
+   "id": 1504,
+   "name": "Ray Receiver",
+   "internalName": "T射线接收站",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1503
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": [
+    72
+   ]
+  },
+  {
+   "id": 1506,
+   "name": "Dirac Inversion Mechanism",
+   "internalName": "T狄拉克逆变机制",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1505
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 5
+    },
+    {
+     "item": 6004,
+     "count": 5
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 540000,
+   "unlockRecipes": [
+    74
+   ]
+  },
+  {
+   "id": 1507,
+   "name": "Universe Matrix",
+   "internalName": "T宇宙矩阵",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1506
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 720000,
+   "unlockRecipes": [
+    75
+   ]
+  },
+  {
+   "id": 1509,
+   "name": "Dark Fog Lens",
+   "internalName": "T黑雾引力透镜",
+   "published": true,
+   "hidden": true,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1505
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 5201,
+     "count": 120
+    }
+   ],
+   "hashNeeded": 30000,
+   "unlockRecipes": [
+    162
+   ]
+  },
+  {
+   "id": 1511,
+   "name": "Energy Storage",
+   "internalName": "T能量储存",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1403,
+    1501
+   ],
+   "preTechsImplicit": [
+    1711
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": [
+    76
+   ]
+  },
+  {
+   "id": 1512,
+   "name": "Interstellar Power Transmission",
+   "internalName": "T星际电力运输",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1414,
+    1511
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": [
+    77
+   ]
+  },
+  {
+   "id": 1513,
+   "name": "Geothermal Extraction",
+   "internalName": "T地热开采",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1502
+   ],
+   "preTechsImplicit": [
+    1711
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": [
+    118
+   ]
+  },
+  {
+   "id": 1521,
+   "name": "High-Strength Lightweight Structure",
+   "internalName": "T高强度轻质结构",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1503
+   ],
+   "preTechsImplicit": [
+    1132
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    80,
+    81
+   ]
+  },
+  {
+   "id": 1522,
+   "name": "Vertical Launching Silo",
+   "internalName": "T垂直发射井",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1521
+   ],
+   "preTechsImplicit": [
+    1303
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 576000,
+   "unlockRecipes": [
+    82,
+    83
+   ]
+  },
+  {
+   "id": 1601,
+   "name": "Basic Logistics System",
+   "internalName": "T基础物流系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 1301,
+     "count": 20
+    },
+    {
+     "item": 1201,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 1800,
+   "unlockRecipes": [
+    84,
+    85,
+    86
+   ]
+  },
+  {
+   "id": 1602,
+   "name": "Upgraded Logistics System",
+   "internalName": "T改良物流系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1601
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": [
+    87,
+    88,
+    117
+   ]
+  },
+  {
+   "id": 1603,
+   "name": "High-Efficiency Logistics System",
+   "internalName": "T高效物流系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1602
+   ],
+   "preTechsImplicit": [
+    1702
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    89,
+    90,
+    91
+   ]
+  },
+  {
+   "id": 1604,
+   "name": "Planetary Logistics System",
+   "internalName": "T行星物流系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1603
+   ],
+   "preTechsImplicit": [
+    1113,
+    3701
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": [
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "id": 1605,
+   "name": "Interstellar Logistics System",
+   "internalName": "T星际物流系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1604,
+    1414
+   ],
+   "preTechsImplicit": [
+    1114
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 2
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": [
+    95,
+    96
+   ]
+  },
+  {
+   "id": 1606,
+   "name": "Gas Giants Exploitation",
+   "internalName": "T气态行星开采",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1605,
+    1512
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 432000,
+   "unlockRecipes": [
+    111
+   ]
+  },
+  {
+   "id": 1607,
+   "name": "Integrated Logistics System",
+   "internalName": "T集装物流系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1603
+   ],
+   "preTechsImplicit": [
+    1711
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 1
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    120,
+    160
+   ]
+  },
+  {
+   "id": 1608,
+   "name": "Distribution Logistics System",
+   "internalName": "T配送物流系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1602
+   ],
+   "preTechsImplicit": [
+    1702
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": [
+    122,
+    123
+   ]
+  },
+  {
+   "id": 1701,
+   "name": "Electromagnetic Drive",
+   "internalName": "T电磁驱动",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 9000,
+   "unlockRecipes": [
+    97
+   ]
+  },
+  {
+   "id": 1702,
+   "name": "Magnetic Levitation",
+   "internalName": "T磁悬浮技术",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1701
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    98
+   ]
+  },
+  {
+   "id": 1703,
+   "name": "Magnetic Particle Trap",
+   "internalName": "T粒子磁力阱",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1702
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": [
+    99,
+    100
+   ]
+  },
+  {
+   "id": 1704,
+   "name": "Gravitational Wave Refraction",
+   "internalName": "T引力波折射",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1143,
+    1703
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    101,
+    78
+   ]
+  },
+  {
+   "id": 1705,
+   "name": "Gravity Matrix",
+   "internalName": "T引力矩阵",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1303,
+    1704
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 576000,
+   "unlockRecipes": [
+    102,
+    79
+   ]
+  },
+  {
+   "id": 1711,
+   "name": "Super Magnetic Field Generator",
+   "internalName": "T超级磁场发生器",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1702
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    103
+   ]
+  },
+  {
+   "id": 1712,
+   "name": "Satellite Power Distribution System",
+   "internalName": "T卫星配电系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1711
+   ],
+   "preTechsImplicit": [
+    1521
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": [
+    73
+   ]
+  },
+  {
+   "id": 1801,
+   "name": "Weapon System",
+   "internalName": "T武器系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [
+    1401
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 7200,
+   "unlockRecipes": [
+    125,
+    136
+   ]
+  },
+  {
+   "id": 1802,
+   "name": "Combustible Unit",
+   "internalName": "T燃烧单元",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1401
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 21600,
+   "unlockRecipes": [
+    133
+   ]
+  },
+  {
+   "id": 1803,
+   "name": "Explosive Unit",
+   "internalName": "T爆破单元",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1123
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    134
+   ]
+  },
+  {
+   "id": 1804,
+   "name": "Crystal Explosive Unit",
+   "internalName": "T晶石爆破单元",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1125
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": [
+    135
+   ]
+  },
+  {
+   "id": 1805,
+   "name": "Engine",
+   "internalName": "T动力引擎",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1001
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 7200,
+   "unlockRecipes": [
+    105
+   ]
+  },
+  {
+   "id": 1806,
+   "name": "Missile Turret",
+   "internalName": "T导弹防御塔",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1805,
+    1801
+   ],
+   "preTechsImplicit": [
+    1802
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 54000,
+   "unlockRecipes": [
+    129,
+    144
+   ]
+  },
+  {
+   "id": 1807,
+   "name": "Implosion Cannon",
+   "internalName": "T聚爆加农炮",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1806
+   ],
+   "preTechsImplicit": [
+    1702
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 108000,
+   "unlockRecipes": [
+    127,
+    139
+   ]
+  },
+  {
+   "id": 1808,
+   "name": "Signal Tower",
+   "internalName": "T信号塔",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1806
+   ],
+   "preTechsImplicit": [
+    1101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    131
+   ]
+  },
+  {
+   "id": 1809,
+   "name": "Planetary Defense System",
+   "internalName": "T行星防御系统",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1807
+   ],
+   "preTechsImplicit": [
+    1703
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    126,
+    132
+   ]
+  },
+  {
+   "id": 1810,
+   "name": "Jammer Tower",
+   "internalName": "T干扰塔",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1806
+   ],
+   "preTechsImplicit": [
+    1302
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": [
+    130,
+    158
+   ]
+  },
+  {
+   "id": 1811,
+   "name": "Plasma Turret",
+   "internalName": "T磁化电浆炮",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1809
+   ],
+   "preTechsImplicit": [
+    1126
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 12
+    },
+    {
+     "item": 6004,
+     "count": 6
+    }
+   ],
+   "hashNeeded": 300000,
+   "unlockRecipes": [
+    128,
+    142,
+    157
+   ]
+  },
+  {
+   "id": 1812,
+   "name": "Titanium Ammo Box",
+   "internalName": "T钛化弹箱",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1801
+   ],
+   "preTechsImplicit": [
+    1413
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    137
+   ]
+  },
+  {
+   "id": 1813,
+   "name": "Superalloy Ammo Box",
+   "internalName": "T超合金弹箱",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1812
+   ],
+   "preTechsImplicit": [
+    1414
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 5
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": [
+    138
+   ]
+  },
+  {
+   "id": 1814,
+   "name": "High-Explosive Shell Set",
+   "internalName": "T高爆炮弹组",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1807
+   ],
+   "preTechsImplicit": [
+    1413
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": [
+    140
+   ]
+  },
+  {
+   "id": 1815,
+   "name": "Supersonic Missile Set",
+   "internalName": "T超音速导弹组",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1814
+   ],
+   "preTechsImplicit": [
+    1113
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 12
+    },
+    {
+     "item": 6002,
+     "count": 12
+    },
+    {
+     "item": 6003,
+     "count": 3
+    }
+   ],
+   "hashNeeded": 240000,
+   "unlockRecipes": [
+    145
+   ]
+  },
+  {
+   "id": 1816,
+   "name": "Crystal Shell Set",
+   "internalName": "T晶石炮弹组",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1815
+   ],
+   "preTechsImplicit": [
+    1414
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": [
+    141
+   ]
+  },
+  {
+   "id": 1817,
+   "name": "Gravity Missile Set",
+   "internalName": "T引力导弹组",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1816
+   ],
+   "preTechsImplicit": [
+    1143
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 360000,
+   "unlockRecipes": [
+    146
+   ]
+  },
+  {
+   "id": 1818,
+   "name": "Antimatter Capsule",
+   "internalName": "T反物质胶囊",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1145,
+    1811
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 20
+    },
+    {
+     "item": 6002,
+     "count": 20
+    },
+    {
+     "item": 6003,
+     "count": 20
+    },
+    {
+     "item": 6004,
+     "count": 20
+    },
+    {
+     "item": 6005,
+     "count": 20
+    }
+   ],
+   "hashNeeded": 540000,
+   "unlockRecipes": [
+    143
+   ]
+  },
+  {
+   "id": 1819,
+   "name": "Prototype",
+   "internalName": "T地面战斗机-E型",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1826
+   ],
+   "preTechsImplicit": [
+    1101
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 72000,
+   "unlockRecipes": [
+    147
+   ]
+  },
+  {
+   "id": 1820,
+   "name": "Precision Drone",
+   "internalName": "T地面战斗机-A型",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1819
+   ],
+   "preTechsImplicit": [
+    1502
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 144000,
+   "unlockRecipes": [
+    148
+   ]
+  },
+  {
+   "id": 1821,
+   "name": "Attack Drone",
+   "internalName": "T地面战斗机-F型",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1819
+   ],
+   "preTechsImplicit": [
+    1703
+   ],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 180000,
+   "unlockRecipes": [
+    149
+   ]
+  },
+  {
+   "id": 1822,
+   "name": "Corvette",
+   "internalName": "T太空战斗机-A型",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1809,
+    1820
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": [
+    150
+   ]
+  },
+  {
+   "id": 1823,
+   "name": "Destroyer",
+   "internalName": "T太空战斗机-F型",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1822,
+    1821
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    },
+    {
+     "item": 6004,
+     "count": 10
+    },
+    {
+     "item": 6005,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 288000,
+   "unlockRecipes": [
+    151
+   ]
+  },
+  {
+   "id": 1824,
+   "name": "Suppressing Capsule",
+   "internalName": "T电磁胶囊II",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1810
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    },
+    {
+     "item": 6002,
+     "count": 10
+    },
+    {
+     "item": 6003,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 216000,
+   "unlockRecipes": [
+    159
+   ]
+  },
+  {
+   "id": 1826,
+   "name": "Battlefield Analysis Base",
+   "internalName": "T战场分析基站",
+   "published": true,
+   "hidden": false,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1801,
+    1805
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 6001,
+     "count": 10
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    152
+   ]
+  },
+  {
+   "id": 1901,
+   "name": "Digital Analog Computation",
+   "internalName": "T数字模拟计算",
+   "published": true,
+   "hidden": true,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1312
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 5201,
+     "count": 120
+    }
+   ],
+   "hashNeeded": 24000,
+   "unlockRecipes": [
+    153
+   ]
+  },
+  {
+   "id": 1902,
+   "name": "Matter Recombination",
+   "internalName": "T物质重组技术",
+   "published": true,
+   "hidden": true,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1203
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 5201,
+     "count": 120
+    }
+   ],
+   "hashNeeded": 18000,
+   "unlockRecipes": [
+    154
+   ]
+  },
+  {
+   "id": 1903,
+   "name": "Negentropy Recursion",
+   "internalName": "T负熵递归",
+   "published": true,
+   "hidden": true,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1417
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 5201,
+     "count": 120
+    }
+   ],
+   "hashNeeded": 36000,
+   "unlockRecipes": [
+    155
+   ]
+  },
+  {
+   "id": 1904,
+   "name": "High-Density Controlled Annihilation",
+   "internalName": "T金色燃料棒",
+   "published": true,
+   "hidden": true,
+   "level": 0,
+   "maxLevel": 0,
+   "preTechs": [
+    1145
+   ],
+   "preTechsImplicit": [],
+   "cost": [
+    {
+     "item": 5201,
+     "count": 120
+    }
+   ],
+   "hashNeeded": 60000,
+   "unlockRecipes": [
+    156
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "modelIndex": 35,
+   "itemId": 2001,
+   "name": "Conveyor Belt Mk.I",
+   "prefabPath": "Entities/Prefabs/belt-1",
+   "belt": {
+    "speed": 1
+   }
+  },
+  {
+   "modelIndex": 36,
+   "itemId": 2002,
+   "name": "Conveyor Belt Mk.II",
+   "prefabPath": "Entities/Prefabs/belt-2",
+   "belt": {
+    "speed": 2
+   }
+  },
+  {
+   "modelIndex": 37,
+   "itemId": 2003,
+   "name": "Conveyor Belt Mk.III",
+   "prefabPath": "Entities/Prefabs/belt-3",
+   "belt": {
+    "speed": 5
+   }
+  },
+  {
+   "modelIndex": 41,
+   "itemId": 2011,
+   "name": "Sorter Mk.I",
+   "prefabPath": "Entities/Prefabs/inserter-1",
+   "power": {
+    "workEnergyPerTick": 300,
+    "idleEnergyPerTick": 150,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 18000,
+    "idleWatts": 9000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 42,
+   "itemId": 2012,
+   "name": "Sorter Mk.II",
+   "prefabPath": "Entities/Prefabs/inserter-2",
+   "power": {
+    "workEnergyPerTick": 600,
+    "idleEnergyPerTick": 150,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 36000,
+    "idleWatts": 9000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 43,
+   "itemId": 2013,
+   "name": "Sorter Mk.III",
+   "prefabPath": "Entities/Prefabs/inserter-3",
+   "power": {
+    "workEnergyPerTick": 1200,
+    "idleEnergyPerTick": 150,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 72000,
+    "idleWatts": 9000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 483,
+   "itemId": 2014,
+   "name": "Pile Sorter",
+   "prefabPath": "Entities/Prefabs/inserter-4",
+   "power": {
+    "workEnergyPerTick": 2400,
+    "idleEnergyPerTick": 150,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 144000,
+    "idleWatts": 9000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 38,
+   "itemId": 2020,
+   "name": "Splitter",
+   "prefabPath": "Entities/Prefabs/splitter-a"
+  },
+  {
+   "modelIndex": 257,
+   "itemId": 2040,
+   "name": "Automatic Piler",
+   "prefabPath": "Entities/Prefabs/piler",
+   "power": {
+    "workEnergyPerTick": 2400,
+    "idleEnergyPerTick": 150,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 144000,
+    "idleWatts": 9000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 208,
+   "itemId": 2030,
+   "name": "Traffic Monitor",
+   "prefabPath": "Entities/Prefabs/monitor",
+   "power": {
+    "workEnergyPerTick": 600,
+    "idleEnergyPerTick": 150,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 36000,
+    "idleWatts": 9000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 120,
+   "itemId": 2313,
+   "name": "Spray Coater",
+   "prefabPath": "Entities/Prefabs/spray-coater",
+   "power": {
+    "workEnergyPerTick": 1500,
+    "idleEnergyPerTick": 75,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 90000,
+    "idleWatts": 4500,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 371,
+   "itemId": 2107,
+   "name": "Logistics Distributor",
+   "prefabPath": "Entities/Prefabs/delivery-machine",
+   "power": {
+    "workEnergyPerTick": 30000,
+    "idleEnergyPerTick": 300,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 1800000,
+    "idleWatts": 18000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 51,
+   "itemId": 2101,
+   "name": "Depot Mk.I",
+   "prefabPath": "Entities/Prefabs/storage-1"
+  },
+  {
+   "modelIndex": 52,
+   "itemId": 2102,
+   "name": "Depot Mk.II",
+   "prefabPath": "Entities/Prefabs/storage-2"
+  },
+  {
+   "modelIndex": 121,
+   "itemId": 2106,
+   "name": "Storage Tank",
+   "prefabPath": "Entities/Prefabs/storage-tank"
+  },
+  {
+   "modelIndex": 65,
+   "itemId": 2303,
+   "name": "Assembling Machine Mk.I",
+   "prefabPath": "Entities/Prefabs/assembler-mk-1",
+   "assembler": {
+    "recipeType": "Assemble",
+    "speed": 0.75
+   },
+   "power": {
+    "workEnergyPerTick": 4500,
+    "idleEnergyPerTick": 200,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 270000,
+    "idleWatts": 12000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 66,
+   "itemId": 2304,
+   "name": "Assembling Machine Mk.II",
+   "prefabPath": "Entities/Prefabs/assembler-mk-2",
+   "assembler": {
+    "recipeType": "Assemble",
+    "speed": 1
+   },
+   "power": {
+    "workEnergyPerTick": 9000,
+    "idleEnergyPerTick": 300,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 540000,
+    "idleWatts": 18000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 67,
+   "itemId": 2305,
+   "name": "Assembling Machine Mk.III",
+   "prefabPath": "Entities/Prefabs/assembler-mk-3",
+   "assembler": {
+    "recipeType": "Assemble",
+    "speed": 1.5
+   },
+   "power": {
+    "workEnergyPerTick": 18000,
+    "idleEnergyPerTick": 400,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 1080000,
+    "idleWatts": 24000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 456,
+   "itemId": 2318,
+   "name": "Re-composing Assembler",
+   "prefabPath": "Entities/Prefabs/assembler-mk-4",
+   "assembler": {
+    "recipeType": "Assemble",
+    "speed": 3
+   },
+   "power": {
+    "workEnergyPerTick": 45000,
+    "idleEnergyPerTick": 900,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 2700000,
+    "idleWatts": 54000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 44,
+   "itemId": 2201,
+   "name": "Tesla Tower",
+   "prefabPath": "Entities/Prefabs/tesla-tower-1",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": true,
+    "connectDistance": 22.5,
+    "coverRadius": 10.5,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 71,
+   "itemId": 2202,
+   "name": "Wireless Power Tower",
+   "prefabPath": "Entities/Prefabs/charging-pole",
+   "power": {
+    "workEnergyPerTick": 80000,
+    "idleEnergyPerTick": 1500,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": true,
+    "connectDistance": 45.5,
+    "coverRadius": 6.5,
+    "workWatts": 4800000,
+    "idleWatts": 90000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 68,
+   "itemId": 2212,
+   "name": "Satellite Substation",
+   "prefabPath": "Entities/Prefabs/orbital-substation",
+   "power": {
+    "workEnergyPerTick": 400000,
+    "idleEnergyPerTick": 12000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": true,
+    "connectDistance": 53.5,
+    "coverRadius": 26.5,
+    "workWatts": 24000000,
+    "idleWatts": 720000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 664,
+   "itemId": 2401,
+   "name": "Holo Beacon",
+   "prefabPath": "Entities/Prefabs/lighthouse",
+   "power": {
+    "workEnergyPerTick": 2000,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 120000,
+    "idleWatts": 0,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 53,
+   "itemId": 2203,
+   "name": "Wind Turbine",
+   "prefabPath": "Entities/Prefabs/wind-turbine",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 5000,
+    "generator": true,
+    "node": true,
+    "connectDistance": 16.5,
+    "coverRadius": 7.7,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 300000
+   }
+  },
+  {
+   "modelIndex": 54,
+   "itemId": 2204,
+   "name": "Thermal Power Plant",
+   "prefabPath": "Entities/Prefabs/power-generator",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 36000,
+    "generator": true,
+    "node": true,
+    "connectDistance": 11.75,
+    "coverRadius": 4.5,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 2160000
+   }
+  },
+  {
+   "modelIndex": 118,
+   "itemId": 2211,
+   "name": "Mini Fusion Power Plant",
+   "prefabPath": "Entities/Prefabs/fusion-power-station",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 250000,
+    "generator": true,
+    "node": true,
+    "connectDistance": 11.75,
+    "coverRadius": 4.5,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 15000000
+   }
+  },
+  {
+   "modelIndex": 255,
+   "itemId": 2213,
+   "name": "Geothermal Power Station",
+   "prefabPath": "Entities/Prefabs/geothermal-power-station",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 80000,
+    "generator": true,
+    "node": true,
+    "connectDistance": 22,
+    "coverRadius": 0,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 4800000
+   }
+  },
+  {
+   "modelIndex": 57,
+   "itemId": 2301,
+   "name": "Mining Machine",
+   "prefabPath": "Entities/Prefabs/mining-drill",
+   "miner": {
+    "minerType": "Vein",
+    "period": 2
+   },
+   "power": {
+    "workEnergyPerTick": 7000,
+    "idleEnergyPerTick": 400,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 420000,
+    "idleWatts": 24000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 256,
+   "itemId": 2316,
+   "name": "Advanced Mining Machine",
+   "prefabPath": "Entities/Prefabs/mining-drill-mk2",
+   "miner": {
+    "minerType": "Vein",
+    "period": 1
+   },
+   "power": {
+    "workEnergyPerTick": 49000,
+    "idleEnergyPerTick": 2800,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 2940000,
+    "idleWatts": 168000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 60,
+   "itemId": 2306,
+   "name": "Water Pump",
+   "prefabPath": "Entities/Prefabs/water-pump",
+   "miner": {
+    "minerType": "Water",
+    "period": 1.2
+   },
+   "power": {
+    "workEnergyPerTick": 5000,
+    "idleEnergyPerTick": 200,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 300000,
+    "idleWatts": 12000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 62,
+   "itemId": 2302,
+   "name": "Arc Smelter",
+   "prefabPath": "Entities/Prefabs/smelter",
+   "assembler": {
+    "recipeType": "Smelt",
+    "speed": 1
+   },
+   "power": {
+    "workEnergyPerTick": 6000,
+    "idleEnergyPerTick": 200,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 360000,
+    "idleWatts": 12000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 194,
+   "itemId": 2315,
+   "name": "Plane Smelter",
+   "prefabPath": "Entities/Prefabs/smelter-2",
+   "assembler": {
+    "recipeType": "Smelt",
+    "speed": 2
+   },
+   "power": {
+    "workEnergyPerTick": 24000,
+    "idleEnergyPerTick": 800,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 1440000,
+    "idleWatts": 48000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 457,
+   "itemId": 2319,
+   "name": "Negentropy Smelter",
+   "prefabPath": "Entities/Prefabs/smelter-3",
+   "assembler": {
+    "recipeType": "Smelt",
+    "speed": 3
+   },
+   "power": {
+    "workEnergyPerTick": 48000,
+    "idleEnergyPerTick": 1600,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 2880000,
+    "idleWatts": 96000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 61,
+   "itemId": 2307,
+   "name": "Oil Extractor",
+   "prefabPath": "Entities/Prefabs/oil-extractor",
+   "miner": {
+    "minerType": "Oil",
+    "period": 1
+   },
+   "power": {
+    "workEnergyPerTick": 14000,
+    "idleEnergyPerTick": 400,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 840000,
+    "idleWatts": 24000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 63,
+   "itemId": 2308,
+   "name": "Oil Refinery",
+   "prefabPath": "Entities/Prefabs/oil-refinery",
+   "assembler": {
+    "recipeType": "Refine",
+    "speed": 1
+   },
+   "power": {
+    "workEnergyPerTick": 16000,
+    "idleEnergyPerTick": 400,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 960000,
+    "idleWatts": 24000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 64,
+   "itemId": 2309,
+   "name": "Chemical Plant",
+   "prefabPath": "Entities/Prefabs/chemical-plant",
+   "assembler": {
+    "recipeType": "Chemical",
+    "speed": 1
+   },
+   "power": {
+    "workEnergyPerTick": 12000,
+    "idleEnergyPerTick": 400,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 720000,
+    "idleWatts": 24000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 376,
+   "itemId": 2317,
+   "name": "Quantum Chemical Plant",
+   "prefabPath": "Entities/Prefabs/chemical-plant-2",
+   "assembler": {
+    "recipeType": "Chemical",
+    "speed": 2
+   },
+   "power": {
+    "workEnergyPerTick": 36000,
+    "idleEnergyPerTick": 600,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 2160000,
+    "idleWatts": 36000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 119,
+   "itemId": 2314,
+   "name": "Fractionator",
+   "prefabPath": "Entities/Prefabs/fractionator",
+   "fractionator": {
+    "recipeType": "Fractionate",
+    "fluidInputMax": 40,
+    "productOutputMax": 20,
+    "fluidOutputMax": 20
+   },
+   "power": {
+    "workEnergyPerTick": 12000,
+    "idleEnergyPerTick": 300,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 720000,
+    "idleWatts": 18000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 55,
+   "itemId": 2205,
+   "name": "Solar Panel",
+   "prefabPath": "Entities/Prefabs/solar-panel",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 6000,
+    "generator": true,
+    "node": true,
+    "connectDistance": 6.75,
+    "coverRadius": 0,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 360000
+   }
+  },
+  {
+   "modelIndex": 46,
+   "itemId": 2206,
+   "name": "Accumulator",
+   "prefabPath": "Entities/Prefabs/accumulator",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": true,
+    "connectDistance": 4.2,
+    "coverRadius": 0,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 72,
+   "itemId": 2311,
+   "name": "EM-Rail Ejector",
+   "prefabPath": "Entities/Prefabs/em-rail-ejector",
+   "power": {
+    "workEnergyPerTick": 30000,
+    "idleEnergyPerTick": 1000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 1800000,
+    "idleWatts": 60000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 73,
+   "itemId": 2208,
+   "name": "Ray Receiver",
+   "prefabPath": "Entities/Prefabs/ray-receiver",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 100000,
+    "generator": true,
+    "node": true,
+    "connectDistance": 22.5,
+    "coverRadius": 10.5,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 6000000
+   }
+  },
+  {
+   "modelIndex": 74,
+   "itemId": 2312,
+   "name": "Vertical Launching Silo",
+   "prefabPath": "Entities/Prefabs/vertical-launching-silo",
+   "power": {
+    "workEnergyPerTick": 300000,
+    "idleEnergyPerTick": 1000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 18000000,
+    "idleWatts": 60000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 45,
+   "itemId": 2209,
+   "name": "Energy Exchanger",
+   "prefabPath": "Entities/Prefabs/energy-exchanger",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": true,
+    "connectDistance": 15.5,
+    "coverRadius": 7,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 69,
+   "itemId": 2310,
+   "name": "Miniature Particle Collider",
+   "prefabPath": "Entities/Prefabs/hadron-collider",
+   "assembler": {
+    "recipeType": "Particle",
+    "speed": 1
+   },
+   "power": {
+    "workEnergyPerTick": 200000,
+    "idleEnergyPerTick": 2000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 12000000,
+    "idleWatts": 120000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 56,
+   "itemId": 2210,
+   "name": "Artificial Star",
+   "prefabPath": "Entities/Prefabs/fusion-reactor",
+   "power": {
+    "workEnergyPerTick": 0,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 1200000,
+    "generator": true,
+    "node": true,
+    "connectDistance": 15,
+    "coverRadius": 5,
+    "workWatts": 0,
+    "idleWatts": 0,
+    "genWatts": 72000000
+   }
+  },
+  {
+   "modelIndex": 49,
+   "itemId": 2103,
+   "name": "Planetary Logistics Station",
+   "prefabPath": "Entities/Prefabs/logistic-station",
+   "power": {
+    "workEnergyPerTick": 200000,
+    "idleEnergyPerTick": 1000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 12000000,
+    "idleWatts": 60000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 50,
+   "itemId": 2104,
+   "name": "Interstellar Logistics Station",
+   "prefabPath": "Entities/Prefabs/interstellar-logistic-station",
+   "power": {
+    "workEnergyPerTick": 1000000,
+    "idleEnergyPerTick": 1000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 60000000,
+    "idleWatts": 60000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 117,
+   "itemId": 2105,
+   "name": "Orbital Collector",
+   "prefabPath": "Entities/Prefabs/orbital-collector",
+   "power": {
+    "workEnergyPerTick": 500000,
+    "idleEnergyPerTick": 0,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 30000000,
+    "idleWatts": 0,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 70,
+   "itemId": 2901,
+   "name": "Matrix Lab",
+   "prefabPath": "Entities/Prefabs/lab",
+   "lab": {
+    "assembleSpeed": 1,
+    "researchSpeed": 1
+   },
+   "power": {
+    "workEnergyPerTick": 8000,
+    "idleEnergyPerTick": 200,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 480000,
+    "idleWatts": 12000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 455,
+   "itemId": 2902,
+   "name": "Self-evolution Lab",
+   "prefabPath": "Entities/Prefabs/lab-2",
+   "lab": {
+    "assembleSpeed": 3,
+    "researchSpeed": 1
+   },
+   "power": {
+    "workEnergyPerTick": 32000,
+    "idleEnergyPerTick": 800,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 1920000,
+    "idleWatts": 48000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 374,
+   "itemId": 3001,
+   "name": "Gauss Turret",
+   "prefabPath": "Entities/Prefabs/turret-gauss",
+   "power": {
+    "workEnergyPerTick": 3500,
+    "idleEnergyPerTick": 150,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 210000,
+    "idleWatts": 9000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 373,
+   "itemId": 3002,
+   "name": "Laser Turret",
+   "prefabPath": "Entities/Prefabs/turret-laser",
+   "power": {
+    "workEnergyPerTick": 50000,
+    "idleEnergyPerTick": 2000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 3000000,
+    "idleWatts": 120000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 375,
+   "itemId": 3003,
+   "name": "Implosion Cannon",
+   "prefabPath": "Entities/Prefabs/turret-cannon",
+   "power": {
+    "workEnergyPerTick": 12500,
+    "idleEnergyPerTick": 500,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 750000,
+    "idleWatts": 30000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 408,
+   "itemId": 3004,
+   "name": "Plasma Turret",
+   "prefabPath": "Entities/Prefabs/turret-plasma",
+   "power": {
+    "workEnergyPerTick": 28000,
+    "idleEnergyPerTick": 1400,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 1680000,
+    "idleWatts": 84000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 407,
+   "itemId": 3005,
+   "name": "Missile Turret",
+   "prefabPath": "Entities/Prefabs/turret-missile",
+   "power": {
+    "workEnergyPerTick": 10000,
+    "idleEnergyPerTick": 300,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 600000,
+    "idleWatts": 18000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 422,
+   "itemId": 3006,
+   "name": "Jammer Tower",
+   "prefabPath": "Entities/Prefabs/turret-disturb",
+   "power": {
+    "workEnergyPerTick": 20000,
+    "idleEnergyPerTick": 1500,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 1200000,
+    "idleWatts": 90000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 403,
+   "itemId": 3007,
+   "name": "Signal Tower",
+   "prefabPath": "Entities/Prefabs/turret-signal",
+   "power": {
+    "workEnergyPerTick": 160000,
+    "idleEnergyPerTick": 22500,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": true,
+    "connectDistance": 60.5,
+    "coverRadius": 14.5,
+    "workWatts": 9600000,
+    "idleWatts": 1350000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 402,
+   "itemId": 3008,
+   "name": "Planetary Shield Generator",
+   "prefabPath": "Entities/Prefabs/turret-shield",
+   "power": {
+    "workEnergyPerTick": 400000,
+    "idleEnergyPerTick": 200000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 24000000,
+    "idleWatts": 12000000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 453,
+   "itemId": 3009,
+   "name": "Battlefield Analysis Base",
+   "prefabPath": "Entities/Prefabs/battle-base",
+   "power": {
+    "workEnergyPerTick": 40000,
+    "idleEnergyPerTick": 1000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 2400000,
+    "idleWatts": 60000,
+    "genWatts": 0
+   }
+  },
+  {
+   "modelIndex": 482,
+   "itemId": 3010,
+   "name": "SR Plasma Turret",
+   "prefabPath": "Entities/Prefabs/turret-plasma-ground",
+   "power": {
+    "workEnergyPerTick": 70000,
+    "idleEnergyPerTick": 35000,
+    "genEnergyPerTick": 0,
+    "generator": false,
+    "node": false,
+    "connectDistance": 0,
+    "coverRadius": 0,
+    "workWatts": 4200000,
+    "idleWatts": 2100000,
+    "genWatts": 0
+   }
+  }
+ ]
+}

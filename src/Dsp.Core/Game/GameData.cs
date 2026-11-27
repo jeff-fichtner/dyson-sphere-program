@@ -9,8 +9,17 @@ namespace Dsp.Core.Game;
 /// </summary>
 public sealed class GameData
 {
+    /// <summary>
+    /// The version of the extractor's output. A file written by another version is extracted
+    /// again, so a change to what is extracted reaches the cache.
+    /// </summary>
+    public const int CurrentFormat = 2;
+
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
+
+    /// <summary>The extractor version that wrote this; 0 for a file written before the field existed.</summary>
+    public int Format { get; init; }
 
     public required List<Item> Items { get; init; }
     public required List<Recipe> Recipes { get; init; }
