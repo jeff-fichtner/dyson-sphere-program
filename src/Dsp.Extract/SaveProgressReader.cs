@@ -4,7 +4,12 @@ using Dsp.Core.Saves;
 
 namespace Dsp.Extract;
 
-/// <summary>What a save has researched: the recipes it has unlocked, each research's state, and what is being researched.</summary>
+/// <summary>
+/// A save read as far as its production statistics: its research (unlocked recipes, each research's
+/// state, what is being researched), the upgrades research has raised, every scanned planet's veins,
+/// and what all its factories made and used. <see cref="Power"/> holds energy in joules over the same
+/// windows as the items: generated as made, consumed as used.
+/// </summary>
 public sealed record SaveProgress(
     SaveHeader Header,
     long GameTick,
@@ -14,7 +19,21 @@ public sealed record SaveProgress(
     int CurrentResearch,
     IReadOnlyList<int> ResearchQueue,
     SaveUpgrades Upgrades,
-    IReadOnlyDictionary<int, IReadOnlyList<ScannedVeinGroup>> ScannedPlanets);
+    IReadOnlyDictionary<int, IReadOnlyList<ScannedVeinGroup>> ScannedPlanets,
+    IReadOnlyDictionary<int, ItemFlow> Production,
+    int Factories,
+    ItemFlow Power);
+
+/// <summary>
+/// One item's production statistics over all factories, as the game keeps them: how many were made
+/// and used in each window (the last 10 seconds, minute, 10 minutes, hour, 10 hours and 100 hours)
+/// and in all.
+/// </summary>
+public sealed record ItemFlow(long[] Made, long[] Used)
+{
+    /// <summary>The windows' lengths in minutes, in the order the game keeps them; the seventh total is all time.</summary>
+    public static readonly double[] WindowMinutes = [1.0 / 6, 1, 10, 60, 600, 6000];
+}
 
 /// <summary>Numbers research has raised, as the save holds them.</summary>
 public sealed record SaveUpgrades(
@@ -155,7 +174,88 @@ public sealed class SaveProgressReader
         var upgrades = ReadUpgrades(r, historyVersion, header.Galaxy.DataPatch, research, recipes);
         // Saves before data version 13 don't keep scanned planets; the game scans them again on load.
         var planets = dataVersion >= 13 ? ReadScannedPlanets(r, header.Name) : [];
-        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue, upgrades, planets);
+        if (dataVersion >= 2)
+        {
+            r.ReadBoolean();
+            r.ReadBoolean();
+        }
+        var (production, factories, power) = ReadProduction(r, header.Name);
+        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue, upgrades, planets, production, factories, power);
+    }
+
+    /// <summary>
+    /// The statistics block's production statistics, laid out as the game's FactoryProductionStat,
+    /// ProductStat and PowerStat write them: one set per planet factory, added up per item, and the
+    /// power generated and used.
+    /// </summary>
+    private static (Dictionary<int, ItemFlow> Production, int Factories, ItemFlow Power) ReadProduction(BinaryReader r, string save)
+    {
+        r.ReadInt32();
+        SkipInts(r, save, "research hash samples");
+        r.ReadInt32();
+        var factories = Count(r, save, "factory statistics");
+        var flows = new Dictionary<int, (long[] Made, long[] Used)>();
+        var generated = new long[7];
+        var used = new long[7];
+        for (var f = 0; f < factories; f++)
+        {
+            var version = r.ReadInt32();
+            r.ReadInt32();
+            var products = Count(r, save, "products in a factory's statistics");
+            for (var i = 1; i < products; i++)
+            {
+                var productVersion = r.ReadInt32();
+                SkipInts(r, save, "production samples");
+                SkipInts(r, save, "production cursors");
+                var totalCount = Count(r, save, "production totals");
+                var totals = new long[totalCount];
+                for (var k = 0; k < totalCount; k++)
+                {
+                    totals[k] = productVersion >= 1 ? Math.Abs(r.ReadInt64()) : r.ReadInt32();
+                }
+                var itemId = r.ReadInt32();
+                if (!flows.TryGetValue(itemId, out var flow))
+                {
+                    flow = (new long[7], new long[7]);
+                    flows[itemId] = flow;
+                }
+                for (var level = 0; level < 7 && level + 7 < totals.Length; level++)
+                {
+                    flow.Made[level] += totals[level];
+                    flow.Used[level] += totals[level + 7];
+                }
+            }
+            var pools = Count(r, save, "power statistics");
+            for (var j = 0; j < pools; j++)
+            {
+                r.ReadInt32();
+                var samples = Count(r, save, "power samples");
+                for (var k = 0; k < samples; k++)
+                {
+                    r.ReadInt64();
+                }
+                SkipInts(r, save, "power cursors");
+                var totalCount = Count(r, save, "power totals");
+                for (var k = 0; k < totalCount; k++)
+                {
+                    var value = Math.Abs(r.ReadInt64());
+                    if (k < 7 && j == 0)
+                    {
+                        generated[k] += value;
+                    }
+                    else if (k < 7 && j == 1)
+                    {
+                        used[k] += value;
+                    }
+                }
+            }
+            SkipInts(r, save, "product indices");
+            if (version >= 1)
+            {
+                r.ReadInt64();
+            }
+        }
+        return (flows.ToDictionary(p => p.Key, p => new ItemFlow(p.Value.Made, p.Value.Used)), factories, new ItemFlow(generated, used));
     }
 
     /// <summary>

@@ -273,6 +273,29 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task ProductionRates_AddUpTheNewestSavesFactories()
+    {
+        var (isError, json, text) = await Call("production_rates", new() { ["save"] = "newest", ["window"] = "10 minutes" });
+
+        Assert.False(isError, text);
+        Assert.Equal("10 minutes", json.GetProperty("window").GetString());
+        Assert.True(json.GetProperty("factories").GetInt32() > 0);
+        Assert.True(json.GetProperty("powerMW").GetProperty("generated").GetDouble() > 0);
+        var items = json.GetProperty("items").EnumerateArray().ToList();
+        Assert.Contains(items, i => i.GetProperty("item").GetString() == "Iron Ingot");
+        Assert.All(items, i => Assert.Equal(Math.Round(i.GetProperty("made").GetDouble() - i.GetProperty("used").GetDouble(), 1), i.GetProperty("net").GetDouble(), 1));
+    }
+
+    [Fact]
+    public async Task ProductionRates_NamesAWindowThatIsNotOne()
+    {
+        var (isError, _, text) = await Call("production_rates", new() { ["window"] = "fortnight" });
+
+        Assert.True(isError);
+        Assert.Contains("\"fortnight\" is not a window", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task PlanGoal_WithASaveThatIsNotThere_IsNamed()
     {
         var (isError, _, text) = await Call("plan_goal", new()

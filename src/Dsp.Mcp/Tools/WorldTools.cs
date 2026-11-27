@@ -11,6 +11,65 @@ public sealed class WorldTools(GameContext context)
 
     private const int CrudeOilVein = 7;
 
+    private static readonly string[] Windows = ["10 seconds", "minute", "10 minutes", "hour", "10 hours", "100 hours"];
+
+    [McpServerTool(Name = "production_rates", ReadOnly = true, Idempotent = true)]
+    [Description("What a save's factories made and used per minute over a recent window, from the game's own production " +
+        "statistics, added up over every planet: each item's made, used and net per minute, those used faster than they " +
+        "are made (short), and power generated against power used. Windows: minute, 10 minutes, hour (the default), " +
+        "10 hours, 100 hours.")]
+    public string ProductionRates(
+        [Description("A save's name as list_saves shows it, or \"newest\".")] string save = "newest",
+        [Description("The window to average over: minute, 10 minutes, hour, 10 hours or 100 hours.")] string window = "hour",
+        [Description("Only this item, by name or id.")] string? item = null)
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            var level = Array.FindIndex(Windows, w => string.Equals(w, window.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (level < 1)
+            {
+                throw new ArgumentException($"\"{window}\" is not a window; use minute, 10 minutes, hour, 10 hours or 100 hours");
+            }
+            var progress = context.Progress(save);
+            var minutes = Dsp.Extract.ItemFlow.WindowMinutes[level];
+            int? only = item is null ? null : data.FindItem(item).Id;
+            var items = progress.Production
+                .Where(p => only is null || p.Key == only)
+                .Select(p => new
+                {
+                    itemId = p.Key,
+                    item = data.ItemName(p.Key),
+                    made = Math.Round(p.Value.Made[level] / minutes, 1),
+                    used = Math.Round(p.Value.Used[level] / minutes, 1),
+                    net = Math.Round((p.Value.Made[level] - p.Value.Used[level]) / minutes, 1),
+                    madeInAll = p.Value.Made[6],
+                })
+                .Where(p => p.made > 0 || p.used > 0 || only is not null)
+                .OrderBy(p => data.ItemsById.TryGetValue(p.itemId, out var i) ? i.GridIndex : int.MaxValue)
+                .ToList();
+            var seconds = minutes * 60;
+            var generated = progress.Power.Made[level] / seconds / 1e6;
+            var consumed = progress.Power.Used[level] / seconds / 1e6;
+            var notes = new List<string>();
+            if (progress.Header.PlayTime.TotalMinutes < minutes)
+            {
+                notes.Add($"The save has {progress.Header.PlayTime.TotalMinutes:0} minutes of play, less than the window, so the rates read low");
+            }
+            return new
+            {
+                gameBuild = data.GameVersion,
+                save = GameTools.SaveLabel(progress),
+                window = Windows[level],
+                factories = progress.Factories,
+                powerMW = new { generated = Math.Round(generated, 1), consumed = Math.Round(consumed, 1), usedShare = generated > 0 ? Math.Round(consumed / generated, 3) : (double?)null },
+                shortages = items.Where(i => i.used > i.made * 1.01 && i.used > 0).Select(i => new { i.item, i.made, i.used, i.net }).ToList(),
+                items,
+                notes = notes.Count > 0 ? notes : null,
+            };
+        });
+    }
+
     [McpServerTool(Name = "resources", ReadOnly = true, Idempotent = true)]
     [Description("What each scanned planet in a save holds: its vein groups by kind (iron, copper, stone, coal, oil, the rare " +
         "veins), how many veins and how much ore is left (crude oil as oil a second). Planets are named by their place in " +

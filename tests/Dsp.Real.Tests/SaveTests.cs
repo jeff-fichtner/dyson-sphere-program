@@ -55,6 +55,11 @@ public class SaveTests
         {
             Assert.Empty(progress.ScannedPlanets);
         }
+        Assert.True(progress.Factories > 0);
+        Assert.NotEmpty(progress.Production);
+        Assert.All(progress.Production.Values, f => Assert.All(f.Made.Concat(f.Used), n => Assert.True(n >= 0)));
+        // Each window holds at most what was made in all.
+        Assert.All(progress.Production.Values, f => Assert.All(f.Made.Take(6), n => Assert.True(n <= f.Made[6])));
     }
 
     [Fact]

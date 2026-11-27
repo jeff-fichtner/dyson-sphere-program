@@ -33,11 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-2. Saves, part 4: production statistics, the block after the galaxy runtime data and two bools
-   (GameStatData: tech hash history, then ProductionStatistics with one FactoryProductionStat per
-   planet factory: ProductStat ring buffers of 7,200 counts with cursors and totals per time
-   scale, power stats, product indices). Work out per-minute rates as the game's statistics screen
-   does; tool `production_rates` per planet and total, naming the save.
 4. Stretch more layouts: what still refuses most is a splitter (34), an interstellar station (23),
    spray coaters (16) and depots (13), mostly at a row's inlet; keep such buildings in place where
    they don't hang on the rows' belts. Two-area blueprints (6) stay refused for now.
@@ -103,3 +98,7 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   recipe fix-ups), then each scanned planet's vein groups. All 23 saves read; those before save
   data version 13 keep no scanned planets. Tool `resources`. The vein table comes from the game
   (extractor format 5).
+- Saves, part 4: production statistics, read for all 23 saves: per item, made and used in the
+  game's windows (10 seconds to 100 hours, and in all), and power generated and used. Tool
+  `production_rates` (rates per minute over a window, shortages, power). Per planet needs the
+  factory blocks further on, which are not read yet.
