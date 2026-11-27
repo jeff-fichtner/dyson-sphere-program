@@ -29,7 +29,7 @@ Spec Kit for this first stretch ([decisions.md](../decisions.md)).
 - Shell scripts: text with apostrophes breaks single-quoted `node -e` and `perl -e` one-liners;
   edit files with the editor instead.
 
-Cron job: `d4108a87` (hourly at :17), started 2026-11-27 for item 7. The first job, `f587ef0d`, was deleted when items 4 to 6 were left waiting on the in-game checks.
+Cron jobs: `f587ef0d` and then `d4108a87` (started for item 7) were both deleted on 2026-11-27: everything left in the queue waits on the in-game checks in open items. Start a new run (and a new job) once they are done.
 
 ## Queue
 
