@@ -27,7 +27,8 @@ public sealed class WorldTools(GameContext context)
     [McpServerTool(Name = "whats_built", ReadOnly = true, Idempotent = true)]
     [Description("What stands on each planet in a save, read from its factories: the buildings by kind and count, those " +
         "planned but not built yet, the production machines grouped by recipe with what they make per minute at full " +
-        "speed (no proliferator), labs researching, machines with no recipe, and the planet's own production per minute " +
+        "speed (no proliferator) and, where a group is the planet's only maker of its main product, the share of that " +
+        "speed the statistics show it making; labs researching, machines with no recipe, and the planet's own production per minute " +
         "over a window from the game's statistics (made, used, and what is used faster than it is made), with its power. " +
         "Planets are named by star number and planet number, as in resources. The save is only read.")]
     public string WhatsBuilt(
@@ -82,17 +83,31 @@ public sealed class WorldTools(GameContext context)
                 .ToList();
         }
 
-        var machines = factory.Machines
-            .GroupBy(m => (m.BuildingItem, m.RecipeId, m.Researching))
+        var groups = factory.Machines.GroupBy(m => (m.BuildingItem, m.RecipeId, m.Researching)).ToList();
+        // How many machine groups on the planet make each item; a group's share of full speed is only clear when it is the only maker.
+        var makers = groups
+            .Where(g => g.Key.RecipeId > 0 && data.RecipesById.ContainsKey(g.Key.RecipeId))
+            .SelectMany(g => data.RecipesById[g.Key.RecipeId].Outputs.Select(o => o.Item))
+            .GroupBy(item => item)
+            .ToDictionary(x => x.Key, x => x.Count());
+        var machines = groups
             .Select(g =>
             {
                 var building = data.BuildingsByItem[g.Key.BuildingItem].FirstOrDefault();
                 var speed = building?.Assembler?.Speed ?? building?.Lab?.AssembleSpeed;
                 object? makes = null;
+                double? share = null;
                 if (g.Key.RecipeId > 0 && speed is not null && data.RecipesById.TryGetValue(g.Key.RecipeId, out var recipe))
                 {
                     var cycles = speed.Value * 3600.0 / recipe.TimeSpend * g.Count();
                     makes = recipe.Outputs.Select(o => new { item = data.ItemName(o.Item), perMinute = Math.Round(o.Count * cycles, 1) }).ToList();
+                    var main = recipe.Outputs[0];
+                    var full = main.Count * cycles;
+                    if (makers[main.Item] == 1 && full > 0)
+                    {
+                        var made = factory.Production.TryGetValue(main.Item, out var flow) ? flow.Made[level] / minutes : 0;
+                        share = Math.Round(made / full, 2);
+                    }
                 }
                 return new
                 {
@@ -101,6 +116,7 @@ public sealed class WorldTools(GameContext context)
                     researching = g.Key.Researching ? true : (bool?)null,
                     count = g.Count(),
                     fullSpeedPerMinute = makes,
+                    madeShareOfFullSpeed = share,
                 };
             })
             .OrderBy(m => m.recipe is null ? 1 : 0)

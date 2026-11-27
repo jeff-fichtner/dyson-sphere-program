@@ -357,6 +357,7 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.Contains(home.GetProperty("machines").EnumerateArray(), m => m.GetProperty("recipe").ValueKind == JsonValueKind.String
             && m.GetProperty("fullSpeedPerMinute").GetArrayLength() > 0);
         Assert.NotEmpty(home.GetProperty("production").EnumerateArray());
+        Assert.Contains(home.GetProperty("machines").EnumerateArray(), m => m.TryGetProperty("madeShareOfFullSpeed", out var share) && share.GetDouble() >= 0);
         // Planets are listed by how much stands on them.
         var counts = planets.Select(p => p.GetProperty("buildingCount").GetInt32()).ToList();
         Assert.Equal(counts.OrderDescending(), counts);
