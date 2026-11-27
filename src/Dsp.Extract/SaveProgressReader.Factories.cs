@@ -2,13 +2,16 @@ namespace Dsp.Extract;
 
 /// <summary>
 /// One planet's factory as a save holds it: the buildings standing on it (by the item each is
-/// built from), the buildings still planned but not built, and each production machine's recipe.
+/// built from), the buildings still planned but not built, each production machine's recipe, and
+/// the planet's own production statistics (items made and used, power generated and used).
 /// </summary>
 public sealed record SavedFactory(
     int PlanetId,
     IReadOnlyDictionary<int, int> Buildings,
     IReadOnlyDictionary<int, int> Planned,
-    IReadOnlyList<SavedMachine> Machines);
+    IReadOnlyList<SavedMachine> Machines,
+    IReadOnlyDictionary<int, ItemFlow> Production,
+    ItemFlow Power);
 
 /// <summary>
 /// A production machine on a planet: the item it is built from and the recipe it is set to (0 for
@@ -34,21 +37,21 @@ public sealed partial class SaveProgressReader
         4, 2, 3, 5, 5, 7,    // warning, monitor, speaker, spray coater, piler, extra info
     ];
 
-    private List<SavedFactory> ReadFactories(BinaryReader r, Dsp.Core.Saves.SaveHeader header, int count)
+    private List<SavedFactory> ReadFactories(BinaryReader r, Dsp.Core.Saves.SaveHeader header, List<FactoryFlows> statistics)
     {
         if (_hashBuckets <= 0)
         {
             throw new InvalidOperationException("The game data has no hash bucket count; extract it again from the installed game");
         }
-        var factories = new List<SavedFactory>(count);
-        for (var i = 0; i < count; i++)
+        var factories = new List<SavedFactory>(statistics.Count);
+        foreach (var flows in statistics)
         {
-            factories.Add(ReadFactory(r, header.Name));
+            factories.Add(ReadFactory(r, header.Name, flows));
         }
         return factories;
     }
 
-    private SavedFactory ReadFactory(BinaryReader r, string save)
+    private SavedFactory ReadFactory(BinaryReader r, string save, FactoryFlows flows)
     {
         var version = r.ReadInt32();
         var planetId = r.ReadInt32();
@@ -114,7 +117,7 @@ public sealed partial class SaveProgressReader
         {
             SkipDigital(r, where);
         }
-        return new SavedFactory(planetId, buildings, planned, machines);
+        return new SavedFactory(planetId, buildings, planned, machines, flows.Items, flows.Power);
     }
 
     private void SkipHashSystem(BinaryReader r, string where)

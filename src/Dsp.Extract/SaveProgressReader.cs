@@ -186,7 +186,9 @@ public sealed partial class SaveProgressReader
             r.ReadBoolean();
             r.ReadBoolean();
         }
-        var (production, factories, power) = ReadProduction(r, header.Name, out var statisticsVersion);
+        var perFactory = ReadProduction(r, header.Name, out var statisticsVersion);
+        var factories = perFactory.Count;
+        var (production, power) = AddUp(perFactory);
         IReadOnlyList<SavedFactory>? built = null;
         if (withFactories)
         {
@@ -202,7 +204,7 @@ public sealed partial class SaveProgressReader
                 throw new InvalidDataException($"{header.Name}: it holds {factoryCount} factories after the player but statistics for {factories}; the save's layout isn't what this reader expects");
             }
             SkipLogisticsAndTrash(r, header.Name, dataVersion);
-            built = ReadFactories(r, header, factoryCount);
+            built = ReadFactories(r, header, perFactory);
             // The Dyson sphere block follows, with one entry per star: the check that every factory was read whole.
             var spheres = r.ReadInt32();
             if (spheres != header.Galaxy.StarCount)
@@ -215,22 +217,21 @@ public sealed partial class SaveProgressReader
 
     /// <summary>
     /// The statistics block's production statistics, laid out as the game's FactoryProductionStat,
-    /// ProductStat and PowerStat write them: one set per planet factory, added up per item, and the
-    /// power generated and used.
+    /// ProductStat and PowerStat write them: one set per planet factory, in the factories' order, with
+    /// each item made and used and the power generated and used.
     /// </summary>
-    private static (Dictionary<int, ItemFlow> Production, int Factories, ItemFlow Power) ReadProduction(BinaryReader r, string save, out int statisticsVersion)
+    private static List<FactoryFlows> ReadProduction(BinaryReader r, string save, out int statisticsVersion)
     {
         statisticsVersion = r.ReadInt32();
         SkipInts(r, save, "research hash samples");
         r.ReadInt32();
         var factories = Count(r, save, "factory statistics");
-        var flows = new Dictionary<int, (long[] Made, long[] Used)>();
-        var generated = new long[7];
-        var used = new long[7];
+        var result = new List<FactoryFlows>(factories);
         for (var f = 0; f < factories; f++)
         {
             var version = r.ReadInt32();
             r.ReadInt32();
+            var items = new Dictionary<int, ItemFlow>();
             var products = Count(r, save, "products in a factory's statistics");
             for (var i = 1; i < products; i++)
             {
@@ -244,10 +245,10 @@ public sealed partial class SaveProgressReader
                     totals[k] = productVersion >= 1 ? Math.Abs(r.ReadInt64()) : r.ReadInt32();
                 }
                 var itemId = r.ReadInt32();
-                if (!flows.TryGetValue(itemId, out var flow))
+                if (!items.TryGetValue(itemId, out var flow))
                 {
-                    flow = (new long[7], new long[7]);
-                    flows[itemId] = flow;
+                    flow = new ItemFlow(new long[7], new long[7]);
+                    items[itemId] = flow;
                 }
                 for (var level = 0; level < 7 && level + 7 < totals.Length; level++)
                 {
@@ -255,15 +256,13 @@ public sealed partial class SaveProgressReader
                     flow.Used[level] += totals[level + 7];
                 }
             }
+            var power = new ItemFlow(new long[7], new long[7]);
             var pools = Count(r, save, "power statistics");
             for (var j = 0; j < pools; j++)
             {
                 r.ReadInt32();
                 var samples = Count(r, save, "power samples");
-                for (var k = 0; k < samples; k++)
-                {
-                    r.ReadInt64();
-                }
+                Skip(r, samples * 8L);
                 SkipInts(r, save, "power cursors");
                 var totalCount = Count(r, save, "power totals");
                 for (var k = 0; k < totalCount; k++)
@@ -271,11 +270,11 @@ public sealed partial class SaveProgressReader
                     var value = Math.Abs(r.ReadInt64());
                     if (k < 7 && j == 0)
                     {
-                        generated[k] += value;
+                        power.Made[k] += value;
                     }
                     else if (k < 7 && j == 1)
                     {
-                        used[k] += value;
+                        power.Used[k] += value;
                     }
                 }
             }
@@ -284,8 +283,42 @@ public sealed partial class SaveProgressReader
             {
                 r.ReadInt64();
             }
+            result.Add(new FactoryFlows(items, power));
         }
-        return (flows.ToDictionary(p => p.Key, p => new ItemFlow(p.Value.Made, p.Value.Used)), factories, new ItemFlow(generated, used));
+        return result;
+    }
+
+    /// <summary>One factory's statistics: each item made and used, and power generated and used.</summary>
+    private sealed record FactoryFlows(Dictionary<int, ItemFlow> Items, ItemFlow Power);
+
+    /// <summary>Statistics added up over factories, window by window.</summary>
+    private static (Dictionary<int, ItemFlow> Items, ItemFlow Power) AddUp(IEnumerable<FactoryFlows> factories)
+    {
+        var items = new Dictionary<int, ItemFlow>();
+        var power = new ItemFlow(new long[7], new long[7]);
+        foreach (var factory in factories)
+        {
+            foreach (var (id, flow) in factory.Items)
+            {
+                if (!items.TryGetValue(id, out var sum))
+                {
+                    sum = new ItemFlow(new long[7], new long[7]);
+                    items[id] = sum;
+                }
+                Add(sum, flow);
+            }
+            Add(power, factory.Power);
+        }
+        return (items, power);
+    }
+
+    private static void Add(ItemFlow sum, ItemFlow flow)
+    {
+        for (var level = 0; level < 7; level++)
+        {
+            sum.Made[level] += flow.Made[level];
+            sum.Used[level] += flow.Used[level];
+        }
     }
 
     /// <summary>

@@ -45,14 +45,6 @@ Cron job: `d4108a87` (hourly at :17), started 2026-11-27 for item 7. The first j
    metres, and blueprint positions are in grid cells.
 6. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
    belts, sorters and power poles, written as a blueprint to paste. Blocked with item 5.
-7. What's built (`whats_built`): read each planet's factory from a save: its buildings by kind and
-   count, and its own production per minute (the statistics are kept per factory, but only the
-   factory blocks say which planet each one is). The factories come after the player and the
-   interstellar logistics in the save, and each must be read whole to reach the next, so this ports
-   the player's block (mecha, inventory), the logistics, and every factory system. Steps, each
-   committed green: (a) reach the first factory, its count matching the statistics' count in every
-   save; (b) each factory's planet and buildings; (c) the rest of each factory, checked by reaching
-   the Dyson sphere block with one entry per star; (d) the tool.
 
 ## Done
 
@@ -117,3 +109,9 @@ Cron job: `d4108a87` (hourly at :17), started 2026-11-27 for item 7. The first j
   factory blocks further on, which are not read yet.
 - Compare saves: `compare_saves` shows play time, research finished, recipes unlocked, production
   and power changes per minute over a window, factories and scanned planets between two saves.
+- What's built: the save reader goes on through the player, the interstellar logistics and every
+  planet's factory with all its systems, checked by reaching the Dyson sphere block with one entry
+  per star; all 22 complete saves read through (the one the game didn't finish writing is refused
+  by name). Tool `whats_built`: each planet's buildings, planned buildings, machines by recipe
+  with their full-speed output, and the planet's own production and power from the statistics the
+  game keeps per factory.

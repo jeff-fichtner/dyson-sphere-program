@@ -16,8 +16,11 @@ public sealed class GameContext(Settings settings)
 
     public Settings Settings => settings;
 
-    /// <summary>A save's research progress, by its name, or the newest save for "newest".</summary>
-    public SaveProgress Progress(string save)
+    /// <summary>
+    /// A save's progress, by its name, or the newest save for "newest"; with
+    /// <paramref name="withFactories"/> on, every planet's factory too.
+    /// </summary>
+    public SaveProgress Progress(string save, bool withFactories = false)
     {
         var path = save.Trim().Equals("newest", StringComparison.OrdinalIgnoreCase)
             ? Directory.EnumerateFiles(settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc)
@@ -29,7 +32,7 @@ public sealed class GameContext(Settings settings)
         }
         try
         {
-            return SaveProgressReader.For(settings.Install, Data).Read(path);
+            return SaveProgressReader.For(settings.Install, Data).Read(path, withFactories);
         }
         catch (InvalidDataException ex)
         {

@@ -13,6 +13,129 @@ public sealed class WorldTools(GameContext context)
 
     private static readonly string[] Windows = ["10 seconds", "minute", "10 minutes", "hour", "10 hours", "100 hours"];
 
+    /// <summary>The game's statistics window by name; the 10-second window is too short to be a rate worth reading.</summary>
+    private static int WindowLevel(string window)
+    {
+        var level = Array.FindIndex(Windows, w => string.Equals(w, window.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (level < 1)
+        {
+            throw new ArgumentException($"\"{window}\" is not a window; use minute, 10 minutes, hour, 10 hours or 100 hours");
+        }
+        return level;
+    }
+
+    [McpServerTool(Name = "whats_built", ReadOnly = true, Idempotent = true)]
+    [Description("What stands on each planet in a save, read from its factories: the buildings by kind and count, those " +
+        "planned but not built yet, the production machines grouped by recipe with what they make per minute at full " +
+        "speed (no proliferator), labs researching, machines with no recipe, and the planet's own production per minute " +
+        "over a window from the game's statistics (made, used, and what is used faster than it is made), with its power. " +
+        "Planets are named by star number and planet number, as in resources. The save is only read.")]
+    public string WhatsBuilt(
+        [Description("A save's name as list_saves shows it, or \"newest\".")] string save = "newest",
+        [Description("Only this planet, by its id (star number × 100 + planet number, for example 102).")] int? planet = null,
+        [Description("The window production is averaged over: minute, 10 minutes, hour (the default), 10 hours or 100 hours.")] string window = "hour")
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            var level = WindowLevel(window);
+            var progress = context.Progress(save, withFactories: true);
+            var minutes = Dsp.Extract.ItemFlow.WindowMinutes[level];
+            var factories = progress.Built!;
+            if (planet is not null && factories.All(f => f.PlanetId != planet))
+            {
+                throw new KeyNotFoundException($"\"{progress.Header.Name}\" has no factory on planet {planet}; it has factories on {string.Join(", ", factories.Select(f => f.PlanetId).Order())}");
+            }
+            var chosen = factories
+                .Where(f => planet is null ? f.Buildings.Count > 0 || f.Planned.Count > 0 : f.PlanetId == planet)
+                .OrderByDescending(f => f.Buildings.Values.Sum())
+                .ToList();
+            var empty = factories.Count(f => f.Buildings.Count == 0 && f.Planned.Count == 0);
+            var notes = new List<string>();
+            if (planet is null && empty > 0)
+            {
+                notes.Add($"{empty} more planet{(empty == 1 ? " has" : "s have")} a factory with nothing built on it");
+            }
+            if (progress.Header.PlayTime.TotalMinutes < minutes)
+            {
+                notes.Add($"The save has {progress.Header.PlayTime.TotalMinutes:0} minutes of play, less than the window, so the rates read low");
+            }
+            return new
+            {
+                gameBuild = data.GameVersion,
+                save = GameTools.SaveLabel(progress),
+                window = Windows[level],
+                planets = chosen.Select(f => Planet(data, f, level, minutes)).ToList(),
+                notes = notes.Count > 0 ? notes : null,
+            };
+        });
+    }
+
+    private static object Planet(Dsp.Core.Game.GameData data, Dsp.Extract.SavedFactory factory, int level, double minutes)
+    {
+        object Counts(IReadOnlyDictionary<int, int> counts)
+        {
+            return counts
+                .OrderByDescending(c => c.Value)
+                .ThenBy(c => data.ItemsById.TryGetValue(c.Key, out var i) ? i.GridIndex : int.MaxValue)
+                .Select(c => new { item = data.ItemName(c.Key), count = c.Value })
+                .ToList();
+        }
+
+        var machines = factory.Machines
+            .GroupBy(m => (m.BuildingItem, m.RecipeId, m.Researching))
+            .Select(g =>
+            {
+                var building = data.BuildingsByItem[g.Key.BuildingItem].FirstOrDefault();
+                var speed = building?.Assembler?.Speed ?? building?.Lab?.AssembleSpeed;
+                object? makes = null;
+                if (g.Key.RecipeId > 0 && speed is not null && data.RecipesById.TryGetValue(g.Key.RecipeId, out var recipe))
+                {
+                    var cycles = speed.Value * 3600.0 / recipe.TimeSpend * g.Count();
+                    makes = recipe.Outputs.Select(o => new { item = data.ItemName(o.Item), perMinute = Math.Round(o.Count * cycles, 1) }).ToList();
+                }
+                return new
+                {
+                    building = data.ItemName(g.Key.BuildingItem),
+                    recipe = g.Key.RecipeId > 0 ? data.RecipeName(g.Key.RecipeId) : null,
+                    researching = g.Key.Researching ? true : (bool?)null,
+                    count = g.Count(),
+                    fullSpeedPerMinute = makes,
+                };
+            })
+            .OrderBy(m => m.recipe is null ? 1 : 0)
+            .ThenByDescending(m => m.count)
+            .ToList();
+        var production = factory.Production
+            .Select(p => new
+            {
+                itemId = p.Key,
+                item = data.ItemName(p.Key),
+                made = Math.Round(p.Value.Made[level] / minutes, 1),
+                used = Math.Round(p.Value.Used[level] / minutes, 1),
+            })
+            .Where(p => p.made > 0 || p.used > 0)
+            .OrderBy(p => data.ItemsById.TryGetValue(p.itemId, out var i) ? i.GridIndex : int.MaxValue)
+            .Select(p => new { p.item, p.made, p.used, net = Math.Round(p.made - p.used, 1) })
+            .ToList();
+        var seconds = minutes * 60;
+        var generated = factory.Power.Made[level] / seconds / 1e6;
+        var consumed = factory.Power.Used[level] / seconds / 1e6;
+        return new
+        {
+            planet = factory.PlanetId,
+            star = factory.PlanetId / 100,
+            number = factory.PlanetId % 100,
+            buildingCount = factory.Buildings.Values.Sum(),
+            buildings = Counts(factory.Buildings),
+            planned = factory.Planned.Count > 0 ? Counts(factory.Planned) : null,
+            machines,
+            production,
+            shortages = production.Where(p => p.used > p.made * 1.01 && p.used > 0).Select(p => p.item).ToList(),
+            powerMW = new { generated = Math.Round(generated, 1), consumed = Math.Round(consumed, 1) },
+        };
+    }
+
     [McpServerTool(Name = "production_rates", ReadOnly = true, Idempotent = true)]
     [Description("What a save's factories made and used per minute over a recent window, from the game's own production " +
         "statistics, added up over every planet: each item's made, used and net per minute, those used faster than they " +
@@ -26,11 +149,7 @@ public sealed class WorldTools(GameContext context)
         return GameContext.Answer(() =>
         {
             var data = context.Data;
-            var level = Array.FindIndex(Windows, w => string.Equals(w, window.Trim(), StringComparison.OrdinalIgnoreCase));
-            if (level < 1)
-            {
-                throw new ArgumentException($"\"{window}\" is not a window; use minute, 10 minutes, hour, 10 hours or 100 hours");
-            }
+            var level = WindowLevel(window);
             var progress = context.Progress(save);
             var minutes = Dsp.Extract.ItemFlow.WindowMinutes[level];
             int? only = item is null ? null : data.FindItem(item).Id;
@@ -82,11 +201,7 @@ public sealed class WorldTools(GameContext context)
         return GameContext.Answer(() =>
         {
             var data = context.Data;
-            var level = Array.FindIndex(Windows, w => string.Equals(w, window.Trim(), StringComparison.OrdinalIgnoreCase));
-            if (level < 1)
-            {
-                throw new ArgumentException($"\"{window}\" is not a window; use minute, 10 minutes, hour, 10 hours or 100 hours");
-            }
+            var level = WindowLevel(window);
             var a = context.Progress(from);
             var b = context.Progress(to);
             var minutes = Dsp.Extract.ItemFlow.WindowMinutes[level];

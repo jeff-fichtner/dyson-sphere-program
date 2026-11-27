@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json;
+using Dsp.Core.Saves;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 
@@ -308,6 +309,52 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.Equal(0, json.GetProperty("researchFinished").GetArrayLength());
         Assert.Equal(0, json.GetProperty("recipesUnlocked").GetArrayLength());
         Assert.Equal(0, json.GetProperty("production").GetArrayLength());
+    }
+
+    private static string NewestCompleteSave()
+    {
+        var newest = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").Where(p => SaveHeaderReader.Read(p).Complete).MaxBy(File.GetLastWriteTimeUtc)!;
+        return Path.GetFileNameWithoutExtension(newest);
+    }
+
+    [Fact]
+    public async Task WhatsBuilt_ListsEachPlanetsBuildingsMachinesAndProduction()
+    {
+        var (isError, json, text) = await Call("whats_built", new() { ["save"] = NewestCompleteSave() });
+
+        Assert.False(isError, text);
+        var planets = json.GetProperty("planets").EnumerateArray().ToList();
+        Assert.NotEmpty(planets);
+        var home = planets[0];
+        Assert.Equal(home.GetProperty("buildings").EnumerateArray().Sum(b => b.GetProperty("count").GetInt32()), home.GetProperty("buildingCount").GetInt32());
+        Assert.Contains(home.GetProperty("machines").EnumerateArray(), m => m.GetProperty("recipe").ValueKind == JsonValueKind.String
+            && m.GetProperty("fullSpeedPerMinute").GetArrayLength() > 0);
+        Assert.NotEmpty(home.GetProperty("production").EnumerateArray());
+        // Planets are listed by how much stands on them.
+        var counts = planets.Select(p => p.GetProperty("buildingCount").GetInt32()).ToList();
+        Assert.Equal(counts.OrderDescending(), counts);
+    }
+
+    [Fact]
+    public async Task WhatsBuilt_ForOnePlanet_ShowsOnlyThatPlanet()
+    {
+        var (_, all, _) = await Call("whats_built", new() { ["save"] = NewestCompleteSave() });
+        var id = all.GetProperty("planets")[0].GetProperty("planet").GetInt32();
+
+        var (isError, json, text) = await Call("whats_built", new() { ["save"] = NewestCompleteSave(), ["planet"] = id });
+
+        Assert.False(isError, text);
+        var planet = Assert.Single(json.GetProperty("planets").EnumerateArray());
+        Assert.Equal(id, planet.GetProperty("planet").GetInt32());
+    }
+
+    [Fact]
+    public async Task WhatsBuilt_OnAPlanetWithoutAFactory_NamesThePlanetsThatHaveOne()
+    {
+        var (isError, _, text) = await Call("whats_built", new() { ["save"] = NewestCompleteSave(), ["planet"] = 9999 });
+
+        Assert.True(isError);
+        Assert.Contains("has no factory on planet 9999", text, StringComparison.Ordinal);
     }
 
     [Fact]
