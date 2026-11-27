@@ -115,3 +115,7 @@ Cron job: `d4108a87` (hourly at :17), started 2026-11-27 for item 7. The first j
   by name). Tool `whats_built`: each planet's buildings, planned buildings, machines by recipe
   with their full-speed output, and the planet's own production and power from the statistics the
   game keeps per factory.
+- Stock: the factory reader keeps what storage boxes, tanks and logistics stations hold, and the
+  player's inventory and logistics package. Tool `stock`: items carried, stored and in stations,
+  per planet and in all; with a blueprint (a file or a preview), whether the player carries its
+  buildings, what is short, and how many are stored on the planets.

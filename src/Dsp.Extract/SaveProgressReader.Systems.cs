@@ -261,9 +261,10 @@ public sealed partial class SaveProgressReader
         Skip(r, (2 * 4) + (5 * 2) + (3 * 4) + 8 + (2 * 4));
     }
 
-    /// <summary>Logistics stations (each with its drones, ships and stores) and logistics distributors.</summary>
-    private static void SkipTransport(BinaryReader r, string where)
+    /// <summary>Logistics stations (each with its drones, ships and stores) and logistics distributors; returns what the stations hold, by item.</summary>
+    private static Dictionary<int, long> ReadTransport(BinaryReader r, string where)
     {
+        var held = new Dictionary<int, long>();
         var version = r.ReadInt32();
         var stations = Count(r, where, "stations", 1 << 20);
         r.ReadInt32();
@@ -279,16 +280,17 @@ public sealed partial class SaveProgressReader
             {
                 throw new InvalidDataException($"{where}: station {i} is stored as {id}; the save's layout isn't what this reader expects");
             }
-            SkipStation(r, where);
+            SkipStation(r, where, held);
         }
         Skip(r, stationsRecycled * 4L);
         if (version >= 1)
         {
             SkipObjectPool(r, where, "logistics distributors", x => SkipDispenser(x, where));
         }
+        return held;
     }
 
-    private static void SkipStation(BinaryReader r, string where)
+    private static void SkipStation(BinaryReader r, string where, Dictionary<int, long> held)
     {
         var v = r.ReadInt32();
         Skip(r, 5 * 4);
@@ -337,7 +339,8 @@ public sealed partial class SaveProgressReader
         for (var i = 0; i < stores; i++)
         {
             var store = r.ReadInt32();
-            Skip(r, 2 * 4);
+            var item = r.ReadInt32();
+            AddItem(held, item, r.ReadInt32());
             if (store >= 1)
             {
                 r.ReadInt32();

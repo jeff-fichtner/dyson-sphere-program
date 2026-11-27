@@ -8,7 +8,9 @@ namespace Dsp.Extract;
 /// A save read as far as its production statistics: its research (unlocked recipes, each research's
 /// state, what is being researched), the upgrades research has raised, every scanned planet's veins,
 /// and what all its factories made and used. <see cref="Power"/> holds energy in joules over the same
-/// windows as the items: generated as made, consumed as used.
+/// windows as the items: generated as made, consumed as used. Read with factories, it also holds
+/// every planet's factory (<see cref="Built"/>) and what the player carries (<see cref="Carried"/>:
+/// the inventory and the logistics package).
 /// </summary>
 public sealed record SaveProgress(
     SaveHeader Header,
@@ -23,7 +25,8 @@ public sealed record SaveProgress(
     IReadOnlyDictionary<int, ItemFlow> Production,
     int Factories,
     ItemFlow Power,
-    IReadOnlyList<SavedFactory>? Built = null);
+    IReadOnlyList<SavedFactory>? Built = null,
+    IReadOnlyDictionary<int, long>? Carried = null);
 
 /// <summary>
 /// One item's production statistics over all factories, as the game keeps them: how many were made
@@ -190,6 +193,7 @@ public sealed partial class SaveProgressReader
         var factories = perFactory.Count;
         var (production, power) = AddUp(perFactory);
         IReadOnlyList<SavedFactory>? built = null;
+        Dictionary<int, long>? carried = null;
         if (withFactories)
         {
             if (!header.Complete)
@@ -197,7 +201,7 @@ public sealed partial class SaveProgressReader
                 throw new InvalidDataException($"{header.Name} is incomplete: the game didn't finish writing it (its recorded size isn't the file's size), so its factories can't be read");
             }
             SkipStatisticsTail(r, header.Name, statisticsVersion);
-            SkipPlayer(r, header.Name);
+            carried = ReadPlayer(r, header.Name);
             var factoryCount = r.ReadInt32();
             if (factoryCount != factories)
             {
@@ -212,7 +216,7 @@ public sealed partial class SaveProgressReader
                 throw new InvalidDataException($"{header.Name}: after its factories it lists {spheres} Dyson spheres for {header.Galaxy.StarCount} stars; the factories weren't read as the game wrote them");
             }
         }
-        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue, upgrades, planets, production, factories, power, built);
+        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue, upgrades, planets, production, factories, power, built, carried);
     }
 
     /// <summary>

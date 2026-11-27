@@ -358,6 +358,37 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task Stock_AddsUpWhatIsCarriedStoredAndInStations()
+    {
+        var (isError, json, text) = await Call("stock", new() { ["save"] = NewestCompleteSave() });
+
+        Assert.False(isError, text);
+        var items = json.GetProperty("items").EnumerateArray().ToList();
+        Assert.NotEmpty(items);
+        Assert.All(items, i => Assert.Equal(
+            i.GetProperty("carried").GetInt64() + i.GetProperty("stored").GetInt64() + i.GetProperty("inStations").GetInt64(),
+            i.GetProperty("total").GetInt64()));
+        Assert.Contains(items, i => i.GetProperty("carried").GetInt64() > 0);
+        Assert.False(json.TryGetProperty("paste", out _));
+    }
+
+    [Fact]
+    public async Task Stock_WithABlueprint_SaysWhatIsShortToPasteIt()
+    {
+        var (_, inspected, _) = await Call("inspect_blueprint", new() { ["path"] = "Circuits 360.txt" });
+        var cost = inspected.GetProperty("report").GetProperty("buildCost").EnumerateArray().ToDictionary(c => c.GetProperty("item").GetString()!, c => c.GetProperty("count").GetInt32());
+
+        var (isError, json, text) = await Call("stock", new() { ["save"] = NewestCompleteSave(), ["path"] = "Circuits 360.txt" });
+
+        Assert.False(isError, text);
+        var paste = json.GetProperty("paste");
+        var needs = paste.GetProperty("needs").EnumerateArray().ToList();
+        Assert.Equal(cost, needs.ToDictionary(n => n.GetProperty("item").GetString()!, n => n.GetProperty("needed").GetInt32()));
+        Assert.All(needs, n => Assert.Equal(Math.Max(0, n.GetProperty("needed").GetInt64() - n.GetProperty("carried").GetInt64()), n.GetProperty("short").GetInt64()));
+        Assert.Equal(needs.All(n => n.GetProperty("short").GetInt64() == 0), paste.GetProperty("carriedEnough").GetBoolean());
+    }
+
+    [Fact]
     public async Task ProductionRates_NamesAWindowThatIsNotOne()
     {
         var (isError, _, text) = await Call("production_rates", new() { ["window"] = "fortnight" });

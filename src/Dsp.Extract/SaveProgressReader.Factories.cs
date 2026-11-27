@@ -3,7 +3,8 @@ namespace Dsp.Extract;
 /// <summary>
 /// One planet's factory as a save holds it: the buildings standing on it (by the item each is
 /// built from), the buildings still planned but not built, each production machine's recipe, and
-/// the planet's own production statistics (items made and used, power generated and used).
+/// the planet's own production statistics (items made and used, power generated and used), and
+/// what its storage boxes and tanks (<see cref="Stored"/>) and logistics stations hold.
 /// </summary>
 public sealed record SavedFactory(
     int PlanetId,
@@ -11,7 +12,9 @@ public sealed record SavedFactory(
     IReadOnlyDictionary<int, int> Planned,
     IReadOnlyList<SavedMachine> Machines,
     IReadOnlyDictionary<int, ItemFlow> Production,
-    ItemFlow Power);
+    ItemFlow Power,
+    IReadOnlyDictionary<int, long> Stored,
+    IReadOnlyDictionary<int, long> InStations);
 
 /// <summary>
 /// A production machine on a planet: the item it is built from and the recipe it is set to (0 for
@@ -97,14 +100,14 @@ public sealed partial class SaveProgressReader
             SkipPool(r, where, "ruins", SkipRuin, anim: false);
         }
         SkipCargo(r, where);
-        SkipStorages(r, where);
+        var stored = ReadStorages(r, where);
         SkipPower(r, where);
         var machines = ReadMachines(r, where, entities);
         if (version >= 8)
         {
             SkipCombat(r, where);
         }
-        SkipTransport(r, where);
+        var inStations = ReadTransport(r, where);
         if (version < 4)
         {
             Skip(r, 4 * 4);
@@ -117,7 +120,7 @@ public sealed partial class SaveProgressReader
         {
             SkipDigital(r, where);
         }
-        return new SavedFactory(planetId, buildings, planned, machines, flows.Items, flows.Power);
+        return new SavedFactory(planetId, buildings, planned, machines, flows.Items, flows.Power, stored, inStations);
     }
 
     private void SkipHashSystem(BinaryReader r, string where)
@@ -691,9 +694,10 @@ public sealed partial class SaveProgressReader
         }
     }
 
-    /// <summary>Storage boxes (each with its own slots) and fluid tanks.</summary>
-    private static void SkipStorages(BinaryReader r, string where)
+    /// <summary>Storage boxes (each with its own slots) and fluid tanks; returns what they hold, by item.</summary>
+    private static Dictionary<int, long> ReadStorages(BinaryReader r, string where)
     {
+        var stored = new Dictionary<int, long>();
         r.ReadInt32();
         var storages = Count(r, where, "storages", 16 << 20);
         r.ReadInt32();
@@ -710,7 +714,7 @@ public sealed partial class SaveProgressReader
                 throw new InvalidDataException($"{where}: storage {i} is stored as {id}; the save's layout isn't what this reader expects");
             }
             r.ReadInt32();
-            SkipStorage(r, where);
+            SkipStorage(r, where, stored);
         }
         Skip(r, recycled * 4L);
         Count(r, where, "tank slots", 16 << 20);
@@ -721,15 +725,17 @@ public sealed partial class SaveProgressReader
             var v = r.ReadInt32();
             Skip(r, 8 * 4);
             Skip(r, 4);
-            Skip(r, 2 * 4);
+            r.ReadInt32();
+            var fluid = r.ReadInt32();
             if (v >= 1)
             {
                 r.ReadInt32();
             }
-            r.ReadInt32();
+            AddItem(stored, r.ReadInt32(), fluid);
             Skip(r, 3);
         }
         Skip(r, tanksRecycled * 4L);
+        return stored;
     }
 
     /// <summary>Generators, power nodes, consumers, accumulators, exchangers and the power networks.</summary>

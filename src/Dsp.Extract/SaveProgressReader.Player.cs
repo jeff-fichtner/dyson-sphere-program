@@ -11,9 +11,13 @@ public sealed partial class SaveProgressReader
     /// <summary>The number the game writes at the end of the mecha's block, and checks on load.</summary>
     private const int MechaEndMark = 2119973658;
 
-    /// <summary>The player, from the planet it stands on up to the factory count, as the game's Player reader lays it out.</summary>
-    private static void SkipPlayer(BinaryReader r, string save)
+    /// <summary>
+    /// The player, from the planet it stands on up to the factory count, as the game's Player reader
+    /// lays it out. Returns what the player carries: the inventory and the logistics package.
+    /// </summary>
+    private static Dictionary<int, long> ReadPlayer(BinaryReader r, string save)
     {
+        var carried = new Dictionary<int, long>();
         r.ReadInt32();
         var version = r.ReadInt32();
         r.ReadInt32();
@@ -42,10 +46,10 @@ public sealed partial class SaveProgressReader
             r.ReadInt32();
         }
         SkipMecha(r, save);
-        SkipStorage(r, save);
+        SkipStorage(r, save, carried);
         if (version >= 3)
         {
-            SkipDeliveryPackage(r, save);
+            SkipDeliveryPackage(r, save, carried);
         }
         if (version >= 1)
         {
@@ -86,6 +90,7 @@ public sealed partial class SaveProgressReader
         {
             r.ReadInt32();
         }
+        return carried;
     }
 
     private static void SkipMecha(BinaryReader r, string save)
@@ -231,7 +236,8 @@ public sealed partial class SaveProgressReader
         }
     }
 
-    private static void SkipStorage(BinaryReader r, string save)
+    /// <summary>A storage (inventory, box, mecha slot); with <paramref name="into"/>, its items are added up there by item.</summary>
+    private static void SkipStorage(BinaryReader r, string save, Dictionary<int, long>? into = null)
     {
         var version = r.ReadInt32();
         Skip(r, 2 * 4);
@@ -245,19 +251,42 @@ public sealed partial class SaveProgressReader
         {
             r.ReadInt32();
         }
-        Skip(r, size * (version >= 2 ? 5 : 4) * 4);
+        var slot = (version >= 2 ? 5 : 4) * 4;
+        if (into is null)
+        {
+            Skip(r, size * (long)slot);
+            return;
+        }
+        for (var i = 0; i < size; i++)
+        {
+            var item = r.ReadInt32();
+            r.ReadInt32();
+            var count = r.ReadInt32();
+            Skip(r, slot - 12);
+            AddItem(into, item, count);
+        }
     }
 
-    private static void SkipDeliveryPackage(BinaryReader r, string save)
+    private static void AddItem(Dictionary<int, long> into, int item, long count)
+    {
+        if (item > 0 && count > 0)
+        {
+            into[item] = into.GetValueOrDefault(item) + count;
+        }
+    }
+
+    private static void SkipDeliveryPackage(BinaryReader r, string save, Dictionary<int, long> into)
     {
         r.ReadInt32();
         var grids = Count(r, save, "logistics package slots");
         r.ReadInt32();
         for (var i = 0; i < grids; i++)
         {
-            if (r.ReadInt32() > 0)
+            var item = r.ReadInt32();
+            if (item > 0)
             {
-                Skip(r, 6 * 4);
+                AddItem(into, item, r.ReadInt32());
+                Skip(r, 5 * 4);
             }
         }
         Skip(r, 2);

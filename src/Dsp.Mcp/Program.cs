@@ -94,6 +94,7 @@ builder.Services
     .WithTools<GameTools>(GameData.Json)
     .WithTools<BuilderTools>(GameData.Json)
     .WithTools<SaveTools>(GameData.Json)
-    .WithTools<WorldTools>(GameData.Json);
+    .WithTools<WorldTools>(GameData.Json)
+    .WithTools<StockTools>(GameData.Json);
 
 await builder.Build().RunAsync();

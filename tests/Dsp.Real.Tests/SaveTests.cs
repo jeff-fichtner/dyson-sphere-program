@@ -108,6 +108,10 @@ public class SaveTests
             Assert.False(m.Researching && m.RecipeId != 0);
         }));
         Assert.All(built, f => Assert.True(f.Machines.Count <= f.Buildings.Values.Sum()));
+        // What is carried, stored and held in stations is known items, each a positive count.
+        var items = data.ItemsById;
+        var holdings = progress.Carried!.Concat(built.SelectMany(f => f.Stored.Concat(f.InStations))).ToList();
+        Assert.All(holdings, h => Assert.True(items.ContainsKey(h.Key) && h.Value > 0, $"item {h.Key} × {h.Value}"));
         // Each planet's statistics add up to the save's.
         Assert.All(progress.Production, p => Assert.Equal(p.Value.Made, built.Select(f => f.Production.GetValueOrDefault(p.Key)?.Made ?? new long[7]).Aggregate(new long[7], (s, m) => s.Zip(m, (a, b) => a + b).ToArray())));
         Assert.Equal(progress.Power.Used, built.Select(f => f.Power.Used).Aggregate(new long[7], (s, m) => s.Zip(m, (a, b) => a + b).ToArray()));
