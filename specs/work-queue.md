@@ -34,8 +34,10 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 ## Queue
 
 4. Stretch more layouts: what still refuses most is a splitter (34), an interstellar station (23),
-   spray coaters (16) and depots (13), mostly at a row's inlet; keep such buildings in place where
-   they don't hang on the rows' belts. Two-area blueprints (6) stay refused for now.
+   spray coaters (16) and depots (13). Looked into on 2026-11-27: the splitters sit in belt
+   manifolds that feed several rows (belts on sub-cell positions, turns), not at a simple inlet, so
+   stretching them needs belt rerouting, the same ability item 6 needs; do it with item 6. Two-area
+   blueprints (6) stay refused.
 5. Building geometry from the game: port positions, footprints, sorter reach, from each prefab
    (needed only for generating from nothing).
 6. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
