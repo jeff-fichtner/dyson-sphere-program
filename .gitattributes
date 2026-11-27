@@ -4,3 +4,5 @@ blueprints/**/*.txt binary
 *.dsv binary
 *.png binary
 *.jpg binary
+blueprints/**/_intro_ binary
+*.tpk binary

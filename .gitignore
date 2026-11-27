@@ -14,3 +14,14 @@ desktop.ini
 .specify/extensions/*/local-config.yml
 .claude/settings.local.json
 specs/**/*.html
+
+# Game data extracted from the installed game, one file per game build
+data/
+
+# This machine's locations (copy .env.example)
+.env
+
+# Build and test output
+bin/
+obj/
+TestResults/

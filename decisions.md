@@ -15,8 +15,6 @@ what was passed over.
 |---|---|---|
 | Q1 | What counts as the end of the run? | Launching the space elevator's final phase |
 | Q2 | Does the AI get a body in the game (a bot), or does it only build? | No body: the AI builds, it doesn't walk around. Passed over: a visible companion character |
-| Q3 | Which stages does the AI grow through, in what order, and does mod work start alongside the first one? | One server: advisor (reads saves), then live view (reads the running game), then builder. Passed over: starting the mod setup in parallel with the advisor |
-| Q4 | How does the AI build? | It edits a copy of the save, and the user loads the copy. Passed over: a builder mod first (live, but a large Unreal setup before anything is built) |
 | Q5 | How do you talk to the AI while playing? | The live-view mod relays in-game chat to the AI and shows its replies. Passed over: talking only through Claude Code |
 
 ### The repo and the stack
@@ -24,7 +22,6 @@ what was passed over.
 | # | Question | Satisfactory's answer (reference only) |
 |---|---|---|
 | Q6 | Repo visibility | Private now, public once it builds something; check imported work first |
-| Q7 | Language and runtime | TypeScript on pinned Node, chosen because the save parser was a TypeScript library. DSP saves and mods are C# |
 | Q8 | How saves and blueprints are read and written | A community parser library (`@etothepii/satisfactory-file-parser`) |
 | Q9 | Where item, recipe and research data come from | The game's own data export shipped in the install, not wikis or calculators |
 | Q10 | Where world data (every resource spot) comes from | Extracted from the installed game by a tool in the repo, one file per game build |
@@ -80,3 +77,6 @@ These have no Satisfactory counterpart.
 
 | Date | Decision | Chosen | Passed over |
 |---|---|---|---|
+| 2026-11-26 | Q3, Q4: which stage comes first, and how the AI builds | Blueprints first: Claude reads the blueprints and the game's recipes, plans production, and builds by writing new blueprints you paste in the game. Reading saves comes after | Reading the game first, as in Satisfactory (saves, then building) |
+| 2026-11-26 | Q7: language and runtime | C# throughout, on .NET 10: the game is C#, a mod has to be, and the game's own code shows the exact formats | C#, reviewed later; a TypeScript server like Satisfactory's with C# only for a mod |
+| 2026-11-26 | How the first stretch of work is run | Built directly, without Spec Kit, with tests and a green check gate; Spec Kit once a feature is big enough to need it | Spec Kit as usual (spec, plan, tasks, then build) |

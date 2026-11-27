@@ -1,0 +1,310 @@
+using System.Text;
+using AssetsTools.NET;
+using AssetsTools.NET.Extra;
+using Dsp.Core.Game;
+
+namespace Dsp.Extract;
+
+/// <summary>
+/// Reads the game's own tables (items, recipes, research, models) out of an installed game's
+/// asset files, with English names from its locale files, and each building's stats from the
+/// components on its prefab.
+/// </summary>
+public sealed class GameDataExtractor
+{
+    private readonly string _dataFolder;
+    private readonly AssetsManager _am = new();
+    private readonly Dictionary<string, string> _english;
+    private AssetsFileInstance _resources = null!;
+    private Dictionary<string, long> _container = null!;
+
+    public GameDataExtractor(string install)
+    {
+        _dataFolder = Path.Combine(install, "DSPGAME_Data");
+        _english = LoadEnglish(Path.Combine(install, "Locale", "1033"));
+    }
+
+    public GameData Extract(string gameVersion)
+    {
+        var classData = Path.Combine(AppContext.BaseDirectory, "classdata.tpk");
+        _am.LoadClassPackage(classData);
+        var ggm = _am.LoadAssetsFile(Path.Combine(_dataFolder, "globalgamemanagers"), true);
+        _am.LoadClassDatabaseFromPackage(ggm.file.Metadata.UnityVersion);
+        _am.MonoTempGenerator = new MonoCecilTempGenerator(Path.Combine(_dataFolder, "Managed"));
+        _resources = _am.LoadAssetsFile(Path.Combine(_dataFolder, "resources.assets"), true);
+        _container = ReadContainer(ggm);
+
+        try
+        {
+            var items = ReadTable("prototypes/itemprotoset").Select(ToItem).ToList();
+            var recipes = ReadTable("prototypes/recipeprotoset").Select(ToRecipe).ToList();
+            var techs = ReadTable("prototypes/techprotoset").Select(ToTech).ToList();
+            var models = ReadTable("prototypes/modelprotoset").ToDictionary(m => m["ID"].AsInt);
+            var buildings = ReadBuildings(items, models);
+
+            foreach (var tech in techs.Where(t => t.Published))
+            {
+                foreach (var recipeId in tech.UnlockRecipes)
+                {
+                    var recipe = recipes.FirstOrDefault(r => r.Id == recipeId);
+                    if (recipe is not null && recipe.UnlockedBy is null)
+                    {
+                        recipe.UnlockedBy = tech.Id;
+                    }
+                }
+            }
+
+            return new GameData
+            {
+                GameVersion = gameVersion,
+                Items = items,
+                Recipes = recipes,
+                Techs = techs,
+                Buildings = buildings,
+            };
+        }
+        finally
+        {
+            _am.UnloadAll();
+        }
+    }
+
+    private Dictionary<string, long> ReadContainer(AssetsFileInstance ggm)
+    {
+        var rm = _am.GetBaseField(ggm, ggm.file.GetAssetsOfType(AssetClassID.ResourceManager)[0]);
+        var resourcesIndex = ggm.file.Metadata.Externals.FindIndex(e => e.PathName == "resources.assets") + 1;
+        var map = new Dictionary<string, long>(StringComparer.Ordinal);
+        foreach (var pair in rm["m_Container.Array"].Children)
+        {
+            if (pair["second.m_FileID"].AsInt == resourcesIndex)
+            {
+                map.TryAdd(pair["first"].AsString, pair["second.m_PathID"].AsLong);
+            }
+        }
+        return map;
+    }
+
+    private List<AssetTypeValueField> ReadTable(string path)
+    {
+        var info = _resources.file.GetAssetInfo(_container[path]);
+        return _am.GetBaseField(_resources, info)["dataArray.Array"].Children;
+    }
+
+    private string English(string key)
+    {
+        return _english.TryGetValue(key, out var value) ? value : key;
+    }
+
+    private Item ToItem(AssetTypeValueField f)
+    {
+        var name = f["Name"].AsString;
+        var description = f["Description"].AsString;
+        return new Item
+        {
+            Id = f["ID"].AsInt,
+            Name = English(name),
+            InternalName = name,
+            Type = ItemTypeName(f["Type"].AsInt),
+            GridIndex = f["GridIndex"].AsInt,
+            StackSize = f["StackSize"].AsInt,
+            IsFluid = f["IsFluid"].AsBool,
+            CanBuild = f["CanBuild"].AsBool,
+            ModelIndex = f["ModelIndex"].AsInt,
+            HeatValue = f["HeatValue"].AsLong,
+            MiningFrom = NullIfEmpty(English(f["MiningFrom"].AsString)),
+            ProduceFrom = NullIfEmpty(English(f["ProduceFrom"].AsString)),
+            Description = NullIfEmpty(English(description)),
+        };
+    }
+
+    private Recipe ToRecipe(AssetTypeValueField f)
+    {
+        var name = f["Name"].AsString;
+        return new Recipe
+        {
+            Id = f["ID"].AsInt,
+            Name = English(name),
+            InternalName = name,
+            Type = (RecipeType)f["Type"].AsInt,
+            Handcraft = f["Handcraft"].AsBool,
+            Explicit = f["Explicit"].AsBool,
+            TimeSpend = f["TimeSpend"].AsInt,
+            Inputs = Pairs(Ints(f["Items"]), Ints(f["ItemCounts"])),
+            Outputs = Pairs(Ints(f["Results"]), Ints(f["ResultCounts"])),
+            GridIndex = f["GridIndex"].AsInt,
+            NonProductive = f["NonProductive"].AsBool,
+        };
+    }
+
+    private Tech ToTech(AssetTypeValueField f)
+    {
+        var name = f["Name"].AsString;
+        return new Tech
+        {
+            Id = f["ID"].AsInt,
+            Name = English(name),
+            InternalName = name,
+            Published = f["Published"].AsBool,
+            Hidden = f["IsHiddenTech"].AsBool,
+            Level = f["Level"].AsInt,
+            MaxLevel = f["MaxLevel"].AsInt,
+            PreTechs = Ints(f["PreTechs"]),
+            PreTechsImplicit = Ints(f["PreTechsImplicit"]),
+            Cost = Pairs(Ints(f["Items"]), Ints(f["ItemPoints"])),
+            HashNeeded = f["HashNeeded"].AsLong,
+            UnlockRecipes = Ints(f["UnlockRecipes"]),
+        };
+    }
+
+    private List<Building> ReadBuildings(List<Item> items, Dictionary<int, AssetTypeValueField> models)
+    {
+        var buildings = new List<Building>();
+        var seenModels = new HashSet<int>();
+        foreach (var item in items.Where(i => i.CanBuild && i.ModelIndex > 0))
+        {
+            // A model placed by two items (the accumulator, empty and full) is listed under the first.
+            if (!models.TryGetValue(item.ModelIndex, out var model) || !seenModels.Add(item.ModelIndex))
+            {
+                continue;
+            }
+            var prefabPath = model["PrefabPath"].AsString;
+            var components = PrefabComponents(prefabPath);
+            buildings.Add(new Building
+            {
+                ModelIndex = item.ModelIndex,
+                ItemId = item.Id,
+                Name = item.Name,
+                PrefabPath = prefabPath,
+                Assembler = components.TryGetValue("AssemblerDesc", out var asm)
+                    ? new AssemblerStats((RecipeType)asm["recipeType"].AsInt, Round(asm["speedf"].AsFloat))
+                    : null,
+                Lab = components.TryGetValue("LabDesc", out var lab)
+                    ? new LabStats(Round(lab["assembleSpeed"].AsFloat), Round(lab["researchSpeed"].AsFloat))
+                    : null,
+                Miner = components.TryGetValue("MinerDesc", out var miner)
+                    ? new MinerStats(MinerTypeName(miner["minerType"].AsInt), Round(miner["periodf"].AsFloat))
+                    : null,
+                Belt = components.TryGetValue("BeltDesc", out var belt) ? new BeltStats(belt["speed"].AsInt) : null,
+                Fractionator = components.TryGetValue("FractionatorDesc", out var frac)
+                    ? new FractionatorStats(
+                        (RecipeType)frac["recipeType"].AsInt,
+                        frac["fluidInputMax"].AsInt,
+                        frac["productOutputMax"].AsInt,
+                        frac["fluidOutputMax"].AsInt)
+                    : null,
+                Power = components.TryGetValue("PowerDesc", out var power)
+                    ? new PowerStats
+                    {
+                        WorkEnergyPerTick = power["workEnergyPerTick"].AsLong,
+                        IdleEnergyPerTick = power["idleEnergyPerTick"].AsLong,
+                        GenEnergyPerTick = power["genEnergyPerTick"].AsLong,
+                        Generator = power["generator"].AsBool,
+                        Node = power["node"].AsBool,
+                        ConnectDistance = Round(power["connectDistance"].AsFloat),
+                        CoverRadius = Round(power["coverRadius"].AsFloat),
+                    }
+                    : null,
+            });
+        }
+        return buildings;
+    }
+
+    /// <summary>The script components anywhere in a prefab's hierarchy, by class name (the first of each).</summary>
+    private Dictionary<string, AssetTypeValueField> PrefabComponents(string prefabPath)
+    {
+        var found = new Dictionary<string, AssetTypeValueField>(StringComparer.Ordinal);
+        if (!_container.TryGetValue(prefabPath.ToLowerInvariant(), out var pathId))
+        {
+            return found;
+        }
+        var pending = new Stack<AssetTypeValueField>();
+        pending.Push(_am.GetBaseField(_resources, _resources.file.GetAssetInfo(pathId)));
+        while (pending.Count > 0)
+        {
+            var gameObject = pending.Pop();
+            foreach (var slot in gameObject["m_Component.Array"].Children)
+            {
+                var pptr = slot["component"];
+                var info = _am.GetExtAsset(_resources, pptr, onlyGetInfo: true);
+                if (info.info is null)
+                {
+                    continue;
+                }
+                if (info.info.TypeId == (int)AssetClassID.MonoBehaviour)
+                {
+                    var mono = _am.GetExtAsset(_resources, pptr).baseField;
+                    var script = _am.GetExtAsset(info.file, mono["m_Script"]).baseField;
+                    found.TryAdd(script["m_ClassName"].AsString, mono);
+                }
+                else if (info.info.TypeId == (int)AssetClassID.Transform)
+                {
+                    var transform = _am.GetExtAsset(_resources, pptr).baseField;
+                    foreach (var child in transform["m_Children.Array"].Children)
+                    {
+                        var childTransform = _am.GetExtAsset(_resources, child).baseField;
+                        var childObject = _am.GetExtAsset(_resources, childTransform["m_GameObject"]).baseField;
+                        if (childObject is not null)
+                        {
+                            pending.Push(childObject);
+                        }
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    private static Dictionary<string, string> LoadEnglish(string folder)
+    {
+        if (!Directory.Exists(folder))
+        {
+            throw new DirectoryNotFoundException($"The game's English locale folder is missing: {folder}");
+        }
+        var map = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var file in Directory.EnumerateFiles(folder, "*.txt").Order(StringComparer.Ordinal))
+        {
+            foreach (var line in File.ReadLines(file, Encoding.Unicode))
+            {
+                var parts = line.Split('\t');
+                if (parts.Length >= 4 && parts[0].Length > 0)
+                {
+                    map.TryAdd(parts[0], parts[3]);
+                }
+            }
+        }
+        return map;
+    }
+
+    private static List<int> Ints(AssetTypeValueField array)
+    {
+        return array["Array"].Children.Select(c => c.AsInt).ToList();
+    }
+
+    private static List<ItemCount> Pairs(List<int> ids, List<int> counts)
+    {
+        return ids.Select((id, i) => new ItemCount(id, i < counts.Count ? counts[i] : 0)).ToList();
+    }
+
+    private static double Round(float value)
+    {
+        return Math.Round(value, 4);
+    }
+
+    private static string? NullIfEmpty(string value)
+    {
+        return string.IsNullOrWhiteSpace(value) ? null : value;
+    }
+
+    private static string ItemTypeName(int type)
+    {
+        string[] names = ["Unknown", "Resource", "Material", "Component", "Product", "Logistics", "Production",
+            "Decoration", "Turret", "Defense", "DarkFog", "Matrix"];
+        return type >= 0 && type < names.Length ? names[type] : $"[type {type}]";
+    }
+
+    private static string MinerTypeName(int type)
+    {
+        string[] names = ["None", "Water", "Vein", "Oil"];
+        return type >= 0 && type < names.Length ? names[type] : $"[miner type {type}]";
+    }
+}
