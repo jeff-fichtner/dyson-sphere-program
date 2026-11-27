@@ -169,6 +169,11 @@ public static class BlueprintAnalysis
         {
             notes.Add($"{miners} miner(s): their output depends on the veins under them, so it isn't counted");
         }
+        var coaters = bp.Buildings.Count(b => data.ItemName(b.ItemId) == "Spray Coater");
+        if (coaters > 0)
+        {
+            notes.Add($"{coaters} spray coater(s): which proliferator they get isn't in the blueprint, so the rates are without spraying");
+        }
         foreach (var name in unknown)
         {
             notes.Add($"Not in the game's data, so not counted: {name}");

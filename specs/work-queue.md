@@ -33,8 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-1. Proliferator in plans (extra products or extra speed per recipe, the spray it uses), and in
-   blueprint analysis where the blueprint has spray coaters.
 2. Plans to blueprints (`build_plan`): for each step of a plan, the library's stretchable row
    blueprints whose machines run that kind of recipe, stretched to the step's machine count and
    set to its recipe, as previews ready to write; the best fit first.
@@ -76,3 +74,8 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   refused by reason. Builder tools start from a file or an earlier preview, so stretch and retarget
   compose. The game's code reads every stretch of every stretchable library blueprint. Sample G3
   waits in the game.
+- Proliferator: the game's own tables (level 1/2/4 from each proliferator, sprays per item); plans
+  spray every recipe's inputs for extra products where the recipe allows it (else speed) or for
+  speed, count the proliferator used (its own making included, settled by repeating the plan), and
+  plan making it unless it is raw. `plan_goal` takes `proliferator` and `spray`. Blueprint
+  analysis notes spray coaters.

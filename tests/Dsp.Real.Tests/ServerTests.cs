@@ -149,6 +149,24 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task PlanGoal_SpraysAProliferator()
+    {
+        var (isError, json, text) = await Call("plan_goal", new()
+        {
+            ["targets"] = new[] { new { item = "Electromagnetic Matrix", perMinute = 60 } },
+            ["proliferator"] = "Proliferator Mk.III",
+            ["spray"] = "speed",
+            ["raw"] = new[] { "Proliferator Mk.III" },
+        });
+
+        Assert.False(isError, text);
+        var plan = json.GetProperty("plan");
+        var labs = plan.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("item").GetString() == "Electromagnetic Matrix");
+        Assert.Equal("speed +100%", labs.GetProperty("proliferated").GetString());
+        Assert.True(plan.GetProperty("proliferator").GetProperty("perMinute").GetDouble() > 0);
+    }
+
+    [Fact]
     public async Task PlanGoal_NamesAnUnknownItem()
     {
         var (isError, _, text) = await Call("plan_goal", new() { ["targets"] = new[] { new { item = "Unobtainium", perMinute = 1 } } });

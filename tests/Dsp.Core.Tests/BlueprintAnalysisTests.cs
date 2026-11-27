@@ -79,6 +79,16 @@ public class BlueprintAnalysisTests
     }
 
     [Fact]
+    public void SprayCoaters_AreNoted()
+    {
+        var bp = OneMachine(itemId: 2313, modelIndex: 120, recipeId: 0);
+
+        var report = BlueprintAnalysis.Analyze(bp, Fixtures.Data);
+
+        Assert.Contains(report.Notes, n => n.StartsWith("1 spray coater(s)", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void AnEmptyBlueprint_HasNoScores()
     {
         var bp = new Blueprint { Areas = [new BlueprintArea()] };

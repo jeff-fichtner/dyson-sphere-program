@@ -57,12 +57,16 @@ public sealed class GameTools(GameContext context)
         "item, how many machines (exact and rounded up), what goes in raw per minute, what by-products are left over, power, " +
         "and the research the recipes need. Several targets are planned together, sharing intermediate products. Defaults: " +
         "mined resources are raw; each item uses the game's usual recipe; machines are Plane Smelter, Assembling Machine Mk.III, " +
-        "Chemical Plant, Oil Refinery, Miniature Particle Collider, Matrix Lab and Fractionator. Proliferator is not counted.")]
+        "Chemical Plant, Oil Refinery, Miniature Particle Collider, Matrix Lab and Fractionator. With a proliferator, every " +
+        "recipe's inputs are sprayed: extra products where the recipe allows them (else speed), or speed everywhere; the " +
+        "plan counts the proliferator it uses and plans making it, unless it is listed as raw.")]
     public string PlanGoal(
         [Description("What to make, each with an item and a rate per minute.")] GoalTarget[] targets,
         [Description("Items to take as inputs instead of making them (for example \"Hydrogen\" from a gas giant), by name or id.")] string[]? raw = null,
         [Description("Recipes to use instead of the usual one, as item → recipe, by name or id (for example \"Graphene\": \"Graphene (advanced)\").")] Dictionary<string, string>? recipes = null,
-        [Description("Machines to use instead of the defaults, as recipe type → building, by name or id. Recipe types: Smelt, Assemble, Chemical, Refine, Particle, Research, Fractionate.")] Dictionary<string, string>? machines = null)
+        [Description("Machines to use instead of the defaults, as recipe type → building, by name or id. Recipe types: Smelt, Assemble, Chemical, Refine, Particle, Research, Fractionate.")] Dictionary<string, string>? machines = null,
+        [Description("A proliferator to spray on every recipe's inputs, by name or id (Proliferator Mk.I, Mk.II or Mk.III).")] string? proliferator = null,
+        [Description("How the proliferator is used: \"extra\" for extra products where allowed (the default), or \"speed\".")] string? spray = null)
     {
         return GameContext.Answer(() =>
         {
@@ -80,7 +84,19 @@ public sealed class GameTools(GameContext context)
                         ? type
                         : throw new ArgumentException($"\"{p.Key}\" is not a recipe type; use Smelt, Assemble, Chemical, Refine, Particle, Research or Fractionate"),
                     p => data.FindItem(p.Value).Id),
+                Proliferator = proliferator is null
+                    ? null
+                    : new ProliferatorUse(data.FindItem(proliferator).Id, spray?.Trim().ToLowerInvariant() switch
+                    {
+                        null or "extra" => ProliferatorMode.ExtraProducts,
+                        "speed" => ProliferatorMode.Speedup,
+                        _ => throw new ArgumentException($"\"{spray}\" is not a way to spray; use extra or speed"),
+                    }),
             };
+            if (spray is not null && proliferator is null)
+            {
+                throw new ArgumentException("A spray mode needs a proliferator to spray");
+            }
             var plan = new ProductionPlanner(data).Make(
                 targets.Select(t => new PlanTarget(data.FindItem(t.Item).Id, t.PerMinute)).ToList(),
                 options);

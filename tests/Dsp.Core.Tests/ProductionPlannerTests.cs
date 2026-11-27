@@ -160,6 +160,87 @@ public class ProductionPlannerTests
         Assert.Contains("Circuit Board does not make Gear", wrong.Message, StringComparison.Ordinal);
     }
 
+    private static Plan Sprayed(string item, double perMinute, string proliferator, ProliferatorMode mode, params string[] raw)
+    {
+        return Planner.Make(
+            [new PlanTarget(Id(item), perMinute)],
+            new PlanOptions { Proliferator = new ProliferatorUse(Id(proliferator), mode), Raw = raw.Select(Id).ToHashSet() });
+    }
+
+    [Fact]
+    public void Proliferators_AreTheGamesThree()
+    {
+        var names = Fixtures.Data.Items.Where(Proliferation.IsProliferator).Select(i => i.Name);
+
+        Assert.Equal(["Proliferator Mk.I", "Proliferator Mk.II", "Proliferator Mk.III"], names);
+    }
+
+    [Fact]
+    public void ExtraProducts_MeanFewerCyclesForTheSameOutput_AtHigherPower()
+    {
+        var plan = Sprayed("Electromagnetic Matrix", 60, "Proliferator Mk.III", ProliferatorMode.ExtraProducts, "Proliferator Mk.III");
+
+        var labs = plan.Steps.Single(s => s.Item == "Electromagnetic Matrix");
+        Assert.Equal("extra products +25%", labs.Proliferated);
+        // 60 a minute at 25% extra is 48 cycles: 2.4 labs of 20 a minute, at 2.5 times 480 kW.
+        Assert.Equal(48, labs.CyclesPerMinute);
+        Assert.Equal(2.4, labs.Machines);
+        Assert.Equal(2.88, labs.PowerMW);
+        Assert.Contains(new Rate(Id("Magnetic Coil"), "Magnetic Coil", 48), labs.Uses);
+    }
+
+    [Fact]
+    public void Speedup_MeansFewerMachinesForTheSameInputs()
+    {
+        var plan = Sprayed("Electromagnetic Matrix", 60, "Proliferator Mk.III", ProliferatorMode.Speedup, "Proliferator Mk.III");
+
+        var labs = plan.Steps.Single(s => s.Item == "Electromagnetic Matrix");
+        Assert.Equal("speed +100%", labs.Proliferated);
+        Assert.Equal(60, labs.CyclesPerMinute);
+        Assert.Equal(1.5, labs.Machines);
+        Assert.Contains(new Rate(Id("Magnetic Coil"), "Magnetic Coil", 60), labs.Uses);
+    }
+
+    [Fact]
+    public void TheProliferatorUsed_IsEverySprayedInputOverItsSprays()
+    {
+        var plan = Sprayed("Electromagnetic Matrix", 60, "Proliferator Mk.III", ProliferatorMode.ExtraProducts, "Proliferator Mk.III");
+
+        var sprayed = plan.Steps.Sum(s => s.Uses.Sum(u => u.PerMinute));
+        Assert.Equal(sprayed, plan.Proliferator!.SprayedPerMinute, 2);
+        Assert.Equal(sprayed / 60, plan.Proliferator.PerMinute, 2);
+        Assert.Equal(plan.Proliferator.PerMinute, Raw(plan, "Proliferator Mk.III"), 2);
+    }
+
+    [Fact]
+    public void AProliferatorThatIsMade_IsPlannedWithItsOwnUseIncluded()
+    {
+        var plan = Sprayed("Electromagnetic Matrix", 60, "Proliferator Mk.I", ProliferatorMode.ExtraProducts);
+
+        var making = plan.Steps.Single(s => s.Item == "Proliferator Mk.I");
+        var sprayedEverywhere = plan.Steps.Sum(s => s.Uses.Sum(u => u.PerMinute));
+        Assert.Equal(sprayedEverywhere / 12, plan.Proliferator!.PerMinute, 2);
+        Assert.Equal(plan.Proliferator.PerMinute, making.Makes.Single(m => m.Item == "Proliferator Mk.I").PerMinute, 2);
+        Assert.Equal("extra products +12.5%", plan.Steps.Single(s => s.Item == "Electromagnetic Matrix").Proliferated);
+    }
+
+    [Fact]
+    public void ARecipeWithoutExtraProducts_IsSpedUpInstead_WithANote()
+    {
+        var plan = Sprayed("Deuterium", 60, "Proliferator Mk.II", ProliferatorMode.ExtraProducts, "Proliferator Mk.II");
+
+        Assert.Equal("speed +50%", plan.Steps.Single(s => s.Item == "Deuterium").Proliferated);
+        Assert.Contains(plan.Notes, n => n.Contains("speeds them up instead: Deuterium", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void SprayingSomethingElse_IsRefused()
+    {
+        var ex = Assert.Throws<PlanException>(() => Sprayed("Gear", 60, "Iron Ingot", ProliferatorMode.Speedup));
+
+        Assert.Equal("Iron Ingot is not a proliferator", ex.Message);
+    }
+
     [Theory]
     [InlineData("Electromagnetic Matrix")]
     [InlineData("Energy Matrix")]

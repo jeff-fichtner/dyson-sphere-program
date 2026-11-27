@@ -15,7 +15,13 @@ public sealed record PlanOptions
 
     /// <summary>The building to use for a recipe type, by building item id, in place of the default.</summary>
     public Dictionary<RecipeType, int> MachineFor { get; init; } = [];
+
+    /// <summary>A proliferator sprayed on every recipe's inputs; null sprays nothing.</summary>
+    public ProliferatorUse? Proliferator { get; init; }
 }
+
+/// <summary>The proliferator a plan sprays and how much of it the plan uses.</summary>
+public sealed record ProliferatorSummary(string Item, string Mode, double PerMinute, double SprayedPerMinute);
 
 /// <summary>One recipe in a plan: how often it runs, on how many machines, and what it makes.</summary>
 public sealed record PlanStep
@@ -37,6 +43,9 @@ public sealed record PlanStep
     public required List<Rate> Uses { get; init; }
     public required double PowerMW { get; init; }
     public string? UnlockedBy { get; init; }
+
+    /// <summary>What spraying the inputs does here ("extra products +25%", "speed +100%"); null when nothing is sprayed.</summary>
+    public string? Proliferated { get; init; }
 }
 
 public sealed record Plan
@@ -57,6 +66,9 @@ public sealed record Plan
 
     /// <summary>Research the plan's recipes need, by name.</summary>
     public required List<string> Research { get; init; }
+
+    /// <summary>The proliferator sprayed and how much the plan uses, its own production included; null when none.</summary>
+    public ProliferatorSummary? Proliferator { get; init; }
 
     public required List<string> Notes { get; init; }
 }
@@ -89,7 +101,6 @@ public sealed class ProductionPlanner(GameData data)
     public Plan Make(IReadOnlyList<PlanTarget> targets, PlanOptions? options = null)
     {
         options ??= new PlanOptions();
-        var notes = new List<string>();
         foreach (var target in targets)
         {
             if (!data.ItemsById.ContainsKey(target.ItemId))
@@ -112,15 +123,56 @@ public sealed class ProductionPlanner(GameData data)
                 throw new PlanException($"{recipe.Name} does not make {data.ItemName(item)}");
             }
         }
+        if (options.Proliferator is { } spray
+            && (!data.ItemsById.TryGetValue(spray.ItemId, out var sprayItem) || !Proliferation.IsProliferator(sprayItem)))
+        {
+            throw new PlanException($"{data.ItemName(spray.ItemId)} is not a proliferator");
+        }
+        if (options.Proliferator is null)
+        {
+            return PlanOnce(targets, options, 0).Plan;
+        }
 
+        // The plan's own proliferator use depends on the plan, which depends on how much
+        // proliferator it makes: plan with a guess, take what the steps spray, and repeat until it
+        // settles (each round changes it by the small share one spray covers).
+        var proliferator = 0.0;
+        for (var round = 0; round < 50; round++)
+        {
+            var (plan, used) = PlanOnce(targets, options, proliferator);
+            if (Math.Abs(used - proliferator) < 1e-6)
+            {
+                return plan;
+            }
+            proliferator = used;
+        }
+        throw new PlanException("The plan's proliferator use did not settle; plan it without proliferator, or with it taken raw");
+    }
+
+    private (Plan Plan, double ProliferatorUsed) PlanOnce(IReadOnlyList<PlanTarget> targets, PlanOptions options, double proliferatorDemand)
+    {
+        var notes = new List<string>();
+        var spray = options.Proliferator;
+        var sprayItem = spray is null ? null : data.ItemsById[spray.ItemId];
+        var roots = targets.Select(t => t.ItemId).ToList();
+        if (spray is not null)
+        {
+            roots.Add(spray.ItemId);
+        }
         var chosen = new Dictionary<int, Recipe?>();
-        var order = Order(targets.Select(t => t.ItemId), options, chosen, notes);
+        var order = Order(roots, options, chosen, notes);
 
         var demand = new Dictionary<int, double>();
         foreach (var target in targets)
         {
             demand[target.ItemId] = demand.GetValueOrDefault(target.ItemId) + target.PerMinute;
         }
+        if (spray is not null)
+        {
+            demand[spray.ItemId] = demand.GetValueOrDefault(spray.ItemId) + proliferatorDemand;
+        }
+        var sprayed = 0.0;
+        var spedUpInstead = new SortedSet<string>(StringComparer.Ordinal);
         var supply = new Dictionary<int, double>();
         var raw = new Dictionary<int, double>();
         var steps = new List<PlanStep>();
@@ -144,6 +196,8 @@ public sealed class ProductionPlanner(GameData data)
             }
             var building = Machine(recipe.Type, options);
             var made = recipe.Outputs.First(o => o.Item == item).Count;
+            string? proliferated = null;
+            var powerRatio = 1.0;
             double cycles;
             double machineCount;
             List<Rate> makes;
@@ -161,19 +215,43 @@ public sealed class ProductionPlanner(GameData data)
             }
             else
             {
-                cycles = net / made;
+                var extra = 0.0;
+                var speedup = 0.0;
+                if (sprayItem is not null)
+                {
+                    if (spray!.Mode == ProliferatorMode.ExtraProducts && recipe.ExtraProducts)
+                    {
+                        extra = Proliferation.ExtraProducts(sprayItem.Ability);
+                        proliferated = $"extra products +{extra * 100:0.#}%";
+                    }
+                    else
+                    {
+                        speedup = Proliferation.Speedup(sprayItem.Ability);
+                        proliferated = $"speed +{speedup * 100:0.#}%";
+                        if (spray.Mode == ProliferatorMode.ExtraProducts)
+                        {
+                            spedUpInstead.Add(recipe.Name);
+                        }
+                    }
+                    powerRatio = Proliferation.PowerRatio(sprayItem.Ability);
+                }
+                cycles = net / (made * (1 + extra));
                 var speed = building.Assembler?.Speed ?? building.Lab?.AssembleSpeed
                     ?? throw new PlanException($"{building.Name} doesn't run recipes");
-                machineCount = cycles / (speed * 3600.0 / recipe.TimeSpend);
-                makes = recipe.Outputs.Select(o => new Rate(o.Item, data.ItemName(o.Item), Round(o.Count * cycles))).ToList();
+                machineCount = cycles / (speed * (1 + speedup) * 3600.0 / recipe.TimeSpend);
+                makes = recipe.Outputs.Select(o => new Rate(o.Item, data.ItemName(o.Item), Round(o.Count * cycles * (1 + extra)))).ToList();
                 uses = recipe.Inputs.Select(i => new Rate(i.Item, data.ItemName(i.Item), Round(i.Count * cycles))).ToList();
                 foreach (var output in recipe.Outputs)
                 {
-                    supply[output.Item] = supply.GetValueOrDefault(output.Item) + (output.Count * cycles);
+                    supply[output.Item] = supply.GetValueOrDefault(output.Item) + (output.Count * cycles * (1 + extra));
                 }
                 foreach (var input in recipe.Inputs)
                 {
                     demand[input.Item] = demand.GetValueOrDefault(input.Item) + (input.Count * cycles);
+                    if (sprayItem is not null)
+                    {
+                        sprayed += input.Count * cycles;
+                    }
                 }
             }
             var toBuild = (int)Math.Ceiling(machineCount - 1e-9);
@@ -196,8 +274,9 @@ public sealed class ProductionPlanner(GameData data)
                 CyclesPerMinute = Round(cycles),
                 Makes = makes,
                 Uses = uses,
-                PowerMW = Round((building.Power?.WorkWatts ?? 0) * machineCount / 1e6),
+                PowerMW = Round((building.Power?.WorkWatts ?? 0) * machineCount * powerRatio / 1e6),
                 UnlockedBy = unlockedBy,
+                Proliferated = proliferated,
             });
         }
 
@@ -210,9 +289,18 @@ public sealed class ProductionPlanner(GameData data)
         if (fractionating)
         {
             notes.Add($"Fractionators are counted at {FractionatorPerMinute}/min each: a full Mk.III belt through each, unstacked. Stacked belts carry up to four times as much.");
+            if (spray is not null)
+            {
+                notes.Add("Spraying the fractionators' feed is not counted");
+            }
         }
+        if (spedUpInstead.Count > 0)
+        {
+            notes.Add($"These recipes can't yield extra products, so spraying speeds them up instead: {string.Join(", ", spedUpInstead)}");
+        }
+        var used = sprayItem is null ? 0 : sprayed / sprayItem.HpMax;
 
-        return new Plan
+        var plan = new Plan
         {
             Targets = targets.Select(t => new Rate(t.ItemId, data.ItemName(t.ItemId), t.PerMinute)).ToList(),
             Steps = steps,
@@ -221,8 +309,12 @@ public sealed class ProductionPlanner(GameData data)
             Machines = machines.Select(m => new ItemAmount(m.Key, data.ItemName(m.Key), m.Value)).OrderByDescending(m => m.Count).ToList(),
             PowerMW = Round(steps.Sum(s => s.PowerMW)),
             Research = [.. research],
+            Proliferator = sprayItem is null
+                ? null
+                : new ProliferatorSummary(sprayItem.Name, spray!.Mode == ProliferatorMode.ExtraProducts ? "extra products" : "speed", Round(used), Round(sprayed)),
             Notes = notes,
         };
+        return (plan, used);
     }
 
     /// <summary>

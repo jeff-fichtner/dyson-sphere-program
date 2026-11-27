@@ -42,6 +42,13 @@ public sealed class GameDataExtractor
             var models = ReadTable("prototypes/modelprotoset").ToDictionary(m => m["ID"].AsInt);
             var buildings = ReadBuildings(items, models);
 
+            // The game's own rule: extra products need the recipe to allow them and every input to.
+            var productive = items.ToDictionary(i => i.Id, i => i.Productive);
+            foreach (var recipe in recipes)
+            {
+                recipe.ExtraProducts = !recipe.NonProductive && recipe.Inputs.All(i => productive.GetValueOrDefault(i.Item));
+            }
+
             foreach (var tech in techs.Where(t => t.Published))
             {
                 foreach (var recipeId in tech.UnlockRecipes)
@@ -112,6 +119,9 @@ public sealed class GameDataExtractor
             CanBuild = f["CanBuild"].AsBool,
             ModelIndex = f["ModelIndex"].AsInt,
             HeatValue = f["HeatValue"].AsLong,
+            Productive = f["Productive"].AsBool,
+            Ability = f["Ability"].AsInt,
+            HpMax = f["HpMax"].AsInt,
             MiningFrom = NullIfEmpty(English(f["MiningFrom"].AsString)),
             ProduceFrom = NullIfEmpty(English(f["ProduceFrom"].AsString)),
             Description = NullIfEmpty(English(description)),

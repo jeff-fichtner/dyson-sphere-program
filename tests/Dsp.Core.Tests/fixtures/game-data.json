@@ -1,5 +1,5 @@
 {
- "format": 2,
+ "format": 3,
  "gameVersion": "0.10.35.29151",
  "items": [
   {
@@ -13,6 +13,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Iron Veins"
   },
   {
@@ -26,6 +29,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Copper Veins"
   },
   {
@@ -39,6 +45,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Silicon Veins"
   },
   {
@@ -52,6 +61,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Titanium Veins"
   },
   {
@@ -65,6 +77,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Stone Veins"
   },
   {
@@ -78,6 +93,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 2700000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Coal Veins"
   },
   {
@@ -91,6 +109,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 1500000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Tree"
   },
   {
@@ -104,6 +125,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 500000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Plant"
   },
   {
@@ -117,6 +141,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 4800000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Fire ice vein <color=\"#FFFFFFC1\">(rare)</color>"
   },
   {
@@ -130,6 +157,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Kimberlite vein <color=\"#B9DFFFC4\">(rare)</color>"
   },
   {
@@ -143,6 +173,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Fractal silicium vein <color=\"#43FF89D4\">(rare)</color>"
   },
   {
@@ -156,6 +189,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Grating Crystal vein <color=\"#E37AFFDA\">(rare)</color>"
   },
   {
@@ -169,6 +205,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Stalagmite Crystal Vein <color=\"#7AF0FFC8\">(rare)</color>"
   },
   {
@@ -182,6 +221,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Unipolar magnet vein <color=\"#FFA086C8\">(rare)</color>"
   },
   {
@@ -194,7 +236,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1104,
@@ -206,7 +251,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1105,
@@ -218,7 +266,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1106,
@@ -230,7 +281,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1108,
@@ -242,7 +296,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1109,
@@ -254,7 +311,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 6750000
+   "heatValue": 6750000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1103,
@@ -266,7 +326,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1107,
@@ -278,7 +341,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1110,
@@ -290,7 +356,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1119,
@@ -302,7 +371,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1111,
@@ -314,7 +386,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1112,
@@ -326,7 +401,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 900000
+   "heatValue": 900000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1113,
@@ -338,7 +416,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1201,
@@ -350,7 +431,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1102,
@@ -362,7 +446,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1202,
@@ -374,7 +461,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1203,
@@ -386,7 +476,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1204,
@@ -398,7 +491,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1205,
@@ -410,7 +506,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1206,
@@ -422,7 +521,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1127,
@@ -434,7 +536,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1301,
@@ -446,7 +551,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1303,
@@ -458,7 +566,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1305,
@@ -470,7 +581,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1302,
@@ -482,7 +596,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1304,
@@ -494,7 +611,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1402,
@@ -506,7 +626,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1401,
@@ -518,7 +641,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1404,
@@ -530,7 +656,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1501,
@@ -542,7 +671,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1000,
@@ -555,6 +687,9 @@
    "canBuild": false,
    "modelIndex": 494,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Ocean"
   },
   {
@@ -568,6 +703,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 4050000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Crude Oil Seep"
   },
   {
@@ -580,7 +718,10 @@
    "isFluid": true,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 4500000
+   "heatValue": 4500000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1116,
@@ -593,6 +734,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Sulfuric acid ocean"
   },
   {
@@ -606,6 +750,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 9000000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Gas Giant Orbit"
   },
   {
@@ -619,6 +766,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 9000000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Gas Giant Orbit",
    "produceFrom": "Fractionator"
   },
@@ -632,7 +782,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1208,
@@ -645,6 +798,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1,
    "produceFrom": "Ray Receiver"
   },
   {
@@ -657,7 +813,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 54000000
+   "heatValue": 54000000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1802,
@@ -669,7 +828,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 600000000
+   "heatValue": 600000000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1803,
@@ -681,7 +843,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 7200000000
+   "heatValue": 7200000000,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1804,
@@ -693,7 +858,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 72000000000
+   "heatValue": 72000000000,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1115,
@@ -705,7 +873,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1123,
@@ -717,7 +888,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 96000
+   "heatValue": 96000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1124,
@@ -729,7 +903,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 84000
+   "heatValue": 84000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1117,
@@ -742,6 +919,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 1800000,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Organic crystal vein <color=\"#F5FF4FC1\">(rare)</color>"
   },
   {
@@ -754,7 +934,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1126,
@@ -766,7 +949,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1128,
@@ -778,7 +964,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 489,
-   "heatValue": 9720000
+   "heatValue": 9720000,
+   "productive": true,
+   "ability": 10000,
+   "hpMax": 1
   },
   {
    "id": 1129,
@@ -790,7 +979,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 490,
-   "heatValue": 21600000
+   "heatValue": 21600000,
+   "productive": true,
+   "ability": 32000,
+   "hpMax": 1
   },
   {
    "id": 1130,
@@ -802,7 +994,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 491,
-   "heatValue": 54000000
+   "heatValue": 54000000,
+   "productive": true,
+   "ability": 75000,
+   "hpMax": 1
   },
   {
    "id": 1209,
@@ -814,7 +1009,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 200,
+   "hpMax": 1
   },
   {
    "id": 1210,
@@ -826,7 +1024,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1211,
@@ -838,7 +1039,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 400,
+   "hpMax": 1
   },
   {
    "id": 1403,
@@ -850,7 +1054,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1407,
@@ -862,7 +1069,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1405,
@@ -874,7 +1084,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1406,
@@ -886,7 +1099,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 5003,
@@ -898,7 +1114,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 372,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 200
   },
   {
    "id": 5001,
@@ -910,7 +1129,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 47,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 5002,
@@ -922,7 +1144,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 48,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 800
   },
   {
    "id": 1125,
@@ -934,7 +1159,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1502,
@@ -946,7 +1174,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1503,
@@ -958,7 +1189,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 75,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1131,
@@ -970,7 +1204,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1141,
@@ -982,7 +1219,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 3240000
+   "heatValue": 3240000,
+   "productive": true,
+   "ability": 1,
+   "hpMax": 12
   },
   {
    "id": 1142,
@@ -994,7 +1234,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 8856000
+   "heatValue": 8856000,
+   "productive": true,
+   "ability": 2,
+   "hpMax": 24
   },
   {
    "id": 1143,
@@ -1006,7 +1249,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 21255000
+   "heatValue": 21255000,
+   "productive": true,
+   "ability": 4,
+   "hpMax": 60
   },
   {
    "id": 1601,
@@ -1018,7 +1264,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 700,
+   "hpMax": 30
   },
   {
    "id": 1602,
@@ -1030,7 +1279,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 1600,
+   "hpMax": 30
   },
   {
    "id": 1603,
@@ -1042,7 +1294,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 3600,
+   "hpMax": 30
   },
   {
    "id": 1604,
@@ -1054,7 +1309,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 486,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 4500,
+   "hpMax": 12
   },
   {
    "id": 1605,
@@ -1066,7 +1324,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 487,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 10000,
+   "hpMax": 12
   },
   {
    "id": 1606,
@@ -1078,7 +1339,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 488,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 22000,
+   "hpMax": 12
   },
   {
    "id": 1607,
@@ -1090,7 +1354,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 30000,
+   "hpMax": 10
   },
   {
    "id": 1608,
@@ -1102,7 +1369,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 150000,
+   "hpMax": 10
   },
   {
    "id": 1609,
@@ -1114,7 +1384,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 432,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 2100,
+   "hpMax": 24
   },
   {
    "id": 1610,
@@ -1126,7 +1399,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 433,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 5400,
+   "hpMax": 24
   },
   {
    "id": 1611,
@@ -1138,7 +1414,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 434,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 12000,
+   "hpMax": 24
   },
   {
    "id": 1612,
@@ -1150,7 +1429,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 492,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 50,
+   "hpMax": 180
   },
   {
    "id": 1613,
@@ -1162,7 +1444,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 493,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 80,
+   "hpMax": 180
   },
   {
    "id": 5101,
@@ -1174,7 +1459,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 448,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1500
   },
   {
    "id": 5102,
@@ -1186,7 +1474,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 449,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1500
   },
   {
    "id": 5103,
@@ -1198,7 +1489,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 450,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1500
   },
   {
    "id": 5111,
@@ -1210,7 +1504,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 451,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 8000
   },
   {
    "id": 5112,
@@ -1222,7 +1519,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 452,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 8000
   },
   {
    "id": 5201,
@@ -1235,6 +1535,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Dark Fog Debris"
   },
   {
@@ -1248,6 +1551,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Dark Fog Debris"
   },
   {
@@ -1261,6 +1567,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Dark Fog Debris"
   },
   {
@@ -1274,6 +1583,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Dark Fog Debris"
   },
   {
@@ -1287,6 +1599,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1,
    "miningFrom": "Dark Fog Debris"
   },
   {
@@ -1300,6 +1615,9 @@
    "canBuild": false,
    "modelIndex": 0,
    "heatValue": 3600000,
+   "productive": true,
+   "ability": 50,
+   "hpMax": 1,
    "miningFrom": "Dark Fog Debris"
   },
   {
@@ -1312,7 +1630,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 35,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2002,
@@ -1324,7 +1645,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 36,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2003,
@@ -1336,7 +1660,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 37,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2011,
@@ -1348,7 +1675,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 41,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2012,
@@ -1360,7 +1690,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 42,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2013,
@@ -1372,7 +1705,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 43,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2014,
@@ -1384,7 +1720,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 483,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2020,
@@ -1396,7 +1735,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 38,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 500
   },
   {
    "id": 2040,
@@ -1408,7 +1750,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 257,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 500
   },
   {
    "id": 2030,
@@ -1420,7 +1765,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 208,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 300
   },
   {
    "id": 2313,
@@ -1432,7 +1780,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 120,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 800
   },
   {
    "id": 2107,
@@ -1444,7 +1795,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 371,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2101,
@@ -1456,7 +1810,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 51,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 800
   },
   {
    "id": 2102,
@@ -1468,7 +1825,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 52,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1600
   },
   {
    "id": 2106,
@@ -1480,7 +1840,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 121,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2303,
@@ -1492,7 +1855,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 65,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1000
   },
   {
    "id": 2304,
@@ -1504,7 +1870,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 66,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1000
   },
   {
    "id": 2305,
@@ -1516,7 +1885,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 67,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1000
   },
   {
    "id": 2318,
@@ -1528,7 +1900,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 456,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 2201,
@@ -1540,7 +1915,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 44,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 500
   },
   {
    "id": 2202,
@@ -1552,7 +1930,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 71,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 600
   },
   {
    "id": 2212,
@@ -1564,7 +1945,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 68,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 800
   },
   {
    "id": 2401,
@@ -1576,7 +1960,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 664,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 2203,
@@ -1588,7 +1975,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 53,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 800
   },
   {
    "id": 2204,
@@ -1600,7 +1990,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 54,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 2000
   },
   {
    "id": 2211,
@@ -1612,7 +2005,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 118,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 2000
   },
   {
    "id": 2213,
@@ -1624,7 +2020,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 255,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 2000
   },
   {
    "id": 2301,
@@ -1636,7 +2035,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 57,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2316,
@@ -1648,7 +2050,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 256,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 2000
   },
   {
    "id": 2306,
@@ -1660,7 +2065,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 60,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1000
   },
   {
    "id": 2302,
@@ -1672,7 +2080,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 62,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1000
   },
   {
    "id": 2315,
@@ -1684,7 +2095,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 194,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1500
   },
   {
    "id": 2319,
@@ -1696,7 +2110,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 457,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 2307,
@@ -1708,7 +2125,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 61,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 2000
   },
   {
    "id": 2308,
@@ -1720,7 +2140,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 63,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1800
   },
   {
    "id": 2309,
@@ -1732,7 +2155,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 64,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2317,
@@ -1744,7 +2170,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 376,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2314,
@@ -1756,7 +2185,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 119,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2205,
@@ -1768,7 +2200,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 55,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1000
   },
   {
    "id": 2206,
@@ -1780,7 +2215,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 46,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2207,
@@ -1793,6 +2231,9 @@
    "canBuild": true,
    "modelIndex": 46,
    "heatValue": 540000000,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200,
    "produceFrom": "Energy Exchanger"
   },
   {
@@ -1805,7 +2246,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 72,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 2000
   },
   {
    "id": 2208,
@@ -1817,7 +2261,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 73,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 2312,
@@ -1829,7 +2276,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 74,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 8000
   },
   {
    "id": 2209,
@@ -1841,7 +2291,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 45,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 2310,
@@ -1853,7 +2306,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 69,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 2210,
@@ -1865,7 +2321,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 56,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 2000
   },
   {
    "id": 2103,
@@ -1877,7 +2336,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 49,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 5000
   },
   {
    "id": 2104,
@@ -1889,7 +2351,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 50,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 8000
   },
   {
    "id": 2105,
@@ -1901,7 +2366,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 117,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 8000
   },
   {
    "id": 2901,
@@ -1913,7 +2381,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 70,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 1200
   },
   {
    "id": 2902,
@@ -1925,7 +2396,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 455,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3001,
@@ -1937,7 +2411,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 374,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3002,
@@ -1949,7 +2426,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 373,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3003,
@@ -1961,7 +2441,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 375,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3004,
@@ -1973,7 +2456,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 408,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3005,
@@ -1985,7 +2471,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 407,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3006,
@@ -1997,7 +2486,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 422,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3007,
@@ -2009,7 +2501,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 403,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3008,
@@ -2021,7 +2516,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 402,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3009,
@@ -2033,7 +2531,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 453,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 3010,
@@ -2045,7 +2546,10 @@
    "isFluid": false,
    "canBuild": true,
    "modelIndex": 482,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": false,
+   "ability": 0,
+   "hpMax": 3000
   },
   {
    "id": 6001,
@@ -2057,7 +2561,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 6002,
@@ -2069,7 +2576,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 6003,
@@ -2081,7 +2591,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 6004,
@@ -2093,7 +2606,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 6005,
@@ -2105,7 +2621,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 6006,
@@ -2117,7 +2636,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   },
   {
    "id": 1099,
@@ -2129,7 +2651,10 @@
    "isFluid": false,
    "canBuild": false,
    "modelIndex": 0,
-   "heatValue": 0
+   "heatValue": 0,
+   "productive": true,
+   "ability": 0,
+   "hpMax": 1
   }
  ],
  "recipes": [
@@ -2155,6 +2680,7 @@
    ],
    "gridIndex": 1101,
    "nonProductive": false,
+   "extraProducts": true,
    "seconds": 1
   },
   {
@@ -2179,6 +2705,7 @@
    ],
    "gridIndex": 1201,
    "nonProductive": false,
+   "extraProducts": true,
    "seconds": 1.5
   },
   {
@@ -2203,6 +2730,7 @@
    ],
    "gridIndex": 1102,
    "nonProductive": false,
+   "extraProducts": true,
    "seconds": 1
   },
   {
@@ -2227,6 +2755,7 @@
    ],
    "gridIndex": 1105,
    "nonProductive": false,
+   "extraProducts": true,
    "seconds": 1
   },
   {
@@ -2251,6 +2780,7 @@
    ],
    "gridIndex": 1401,
    "nonProductive": false,
+   "extraProducts": true,
    "seconds": 1
   },
   {
@@ -2279,6 +2809,7 @@
    ],
    "gridIndex": 1202,
    "nonProductive": false,
+   "extraProducts": true,
    "seconds": 1
   },
   {
@@ -2311,6 +2842,7 @@
    ],
    "gridIndex": 2104,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1001,
    "seconds": 4
   },
@@ -2340,6 +2872,7 @@
    ],
    "gridIndex": 2101,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1001,
    "seconds": 1
   },
@@ -2369,6 +2902,7 @@
    ],
    "gridIndex": 1801,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1002,
    "seconds": 3
   },
@@ -2406,6 +2940,7 @@
    ],
    "gridIndex": 2408,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1002,
    "seconds": 3
   },
@@ -2431,6 +2966,7 @@
    ],
    "gridIndex": 1305,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1101,
    "seconds": 2
   },
@@ -2460,6 +2996,7 @@
    ],
    "gridIndex": 1501,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1101,
    "seconds": 2
   },
@@ -2489,6 +3026,7 @@
    ],
    "gridIndex": 2102,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1101,
    "seconds": 3
   },
@@ -2526,6 +3064,7 @@
    ],
    "gridIndex": 2308,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1102,
    "seconds": 8
   },
@@ -2563,6 +3102,7 @@
    ],
    "gridIndex": 2309,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1102,
    "seconds": 6
   },
@@ -2592,6 +3132,7 @@
    ],
    "gridIndex": 1107,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1102,
    "seconds": 4
   },
@@ -2617,6 +3158,7 @@
    ],
    "gridIndex": 1106,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1402,
    "seconds": 2
   },
@@ -2646,6 +3188,7 @@
    ],
    "gridIndex": 1802,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1111,
    "seconds": 6
   },
@@ -2675,6 +3218,7 @@
    ],
    "gridIndex": 1609,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1112,
    "seconds": 6
   },
@@ -2704,6 +3248,7 @@
    ],
    "gridIndex": 1311,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1113,
    "seconds": 4
   },
@@ -2733,6 +3278,7 @@
    ],
    "gridIndex": 1312,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1114,
    "seconds": 6
   },
@@ -2770,6 +3316,7 @@
    ],
    "gridIndex": 2311,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1121,
    "seconds": 5
   },
@@ -2799,6 +3346,7 @@
    ],
    "gridIndex": 1109,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1121,
    "seconds": 3
   },
@@ -2832,6 +3380,7 @@
    ],
    "gridIndex": 1508,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1121,
    "seconds": 6
   },
@@ -2865,6 +3414,7 @@
    ],
    "gridIndex": 1209,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1122,
    "seconds": 6
   },
@@ -2894,6 +3444,7 @@
    ],
    "gridIndex": 1308,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1123,
    "seconds": 4
   },
@@ -2923,6 +3474,7 @@
    ],
    "gridIndex": 1803,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1124,
    "seconds": 8
   },
@@ -2956,6 +3508,7 @@
    ],
    "gridIndex": 1405,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1125,
    "seconds": 4
   },
@@ -2989,6 +3542,7 @@
    ],
    "gridIndex": 1505,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1125,
    "seconds": 4
   },
@@ -3022,6 +3576,7 @@
    ],
    "gridIndex": 1304,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1126,
    "seconds": 5
   },
@@ -3051,6 +3606,7 @@
    ],
    "gridIndex": 1108,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1131,
    "seconds": 3
   },
@@ -3080,6 +3636,7 @@
    ],
    "gridIndex": 1208,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1131,
    "seconds": 2
   },
@@ -3109,6 +3666,7 @@
    ],
    "gridIndex": 1408,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1132,
    "seconds": 4
   },
@@ -3134,6 +3692,7 @@
    ],
    "gridIndex": 1403,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1402,
    "seconds": 10
   },
@@ -3159,6 +3718,7 @@
    ],
    "gridIndex": 1409,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1132,
    "seconds": 4
   },
@@ -3192,6 +3752,7 @@
    ],
    "gridIndex": 1503,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1133,
    "seconds": 8
   },
@@ -3217,6 +3778,7 @@
    ],
    "gridIndex": 1203,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1403,
    "seconds": 2
   },
@@ -3246,6 +3808,7 @@
    ],
    "gridIndex": 1607,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1141,
    "seconds": 12
   },
@@ -3287,6 +3850,7 @@
    ],
    "gridIndex": 2313,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1142,
    "seconds": 15
   },
@@ -3312,6 +3876,7 @@
    ],
    "gridIndex": 1507,
    "nonProductive": true,
+   "extraProducts": false,
    "unlockedBy": 1142,
    "seconds": 2.5
   },
@@ -3345,6 +3910,7 @@
    ],
    "gridIndex": 1610,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1416,
    "seconds": 12
   },
@@ -3374,6 +3940,7 @@
    ],
    "gridIndex": 1608,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1145,
    "seconds": 20
   },
@@ -3411,6 +3978,7 @@
    ],
    "gridIndex": 2112,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1144,
    "seconds": 30
   },
@@ -3448,6 +4016,7 @@
    ],
    "gridIndex": 1611,
    "nonProductive": true,
+   "extraProducts": false,
    "unlockedBy": 1145,
    "seconds": 24
   },
@@ -3481,6 +4050,7 @@
    ],
    "gridIndex": 2404,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1201,
    "seconds": 2
   },
@@ -3514,6 +4084,7 @@
    ],
    "gridIndex": 2405,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1202,
    "seconds": 3
   },
@@ -3547,6 +4118,7 @@
    ],
    "gridIndex": 2406,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1203,
    "seconds": 4
   },
@@ -3584,6 +4156,7 @@
    ],
    "gridIndex": 2305,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1001,
    "seconds": 3
   },
@@ -3621,6 +4194,7 @@
    ],
    "gridIndex": 2307,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1120,
    "seconds": 4
   },
@@ -3650,6 +4224,7 @@
    ],
    "gridIndex": 1404,
    "nonProductive": false,
+   "extraProducts": true,
    "seconds": 1
   },
   {
@@ -3678,6 +4253,7 @@
    ],
    "gridIndex": 1504,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1302,
    "seconds": 3
   },
@@ -3707,6 +4283,7 @@
    ],
    "gridIndex": 1604,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1303,
    "seconds": 6
   },
@@ -3736,6 +4313,7 @@
    ],
    "gridIndex": 1603,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1311,
    "seconds": 2
   },
@@ -3769,6 +4347,7 @@
    ],
    "gridIndex": 1309,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1122,
    "seconds": 6
   },
@@ -3798,6 +4377,7 @@
    ],
    "gridIndex": 1804,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1312,
    "seconds": 10
   },
@@ -3835,6 +4415,7 @@
    ],
    "gridIndex": 2401,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1401,
    "seconds": 3
   },
@@ -3860,6 +4441,7 @@
    ],
    "gridIndex": 1205,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1401,
    "seconds": 2
   },
@@ -3893,6 +4475,7 @@
    ],
    "gridIndex": 1207,
    "nonProductive": true,
+   "extraProducts": false,
    "unlockedBy": 1103,
    "seconds": 4
   },
@@ -3918,6 +4501,7 @@
    ],
    "gridIndex": 1103,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1402,
    "seconds": 2
   },
@@ -3943,6 +4527,7 @@
    ],
    "gridIndex": 1206,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1403,
    "seconds": 2
   },
@@ -3968,6 +4553,7 @@
    ],
    "gridIndex": 1306,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1403,
    "seconds": 1.5
   },
@@ -3993,6 +4579,7 @@
    ],
    "gridIndex": 1303,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1133,
    "seconds": 1.5
   },
@@ -4018,6 +4605,7 @@
    ],
    "gridIndex": 1301,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1411,
    "seconds": 3
   },
@@ -4055,6 +4643,7 @@
    ],
    "gridIndex": 2105,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1412,
    "seconds": 5
   },
@@ -4080,6 +4669,7 @@
    ],
    "gridIndex": 1104,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1413,
    "seconds": 2
   },
@@ -4113,6 +4703,7 @@
    ],
    "gridIndex": 1204,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1414,
    "seconds": 12
   },
@@ -4146,6 +4737,7 @@
    ],
    "gridIndex": 2106,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1501,
    "seconds": 6
   },
@@ -4175,6 +4767,7 @@
    ],
    "gridIndex": 1601,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1502,
    "seconds": 3
   },
@@ -4204,6 +4797,7 @@
    ],
    "gridIndex": 1602,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1502,
    "seconds": 3
   },
@@ -4233,6 +4827,7 @@
    ],
    "gridIndex": 1509,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1503,
    "seconds": 4
   },
@@ -4270,6 +4865,7 @@
    ],
    "gridIndex": 2411,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1503,
    "seconds": 6
   },
@@ -4311,6 +4907,7 @@
    ],
    "gridIndex": 2111,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1504,
    "seconds": 8
   },
@@ -4344,6 +4941,7 @@
    ],
    "gridIndex": 2103,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1712,
    "seconds": 5
   },
@@ -4373,6 +4971,7 @@
    ],
    "gridIndex": 1709,
    "nonProductive": true,
+   "extraProducts": false,
    "unlockedBy": 1506,
    "seconds": 2
   },
@@ -4418,6 +5017,7 @@
    ],
    "gridIndex": 1806,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1507,
    "seconds": 15
   },
@@ -4451,6 +5051,7 @@
    ],
    "gridIndex": 2107,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1511,
    "seconds": 3
   },
@@ -4488,6 +5089,7 @@
    ],
    "gridIndex": 2110,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1512,
    "seconds": 15
   },
@@ -4513,6 +5115,7 @@
    ],
    "gridIndex": 1707,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1704,
    "seconds": 10
   },
@@ -4538,6 +5141,7 @@
    ],
    "gridIndex": 1708,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1705,
    "seconds": 10
   },
@@ -4571,6 +5175,7 @@
    ],
    "gridIndex": 1510,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1521,
    "seconds": 6
   },
@@ -4604,6 +5209,7 @@
    ],
    "gridIndex": 1511,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1521,
    "seconds": 8
   },
@@ -4641,6 +5247,7 @@
    ],
    "gridIndex": 2412,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1522,
    "seconds": 30
   },
@@ -4674,6 +5281,7 @@
    ],
    "gridIndex": 1512,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1522,
    "seconds": 6
   },
@@ -4703,6 +5311,7 @@
    ],
    "gridIndex": 2201,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1601,
    "seconds": 1
   },
@@ -4732,6 +5341,7 @@
    ],
    "gridIndex": 2301,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1601,
    "seconds": 1
   },
@@ -4761,6 +5371,7 @@
    ],
    "gridIndex": 2208,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1601,
    "seconds": 2
   },
@@ -4794,6 +5405,7 @@
    ],
    "gridIndex": 2204,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1602,
    "seconds": 2
   },
@@ -4823,6 +5435,7 @@
    ],
    "gridIndex": 2302,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1602,
    "seconds": 1
   },
@@ -4852,6 +5465,7 @@
    ],
    "gridIndex": 2202,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1603,
    "seconds": 1
   },
@@ -4881,6 +5495,7 @@
    ],
    "gridIndex": 2303,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1603,
    "seconds": 1
   },
@@ -4910,6 +5525,7 @@
    ],
    "gridIndex": 2209,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1603,
    "seconds": 4
   },
@@ -4943,6 +5559,7 @@
    ],
    "gridIndex": 2203,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1604,
    "seconds": 1
   },
@@ -4980,6 +5597,7 @@
    ],
    "gridIndex": 2212,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1604,
    "seconds": 20
   },
@@ -5013,6 +5631,7 @@
    ],
    "gridIndex": 1411,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1604,
    "seconds": 4
   },
@@ -5046,6 +5665,7 @@
    ],
    "gridIndex": 2213,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1605,
    "seconds": 30
   },
@@ -5079,6 +5699,7 @@
    ],
    "gridIndex": 1412,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1605,
    "seconds": 6
   },
@@ -5112,6 +5733,7 @@
    ],
    "gridIndex": 1302,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1701,
    "seconds": 2
   },
@@ -5141,6 +5763,7 @@
    ],
    "gridIndex": 1402,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1702,
    "seconds": 2
   },
@@ -5174,6 +5797,7 @@
    ],
    "gridIndex": 1406,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1703,
    "seconds": 4
   },
@@ -5203,6 +5827,7 @@
    ],
    "gridIndex": 1506,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1703,
    "seconds": 4
   },
@@ -5232,6 +5857,7 @@
    ],
    "gridIndex": 1605,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1704,
    "seconds": 6
   },
@@ -5261,6 +5887,7 @@
    ],
    "gridIndex": 1805,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1705,
    "seconds": 24
   },
@@ -5294,6 +5921,7 @@
    ],
    "gridIndex": 1502,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1711,
    "seconds": 3
   },
@@ -5327,6 +5955,7 @@
    ],
    "gridIndex": 1706,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1143,
    "seconds": 8
   },
@@ -5352,6 +5981,7 @@
    ],
    "gridIndex": 1110,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1151,
    "seconds": 0.5
   },
@@ -5381,6 +6011,7 @@
    ],
    "gridIndex": 1111,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1152,
    "seconds": 1
   },
@@ -5410,6 +6041,7 @@
    ],
    "gridIndex": 1112,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1153,
    "seconds": 2
   },
@@ -5447,6 +6079,7 @@
    ],
    "gridIndex": 2207,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1151,
    "seconds": 3
   },
@@ -5484,6 +6117,7 @@
    ],
    "gridIndex": 2310,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1134,
    "seconds": 3
   },
@@ -5521,6 +6155,7 @@
    ],
    "gridIndex": 2214,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1606,
    "seconds": 30
   },
@@ -5550,6 +6185,7 @@
    ],
    "gridIndex": 1714,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1415,
    "seconds": 1
   },
@@ -5587,6 +6223,7 @@
    ],
    "gridIndex": 2109,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1416,
    "seconds": 10
   },
@@ -5620,6 +6257,7 @@
    ],
    "gridIndex": 2210,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1120,
    "seconds": 2
   },
@@ -5645,6 +6283,7 @@
    ],
    "gridIndex": 1407,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1134,
    "seconds": 0.016666666666666666
   },
@@ -5682,6 +6321,7 @@
    ],
    "gridIndex": 2402,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1417,
    "seconds": 5
   },
@@ -5719,6 +6359,7 @@
    ],
    "gridIndex": 2206,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1602,
    "seconds": 2
   },
@@ -5756,6 +6397,7 @@
    ],
    "gridIndex": 2108,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1513,
    "seconds": 6
   },
@@ -5797,6 +6439,7 @@
    ],
    "gridIndex": 2306,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1304,
    "seconds": 20
   },
@@ -5834,6 +6477,7 @@
    ],
    "gridIndex": 2205,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1607,
    "seconds": 4
   },
@@ -5867,6 +6511,7 @@
    ],
    "gridIndex": 1307,
    "nonProductive": true,
+   "extraProducts": false,
    "unlockedBy": 1104,
    "seconds": 4
   },
@@ -5900,6 +6545,7 @@
    ],
    "gridIndex": 2211,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1608,
    "seconds": 8
   },
@@ -5933,6 +6579,7 @@
    ],
    "gridIndex": 1410,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1608,
    "seconds": 2
   },
@@ -5970,6 +6617,7 @@
    ],
    "gridIndex": 2312,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1305,
    "seconds": 10
   },
@@ -6007,6 +6655,7 @@
    ],
    "gridIndex": 2501,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1801,
    "seconds": 4
   },
@@ -6044,6 +6693,7 @@
    ],
    "gridIndex": 2504,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1809,
    "seconds": 6
   },
@@ -6081,6 +6731,7 @@
    ],
    "gridIndex": 2503,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1807,
    "seconds": 5
   },
@@ -6122,6 +6773,7 @@
    ],
    "gridIndex": 2505,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1811,
    "seconds": 10
   },
@@ -6159,6 +6811,7 @@
    ],
    "gridIndex": 2502,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1806,
    "seconds": 6
   },
@@ -6196,6 +6849,7 @@
    ],
    "gridIndex": 2508,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1810,
    "seconds": 5
   },
@@ -6229,6 +6883,7 @@
    ],
    "gridIndex": 2509,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1808,
    "seconds": 6
   },
@@ -6266,6 +6921,7 @@
    ],
    "gridIndex": 2510,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1809,
    "seconds": 10
   },
@@ -6291,6 +6947,7 @@
    ],
    "gridIndex": 1210,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1802,
    "seconds": 3
   },
@@ -6324,6 +6981,7 @@
    ],
    "gridIndex": 1211,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1803,
    "seconds": 6
   },
@@ -6357,6 +7015,7 @@
    ],
    "gridIndex": 1212,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1804,
    "seconds": 24
   },
@@ -6382,6 +7041,7 @@
    ],
    "gridIndex": 1113,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1801,
    "seconds": 1
   },
@@ -6411,6 +7071,7 @@
    ],
    "gridIndex": 1213,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1812,
    "seconds": 2
   },
@@ -6440,6 +7101,7 @@
    ],
    "gridIndex": 1313,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1813,
    "seconds": 3
   },
@@ -6469,6 +7131,7 @@
    ],
    "gridIndex": 1414,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1807,
    "seconds": 1.5
   },
@@ -6502,6 +7165,7 @@
    ],
    "gridIndex": 1514,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1814,
    "seconds": 3
   },
@@ -6535,6 +7199,7 @@
    ],
    "gridIndex": 1614,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1816,
    "seconds": 6
   },
@@ -6568,6 +7233,7 @@
    ],
    "gridIndex": 1413,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1811,
    "seconds": 2
   },
@@ -6605,6 +7271,7 @@
    ],
    "gridIndex": 1513,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1818,
    "seconds": 2
   },
@@ -6642,6 +7309,7 @@
    ],
    "gridIndex": 1114,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1806,
    "seconds": 2
   },
@@ -6679,6 +7347,7 @@
    ],
    "gridIndex": 1214,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1815,
    "seconds": 4
   },
@@ -6712,6 +7381,7 @@
    ],
    "gridIndex": 1314,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1817,
    "seconds": 6
   },
@@ -6749,6 +7419,7 @@
    ],
    "gridIndex": 1701,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1819,
    "seconds": 2
   },
@@ -6786,6 +7457,7 @@
    ],
    "gridIndex": 1702,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1820,
    "seconds": 4
   },
@@ -6823,6 +7495,7 @@
    ],
    "gridIndex": 1703,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1821,
    "seconds": 4
   },
@@ -6860,6 +7533,7 @@
    ],
    "gridIndex": 1704,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1822,
    "seconds": 5
   },
@@ -6897,6 +7571,7 @@
    ],
    "gridIndex": 1705,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1823,
    "seconds": 8
   },
@@ -6926,6 +7601,7 @@
    ],
    "gridIndex": 1310,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1805,
    "seconds": 3
   },
@@ -6963,6 +7639,7 @@
    ],
    "gridIndex": 2507,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1826,
    "seconds": 6
   },
@@ -7000,6 +7677,7 @@
    ],
    "gridIndex": 2409,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1901,
    "seconds": 4
   },
@@ -7037,6 +7715,7 @@
    ],
    "gridIndex": 2407,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1902,
    "seconds": 5
   },
@@ -7074,6 +7753,7 @@
    ],
    "gridIndex": 2403,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1903,
    "seconds": 6
   },
@@ -7111,6 +7791,7 @@
    ],
    "gridIndex": 1612,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1904,
    "seconds": 32
   },
@@ -7148,6 +7829,7 @@
    ],
    "gridIndex": 2506,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1811,
    "seconds": 8
   },
@@ -7181,6 +7863,7 @@
    ],
    "gridIndex": 1613,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1810,
    "seconds": 2
   },
@@ -7214,6 +7897,7 @@
    ],
    "gridIndex": 1713,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1824,
    "seconds": 8
   },
@@ -7247,6 +7931,7 @@
    ],
    "gridIndex": 2304,
    "nonProductive": false,
+   "extraProducts": false,
    "unlockedBy": 1607,
    "seconds": 1
   },
@@ -7284,6 +7969,7 @@
    ],
    "gridIndex": 2410,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1105,
    "seconds": 4
   },
@@ -7313,6 +7999,7 @@
    ],
    "gridIndex": 1606,
    "nonProductive": false,
+   "extraProducts": true,
    "unlockedBy": 1509,
    "seconds": 6
   }

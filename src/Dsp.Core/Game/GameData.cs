@@ -13,7 +13,7 @@ public sealed class GameData
     /// The version of the extractor's output. A file written by another version is extracted
     /// again, so a change to what is extracted reaches the cache.
     /// </summary>
-    public const int CurrentFormat = 2;
+    public const int CurrentFormat = 3;
 
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
@@ -127,6 +127,15 @@ public sealed record Item
     public required bool CanBuild { get; init; }
     public required int ModelIndex { get; init; }
     public required long HeatValue { get; init; }
+
+    /// <summary>Whether a recipe using this item as an input can yield extra products when it is sprayed.</summary>
+    public required bool Productive { get; init; }
+
+    /// <summary>For a proliferator, its level (1, 2 or 4); for a catalyst, its strength; 0 otherwise.</summary>
+    public required int Ability { get; init; }
+
+    /// <summary>For a proliferator, how many items one of it sprays; for a building, its hit points.</summary>
+    public required int HpMax { get; init; }
     public string? MiningFrom { get; init; }
     public string? ProduceFrom { get; init; }
     public string? Description { get; init; }
@@ -172,6 +181,12 @@ public sealed record Recipe
 
     /// <summary>Proliferated inputs can speed this recipe up but never add extra output.</summary>
     public required bool NonProductive { get; init; }
+
+    /// <summary>
+    /// Sprayed inputs can yield extra products: the recipe allows it and every input item does. Any
+    /// recipe can be sped up instead.
+    /// </summary>
+    public bool ExtraProducts { get; set; }
 
     /// <summary>The research that unlocks it; null when it is known from the start.</summary>
     public int? UnlockedBy { get; set; }
