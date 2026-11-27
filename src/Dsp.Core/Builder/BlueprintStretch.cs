@@ -14,11 +14,11 @@ public sealed record StretchResult
 }
 
 /// <summary>
-/// Makes a row blueprint longer or shorter: machines evenly spaced along X in one or more rows
-/// become a given number per row. Belt rows are rebuilt to the new length, each added machine gets
-/// the sorters of the last original machine (same slots, same offsets, shifted), and power poles
-/// repeat with the original blueprint's length as their period. A blueprint that isn't such a row
-/// is refused with the reason.
+/// Makes a row blueprint longer or shorter: machines along X in one or more rows, evenly spaced or
+/// in equal groups, become a given number per row. Belt rows are rebuilt to the new length, each
+/// added machine gets the sorters of the machine it copies (same slots, same offsets, shifted), and
+/// power poles repeat with the original rows' length as their period. A blueprint that isn't such
+/// a row is refused with the reason.
 /// </summary>
 public static class BlueprintStretch
 {
@@ -58,29 +58,49 @@ public static class BlueprintStretch
             return Refused($"It holds {string.Join(", ", others.Select(o => data.ItemName(o.ItemId)).Distinct())}, which stretching doesn't place yet");
         }
 
-        // Machines in rows sharing the same evenly spaced columns.
+        // Machines in rows sharing the same columns: groups of machines a fixed step apart, the
+        // groups a fixed distance apart (one group when the whole row is evenly spaced).
         var rows = machines.GroupBy(m => MathF.Round(m.Y, 2)).OrderBy(g => g.Key).Select(g => g.OrderBy(m => m.X).ToList()).ToList();
         var columns = rows[0].Select(m => m.X).ToList();
         if (columns.Count < 2)
         {
             return Refused("Its rows have one machine each, so the spacing between machines is not known");
         }
-        var period = columns[1] - columns[0];
-        if (MathF.Abs(period - MathF.Round(period)) > Tolerance)
+        var n0 = columns.Count;
+        var step = columns[1] - columns[0];
+        var groupSize = 1;
+        while (groupSize < n0 && MathF.Abs(columns[groupSize] - columns[groupSize - 1] - step) <= Tolerance)
         {
-            return Refused($"Its machines are {period:0.##} cells apart; only whole-cell spacing is stretched");
+            groupSize++;
         }
-        if (columns.Zip(columns.Skip(1)).Any(p => MathF.Abs(p.Second - p.First - period) > Tolerance))
+        var groupPeriod = groupSize < n0 ? columns[groupSize] - columns[0] : n0 * step;
+        if (new[] { step, groupPeriod }.Any(d => MathF.Abs(d - MathF.Round(d)) > Tolerance))
         {
-            return Refused("Its machines are not evenly spaced along the row");
+            return Refused("Its machines are not a whole number of cells apart; only whole-cell spacing is stretched");
         }
-        if (rows.Any(r => r.Count != columns.Count || r.Zip(columns).Any(p => MathF.Abs(p.First.X - p.Second) > Tolerance)))
+        if (n0 % groupSize != 0)
+        {
+            return Refused($"Its machines come in groups of {groupSize} with the last group short; only whole groups are stretched");
+        }
+        float ColumnX(int k)
+        {
+            return columns[0] + (k / groupSize * groupPeriod) + (k % groupSize * step);
+        }
+        if (columns.Select((x, k) => MathF.Abs(x - ColumnX(k))).Any(d => d > Tolerance))
+        {
+            return Refused("Its machines are not evenly spaced along the row, in one run or in equal groups");
+        }
+        if (rows.Any(r => r.Count != n0 || r.Zip(columns).Any(p => MathF.Abs(p.First.X - p.Second) > Tolerance)))
         {
             return Refused("Its rows don't have their machines in the same columns");
         }
-        var n0 = columns.Count;
-        var step = (int)MathF.Round(period);
-        var added = machinesPerRow - n0;
+        // An added machine copies the last machine of an evenly spaced row, or the one in the same
+        // place in the last group of a grouped row.
+        int TemplateOf(int k)
+        {
+            return k < n0 ? k : groupSize == n0 ? n0 - 1 : n0 - groupSize + (k % groupSize);
+        }
+        var extension = (int)MathF.Round(ColumnX(machinesPerRow - 1) - ColumnX(n0 - 1));
 
         // Belt rows: straight runs along X, one cell per belt, linked in order, ending open.
         var beltRows = new List<BeltRow>();
@@ -103,7 +123,7 @@ public static class BlueprintStretch
             {
                 return Refused($"The belt at row {group.Key.Y} runs into another building; only belts that end open are stretched");
             }
-            if (ordered.Count + (added * step) < 1)
+            if (ordered.Count + extension < 1)
             {
                 return Refused($"The belt at row {group.Key.Y} would have no length left");
             }
@@ -134,8 +154,8 @@ public static class BlueprintStretch
         var chains = new List<List<BlueprintBuilding>>();
         foreach (var row in beltRows)
         {
-            var count = row.Belts.Count + (added * step);
-            var start = row.Direction > 0 ? row.Belts[0].X : row.Belts[0].X + (added * step);
+            var count = row.Belts.Count + extension;
+            var start = row.Direction > 0 ? row.Belts[0].X : row.Belts[0].X + extension;
             var chain = new List<BlueprintBuilding>();
             for (var i = 0; i < count; i++)
             {
@@ -156,8 +176,8 @@ public static class BlueprintStretch
         {
             for (var k = 0; k < machinesPerRow; k++)
             {
-                var template = row[Math.Min(k, n0 - 1)];
-                var dx = k < n0 ? 0 : (k - (n0 - 1)) * period;
+                var template = row[TemplateOf(k)];
+                var dx = ColumnX(k) - ColumnX(TemplateOf(k));
                 var machine = Shifted(template, dx);
                 result.Add(machine);
                 foreach (var sorter in sortersByMachine.GetValueOrDefault(template) ?? [])
@@ -177,22 +197,26 @@ public static class BlueprintStretch
             }
         }
 
-        // Poles repeat once per copy of the original blueprint's length the new rows need. In a last,
-        // partial copy, poles past the end of the row are left out.
-        var originalLength = n0 * period;
-        var copiesNeeded = (machinesPerRow + n0 - 1) / n0;
+        // Poles repeat once per copy of the original rows' length the new rows need. A copy that
+        // would stand further past the new last machine than the original poles stood past theirs
+        // is left out.
+        var originalGroups = n0 / groupSize;
+        var originalLength = originalGroups * groupPeriod;
+        var newGroups = (machinesPerRow + groupSize - 1) / groupSize;
+        var copiesNeeded = (newGroups + originalGroups - 1) / originalGroups;
+        var trailing = poles.Count == 0 ? 0 : MathF.Max(0, poles.Max(p => p.X) - ColumnX(n0 - 1));
+        var lastX = ColumnX(machinesPerRow - 1) + trailing + Tolerance;
         var poleCount = 0;
         foreach (var pole in poles)
         {
-            var column = (int)MathF.Round((pole.X - columns[0]) / period);
             for (var repeat = 0; repeat < copiesNeeded; repeat++)
             {
-                var at = column + (repeat * n0);
-                if (at > machinesPerRow || (added < 0 && at >= machinesPerRow))
+                var dx = repeat * originalLength;
+                if (pole.X + dx > lastX)
                 {
                     continue;
                 }
-                result.Add(Shifted(pole, repeat * originalLength));
+                result.Add(Shifted(pole, dx));
                 poleCount++;
             }
         }
@@ -215,8 +239,8 @@ public static class BlueprintStretch
         }
 
         bp.Buildings = result;
-        bp.Areas[0].Width = Math.Max(1, bp.Areas[0].Width + (added * step));
-        bp.DragBoxSizeX = Math.Max(1, bp.DragBoxSizeX + (added * step));
+        bp.Areas[0].Width = Math.Max(1, bp.Areas[0].Width + extension);
+        bp.DragBoxSizeX = Math.Max(1, bp.DragBoxSizeX + extension);
         bp.CursorOffsetX = bp.DragBoxSizeX / 2;
         bp.Header.ShortDescription = name ?? $"{source.Header.ShortDescription} ({machinesPerRow} per row)";
         bp.Header.Description = $"\"{source.Header.ShortDescription}\" stretched to {machinesPerRow} machines per row.";
@@ -234,7 +258,7 @@ public static class BlueprintStretch
             Report = BlueprintAnalysis.Analyze(bp, data),
             Changes =
             [
-                $"{rows.Count} row(s) of {n0} → {machinesPerRow} machines, {step} cells apart",
+                $"{rows.Count} row(s) of {n0} → {machinesPerRow} machines, {step:0} cells apart" + (groupSize < n0 ? $" in groups of {groupSize}, {groupPeriod:0} cells from group to group" : ""),
                 $"{beltRows.Count} belt row(s) rebuilt to the new length; {sorterCount} sorters on the machines; {poleCount} power poles",
             ],
             Warnings = warnings,

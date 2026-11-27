@@ -33,8 +33,9 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-4. Stretch more layouts: find why 18 library blueprints read as unevenly spaced and 6 have two
-   areas, and stretch those that can be.
+4. Stretch more layouts: what still refuses most is a splitter (34), an interstellar station (23),
+   spray coaters (16) and depots (13), mostly at a row's inlet; keep such buildings in place where
+   they don't hang on the rows' belts. Two-area blueprints (6) stay refused for now.
 5. Building geometry from the game: port positions, footprints, sorter reach, from each prefab
    (needed only for generating from nothing).
 6. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
@@ -82,3 +83,5 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
   load menu does (build, play time, Dark Fog or peaceful and its settings, sandbox, seed, stars,
   resources, complete or not); `save_screenshot` returns the save's picture. Account fields are
   read past and never kept. New required setting `DSP_SAVE_DIR`.
+- Stretch grouped rows: machines in equal groups with gaps between (3, 3, 3 with a pole in each
+  gap) stretch by group; 21 library blueprints stretch now (was 10). Sample G4 waits in the game.

@@ -131,6 +131,44 @@ public class BlueprintStretchTests
     }
 
     [Fact]
+    public void GroupedRows_KeepTheirGroupsAndGaps()
+    {
+        var source = Fixtures.Library("Iron Ingot 360.txt");
+        var smelter = Fixtures.Data.FindItem("Arc Smelter").Id;
+        var originalColumns = source.Buildings.Where(b => b.ItemId == smelter).Select(b => MathF.Round(b.X, 2)).Distinct().Order().ToList();
+
+        var result = BlueprintStretch.Stretch(source, Fixtures.Data, 9, null, Now);
+
+        Assert.Empty(result.Refusals);
+        Assert.Contains("in groups of 3", result.Changes[0], StringComparison.Ordinal);
+        var x0 = originalColumns[0];
+        var expected = Enumerable.Range(0, 9).Select(k => x0 + (k / 3 * 10) + (k % 3 * 3)).ToList();
+        var columns = result.Blueprint!.Buildings.Where(b => b.ItemId == smelter).Select(b => MathF.Round(b.X, 2)).Distinct().Order().ToList();
+        Assert.Equal(expected.Count, columns.Count);
+        Assert.All(expected.Zip(columns), p => Assert.Equal(p.First, p.Second, 0.01f));
+        Assert.Equal(18, Count(result.Blueprint, "Arc Smelter"));
+    }
+
+    [Fact]
+    public void GroupedRows_CanEndInAShortGroup()
+    {
+        var result = Stretch("Iron Ingot 360.txt", 7);
+
+        Assert.Empty(result.Refusals);
+        Assert.Equal(14, Count(result.Blueprint!, "Arc Smelter"));
+    }
+
+    [Fact]
+    public void GroupedRows_RepeatTheirPolesPerCopyOfTheOriginal()
+    {
+        var source = Fixtures.Library("Iron Ingot 360.txt");
+
+        var result = BlueprintStretch.Stretch(source, Fixtures.Data, 12, null, Now);
+
+        Assert.Equal(Count(source, "Tesla Tower") * 2, Count(result.Blueprint!, "Tesla Tower"));
+    }
+
+    [Fact]
     public void TheNameAndHeader_SayWhatWasDone()
     {
         var result = Stretch("Assembler 2.txt", 4);

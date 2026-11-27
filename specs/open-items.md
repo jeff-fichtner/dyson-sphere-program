@@ -43,6 +43,8 @@ Revisit any of these; each names what was passed over.
 
 | G3 | A stretched blueprint pastes as one row of 8 Mk.III assemblers on gears, each with its 3 sorters on the same slots as in your "Assembler 2", belts unbroken. It has no power poles (the source has none), and its Mk.I belts carry only half of what 8 Mk.III machines can use | `AI test - Gears 8 mk3 (stretched Assembler 2)` |
 
-All three are checked by the game's own blueprint code already; what's left is that the game places
+| G4 | A grouped row stretched: 2 rows of 9 arc smelters in groups of 3 with the gaps kept, every smelter with its sorters, belts unbroken, power poles repeated so every smelter is powered (1,080 iron ingots a minute at full feed) | `AI test - Iron Ingot 9 per row (stretched Iron Ingot 360)` |
+
+All four are checked by the game's own blueprint code already; what's left is that the game places
 them and the machines run the new recipe. Delete the files once checked, or say and they'll
 be removed.
