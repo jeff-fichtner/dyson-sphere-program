@@ -29,7 +29,7 @@ public sealed class GameContext(Settings settings)
         }
         try
         {
-            return SaveProgressReader.For(settings.Install, Data.AchievementData).Read(path);
+            return SaveProgressReader.For(settings.Install, Data).Read(path);
         }
         catch (InvalidDataException ex)
         {

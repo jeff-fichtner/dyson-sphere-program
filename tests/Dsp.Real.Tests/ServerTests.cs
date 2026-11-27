@@ -245,7 +245,7 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.False(isError, text);
         var data = Machine.Fresh;
         var newest = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc)!;
-        var progress = Dsp.Extract.SaveProgressReader.For(Machine.Settings.Install, data.AchievementData).Read(newest);
+        var progress = Dsp.Extract.SaveProgressReader.For(Machine.Settings.Install, data).Read(newest);
         var steps = json.GetProperty("steps").EnumerateArray().ToList();
         Assert.All(steps, s => Assert.False(progress.Research.TryGetValue(s.GetProperty("id").GetInt32(), out var state) && state.Unlocked));
         Assert.Contains(steps, s => s.GetProperty("name").GetString() == "Universe Matrix" || progress.Research.Any(r => r.Value.Unlocked && data.TechsById.TryGetValue(r.Key, out var t) && t.Name == "Universe Matrix"));

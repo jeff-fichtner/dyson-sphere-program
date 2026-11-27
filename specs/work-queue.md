@@ -29,7 +29,7 @@ Spec Kit for this first stretch ([decisions.md](../decisions.md)).
 - Shell scripts: text with apostrophes breaks single-quoted `node -e` and `perl -e` one-liners;
   edit files with the editor instead.
 
-Cron job: `f587ef0d` was deleted on 2026-11-27: everything left in the queue waits on the in-game checks in open items. Start a new run (and a new job) once they are done.
+Cron job: `d4108a87` (hourly at :17), started 2026-11-27 for item 7. The first job, `f587ef0d`, was deleted when items 4 to 6 were left waiting on the in-game checks.
 
 ## Queue
 
@@ -45,6 +45,14 @@ Cron job: `f587ef0d` was deleted on 2026-11-27: everything left in the queue wai
    metres, and blueprint positions are in grid cells.
 6. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
    belts, sorters and power poles, written as a blueprint to paste. Blocked with item 5.
+7. What's built (`whats_built`): read each planet's factory from a save: its buildings by kind and
+   count, and its own production per minute (the statistics are kept per factory, but only the
+   factory blocks say which planet each one is). The factories come after the player and the
+   interstellar logistics in the save, and each must be read whole to reach the next, so this ports
+   the player's block (mecha, inventory), the logistics, and every factory system. Steps, each
+   committed green: (a) reach the first factory, its count matching the statistics' count in every
+   save; (b) each factory's planet and buildings; (c) the rest of each factory, checked by reaching
+   the Dyson sphere block with one entry per star; (d) the tool.
 
 ## Done
 

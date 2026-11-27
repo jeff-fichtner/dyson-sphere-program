@@ -22,7 +22,8 @@ public sealed record SaveProgress(
     IReadOnlyDictionary<int, IReadOnlyList<ScannedVeinGroup>> ScannedPlanets,
     IReadOnlyDictionary<int, ItemFlow> Production,
     int Factories,
-    ItemFlow Power);
+    ItemFlow Power,
+    IReadOnlyList<SavedFactory>? Built = null);
 
 /// <summary>
 /// One item's production statistics over all factories, as the game keeps them: how many were made
@@ -58,7 +59,7 @@ public sealed record ScannedVeinGroup(int Type, int Count, long Amount, float X,
 /// before it. Achievement data and preferences are read by the installed game's own code, loaded
 /// from its assembly; the history's opening list (the unlocked recipes) is read here.
 /// </summary>
-public sealed class SaveProgressReader
+public sealed partial class SaveProgressReader
 {
     private static readonly Lock Gate = new();
     private static readonly Dictionary<string, SaveProgressReader> Loaded = new(StringComparer.OrdinalIgnoreCase);
@@ -66,9 +67,11 @@ public sealed class SaveProgressReader
     private readonly Assembly _game;
     private readonly Type _prefs;
     private readonly IReadOnlyDictionary<int, string> _achievementData;
+    private readonly int _hashBuckets;
 
-    private SaveProgressReader(string managed, IReadOnlyDictionary<int, string> achievementData)
+    private SaveProgressReader(string managed, IReadOnlyDictionary<int, string> achievementData, int hashBuckets)
     {
+        _hashBuckets = hashBuckets;
         AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
         {
             var path = Path.Combine(managed, new AssemblyName(e.Name).Name + ".dll");
@@ -112,24 +115,28 @@ public sealed class SaveProgressReader
     }
 
     /// <summary>
-    /// The reader for an installed game. <paramref name="achievementData"/> names, by achievement
-    /// id, the game class that holds each achievement's saved data (from the game's own tables).
+    /// The reader for an installed game, with that game's own tables: the game class that holds each
+    /// achievement's saved data, and the size of its planet hash tables.
     /// </summary>
-    public static SaveProgressReader For(string install, IReadOnlyDictionary<int, string> achievementData)
+    public static SaveProgressReader For(string install, Dsp.Core.Game.GameData data)
     {
         var managed = Path.Combine(install, "DSPGAME_Data", "Managed");
         lock (Gate)
         {
             if (!Loaded.TryGetValue(managed, out var reader))
             {
-                reader = new SaveProgressReader(managed, achievementData);
+                reader = new SaveProgressReader(managed, data.AchievementData, data.HashBuckets);
                 Loaded[managed] = reader;
             }
             return reader;
         }
     }
 
-    public SaveProgress Read(string path)
+    /// <summary>
+    /// Reads a save as far as its production statistics, and with <paramref name="withFactories"/>
+    /// on through every planet's factory (slower: a large save's factories are most of the file).
+    /// </summary>
+    public SaveProgress Read(string path, bool withFactories = false)
     {
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         using var r = new BinaryReader(stream, Encoding.UTF8);
@@ -179,8 +186,31 @@ public sealed class SaveProgressReader
             r.ReadBoolean();
             r.ReadBoolean();
         }
-        var (production, factories, power) = ReadProduction(r, header.Name);
-        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue, upgrades, planets, production, factories, power);
+        var (production, factories, power) = ReadProduction(r, header.Name, out var statisticsVersion);
+        IReadOnlyList<SavedFactory>? built = null;
+        if (withFactories)
+        {
+            if (!header.Complete)
+            {
+                throw new InvalidDataException($"{header.Name} is incomplete: the game didn't finish writing it (its recorded size isn't the file's size), so its factories can't be read");
+            }
+            SkipStatisticsTail(r, header.Name, statisticsVersion);
+            SkipPlayer(r, header.Name);
+            var factoryCount = r.ReadInt32();
+            if (factoryCount != factories)
+            {
+                throw new InvalidDataException($"{header.Name}: it holds {factoryCount} factories after the player but statistics for {factories}; the save's layout isn't what this reader expects");
+            }
+            SkipLogisticsAndTrash(r, header.Name, dataVersion);
+            built = ReadFactories(r, header, factoryCount);
+            // The Dyson sphere block follows, with one entry per star: the check that every factory was read whole.
+            var spheres = r.ReadInt32();
+            if (spheres != header.Galaxy.StarCount)
+            {
+                throw new InvalidDataException($"{header.Name}: after its factories it lists {spheres} Dyson spheres for {header.Galaxy.StarCount} stars; the factories weren't read as the game wrote them");
+            }
+        }
+        return new SaveProgress(header, gameTick, historyVersion, recipes, research, current, queue, upgrades, planets, production, factories, power, built);
     }
 
     /// <summary>
@@ -188,9 +218,9 @@ public sealed class SaveProgressReader
     /// ProductStat and PowerStat write them: one set per planet factory, added up per item, and the
     /// power generated and used.
     /// </summary>
-    private static (Dictionary<int, ItemFlow> Production, int Factories, ItemFlow Power) ReadProduction(BinaryReader r, string save)
+    private static (Dictionary<int, ItemFlow> Production, int Factories, ItemFlow Power) ReadProduction(BinaryReader r, string save, out int statisticsVersion)
     {
-        r.ReadInt32();
+        statisticsVersion = r.ReadInt32();
         SkipInts(r, save, "research hash samples");
         r.ReadInt32();
         var factories = Count(r, save, "factory statistics");
@@ -532,12 +562,12 @@ public sealed class SaveProgressReader
     }
 
     /// <summary>A list's length, refused when it can't be one, so a misread stops here by name.</summary>
-    private static int Count(BinaryReader r, string save, string what)
+    private static int Count(BinaryReader r, string save, string what, int max = 100000)
     {
         var count = r.ReadInt32();
-        if (count is < 0 or > 100000)
+        if (count < 0 || count > max)
         {
-            throw new InvalidDataException($"{save}: its history lists {count} {what}, which isn't plausible; the save's layout isn't what this reader expects");
+            throw new InvalidDataException($"{save}: it lists {count} {what}, which isn't plausible; the save's layout isn't what this reader expects");
         }
         return count;
     }

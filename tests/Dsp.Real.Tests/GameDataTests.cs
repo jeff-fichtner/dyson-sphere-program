@@ -24,6 +24,12 @@ public class GameDataTests
     }
 
     [Fact]
+    public void HashBuckets_ComeFromTheGamesBucketMap()
+    {
+        Assert.InRange(Data.HashBuckets, 1, 1_000_000);
+    }
+
+    [Fact]
     public void Ids_AreUnique()
     {
         Assert.Equal(Data.Items.Count, Data.ItemsById.Count);

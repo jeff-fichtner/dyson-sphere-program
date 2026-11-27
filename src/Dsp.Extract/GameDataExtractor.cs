@@ -77,6 +77,7 @@ public sealed class GameDataExtractor
                 Buildings = buildings,
                 AchievementData = achievementData,
                 Veins = veins,
+                HashBuckets = ReadHashBuckets(),
             };
         }
         finally
@@ -98,6 +99,40 @@ public sealed class GameDataExtractor
             }
         }
         return map;
+    }
+
+    /// <summary>
+    /// The bucket count at the head of the bucket map the built-in config points to. The map is
+    /// large, so only its head is read, straight from the asset's bytes (name, then the data's
+    /// length, then the data).
+    /// </summary>
+    private int ReadHashBuckets()
+    {
+        const string ConfigPath = "configs/builtin config";
+        if (!_container.TryGetValue(ConfigPath, out var configId))
+        {
+            throw new InvalidDataException($"The game's resources have no \"{ConfigPath}\"");
+        }
+        var config = _am.GetBaseField(_resources, _resources.file.GetAssetInfo(configId));
+        var pointer = config["bucketMap"];
+        if (pointer.IsDummy || pointer["m_FileID"].AsInt != 0)
+        {
+            throw new InvalidDataException("The game's built-in config has no bucket map in resources.assets");
+        }
+        var info = _resources.file.GetAssetInfo(pointer["m_PathID"].AsLong)
+            ?? throw new InvalidDataException("The game's built-in config points to a bucket map that isn't there");
+        var reader = _resources.file.Reader;
+        reader.Position = info.GetAbsoluteByteOffset(_resources.file);
+        var nameLength = reader.ReadInt32();
+        reader.Position += nameLength;
+        reader.Align();
+        var length = reader.ReadInt32();
+        var buckets = length >= 4 ? reader.ReadInt32() : 0;
+        if (buckets is <= 0 or > 1_000_000)
+        {
+            throw new InvalidDataException($"The game's bucket map starts with {buckets} buckets, which isn't a bucket count");
+        }
+        return buckets;
     }
 
     private List<AssetTypeValueField> ReadTable(string path)

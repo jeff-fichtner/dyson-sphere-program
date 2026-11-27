@@ -13,7 +13,7 @@ public sealed class GameData
     /// The version of the extractor's output. A file written by another version is extracted
     /// again, so a change to what is extracted reaches the cache.
     /// </summary>
-    public const int CurrentFormat = 5;
+    public const int CurrentFormat = 6;
 
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
@@ -34,6 +34,13 @@ public sealed class GameData
 
     /// <summary>Kinds of vein, by the vein type number saves use, with the item each is mined for.</summary>
     public required List<Vein> Veins { get; init; }
+
+    /// <summary>
+    /// How many buckets the game's planet hash tables have, from its built-in bucket map; a save's
+    /// factories hold one row per bucket in each table. Zero in data that doesn't carry it, which
+    /// a save's factory reader refuses.
+    /// </summary>
+    public int HashBuckets { get; init; }
 
     private Dictionary<int, Item>? _items;
     private Dictionary<int, Recipe>? _recipes;
