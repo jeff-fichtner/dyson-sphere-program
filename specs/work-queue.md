@@ -33,6 +33,17 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
+1. Saves, part 3: finish reading the research history past the research queue (in the game's
+   GameHistoryData.Import: universe observe level, blueprint limits, solar sail, sorter stacking,
+   drones, logistics, mining speed scale, lab and tech speed, station levels, combat, item counts;
+   about 350 version-dependent lines), then the galaxy runtime block (each scanned planet's vein
+   groups: type, position, vein count, amount; then each planet's vegetation flag). Tool:
+   `resources`: what each scanned planet holds. Mining speed from the history goes into rates.
+2. Saves, part 4: production statistics, the block after the galaxy runtime data and two bools
+   (GameStatData: tech hash history, then ProductionStatistics with one FactoryProductionStat per
+   planet factory: ProductStat ring buffers of 7,200 counts with cursors and totals per time
+   scale, power stats, product indices). Work out per-minute rates as the game's statistics screen
+   does; tool `production_rates` per planet and total, naming the save.
 4. Stretch more layouts: what still refuses most is a splitter (34), an interstellar station (23),
    spray coaters (16) and depots (13), mostly at a row's inlet; keep such buildings in place where
    they don't hang on the rows' belts. Two-area blueprints (6) stay refused for now.
