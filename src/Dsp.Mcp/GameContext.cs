@@ -11,8 +11,28 @@ namespace Dsp.Mcp;
 public sealed class GameContext(Settings settings)
 {
     private readonly Lazy<GameData> _data = new(() => GameDataStore.Load(settings));
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Blueprint> _previews = new(StringComparer.Ordinal);
+    private int _previewCount;
 
     public Settings Settings => settings;
+
+    /// <summary>Where the builder writes: the AI folder inside the game's blueprint folder.</summary>
+    public string BuilderFolder => Path.Combine(settings.GameBlueprints, "AI");
+
+    /// <summary>Keeps a previewed blueprint until it is written, and returns its id.</summary>
+    public string KeepPreview(Blueprint blueprint)
+    {
+        var id = $"p{Interlocked.Increment(ref _previewCount)}";
+        _previews[id] = blueprint;
+        return id;
+    }
+
+    public Blueprint Preview(string id)
+    {
+        return _previews.TryGetValue(id.Trim(), out var blueprint)
+            ? blueprint
+            : throw new KeyNotFoundException($"No preview \"{id}\" in this session; previews last until the server stops, so preview again");
+    }
 
     /// <summary>The installed game's data, extracted the first time it is needed for this build.</summary>
     public GameData Data => _data.Value;
@@ -32,8 +52,8 @@ public sealed class GameContext(Settings settings)
         {
             return ToJson(work());
         }
-        catch (Exception ex) when (ex is Core.Planning.PlanException or KeyNotFoundException or BlueprintFormatException
-            or ArgumentException or FileNotFoundException or InvalidOperationException)
+        catch (Exception ex) when (ex is Core.Planning.PlanException or KeyNotFoundException or BlueprintFormatException or IOException
+            or ArgumentException or InvalidOperationException)
         {
             throw new McpException(ex.Message);
         }

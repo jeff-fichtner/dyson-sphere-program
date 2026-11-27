@@ -64,6 +64,7 @@ builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
     .WithTools<BlueprintTools>(GameData.Json)
-    .WithTools<GameTools>(GameData.Json);
+    .WithTools<GameTools>(GameData.Json)
+    .WithTools<BuilderTools>(GameData.Json);
 
 await builder.Build().RunAsync();

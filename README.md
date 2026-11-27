@@ -70,6 +70,8 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | `inspect_blueprint` | One blueprint: buildings, recipes, outputs, inputs and internal flows per minute, power, cost, size, scores, notes |
 | `lookup` | The game's items, recipes, buildings and research by name or id, unlocked or not |
 | `plan_goal` | Production for one or more items per minute: recipes, machines, raw inputs, by-products, power, research |
+| `retarget_blueprint` | Previews a new blueprint from one of yours with its machines on another recipe (and optionally another tier): what changed, warnings, what it makes |
+| `write_blueprint` | Writes a preview as a new file in the `AI` folder of the game's blueprint folder, checked by the game's own blueprint code first |
 
 Every answer names the game build its data came from. The game data is read from the installed
 game's own files the first time it is needed for a build, in a few seconds, and kept in

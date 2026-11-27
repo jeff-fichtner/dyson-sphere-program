@@ -27,7 +27,18 @@ Revisit any of these; each names what was passed over.
 | 2026-11-27 | Which recipe the planner uses for an item | Mined resources raw; else the game's own main-recipe rule, skipping alternatives picked by name and recipes that use what they make; items with only alternatives are raw when they can be mined (hydrogen), else made (refined oil by plasma refining). Any recipe can be named per plan | Always the game's own rule (it picks reformed refinement for refined oil, which needs refined oil); fewest raw resources, as Satisfactory chose |
 | 2026-11-27 | How fractionators are sized | 18 deuterium a minute each: a full Mk.III belt through it, unstacked, with a note | Asking for the belt speed each time |
 | 2026-11-27 | Proliferator in plans | Left out for now (queue item 10) | Planned with proliferator from the start |
+| 2026-11-27 | Where the builder writes | A new file in an `AI` folder inside the game's blueprint folder, never over a file | Beside the source blueprint; also into the repo's `wip/` (the sync script brings AI blueprints into the repo instead) |
+| 2026-11-27 | How building is confirmed | Two steps: `retarget_blueprint` previews and returns an id, `write_blueprint` writes that preview | One call with a write flag |
+| 2026-11-27 | How written blueprints are checked | Read back from disk by our code and by the installed game's own blueprint code (loaded from its assembly) before the file is named | Our code only (no tie to the installed game's code) |
+| 2026-11-27 | What retargeting changes besides recipes | Sorter filters move from the old recipe's items to the new one's in order; icons and name follow the new recipe; stations' item slots are left and warned about | Clearing filters that have no counterpart; changing station slots |
 
 ## Waiting on you in the game
 
-None yet.
+| # | Check | File (in the game's blueprint browser, folder `AI`) |
+|---|---|---|
+| G1 | A retargeted blueprint pastes, and its 12 machines are Mk.III assemblers set to Electric Motor | `AI test - Motors 12 mk3` (from your "Assembler 12 mk3") |
+| G2 | A retargeted blueprint with recipes already set pastes with gears in place of circuit boards | `AI test - Gears from Circuits 360` (from your "Circuits 360") |
+
+Both are checked by the game's own blueprint code already; what's left is that the game places
+them and the machines run the new recipe. Delete the two files once checked, or say and they'll
+be removed.

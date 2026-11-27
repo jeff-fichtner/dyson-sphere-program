@@ -33,9 +33,6 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 
 ## Queue
 
-2. Builder v1 (`retarget_blueprint`): take a library blueprint, set a new recipe on its machines
-   (and sorter filters, icons, name), write it as a new file under the game's blueprint folder
-   `AI/`, read it back and check it; check it with the game's own blueprint code too.
 3. Blueprint sync script: report differences between the game's folder and the library, copy
    blueprints that exist only in the game into the library; never overwrite or delete.
 4. Building geometry from the game: port positions, footprints, sorter reach, from each prefab.
@@ -62,3 +59,7 @@ Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after
 - MCP server over stdio: `list_blueprints`, `inspect_blueprint`, `lookup`, `plan_goal`; published
   to `server/` by `publish-server.ps1`; README with settings and the registration command;
   end-to-end tests drive the built server over stdio.
+- Builder v1: `retarget_blueprint` previews (recipe, tier, filters, icons, name, warnings, rates),
+  `write_blueprint` writes into the game's `AI` folder, checked by our code and the game's own;
+  every library blueprint as rewritten by our code is read by the game's code. Two samples wait
+  in the game (open items G1, G2).

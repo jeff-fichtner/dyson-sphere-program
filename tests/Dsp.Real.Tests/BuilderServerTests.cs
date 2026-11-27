@@ -1,0 +1,106 @@
+using System.Text.Json;
+using Dsp.Core.Blueprints;
+using ModelContextProtocol.Client;
+using ModelContextProtocol.Protocol;
+
+namespace Dsp.Real.Tests;
+
+/// <summary>
+/// The server with its game blueprint folder pointed at a temporary copy holding one of the
+/// user's blueprints, so writing never touches the real folder.
+/// </summary>
+public sealed class BuilderServerFixture : IAsyncLifetime
+{
+    public McpClient Client { get; private set; } = null!;
+    public DirectoryInfo BlueprintFolder { get; } = Directory.CreateTempSubdirectory("dsp-game-blueprints-");
+
+    public async ValueTask InitializeAsync()
+    {
+        foreach (var name in new[] { "Circuits 360.txt", "Assembler 12 mk3.txt" })
+        {
+            File.Copy(Path.Combine(Machine.Settings.GameBlueprints, name), Path.Combine(BlueprintFolder.FullName, name));
+        }
+        var environment = ServerFixture.Environment();
+        environment["DSP_BLUEPRINT_DIR"] = BlueprintFolder.FullName;
+        Client = await McpClient.CreateAsync(new StdioClientTransport(new StdioClientTransportOptions
+        {
+            Name = "dsp-builder",
+            Command = "dotnet",
+            Arguments = [ServerFixture.ServerDll],
+            EnvironmentVariables = environment,
+        }));
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await Client.DisposeAsync();
+        BlueprintFolder.Delete(recursive: true);
+    }
+}
+
+public sealed class BuilderServerTests(BuilderServerFixture server) : IClassFixture<BuilderServerFixture>
+{
+    private async Task<(bool IsError, JsonElement Json, string Text)> Call(string tool, Dictionary<string, object?> arguments)
+    {
+        var result = await server.Client.CallToolAsync(tool, arguments, cancellationToken: TestContext.Current.CancellationToken);
+        var text = string.Concat(result.Content.OfType<TextContentBlock>().Select(t => t.Text));
+        var json = result.IsError == true ? default : JsonDocument.Parse(text).RootElement.Clone();
+        return (result.IsError == true, json, text);
+    }
+
+    [Fact]
+    public async Task RetargetThenWrite_PutsANewBlueprintInTheAIFolder_AndLeavesTheRealFolderAlone()
+    {
+        var real = Snapshot(Machine.Settings.GameBlueprints);
+
+        var (previewError, preview, previewText) = await Call("retarget_blueprint", new()
+        {
+            ["path"] = "Assembler 12 mk3.txt",
+            ["recipe"] = "Electric Motor",
+            ["machine"] = "Assembling Machine Mk.III",
+            ["name"] = "Motors 12",
+        });
+        Assert.False(previewError, previewText);
+        var id = preview.GetProperty("previewId").GetString()!;
+        Assert.Equal(0, preview.GetProperty("refusals").GetArrayLength());
+        Assert.Empty(Directory.GetDirectories(server.BlueprintFolder.FullName));
+
+        var (writeError, written, writeText) = await Call("write_blueprint", new() { ["previewId"] = id });
+        Assert.False(writeError, writeText);
+        var path = written.GetProperty("written").GetString()!;
+        Assert.Equal(Path.Combine(server.BlueprintFolder.FullName, "AI", "Motors 12.txt"), path);
+        var bp = BlueprintCodec.Parse(File.ReadAllText(path));
+        Assert.Equal(12, bp.Buildings.Count(b => b.RecipeId > 0));
+
+        var (againError, again, againText) = await Call("write_blueprint", new() { ["previewId"] = id });
+        Assert.False(againError, againText);
+        Assert.EndsWith("Motors 12 2.txt", again.GetProperty("written").GetString(), StringComparison.Ordinal);
+
+        Assert.Equal(real, Snapshot(Machine.Settings.GameBlueprints));
+    }
+
+    [Fact]
+    public async Task ARefusedRetarget_HasReasonsAndNoPreview()
+    {
+        var (isError, json, text) = await Call("retarget_blueprint", new() { ["path"] = "Circuits 360.txt", ["recipe"] = "Plastic" });
+
+        Assert.False(isError, text);
+        Assert.False(json.TryGetProperty("previewId", out _));
+        Assert.Contains("no chemical plant", json.GetProperty("refusals")[0].GetString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AnUnknownPreview_IsNamed()
+    {
+        var (isError, _, text) = await Call("write_blueprint", new() { ["previewId"] = "p999" });
+
+        Assert.True(isError);
+        Assert.Contains("No preview \"p999\"", text, StringComparison.Ordinal);
+    }
+
+    private static Dictionary<string, (long, DateTime)> Snapshot(string folder)
+    {
+        return Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories)
+            .ToDictionary(f => f, f => (new FileInfo(f).Length, File.GetLastWriteTimeUtc(f)));
+    }
+}
