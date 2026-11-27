@@ -301,6 +301,30 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task CompareSaves_BuildingChanges_AddUpToEachPlanetsCounts()
+    {
+        var complete = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv")
+            .Where(p => SaveHeaderReader.Read(p).Complete)
+            .OrderByDescending(File.GetLastWriteTimeUtc)
+            .Select(Path.GetFileNameWithoutExtension)
+            .ToList();
+
+        var (isError, json, text) = await Call("compare_saves", new() { ["from"] = complete[^1], ["to"] = complete[0] });
+
+        Assert.False(isError, text);
+        var buildings = json.GetProperty("buildings");
+        int Sum(JsonElement planet, string list)
+        {
+            return planet.TryGetProperty(list, out var items) ? items.EnumerateArray().Sum(i => i.GetProperty("count").GetInt32()) : 0;
+        }
+        Assert.All(buildings.GetProperty("planets").EnumerateArray(), p => Assert.Equal(
+            p.GetProperty("after").GetInt32() - p.GetProperty("before").GetInt32(),
+            Sum(p, "added") - Sum(p, "removed")));
+        var (_, built, _) = await Call("whats_built", new() { ["save"] = complete[0] });
+        Assert.Equal(built.GetProperty("planets").EnumerateArray().Sum(p => p.GetProperty("buildingCount").GetInt32()), buildings.GetProperty("after").GetInt32());
+    }
+
+    [Fact]
     public async Task CompareSaves_OfASaveWithItself_ChangesNothing()
     {
         var (isError, json, text) = await Call("compare_saves", new() { ["from"] = "newest", ["to"] = "newest" });
@@ -309,6 +333,9 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.Equal(0, json.GetProperty("researchFinished").GetArrayLength());
         Assert.Equal(0, json.GetProperty("recipesUnlocked").GetArrayLength());
         Assert.Equal(0, json.GetProperty("production").GetArrayLength());
+        var buildings = json.GetProperty("buildings");
+        Assert.Equal(buildings.GetProperty("before").GetInt32(), buildings.GetProperty("after").GetInt32());
+        Assert.Equal(0, buildings.GetProperty("planets").GetArrayLength());
     }
 
     private static string NewestCompleteSave()

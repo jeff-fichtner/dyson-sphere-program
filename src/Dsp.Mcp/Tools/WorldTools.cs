@@ -189,10 +189,49 @@ public sealed class WorldTools(GameContext context)
         });
     }
 
+    /// <summary>Buildings added and removed on each planet between two saves' factories, planets with the most change first.</summary>
+    private static object BuildingChanges(Dsp.Core.Game.GameData data, IReadOnlyList<Dsp.Extract.SavedFactory> before, IReadOnlyList<Dsp.Extract.SavedFactory> after)
+    {
+        var empty = new Dictionary<int, int>();
+        var planets = before.Select(f => f.PlanetId).Union(after.Select(f => f.PlanetId))
+            .Select(id =>
+            {
+                var was = before.FirstOrDefault(f => f.PlanetId == id)?.Buildings ?? empty;
+                var now = after.FirstOrDefault(f => f.PlanetId == id)?.Buildings ?? empty;
+                var changes = was.Keys.Union(now.Keys)
+                    .Select(item => (item, change: now.GetValueOrDefault(item) - was.GetValueOrDefault(item)))
+                    .Where(c => c.change != 0)
+                    .ToList();
+                object List(IEnumerable<(int item, int change)> list)
+                {
+                    return list.OrderByDescending(c => Math.Abs(c.change)).Select(c => new { item = data.ItemName(c.item), count = Math.Abs(c.change) }).ToList();
+                }
+                return new
+                {
+                    planet = id,
+                    before = was.Values.Sum(),
+                    after = now.Values.Sum(),
+                    moved = changes.Sum(c => Math.Abs(c.change)),
+                    added = changes.Any(c => c.change > 0) ? List(changes.Where(c => c.change > 0)) : null,
+                    removed = changes.Any(c => c.change < 0) ? List(changes.Where(c => c.change < 0)) : null,
+                };
+            })
+            .Where(p => p.moved > 0)
+            .OrderByDescending(p => p.moved)
+            .Select(p => new { p.planet, p.before, p.after, p.added, p.removed })
+            .ToList();
+        return new
+        {
+            before = before.Sum(f => f.Buildings.Values.Sum()),
+            after = after.Sum(f => f.Buildings.Values.Sum()),
+            planets,
+        };
+    }
+
     [McpServerTool(Name = "compare_saves", ReadOnly = true, Idempotent = true)]
     [Description("What changed from one save to another: play time, research finished, recipes unlocked, the change in " +
-        "each item's production and use per minute over a window (the game's own statistics), power, factories and " +
-        "scanned planets. Both saves are only read.")]
+        "each item's production and use per minute over a window (the game's own statistics), power, factories, " +
+        "scanned planets, and the buildings added and removed on each planet. Both saves are only read.")]
     public string CompareSaves(
         [Description("The earlier save's name as list_saves shows it.")] string from,
         [Description("The later save's name, or \"newest\".")] string to = "newest",
@@ -204,6 +243,16 @@ public sealed class WorldTools(GameContext context)
             var level = WindowLevel(window);
             var a = context.Progress(from);
             var b = context.Progress(to);
+            var notes = new List<string>();
+            if (a.Header.Complete && b.Header.Complete)
+            {
+                a = context.Progress(from, withFactories: true);
+                b = context.Progress(to, withFactories: true);
+            }
+            else
+            {
+                notes.Add($"\"{(a.Header.Complete ? b : a).Header.Name}\" is incomplete (the game didn't finish writing it), so buildings aren't compared");
+            }
             var minutes = Dsp.Extract.ItemFlow.WindowMinutes[level];
             string Tech(int id)
             {
@@ -237,7 +286,6 @@ public sealed class WorldTools(GameContext context)
             {
                 return Math.Round((made ? f.Made[level] : f.Used[level]) / (minutes * 60) / 1e6, 1);
             }
-            var notes = new List<string>();
             if (a.Header.Galaxy!.Seed != b.Header.Galaxy!.Seed)
             {
                 notes.Add($"The saves are of different games (seeds {a.Header.Galaxy.Seed} and {b.Header.Galaxy.Seed})");
@@ -258,6 +306,7 @@ public sealed class WorldTools(GameContext context)
                 recipesUnlocked = b.RecipesUnlocked.Except(a.RecipesUnlocked).Select(data.RecipeName).ToList(),
                 factories = new { before = a.Factories, after = b.Factories },
                 scannedPlanets = new { before = a.ScannedPlanets.Count, after = b.ScannedPlanets.Count },
+                buildings = a.Built is null || b.Built is null ? null : BuildingChanges(data, a.Built, b.Built),
                 powerMW = new
                 {
                     generatedBefore = Power(a.Power, true),
