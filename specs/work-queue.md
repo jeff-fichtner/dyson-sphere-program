@@ -29,7 +29,7 @@ Spec Kit for this first stretch ([decisions.md](../decisions.md)).
 - Shell scripts: text with apostrophes breaks single-quoted `node -e` and `perl -e` one-liners;
   edit files with the editor instead.
 
-Cron job: `f587ef0d` in this session (hourly at :43, session-only, expires after 30 days).
+Cron job: `f587ef0d` was deleted on 2026-11-27: everything left in the queue waits on the in-game checks in open items. Start a new run (and a new job) once they are done.
 
 ## Queue
 
