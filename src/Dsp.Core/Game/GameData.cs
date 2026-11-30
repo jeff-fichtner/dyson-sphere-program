@@ -13,7 +13,7 @@ public sealed class GameData
     /// The version of the extractor's output. A file written by another version is extracted
     /// again, so a change to what is extracted reaches the cache.
     /// </summary>
-    public const int CurrentFormat = 7;
+    public const int CurrentFormat = 8;
 
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
@@ -41,6 +41,9 @@ public sealed class GameData
     /// a save's factory reader refuses.
     /// </summary>
     public int HashBuckets { get; init; }
+
+    /// <summary>How a new game starts; null in data that doesn't carry it, which the opening planner refuses.</summary>
+    public NewGameStart? NewGame { get; init; }
 
     private Dictionary<int, Item>? _items;
     private Dictionary<int, Recipe>? _recipes;
@@ -299,3 +302,29 @@ public sealed record PowerStats
 
 /// <summary>A kind of vein: the type number saves use, its name, and the item mining it gives.</summary>
 public sealed record Vein(int Type, string Name, int MiningItem, int MiningTime);
+
+/// <summary>
+/// A new game's start, from the game's free-mode config: the items the player starts with, the
+/// recipes and research known from the start, and how fast the mecha mines, crafts and researches.
+/// </summary>
+public sealed record NewGameStart
+{
+    public required List<ItemCount> Items { get; init; }
+    public required List<int> Recipes { get; init; }
+    public required List<int> Techs { get; init; }
+
+    /// <summary>Research speed: hash the mecha adds each tick (60 a second at 1).</summary>
+    public required int TechSpeed { get; init; }
+
+    public required int InventorySize { get; init; }
+    public required double MiningSpeed { get; init; }
+    public required double ReplicateSpeed { get; init; }
+    public required double WalkSpeed { get; init; }
+    public required int DroneCount { get; init; }
+
+    /// <summary>How many items a sorter moves at once.</summary>
+    public required int SorterStack { get; init; }
+
+    /// <summary>The game's mining speed multiplier for machines.</summary>
+    public required double MiningSpeedScale { get; init; }
+}

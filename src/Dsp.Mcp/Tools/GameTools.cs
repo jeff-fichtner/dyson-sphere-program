@@ -86,6 +86,25 @@ public sealed class GameTools(GameContext context)
             : new { name = progress.Header.Name, savedAt = progress.Header.SavedAt.ToLocalTime(), recipesUnlocked = progress.RecipesUnlocked.Count };
     }
 
+    [McpServerTool(Name = "plan_opening", ReadOnly = true, Idempotent = true)]
+    [Description("A new game's opening, step by step, up to a finish line (by default blue and red science fully automated): " +
+        "what to research in order, what to mine by hand and craft in the mecha for each research, and when to build each " +
+        "line with the buildings to place. Mining machines go down early so ore comes in while you craft; parts that can't be " +
+        "handcrafted (steel) get a small line of their own; a science line that later research uses is sized to reach the " +
+        "finish soonest, with labs set to research. Each step has its start and length in minutes, and the plan lists what " +
+        "the times assume.")]
+    public string PlanOpening(
+        [Description("The items to finish with, each made by machines from ore, by name or id; by default Electromagnetic Matrix and Energy Matrix.")] string[]? finish = null)
+    {
+        return GameContext.Answer(() =>
+        {
+            var data = context.Data;
+            var items = (finish is { Length: > 0 } ? finish : ["Electromagnetic Matrix", "Energy Matrix"]).Select(f => data.FindItem(f).Id).ToList();
+            var plan = OpeningPlanner.Plan(data, items);
+            return new { gameBuild = data.GameVersion, plan };
+        });
+    }
+
     [McpServerTool(Name = "plan_power", ReadOnly = true, Idempotent = true)]
     [Description("The ways to make an amount of power: each kind of generator with how many make it at full output, and for " +
         "fuelled ones (thermal plants, mini fusion, artificial stars) each fuel they take with how much burns per minute. " +

@@ -78,6 +78,7 @@ public sealed class GameDataExtractor
                 AchievementData = achievementData,
                 Veins = veins,
                 HashBuckets = ReadHashBuckets(),
+                NewGame = ReadNewGame(),
             };
         }
         finally
@@ -106,6 +107,36 @@ public sealed class GameDataExtractor
     /// large, so only its head is read, straight from the asset's bytes (name, then the data's
     /// length, then the data).
     /// </summary>
+    /// <summary>A new game's start, from the game's free-mode config: what the player starts with and how fast the mecha works.</summary>
+    private NewGameStart ReadNewGame()
+    {
+        const string ConfigPath = "configs/free mode config";
+        if (!_container.TryGetValue(ConfigPath, out var configId))
+        {
+            throw new InvalidDataException($"The game's resources have no \"{ConfigPath}\"");
+        }
+        var config = _am.GetBaseField(_resources, _resources.file.GetAssetInfo(configId));
+        AssetTypeValueField Field(string name)
+        {
+            var field = config[name];
+            return field.IsDummy ? throw new InvalidDataException($"The game's free-mode config has no {name}") : field;
+        }
+        return new NewGameStart
+        {
+            Items = Field("items.Array").Children.Select(i => new ItemCount(i["id"].AsInt, i["count"].AsInt)).ToList(),
+            Recipes = Ints(Field("recipes")),
+            Techs = Ints(Field("techs")),
+            TechSpeed = Field("techSpeed").AsInt,
+            InventorySize = Field("playerPackageSize").AsInt,
+            MiningSpeed = Round(Field("mechaMiningSpeed").AsFloat),
+            ReplicateSpeed = Round(Field("mechaReplicateSpeed").AsFloat),
+            WalkSpeed = Round(Field("mechaWalkSpeed").AsFloat),
+            DroneCount = Field("mechaDroneCount").AsInt,
+            SorterStack = Field("inserterStackCount").AsInt,
+            MiningSpeedScale = Round(Field("miningSpeedScale").AsFloat),
+        };
+    }
+
     private int ReadHashBuckets()
     {
         const string ConfigPath = "configs/builtin config";

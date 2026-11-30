@@ -1,5 +1,5 @@
 {
- "format": 7,
+ "format": 8,
  "gameVersion": "0.10.35.29151",
  "items": [
   {
@@ -18862,5 +18862,28 @@
    "miningTime": 120
   }
  ],
- "hashBuckets": 362
+ "hashBuckets": 362,
+ "newGame": {
+  "items": [],
+  "recipes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   50
+  ],
+  "techs": [
+   1
+  ],
+  "techSpeed": 1,
+  "inventorySize": 40,
+  "miningSpeed": 1,
+  "replicateSpeed": 1,
+  "walkSpeed": 6,
+  "droneCount": 3,
+  "sorterStack": 2,
+  "miningSpeedScale": 1
+ }
 }

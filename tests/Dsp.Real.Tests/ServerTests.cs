@@ -421,6 +421,30 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task PlanOpening_GoesFromANewGameToBlueAndRedScience()
+    {
+        var (isError, json, text) = await Call("plan_opening", new());
+
+        Assert.False(isError, text);
+        var plan = json.GetProperty("plan");
+        var steps = plan.GetProperty("steps").EnumerateArray().ToList();
+        Assert.Equal("Electromagnetism", steps[0].GetProperty("name").GetString());
+        Assert.StartsWith("Energy Matrix line", steps[^1].GetProperty("name").GetString(), StringComparison.Ordinal);
+        Assert.Equal(["Electromagnetic Matrix", "Energy Matrix"], plan.GetProperty("finish").EnumerateArray().Select(f => f.GetProperty("item").GetString()));
+        Assert.True(plan.GetProperty("minutes").GetDouble() > 0);
+        Assert.NotEmpty(plan.GetProperty("assumptions").EnumerateArray());
+    }
+
+    [Fact]
+    public async Task PlanOpening_NamesAnUnknownFinishItem()
+    {
+        var (isError, _, text) = await Call("plan_opening", new() { ["finish"] = new[] { "Moon Cheese" } });
+
+        Assert.True(isError);
+        Assert.Contains("Moon Cheese", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task PlanPower_ListsGeneratorsAndFuels()
     {
         var (isError, json, text) = await Call("plan_power", new() { ["megawatts"] = 60.0 });
