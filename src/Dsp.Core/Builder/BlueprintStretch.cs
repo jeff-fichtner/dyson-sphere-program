@@ -163,8 +163,23 @@ public static class BlueprintStretch
                 belt.X = belt.X2 = start + (i * row.Direction);
                 belt.OutputObjIndex = -1;
                 belt.InputObjIndex = -1;
+                belt.Parameters = [];
                 chain.Add(belt);
                 newBelts[Key(belt, 0)] = belt;
+            }
+            // A belt's label (its item icon) stays as far from the end of the row it is nearer, so
+            // labels on a line's last segments stay on its last segments.
+            for (var j = 0; j < row.Belts.Count; j++)
+            {
+                if (row.Belts[j].Parameters is not { Length: > 0 } label || label[0] <= 0)
+                {
+                    continue;
+                }
+                var at = j < row.Belts.Count / 2.0 ? j : j + extension;
+                if (at >= 0 && at < count)
+                {
+                    chain[at].Parameters = [.. label];
+                }
             }
             chains.Add(chain);
             result.AddRange(chain);

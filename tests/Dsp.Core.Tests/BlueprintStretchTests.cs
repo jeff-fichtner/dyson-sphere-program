@@ -204,6 +204,37 @@ public class BlueprintStretchTests
         Assert.Equal(before, BlueprintCodec.WriteContentBytes(source));
     }
 
+    [Theory]
+    [InlineData(18)]
+    [InlineData(3)]
+    public void BeltLabels_StayOnTheSameEndsOfTheirRows(int machines)
+    {
+        var source = Fixtures.Library("Iron Ingot 360.txt");
+        static List<(float Y, int Item, bool AtEnd)> Labels(Blueprint bp)
+        {
+            var belts = bp.Buildings.Where(b => b.ItemId is >= 2001 and <= 2009).ToList();
+            return belts
+                .Where(b => b.Parameters.Length > 0 && b.Parameters[0] > 0)
+                .Select(b =>
+                {
+                    var row = belts.Where(x => MathF.Abs(x.Y - b.Y) < 0.01f).ToList();
+                    var fed = row.Select(x => x.OutputObjIndex).ToHashSet();
+                    var last = row.Single(x => !row.Any(y => y.Index == x.OutputObjIndex));
+                    var first = row.Single(x => !fed.Contains(x.Index));
+                    return (MathF.Round(b.Y, 2), b.Parameters[0], MathF.Abs(b.X - last.X) < MathF.Abs(b.X - first.X));
+                })
+                .OrderBy(l => l.Item1)
+                .ThenBy(l => l.Item2)
+                .ToList();
+        }
+        Assert.NotEmpty(Labels(source));
+
+        var result = BlueprintStretch.Stretch(source, Fixtures.Data, machines, null, Now);
+
+        Assert.Empty(result.Refusals);
+        Assert.Equal(Labels(source), Labels(result.Blueprint!));
+    }
+
     private static IEnumerable<BlueprintBuilding> Attached(Blueprint bp, BlueprintBuilding machine)
     {
         return bp.Buildings.Where(b => BlueprintBuilding.HasTwoEnds(b.ItemId) && (b.InputObjIndex == machine.Index || b.OutputObjIndex == machine.Index));
