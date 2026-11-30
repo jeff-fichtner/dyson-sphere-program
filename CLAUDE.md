@@ -19,6 +19,10 @@ defaults here. The folder layout is in [README.md](README.md).
 These paths differ per machine. Code takes them from configuration and fails loudly when
 one is missing or wrong; it never guesses a default.
 
+## Blueprints the builder makes
+They follow [blueprint-rules.md](blueprint-rules.md): complete by default (paths, labels, power),
+and nothing that moves items is ever the bottleneck.
+
 ## Working rules
 - Saves, blueprints, game files and the mod manager's config may be changed, but only
   non-destructively: write beside the original or back it up first, write atomically,

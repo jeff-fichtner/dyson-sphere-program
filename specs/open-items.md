@@ -41,17 +41,17 @@ Revisit any of these; each names what was passed over.
 | 2026-11-27 | When `whats_built` gives a machine group's share of full speed | Only when the group is the planet's only maker of its main product (otherwise the planet's statistics can't say which group made what); it can pass 1 with proliferator | A share for every group, splitting the planet's output by full speed |
 | 2026-11-27 | What `plan_power` plans for | Megawatts you give; with a save it shows the save's power generated and used beside the options | Planning for the save's shortfall on its own (the statistics may count only the power delivered, not what was asked for, so a shortfall could read as none) |
 
-## Waiting on you in the game
+## Checked in the game
 
-| # | Check | File (in the game's blueprint browser, folder `AI`) |
+Jeff pasted all four test blueprints on 2026-11-29 (in save-dark-4, which has the research they
+need). All four pasted; they prove the format and the builder's changes, not finished designs.
+What he saw set the rules in [blueprint-rules.md](../blueprint-rules.md).
+
+| # | Blueprint | Result |
 |---|---|---|
-| G1 | A retargeted blueprint pastes, and its 12 machines are Mk.III assemblers set to Electric Motor | `AI test - Motors 12 mk3` (from your "Assembler 12 mk3") |
-| G2 | A retargeted blueprint with recipes already set pastes with gears in place of circuit boards | `AI test - Gears from Circuits 360` (from your "Circuits 360") |
+| G1 | `AI test - Motors 12 mk3` | Pastes; too many exits: the source is a general template with 6 belt lines and motors use 4. No belt labels |
+| G2 | `AI test - Gears from Circuits 360` | Pastes; works but untidy. No belt labels |
+| G3 | `AI test - Gears 8 mk3 (stretched Assembler 2)` | Pastes; same notes (labels, power, completeness) |
+| G4 | `AI test - Iron Ingot 9 per row (stretched Iron Ingot 360)` | Good. Stretching dropped the source's 3 belt labels (a bug, fixed separately) |
 
-| G3 | A stretched blueprint pastes as one row of 8 Mk.III assemblers on gears, each with its 3 sorters on the same slots as in your "Assembler 2", belts unbroken. It has no power poles (the source has none), and its Mk.I belts carry only half of what 8 Mk.III machines can use | `AI test - Gears 8 mk3 (stretched Assembler 2)` |
-
-| G4 | A grouped row stretched: 2 rows of 9 arc smelters in groups of 3 with the gaps kept, every smelter with its sorters, belts unbroken, power poles repeated so every smelter is powered (1,080 iron ingots a minute at full feed) | `AI test - Iron Ingot 9 per row (stretched Iron Ingot 360)` |
-
-All four are checked by the game's own blueprint code already; what's left is that the game places
-them and the machines run the new recipe. Delete the files once checked, or say and they'll
-be removed.
+The four files stay in the game's `AI` folder until Jeff says to remove them.
