@@ -8,7 +8,6 @@ question. See [work-queue.md](work-queue.md) for how the work runs.
 | # | Decision | Why it's yours | Work done around it |
 |---|---|---|---|
 | D1 | Put this repo on GitHub (private), and push the branch? (decisions.md Q6) | Creating a remote publishes the code and your blueprints | Commits stay local on `001-blueprint-tools` |
-| D2 | Register the server with Claude Code at user scope | It changes your Claude Code config on this machine | The README gives the command; the end-to-end test runs the server directly |
 
 ## Decided without you
 
