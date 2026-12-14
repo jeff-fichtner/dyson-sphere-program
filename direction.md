@@ -74,6 +74,25 @@ What counts as "the end of the game" here is itself an open question.
   checks in the game only what only the game can show.
 - Built things look like a careful player made them.
 
+### Live control
+
+Jeff's direction for this repo (2026-12-13, relayed by the Satisfactory session; his row "The
+shape of the AI's play" in `../satisfactory/decisions.md`). How it is built is open in
+[decisions.md](decisions.md).
+
+- A mod in the running game serves MCP tools that reach the whole game: an agent can see and do
+  anything a player can, and set every variable the game has. Whatever the game's code makes
+  public works through a tool, called directly and reliably.
+- Tools have no opinions and refuse nothing. How Jeff uses them decides what stays.
+- It covers the same bases as the Satisfactory live mod: seeing the game, building and removing,
+  controlling machines and logistics, progression, the player, the session, and the mod's own
+  generic access and event feed. The items are in
+  [mods/live-control-checklist.md](mods/live-control-checklist.md).
+- Three layers sit on it. (1) The live control reaches the whole game. (2) Clean standard builds
+  are made from those tools. (3) An opening book: each build records the situation, what was
+  built and how it turned out, and the best-known sequence runs first next time.
+- The goal: Jeff's part shrinks to a few hand tasks and checking in on builds.
+
 ### Safe with the user's game
 
 - Game data may be changed, but only without destroying anything: write beside the original

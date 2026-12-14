@@ -45,6 +45,14 @@ Cron jobs: `f587ef0d` and then `d4108a87` (started for item 7) were both deleted
    metres, and blueprint positions are in grid cells.
 6. Builder v2 (`plan_line`): generate a line from nothing: a row of machines with input and output
    belts, sorters and power poles, written as a blueprint to paste. Blocked with item 5.
+7. Live control: a mod in the running game serving MCP tools that cover the same bases as the
+   Satisfactory live mod (Jeff's direction, 2026-12-13; [direction.md](../direction.md), "Live
+   control"). The checklist of what it must do is
+   [mods/live-control-checklist.md](../mods/live-control-checklist.md). Building it waits on
+   decisions.md Q41 to Q43 (start from a mod or write one, the loader, how Claude reaches it) and
+   Q11 (where the mod project lives): each needs Jeff. Done around them: the checklist, and the
+   two existing in-game MCP mods named in decisions.md. Installing a loader into the game waits
+   too, since the loader is Q42.
 
 ## Done
 

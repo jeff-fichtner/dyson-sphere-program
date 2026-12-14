@@ -73,6 +73,20 @@ These have no Satisfactory counterpart.
 | Q39 | Does the AI account for the Dark Fog, or assume games without combat? |
 | Q40 | Does the AI plan the Dyson swarms and spheres themselves? |
 
+### The live control
+
+What it must cover is Jeff's direction ([direction.md](direction.md), "Live control"). How it is
+built is open. Two mods already serve MCP from inside this game: Spherewright (Thunderstore,
+MIT, a BepInEx 5 plugin with a separate MCP program; peaceful games only, Dark Fog off) and
+Dyson-MCP (`matthewsnow2/mcp-dsp`, a BepInEx plugin with a Python server, aimed at factory
+analysis). Neither has been read or tried here yet.
+
+| # | Question | Satisfactory's answer (reference only) |
+|---|---|---|
+| Q41 | Start from an existing mod (which one) or write our own? | Forked the community's in-game MCP mod (SatisfactoryMCP) |
+| Q42 | Which mod loader? | The game's community mod loader (SML) |
+| Q43 | How Claude reaches the mod (the mod serving MCP itself, or a separate program talking to it) | The mod serves MCP from inside the game |
+
 ## Decided
 
 | Date | Decision | Chosen | Passed over |

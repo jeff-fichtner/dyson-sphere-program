@@ -10,4 +10,5 @@ code; a mod needs no engine project. They are usually installed through a mod ma
 - Mod repository: https://thunderstore.io/c/dyson-sphere-program/
 
 ## Ideas
-- 
+- The live control: a mod serving MCP tools from inside the running game. What it must do is in
+  [live-control-checklist.md](live-control-checklist.md).
