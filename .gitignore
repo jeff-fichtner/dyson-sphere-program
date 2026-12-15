@@ -28,3 +28,6 @@ TestResults/
 
 # The published MCP server (publish-server.ps1)
 server/
+
+# The test game: its own mod loader, saves and options (publish-mod.ps1 -BepInEx)
+live-test/
