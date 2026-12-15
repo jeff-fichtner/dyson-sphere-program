@@ -463,6 +463,15 @@ public sealed partial class SaveProgressReader
         {
             r.ReadBoolean();
         }
+        if (version >= 21)
+        {
+            var pinned = Count(r, "the save", "pinned planets");
+            for (var i = 0; i < pinned; i++)
+            {
+                r.ReadInt32();
+                r.ReadInt32();
+            }
+        }
         return new SaveUpgrades(observe, miningCost, miningSpeed, labLevel, techSpeed, droneCarries, shipCarries, warpDrive, piler, universePoints, accomplished);
     }
 

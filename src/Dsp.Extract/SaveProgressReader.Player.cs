@@ -67,6 +67,10 @@ public sealed partial class SaveProgressReader
             }
             Skip(r, 3);
             r.ReadInt32();
+            if (navigation >= 3)
+            {
+                r.ReadInt32();
+            }
             Skip(r, 4 * 8);
         }
         if (version >= 7)
@@ -81,6 +85,10 @@ public sealed partial class SaveProgressReader
                 var plants = Count(r, save, "plants of an owner");
                 Skip(r, plants * 8);
             }
+        }
+        if (version >= 8)
+        {
+            SkipItemChecklist(r, save);
         }
         if (version >= 4)
         {
@@ -291,6 +299,29 @@ public sealed partial class SaveProgressReader
         }
         Skip(r, 2);
         Skip(r, 2 * 4);
+    }
+
+    /// <summary>The player's item checklist: named pages of items, each with a wanted count, then how they are laid out.</summary>
+    private static void SkipItemChecklist(BinaryReader r, string save)
+    {
+        r.ReadInt32();
+        var pages = Count(r, save, "item checklist pages");
+        for (var i = 0; i < pages; i++)
+        {
+            r.ReadInt32();
+            if (r.ReadInt32() > 0)
+            {
+                r.ReadString();
+            }
+            if (r.ReadInt32() > 0)
+            {
+                r.ReadString();
+            }
+            Skip(r, 3 * 4);
+            var items = Count(r, save, "items on a checklist page");
+            Skip(r, items * 8);
+        }
+        r.ReadInt32();
     }
 
     private static void SkipConstructionModule(BinaryReader r, string save)

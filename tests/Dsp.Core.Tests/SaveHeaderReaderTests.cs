@@ -12,12 +12,18 @@ public sealed class SaveHeaderReaderTests : IDisposable
         _temp.Delete(recursive: true);
     }
 
-    [Fact]
-    public void AHeader_ReadsAsTheGameWroteIt()
+    [Theory]
+    [InlineData(7, 10)]
+    [InlineData(8, 11)]
+    public void AHeader_ReadsAsTheGameWroteIt(int headerVersion, int galaxyVersion)
     {
-        var path = Write("run", peaceful: false, sandbox: false, gameTick: 60L * 3600 * 18, png: [0x89, 0x50, 0x4E, 0x47]);
+        var path = Write("run", peaceful: false, sandbox: false, gameTick: 60L * 3600 * 18, png: [0x89, 0x50, 0x4E, 0x47], headerVersion: headerVersion, galaxyVersion: galaxyVersion);
 
-        var h = SaveHeaderReader.Read(path);
+        using var reader = new BinaryReader(File.OpenRead(path), Encoding.UTF8);
+        var h = SaveHeaderReader.Read(reader, path, out _, withScreenshot: false);
+
+        // The world starts right after, with the same tick count the header has.
+        Assert.Equal(60L * 3600 * 18, reader.ReadInt64());
 
         Assert.Equal("run", h.Name);
         Assert.True(h.Complete);
@@ -70,8 +76,8 @@ public sealed class SaveHeaderReaderTests : IDisposable
         Assert.Contains("doesn't start with VFSAVE", ex.Message, StringComparison.Ordinal);
     }
 
-    /// <summary>A save's start as the game writes it: header version 7, galaxy description version 10.</summary>
-    private string Write(string name, bool peaceful, bool sandbox, long gameTick, byte[] png, long extraRecordedBytes = 0)
+    /// <summary>A save's start as the game writes it, in header versions 7 and 8 with galaxy description versions 10 and 11.</summary>
+    private string Write(string name, bool peaceful, bool sandbox, long gameTick, byte[] png, long extraRecordedBytes = 0, int headerVersion = 8, int galaxyVersion = 11)
     {
         var path = Path.Combine(_temp.FullName, name + ".dsv");
         using (var stream = File.Create(path))
@@ -79,9 +85,13 @@ public sealed class SaveHeaderReaderTests : IDisposable
         {
             w.Write("VFSAVE".ToCharArray());
             w.Write(0L);
-            w.Write(7);
+            w.Write(headerVersion);
             w.Write(sandbox);
             w.Write(peaceful);
+            if (headerVersion >= 8)
+            {
+                w.Write(false);
+            }
             w.Write(0);
             w.Write(10);
             w.Write(35);
@@ -96,7 +106,7 @@ public sealed class SaveHeaderReaderTests : IDisposable
             w.Write(0);
             WriteAccount(w);
             w.Write("game name");
-            w.Write(10);
+            w.Write(galaxyVersion);
             w.Write(new DateTime(2024, 6, 1).Ticks);
             w.Write(0);
             w.Write(10);
@@ -120,6 +130,12 @@ public sealed class SaveHeaderReaderTests : IDisposable
                 w.Write(value);
             }
             w.Write(2);
+            if (galaxyVersion >= 11)
+            {
+                w.Write(true);
+                w.Write(false);
+            }
+            w.Write(gameTick);
             w.Write(new byte[64]);
             w.Flush();
             stream.Position = 6;

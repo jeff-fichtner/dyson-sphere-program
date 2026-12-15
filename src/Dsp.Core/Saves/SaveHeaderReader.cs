@@ -54,6 +54,11 @@ public static class SaveHeaderReader
             sandbox = r.ReadBoolean();
             peaceful = r.ReadBoolean();
         }
+        if (headerVersion >= 8)
+        {
+            // Whether the environment does damage.
+            r.ReadBoolean();
+        }
         var major = r.ReadInt32();
         var minor = r.ReadInt32();
         var release = r.ReadInt32();
@@ -166,6 +171,12 @@ public static class SaveHeaderReader
                 Round(r.ReadSingle()), Round(r.ReadSingle()), Round(r.ReadSingle()), Round(r.ReadSingle()));
         }
         int? goal = version >= 9 ? r.ReadInt32() : null;
+        if (version >= 11)
+        {
+            // Two settings about damage from the environment.
+            r.ReadBoolean();
+            r.ReadBoolean();
+        }
         return new GalaxyDescription
         {
             CreatedAt = DateTime.SpecifyKind(createdAt, DateTimeKind.Utc),
