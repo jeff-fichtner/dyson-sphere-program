@@ -13,8 +13,8 @@ defaults here. The folder layout is in [README.md](README.md).
   `_autosave_0` to `_autosave_3`, and `_lastexit_` is written on quit.
 - Blueprints: `%USERPROFILE%\Documents\Dyson Sphere Program\Blueprint\`, one `.txt` per
   blueprint, in subfolders. The sibling `Blueprints\` folder holds only a Steam Cloud file.
-- Mods: none installed. The install has no BepInEx, and the mod manager (r2modman,
-  `%APPDATA%\r2modmanPlus-local\`) has no Dyson Sphere Program profile.
+- Mods: BepInEx 5.4.17 (the mod loader) is in the install folder: `BepInEx\`, `winhttp.dll`,
+  `doorstop_config.ini`. The mod manager (r2modman, `%APPDATA%\r2modmanPlus-local\`) isn't used.
 
 These paths differ per machine. Code takes them from configuration and fails loudly when
 one is missing or wrong; it never guesses a default.

@@ -48,11 +48,10 @@ Cron jobs: `f587ef0d` and then `d4108a87` (started for item 7) were both deleted
 7. Live control: a mod in the running game serving MCP tools that cover the same bases as the
    Satisfactory live mod (Jeff's direction, 2026-12-13; [direction.md](../direction.md), "Live
    control"). The checklist of what it must do is
-   [mods/live-control-checklist.md](../mods/live-control-checklist.md). Building it waits on
-   decisions.md Q41 to Q43 (start from a mod or write one, the loader, how Claude reaches it) and
-   Q11 (where the mod project lives): each needs Jeff. Done around them: the checklist, and the
-   two existing in-game MCP mods named in decisions.md. Installing a loader into the game waits
-   too, since the loader is Q42.
+   [mods/live-control-checklist.md](../mods/live-control-checklist.md). Built so far, in `src/Dsp.Live.*`:
+   the host, which can swap the tools while the game runs, and 37 tools. Left: try them in a test
+   game with its own saves folder, put the mod into Jeff's game, register it in Claude Code, then
+   work down the checklist.
 
 ## Done
 

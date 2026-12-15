@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\Dsp.Live.props" />
+
+  <PropertyGroup>
+    <!-- publish-mod.ps1 gives each build its own number: the game's runtime tells libraries apart by name only. -->
+    <AssemblyName>Dsp.Live.Tools$(ToolsBuild)</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dsp.Live.Protocol\Dsp.Live.Protocol.csproj" />
+  </ItemGroup>
+
+</Project>

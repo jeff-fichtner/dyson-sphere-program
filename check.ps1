@@ -22,18 +22,9 @@ Invoke-Step 'unit tests' { dotnet test --project tests/Dsp.Core.Tests --no-build
 
 if ($Real)
 {
-    if (-not (Test-Path .env))
-    {
-        Write-Host 'FAILED: -Real needs .env with this machine''s locations (copy .env.example)'
-        exit 1
-    }
-    foreach ($line in Get-Content .env)
-    {
-        if ($line -match '^\s*([A-Z_]+)\s*=\s*(.+?)\s*$')
-        {
-            [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2])
-        }
-    }
+    . ./read-env.ps1
+    Invoke-Step 'live mod format' { dotnet format Dsp.Live.slnx --verify-no-changes }
+    Invoke-Step 'live mod build' { dotnet build Dsp.Live.slnx -warnaserror --nologo -v q }
     Invoke-Step 'real tests' { dotnet test --project tests/Dsp.Real.Tests --no-build }
 }
 

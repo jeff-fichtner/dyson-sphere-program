@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Dsp.Live.Protocol;
+using UnityEngine;
+
+namespace Dsp.Live.Tools
+{
+    /// <summary>
+    /// The game's own blueprint paste tool, worked by code instead of the mouse: the same placement, the
+    /// same checks and the same construction orders. It is never opened as the player's tool, so it shows
+    /// nothing and needs none of the pictures the game's own one sets up.
+    /// Setting it up this way comes from Spherewright (MIT, see mods/CREDITS.md).
+    /// </summary>
+    internal sealed class BlueprintPaster : BuildTool_BlueprintPaste, IDisposable
+    {
+        private static readonly FieldInfo ReformGridIds = typeof(BuildTool_BlueprintPaste)
+            .GetField("reformGridIds", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?? throw new MissingFieldException("BuildTool_BlueprintPaste has no reformGridIds: the game's paste tool has changed");
+
+        public BlueprintPaster()
+        {
+            _Init(GameMain.data);
+            SetFactoryReferences();
+        }
+
+        public IReadOnlyList<BuildPreview> Placed => bpPool.Take(bpCursor).ToArray();
+
+        /// <summary>Works out where every building goes with the blueprint's anchor at a place on the ground.</summary>
+        public void PutAt(BlueprintData data, Vector3 place, int quarterTurns)
+        {
+            blueprint = data;
+            yaw = quarterTurns * 90f;
+            castGroundPosSnapped = planet.aux.Snap(place, true);
+            dotsSnapped[0] = BlueprintUtils.RecalculateCursorPos(castGroundPosSnapped, yaw, data, 0, segment);
+            BlueprintUtils.SnapTropic(actionBuild, data, dotsSnapped, dotsCursor, yaw, segment);
+            gratBoxCursor = BlueprintUtils.GenerateAreaGratBoxByBPData(data, bpGratBoxArr, bpGratBoxConditionArr, dotsSnapped, dotsCursor, yaw, segment);
+            bpCursor = BlueprintUtils.InitBuildPreviewByBPData(data, ref bpPool, dotsCursor);
+            BlueprintUtils.RefreshBuildPreview(planet, data, bpPool, ref previewReform, false, dotsSnapped, dotsCursor, bpGratBoxConditionArr, yaw, false, segment);
+        }
+
+        /// <summary>Asks the game whether it would build this here; each preview then holds its own answer.</summary>
+        public bool Check()
+        {
+            return CheckBuildConditionsPrestage() && CheckBuildConditions();
+        }
+
+        public void Dispose()
+        {
+            _Free();
+        }
+
+        protected override void _OnInit()
+        {
+            dotsSnapped = new Vector3[1];
+            dotsCursor = 1;
+            bpGratBoxArr = new BPGratBox[64];
+            bpGratBoxConditionArr = new IntVector4[64];
+            ReformGridIds.SetValue(this, new HashSet<int>());
+            useReforms = false;
+            autoBuryBase = false;
+        }
+
+        protected override void _OnFree()
+        {
+            foreach (var preview in bpPool ?? Array.Empty<BuildPreview>())
+            {
+                preview?.Free();
+            }
+            bpPool = null;
+            bpCursor = 0;
+            blueprint = null;
+        }
+    }
+}

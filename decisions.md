@@ -25,7 +25,6 @@ what was passed over.
 | Q8 | How saves and blueprints are read and written | A community parser library (`@etothepii/satisfactory-file-parser`) |
 | Q9 | Where item, recipe and research data come from | The game's own data export shipped in the install, not wikis or calculators |
 | Q10 | Where world data (every resource spot) comes from | Extracted from the installed game by a tool in the repo, one file per game build |
-| Q11 | Where a mod project lives | Outside the repo, on a drive with room (the Unreal project is large) |
 | Q12 | How blueprints fit together | Start from the existing in-game blueprints and standardize later. Passed over: a standard grid of same-size blocks from the start; custom builds per product |
 
 ### Reading the game (the advisor)
@@ -73,20 +72,6 @@ These have no Satisfactory counterpart.
 | Q39 | Does the AI account for the Dark Fog, or assume games without combat? |
 | Q40 | Does the AI plan the Dyson swarms and spheres themselves? |
 
-### The live control
-
-What it must cover is Jeff's direction ([direction.md](direction.md), "Live control"). How it is
-built is open. Two mods already serve MCP from inside this game: Spherewright (Thunderstore,
-MIT, a BepInEx 5 plugin with a separate MCP program; peaceful games only, Dark Fog off) and
-Dyson-MCP (`matthewsnow2/mcp-dsp`, a BepInEx plugin with a Python server, aimed at factory
-analysis). Neither has been read or tried here yet.
-
-| # | Question | Satisfactory's answer (reference only) |
-|---|---|---|
-| Q41 | Start from an existing mod (which one) or write our own? | Forked the community's in-game MCP mod (SatisfactoryMCP) |
-| Q42 | Which mod loader? | The game's community mod loader (SML) |
-| Q43 | How Claude reaches the mod (the mod serving MCP itself, or a separate program talking to it) | The mod serves MCP from inside the game |
-
 ## Decided
 
 | Date | Decision | Chosen | Passed over |
@@ -98,3 +83,5 @@ analysis). Neither has been read or tried here yet.
 | 2026-11-29 | Handcraft or automate | The race decides: for each item, whichever way reaches the finish line sooner, counting the time to make and place a line's machines against the mecha's crafting time | A fixed rule (handcraft one-off buildings, automate anything needed nonstop or by the hundreds) |
 | 2026-11-29 | Where to build | Planned from the start: once there's a save of the new game, the plan places each line by the real ore positions on the home planet, which the save holds; before that, it says what to build and in what order, including what to handcraft first | Leaving it until a section needs another planet's ore |
 | 2026-11-29 | How the advisor is built | Directly, shaped as it goes, with tests and the green check gate, like the first stretch | Spec Kit first (spec, plan, tasks, then build) |
+| 2026-12-14 | Q41: the live control starts from an existing mod or our own | Our own, borrowing the building code of Spherewright (MIT, credited in `mods/CREDITS.md`) | Forking Spherewright and taking out its limits: it is further along, but it bans teleporting, instant building and giving items by design, and is untested with the Dark Fog on. Dyson-MCP (`matthewsnow2/mcp-dsp`): aimed at factory analysis, and its source could not be found |
+| 2026-12-14 | Q42, Q43, Q11: the mod loader, how Claude reaches the mod, where its code lives | BepInEx 5.4.17, the game's usual loader; the mod serves MCP itself over HTTP on this machine; the code is in this repo (`src/Dsp.Live.*`), since a DSP mod is an ordinary C# project | A separate MCP program talking to the mod; a repo or folder of its own, as Satisfactory's Unreal project needs |

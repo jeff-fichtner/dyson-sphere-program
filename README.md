@@ -15,11 +15,12 @@ choices still open are in [decisions.md](decisions.md).
 | `src/Dsp.Core/` | The blueprint format, the game data model, blueprint analysis and the production planner. |
 | `src/Dsp.Extract/` | Reads the game's own tables out of the installed game. |
 | `src/Dsp.Mcp/` | The MCP server (`dsp-mcp`). |
+| `src/Dsp.Live.*` | The live control mod: `Protocol` (MCP and reaching game objects by name, tested without the game), `Host` (the plugin that stays loaded) and `Tools` (the tools, swapped while the game runs). |
 | `tests/` | Unit tests (`Dsp.Core.Tests`) and the suite against this machine's game (`Dsp.Real.Tests`). |
 | `specs/` | The work queue and open items; Spec Kit features later. |
 | `data/` | Game data extracted from the installed game, one file per game build (gitignored). |
 | `saves/` | Optional manual save backups (gitignored). |
-| `mods/` | Notes and links about mod work. |
+| `mods/` | What the live control must do, and credits for code it borrows. |
 | `direction.md` | The goal, and the ideas carried over from the Satisfactory project. |
 | `decisions.md` | Choices: the open ones, and the decided ones with what was passed over. |
 
@@ -47,6 +48,8 @@ it to `.env` (gitignored) with this machine's values for the check script.
 | `DSP_REPO_BLUEPRINTS` | This repo's `blueprints` folder |
 | `DSP_GAME_DATA` | Where extracted game data is written and read (`data/`) |
 | `DSP_SAVE_DIR` | The game's save folder (`.dsv` files) |
+| `DSP_LIVE_PORT` | The port the live control mod listens on, on this machine only |
+| `DSP_LIVE_TOKEN` | The secret Claude Code sends to the mod; any long random text |
 
 ### Running it
 
@@ -96,8 +99,24 @@ The same program has commands for trying things from a terminal, with the settin
 `dsp-mcp extract`, `dsp-mcp inspect <file>...`, `dsp-mcp plan <item> <per minute>...`,
 `dsp-mcp sync [--apply]`.
 
+## The live control mod
+
+A BepInEx plugin that serves MCP from inside the running game at
+`http://127.0.0.1:<DSP_LIVE_PORT>/mcp`, with `DSP_LIVE_TOKEN` as the bearer token; `/health` needs
+none. Its tools act at once and as asked. What it covers and what is missing is in
+[mods/live-control-checklist.md](mods/live-control-checklist.md).
+
+```
+pwsh ./publish-mod.ps1
+```
+
+builds it and puts it into the game's BepInEx folder. New tools go into a running game with the
+`reload_tools` tool; a change to the host or the protocol needs the game closed. The mod's settings
+are in `live.json` beside it, which the script writes from `.env`.
+
 ## Checks
 
 `pwsh ./check.ps1` runs formatting, a build with warnings as errors, and the unit tests.
 `pwsh ./check.ps1 -Real` also runs the suite against this machine's game and blueprints (with
-the locations in `.env`), including the server driven over stdio.
+the locations in `.env`), including the server driven over stdio, and checks and builds the live
+control mod, which needs the game's own files.

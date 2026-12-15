@@ -1,0 +1,30 @@
+<Project>
+
+  <!-- What the projects loaded into the game share. They build against the game's own files, so they need DSP_INSTALL. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GameLibraries>$(DSP_INSTALL)/DSPGAME_Data/Managed</GameLibraries>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" ExcludeAssets="runtime" />
+    <Reference Include="0Harmony" HintPath="$(DSP_INSTALL)/BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameLibraries)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameLibraries)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameLibraries)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(GameLibraries)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(GameLibraries)/UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ScreenCaptureModule" HintPath="$(GameLibraries)/UnityEngine.ScreenCaptureModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameLibraries)/UnityEngine.UI.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="RequireGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(DSP_INSTALL)' == ''" Text="DSP_INSTALL is not set: it is the game's install folder (see .env.example)" />
+    <Error Condition="!Exists('$(GameLibraries)/Assembly-CSharp.dll')" Text="DSP_INSTALL has no game in it: $(DSP_INSTALL)" />
+    <Error Condition="!Exists('$(DSP_INSTALL)/BepInEx/core/BepInEx.dll')" Text="The game has no BepInEx (the mod loader): $(DSP_INSTALL)/BepInEx" />
+  </Target>
+
+</Project>

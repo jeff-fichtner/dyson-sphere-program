@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\Dsp.Live.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dsp.Live.Protocol\Dsp.Live.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(DSP_INSTALL)/BepInEx/core/BepInEx.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

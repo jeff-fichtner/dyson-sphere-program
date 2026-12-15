@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Dsp.Core/Dsp.Core.csproj" />
     <Project Path="src/Dsp.Extract/Dsp.Extract.csproj" />
+    <Project Path="src/Dsp.Live.Protocol/Dsp.Live.Protocol.csproj" />
     <Project Path="src/Dsp.Mcp/Dsp.Mcp.csproj" />
   </Folder>
   <Folder Name="/tests/">

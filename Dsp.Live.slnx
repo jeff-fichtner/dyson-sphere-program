@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Dsp.Live.Host/Dsp.Live.Host.csproj" />
+  <Project Path="src/Dsp.Live.Protocol/Dsp.Live.Protocol.csproj" />
+  <Project Path="src/Dsp.Live.Tools/Dsp.Live.Tools.csproj" />
+</Solution>

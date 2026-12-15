@@ -8,7 +8,6 @@ question. See [work-queue.md](work-queue.md) for how the work runs.
 | # | Decision | Why it's yours | Work done around it |
 |---|---|---|---|
 | D1 | Put this repo on GitHub (private), and push the branch? (decisions.md Q6) | Creating a remote publishes the code and your blueprints | Commits stay local on `001-blueprint-tools` |
-| D2 | How the live control is built: start from an existing mod or write one, the loader, how Claude reaches it, where the mod project lives (decisions.md Q41 to Q43, Q11) | They set the stack and what gets installed into your game | The checklist (`mods/live-control-checklist.md`) and the two existing in-game MCP mods, named in decisions.md |
 
 ## Decided without you
 
