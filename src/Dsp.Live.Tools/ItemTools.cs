@@ -10,6 +10,9 @@ namespace Dsp.Live.Tools
         /// <summary>The game hands items to machines in a byte, so they go in portions.</summary>
         private const int MachinePortion = 20;
 
+        /// <summary>The crafting the mecha does in a second at speed 1, in the units its tasks count in.</summary>
+        private const double CraftPerSecond = 600000;
+
         [LiveTool("inventory", "What the player carries: the inventory with its free slots, the logistics slots, what is in hand, and the mecha's fuel.")]
         public static object Inventory()
         {
@@ -41,6 +44,44 @@ namespace Dsp.Live.Tools
             var package = Here.Player.package;
             var removed = package.TakeItem(proto.ID, count, out _);
             return new { item = proto.name, removed, carried = package.GetItemCount(proto.ID) };
+        }
+
+        [LiveTool("put_in_mecha", "Moves items from the player's inventory into the mecha's own slots: fuel into its core, warpers, ammunition, bombs or fighters. Without fuel the mecha slows to a crawl and can't mine or craft.")]
+        public static object PutInMecha([Arg("The item's name or id")] string item, [Arg("How many")] int count)
+        {
+            var proto = Here.Item(item);
+            var player = Here.Player;
+            var slots = MechaSlots(player.mecha, proto);
+            var taken = player.package.TakeItem(proto.ID, count, out var inc);
+            var accepted = slots.AddItem(proto.ID, taken, inc, out var incBack);
+            if (accepted < taken)
+            {
+                player.package.AddItemStacked(proto.ID, taken - accepted, incBack, out _);
+            }
+            return new { item = proto.name, moved = accepted, carried = player.package.GetItemCount(proto.ID), inMecha = Here.Contents(slots) };
+        }
+
+        private static StorageComponent MechaSlots(Mecha mecha, ItemProto proto)
+        {
+            if (proto.ID == Mecha.WARPER_ITEMID)
+            {
+                return mecha.warpStorage;
+            }
+            if (proto.isAmmo)
+            {
+                return mecha.ammoStorage;
+            }
+            if (proto.isBomb)
+            {
+                return mecha.bombStorage;
+            }
+            if (proto.isFighter)
+            {
+                return mecha.fighterStorage;
+            }
+            return proto.FuelType > 0
+                ? mecha.reactorStorage
+                : throw new ToolException($"{proto.name} isn't fuel, a warper, ammunition, a bomb or a fighter, so the mecha has no slot for it");
         }
 
         [LiveTool("take_from_building", "Moves what a building holds into the player's inventory: everything, like the game's quick take-out, or some of one item from a storage box.")]
@@ -128,7 +169,7 @@ namespace Dsp.Live.Tools
             {
                 queue = forge.tasks
                     .Where(t => t.parentTaskIndex < 0)
-                    .Select(t => new { recipe = LDB.recipes.Select(t.recipeId).name, t.count, secondsEach = t.tickSpend / 60.0 }),
+                    .Select(t => new { recipe = LDB.recipes.Select(t.recipeId).name, t.count, secondsEach = t.tickSpend / (CraftPerSecond * Here.Player.mecha.replicateSpeed) }),
             };
         }
     }

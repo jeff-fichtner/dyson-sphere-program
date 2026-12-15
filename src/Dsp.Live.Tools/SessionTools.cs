@@ -36,8 +36,9 @@ namespace Dsp.Live.Tools
             {
                 throw new ToolException($"There is no save {name} in {GameConfig.gameSaveFolder}");
             }
+            yield return UntilStarted();
             DSPGame.StartGame(name);
-            return UntilRunning();
+            yield return UntilRunning();
         }
 
         [LiveTool("new_game", "Starts a new game, landed and ready, and waits until it runs. What wasn't saved in the open game is lost.")]
@@ -48,6 +49,7 @@ namespace Dsp.Live.Tools
             [Arg("With the Dark Fog, at its default settings")] bool darkFog = true,
             [Arg("With the game's sandbox tools")] bool sandbox = false)
         {
+            yield return UntilStarted();
             var game = new GameDesc();
             game.SetForNewGame(UniverseGen.algoVersion, seed, stars, 1, resources);
             game.isPeaceMode = !darkFog;
@@ -55,7 +57,7 @@ namespace Dsp.Live.Tools
             game.goalLevel = EGoalLevel.Off;
             game.combatSettings.SetDefault();
             DSPGame.StartGameSkipPrologue(game);
-            return UntilRunning();
+            yield return UntilRunning();
         }
 
         [LiveTool("pause_game", "Pauses the game, or lets it go on.")]
@@ -78,6 +80,23 @@ namespace Dsp.Live.Tools
         {
             UIRealtimeTip.Popup(text, true, 0);
             return new { shown = text };
+        }
+
+        /// <summary>
+        /// Waits until the game has started up and its main menu is there, or a game is open. A world
+        /// asked for before that never finishes loading.
+        /// </summary>
+        private static IEnumerator UntilStarted()
+        {
+            var end = Time.realtimeSinceStartup + 120;
+            while (!VFPreload.done || (DSPGame.IsMenuDemo && !DSPGame.MenuDemoLoaded))
+            {
+                if (Time.realtimeSinceStartup > end)
+                {
+                    throw new ToolException("The game's main menu isn't there after 2 minutes");
+                }
+                yield return null;
+            }
         }
 
         private static IEnumerator UntilRunning()

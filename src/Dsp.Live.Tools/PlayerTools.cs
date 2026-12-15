@@ -16,12 +16,7 @@ namespace Dsp.Live.Tools
         {
             var target = Here.Ground(Here.Planet(0), latitude, longitude);
             var player = Here.Player;
-            player.Order(OrderNode.MoveTo(target), false);
-            var end = Time.realtimeSinceStartup + seconds;
-            while (player.currentOrder != null && Time.realtimeSinceStartup < end)
-            {
-                yield return null;
-            }
+            yield return Walk.To(player, target, Time.realtimeSinceStartup + (float)seconds);
             yield return Place(player, target);
         }
 
@@ -69,36 +64,48 @@ namespace Dsp.Live.Tools
             var factory = Here.LocalFactory();
             var before = player.package.GetItemCount(wanted.ID);
             var end = Time.realtimeSinceStartup + seconds;
+            var walk = new Walk(player);
             while (player.package.GetItemCount(wanted.ID) - before < count && Time.realtimeSinceStartup < end)
             {
                 if (player.currentOrder == null)
                 {
-                    player.Order(Nearest(factory, wanted, player.position), false);
+                    player.Order(Nearest(factory, wanted, player), false);
                 }
                 yield return null;
+                if (walk.IsStuck())
+                {
+                    yield return walk.StepAside(player.currentOrder!.objPos);
+                    player.ClearOrders();
+                }
             }
             player.ClearOrders();
             var carried = player.package.GetItemCount(wanted.ID);
-            yield return new Answer(new { item = wanted.name, gained = carried - before, carried });
+            yield return new Answer(new { item = wanted.name, gained = carried - before, carried, energyPercent = Here.EnergyPercent(player) });
         }
 
-        private static OrderNode Nearest(PlanetFactory factory, ItemProto wanted, Vector3 from)
+        private static OrderNode Nearest(PlanetFactory factory, ItemProto wanted, Player player)
         {
+            var from = player.position;
             var veins = factory.veinPool
                 .Take(factory.veinCursor)
                 .Where(v => v.id > 0 && v.productId == wanted.ID && v.type != EVeinType.Oil)
-                .Select(v => (Type: EObjectType.Vein, Id: v.id, Position: v.pos));
+                .Select(v => (Type: EObjectType.Vein, Id: v.id, Position: v.pos, Radius: 0f));
             var plants = factory.vegePool
                 .Take(factory.vegeCursor)
                 .Where(v => v.id > 0 && LDB.veges.Select(v.protoId)?.MiningItem?.Contains(wanted.ID) == true)
-                .Select(v => (Type: EObjectType.Vegetable, Id: v.id, Position: v.pos));
+                .Select(v => (Type: EObjectType.Vegetable, Id: v.id, Position: v.pos, Radius: LDB.veges.Select(v.protoId).CircleRadius * v.scl.x));
             var nearest = veins
                 .Concat(plants)
                 .OrderBy(t => (t.Position - from).sqrMagnitude)
                 .FirstOrDefault();
-            return nearest.Id == 0
-                ? throw new ToolException($"Nothing on {factory.planet.displayName} gives {wanted.name} by hand")
-                : OrderNode.MineTarget(nearest.Position, nearest.Type, nearest.Id, nearest.Position);
+            if (nearest.Id == 0)
+            {
+                throw new ToolException($"Nothing on {factory.planet.displayName} gives {wanted.name} by hand");
+            }
+            // A trunk or a rock keeps the player from its middle, so the place to walk to is beside it.
+            var reach = nearest.Radius > 0 ? nearest.Radius + player.controller.actionRts.bodyRadius : 0;
+            var beside = nearest.Position + ((from - nearest.Position).normalized * reach);
+            return OrderNode.MineTarget(beside, nearest.Type, nearest.Id, nearest.Position);
         }
 
         private static Answer Place(Player player, Vector3 target)
@@ -110,6 +117,7 @@ namespace Dsp.Live.Tools
                 longitude = Here.Longitude(player.position),
                 metresFromTarget = Here.Distance(player.position, target),
                 movement = player.movementState,
+                energyPercent = Here.EnergyPercent(player),
             });
         }
     }

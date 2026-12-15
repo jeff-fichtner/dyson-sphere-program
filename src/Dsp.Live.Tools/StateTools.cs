@@ -16,6 +16,7 @@ namespace Dsp.Live.Tools
                 return new
                 {
                     open = false,
+                    starting = !VFPreload.done,
                     loading = GameMain.isLoading && !DSPGame.IsMenuDemo,
                     version = GameConfig.gameVersion.ToFullString(),
                     saves = GameConfig.gameSaveFolder,
@@ -54,7 +55,7 @@ namespace Dsp.Live.Tools
                     latitude = planet == null ? (double?)null : Here.Latitude(player.position),
                     longitude = planet == null ? (double?)null : Here.Longitude(player.position),
                     alive = player.isAlive,
-                    energyPercent = player.mecha.coreEnergy / player.mecha.coreEnergyCap * 100,
+                    energyPercent = Here.EnergyPercent(player),
                     buildRange = player.mecha.buildArea,
                     soil = player.sandCount,
                 },

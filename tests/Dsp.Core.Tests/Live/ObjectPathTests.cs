@@ -105,6 +105,14 @@ public class ObjectPathTests
         Assert.Equal("<World>", shallow["other"]);
     }
 
+    [Fact]
+    public void View_OfAnEngineObject_NamesItByItsOwnText()
+    {
+        var view = Assert.IsType<Dictionary<string, object?>>(ObjectView.Of(new UnityEngine.Collider(), 1, 1));
+        Assert.Equal("Collider", view["$type"]);
+        Assert.Equal("rock (Collider)", view["$text"]);
+    }
+
     public enum Kind
     {
         Small,

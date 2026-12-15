@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.Concurrent;
 using System.Threading;
 using Dsp.Live.Protocol;
@@ -68,20 +69,29 @@ namespace Dsp.Live.Host
             }
         }
 
+        /// <summary>
+        /// Takes a tool through its frames. Steps can wait for steps of their own; those are followed here
+        /// rather than by the engine, so that an answer or an error from any depth reaches the caller.
+        /// </summary>
         private static IEnumerator Follow(IEnumerator steps, Job job)
         {
-            while (true)
+            var open = new Stack<IEnumerator>();
+            open.Push(steps);
+            while (open.Count > 0)
             {
+                object? current;
                 try
                 {
-                    if (!steps.MoveNext())
+                    if (!open.Peek().MoveNext())
                     {
-                        job.Finish(new Answer("Done"));
-                        yield break;
+                        open.Pop();
+                        continue;
                     }
-                    if (steps.Current is Answer answer)
+                    current = open.Peek().Current;
+                    if (current is Answer answer)
                     {
                         job.Finish(answer);
+                        yield break;
                     }
                 }
                 catch (Exception e)
@@ -89,12 +99,15 @@ namespace Dsp.Live.Host
                     job.Fail(e);
                     yield break;
                 }
-                if (steps.Current is Answer)
+                // The engine's own waits are CustomYieldInstructions, which are IEnumerators too.
+                if (current is IEnumerator inner && !(current is CustomYieldInstruction))
                 {
-                    yield break;
+                    open.Push(inner);
+                    continue;
                 }
-                yield return steps.Current;
+                yield return current;
             }
+            job.Finish(new Answer("Done"));
         }
 
         private sealed class Job

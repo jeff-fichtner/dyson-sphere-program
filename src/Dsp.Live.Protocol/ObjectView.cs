@@ -47,6 +47,11 @@ namespace Dsp.Live.Protocol
             {
                 view["$type"] = type.Name;
             }
+            if (IsEngineObject(type))
+            {
+                // Its fields are native, so its own text says which one it is.
+                view["$text"] = value.ToString();
+            }
             foreach (var field in fields)
             {
                 view[Clean(field.Name)] = Of(field.GetValue(value), depth - 1, maxItems);
@@ -86,12 +91,29 @@ namespace Dsp.Live.Protocol
             return count == null ? $"<{type.Name}>" : $"<{type.Name}, {count} items>";
         }
 
+        private static bool IsEngineObject(Type type)
+        {
+            for (var t = type; t != null; t = t.BaseType)
+            {
+                if (IsEngineClass(t))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool IsEngineClass(Type type)
+        {
+            return type.Namespace == "UnityEngine" && !type.IsValueType;
+        }
+
         private static IEnumerable<FieldInfo> Fields(Type type)
         {
             for (var t = type; t != null && t != typeof(object); t = t.BaseType)
             {
                 // Unity's own base classes hold only native handles.
-                if (t.Namespace == "UnityEngine" && !t.IsValueType)
+                if (IsEngineClass(t))
                 {
                     yield break;
                 }

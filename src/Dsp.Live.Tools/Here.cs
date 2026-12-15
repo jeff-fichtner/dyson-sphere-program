@@ -110,6 +110,11 @@ namespace Dsp.Live.Tools
             return Vector3.Angle(a, b) * Math.PI / 180 * a.magnitude;
         }
 
+        public static double EnergyPercent(Player player)
+        {
+            return player.mecha.coreEnergy / player.mecha.coreEnergyCap * 100;
+        }
+
         public static Dictionary<string, int> Contents(StorageComponent storage)
         {
             return Count(storage.grids.Select(g => (g.itemId, g.count)));

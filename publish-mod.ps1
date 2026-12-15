@@ -49,7 +49,13 @@ foreach ($file in 'Dsp.Live.Host.dll', 'Dsp.Live.Protocol.dll')
     {
         continue
     }
-    Copy-Item $from $to -Force
+    if (Test-Path $to)
+    {
+        # A running game keeps its file open: that one can't be overwritten, but it can be moved aside.
+        Get-ChildItem $plugin -Filter "$file.*.old" | Remove-Item -ErrorAction SilentlyContinue
+        Move-Item $to "$to.$build.old"
+    }
+    Copy-Item $from $to
     $hostChanged = $true
 }
 

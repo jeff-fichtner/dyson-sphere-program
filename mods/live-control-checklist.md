@@ -11,18 +11,19 @@ so the two games cover the same bases. The items are this game's own. How the mo
 built is in [decisions.md](../decisions.md).
 
 Status: **works** (tested live), **exists** (in the mod, not yet tested live), **partly** (what is
-missing is named), **missing**. Nothing has been tried in the game yet. Where the offline tools already read
+missing is named), **missing**. The live tests so far ran in a hidden test game (`publish-mod.ps1` with a
+folder of its own), on a new game with nothing built yet. Where the offline tools already read
 the same thing from a save, the item says so: a save shows the game as it was when saved, the
 live control shows it as it is.
 
 ## 1. Seeing the game
 - [ ] The mecha: position (planet, or space between stars), heading, flying or walking, energy
-      and its fuel chamber, warpers, health and shield. Partly, untested (`game_state`): no fuel chamber detail, warpers, health or shield.
+      and its fuel chamber, warpers, health and shield. Partly (`game_state` and `inventory` work; the fuel chamber was only seen empty): no warpers, health or shield.
 - [ ] The mecha's inventory, logistics package (delivery slots), hand item, construction drones
-      and the build queue. Partly, untested (`inventory`, `construction`): no drones (offline: inventory and logistics package from a save,
+      and the build queue. Partly (`inventory` works, `construction` untested): no drones (offline: inventory and logistics package from a save,
       `stock`).
 - [ ] The galaxy: stars and planets with type, size, orbit, rotation, wind, light, temperature;
-      which are explored and scanned. Exists (`stars`, `planet`) (offline: the galaxy from its seed, by the game's own
+      which are explored and scanned. Works (`stars`, `planet`) (offline: the galaxy from its seed, by the game's own
       generator, outside the repo so far).
 - [ ] Buildings by type and area, on any planet, with position, facing and the recipe. Exists (`buildings`)
       (offline: `whats_built`).
@@ -41,12 +42,12 @@ live control shows it as it is.
       and in all, over each window. Exists (`production`) (offline: `production_rates`, per planet in
       `whats_built`).
 - [ ] Research: current research and queue, progress, what is done, what each research unlocks,
-      metadata held. Partly, untested (`research`): no metadata (offline: `save_progress`, `research_path`).
+      metadata held. Partly (`research` works): no metadata (offline: `save_progress`, `research_path`).
 - [ ] Storage boxes, tanks, logistics distributors, planetary and interstellar logistics
       stations: contents, supply and demand settings, drones and vessels, warpers, charge.
       Exists (`building`) (offline: contents, `stock`).
 - [ ] Resources: every vein group on every planet with amount left; oil seeps and their rate; gas
-      giants' gases; ocean type. Exists (`planet`, `ore_patches`) (offline: scanned planets, `resources`).
+      giants' gases; ocean type. Works (`planet`, `ore_patches`) (offline: scanned planets, `resources`).
 - [ ] Logistics carriers in flight: drones, vessels, bots, and what each carries and where to.
       Missing.
 - [ ] The Dyson spheres and swarms: per star, layers, nodes, frames, shells, sails in orbit and
@@ -58,7 +59,7 @@ live control shows it as it is.
 - [ ] Space and ground units the player commands (mecha fleets and their state). Missing.
 - [ ] Time: game time and day length per planet, where the sun is, light and night. Missing.
 - [ ] Game settings in force: seed, star count, resource multiplier, Dark Fog settings, sandbox.
-      Partly, untested (`game_state`): not the Dark Fog settings (offline: `list_saves`).
+      Partly (`game_state` works): not the Dark Fog settings (offline: `list_saves`).
 - [ ] Blueprints: list, read, and what one would cost and need unlocked. Missing (offline:
       `list_blueprints`, `inspect_blueprint`, `stock` with a blueprint).
 - [ ] Markers and their text and icons. Missing.
@@ -109,16 +110,18 @@ live control shows it as it is.
 - [ ] The mission: universe matrix points uploaded, the end of the game. Missing.
 
 ## 5. The player
-- [ ] Move the mecha to any point on any planet, or to a star, and set where it faces. Partly, untested (`walk_to`, `teleport`): to planets, not to a star or a heading.
+- [ ] Move the mecha to any point on any planet, or to a star, and set where it faces. Partly (`walk_to` works,
+      around obstacles; `teleport` untested): to planets, not to a star or a heading.
 - [ ] Give and take items; drop items. Partly, untested (`give_items`, `remove_items`): no dropping.
 - [ ] The mecha's equipment and appearance: fuel chamber, warpers, ammunition, fleets; its
-      paint and parts. Missing.
-- [ ] Craft in the mecha (the replicator), with the queue. Exists (`craft`).
-- [ ] Mine by hand (a vein, a tree, a rock). Exists (`mine_by_hand`).
+      paint and parts. Partly, untested (`put_in_mecha`): no fleets' settings, paint or parts.
+- [x] Craft in the mecha (the replicator), with the queue. Works (`craft`).
+- [ ] Mine by hand (a vein, a tree, a rock). Partly (`mine_by_hand`): veins work; trees and rocks gave nothing in
+      the live test, and the repair is untested.
 - [ ] Health, shield, energy; respawn. Missing.
 
 ## 6. The session
-- [ ] Save as a new save; load a save. Exists (`save_game`, `load_game`, `new_game`).
+- [x] Save as a new save; load a save; start a new game. Works (`save_game`, `load_game`, `new_game`).
 - [ ] Pause and unpause; game speed where the game allows it. Partly, untested (`pause_game`): no game speed.
 - [ ] Sandbox tools where the game has them (instant build, unlock all, item spawn), only in a
       sandbox game. Missing.
@@ -128,7 +131,9 @@ live control shows it as it is.
 
 ## 7. The mod itself
 - [ ] One generic way to read and set any field or property of any game object by name, and call
-      any method, for whatever the dedicated tools don't cover yet. Exists (`get_value`, `set_value`, `call_function`, `find_members`).
+      any method, for whatever the dedicated tools don't cover yet. Works (`get_value`, `set_value`, `call_function`; `find_members`
+      untested).
+- [x] New tools go into the running game without a restart. Works (`reload_tools`).
 - [ ] A live feed of game events (built, removed, research done, Dark Fog attack, power short)
       instead of polling. Missing.
 - [ ] Results that say exactly what happened, read after the game has applied it. Missing.
