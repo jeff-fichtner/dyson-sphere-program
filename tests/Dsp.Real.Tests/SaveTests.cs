@@ -4,6 +4,9 @@ namespace Dsp.Real.Tests;
 
 public class SaveTests
 {
+    /// <summary>The playing time after which a save is expected to hold a factory. A game's first minutes have nothing built.</summary>
+    private static readonly TimeSpan HasBuiltBy = TimeSpan.FromHours(1);
+
     public static TheoryData<string> Saves()
     {
         var data = new TheoryData<string>();
@@ -56,7 +59,10 @@ public class SaveTests
             Assert.Empty(progress.ScannedPlanets);
         }
         Assert.True(progress.Factories > 0);
-        Assert.NotEmpty(progress.Production);
+        if (progress.Header.PlayTime > HasBuiltBy)
+        {
+            Assert.NotEmpty(progress.Production);
+        }
         Assert.All(progress.Production.Values, f => Assert.All(f.Made.Concat(f.Used), n => Assert.True(n >= 0)));
         // Each window holds at most what was made in all.
         Assert.All(progress.Production.Values, f => Assert.All(f.Made.Take(6), n => Assert.True(n <= f.Made[6])));
@@ -98,7 +104,10 @@ public class SaveTests
         Assert.Equal(progress.Factories, built.Count);
         Assert.Equal(built.Count, built.Select(f => f.PlanetId).Distinct().Count());
         Assert.All(built, f => Assert.InRange(f.PlanetId % 100, 1, 99));
-        Assert.Contains(built, f => f.Buildings.Count > 0);
+        if (progress.Header.PlayTime > HasBuiltBy)
+        {
+            Assert.Contains(built, f => f.Buildings.Count > 0);
+        }
         var buildable = data.Items.Where(i => i.CanBuild).Select(i => i.Id).ToHashSet();
         Assert.All(built.SelectMany(f => f.Buildings.Keys.Concat(f.Planned.Keys)), id => Assert.Contains(id, buildable));
         Assert.All(built, f => Assert.All(f.Machines, m =>
@@ -118,12 +127,11 @@ public class SaveTests
     }
 
     [Fact]
-    public void TheNewestSave_HasMachinesOnRecipes()
+    public void MachinesInASave_AreOnRecipesTheyCanMake()
     {
         var data = Machine.Fresh;
-        var newest = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").Where(p => SaveHeaderReader.Read(p).Complete).MaxBy(File.GetLastWriteTimeUtc)!;
 
-        var progress = Dsp.Extract.SaveProgressReader.For(Machine.Settings.Install, data).Read(newest, withFactories: true);
+        var progress = Dsp.Extract.SaveProgressReader.For(Machine.Settings.Install, data).Read(Machine.SaveWithMachines, withFactories: true);
 
         var machines = progress.Built!.SelectMany(f => f.Machines).ToList();
         Assert.Contains(machines, m => m.RecipeId > 0);

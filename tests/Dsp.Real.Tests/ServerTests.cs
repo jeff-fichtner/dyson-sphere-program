@@ -217,24 +217,25 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.False(isError, text);
         var newest = Path.GetFileNameWithoutExtension(Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc));
         Assert.Equal(newest, json.GetProperty("save").GetProperty("name").GetString());
-        Assert.False(string.IsNullOrEmpty(json.GetProperty("bestMachines").GetProperty("smelter").GetString()));
         Assert.Contains(json.GetProperty("unlocked").EnumerateArray(), r => r.GetString() == "Iron Ingot");
     }
 
     [Fact]
     public async Task PlanGoal_WithASave_UsesItsBestUnlockedMachine_AndNamesTheSave()
     {
-        var (_, progress, _) = await Call("save_progress", new() { ["save"] = "newest" });
+        var save = SaveWithMachines();
+        var (_, progress, _) = await Call("save_progress", new() { ["save"] = save });
         var smelter = progress.GetProperty("bestMachines").GetProperty("smelter").GetString();
+        Assert.False(string.IsNullOrEmpty(smelter));
 
         var (isError, json, text) = await Call("plan_goal", new()
         {
             ["targets"] = new[] { new { item = "Iron Ingot", perMinute = 60 } },
-            ["save"] = "newest",
+            ["save"] = save,
         });
 
         Assert.False(isError, text);
-        Assert.Equal(progress.GetProperty("save").GetProperty("name").GetString(), json.GetProperty("save").GetProperty("name").GetString());
+        Assert.Equal(save, json.GetProperty("save").GetProperty("name").GetString());
         Assert.Equal(smelter, json.GetProperty("plan").GetProperty("steps")[0].GetProperty("machine").GetString());
     }
 
@@ -278,9 +279,9 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
-    public async Task ProductionRates_AddUpTheNewestSavesFactories()
+    public async Task ProductionRates_AddUpASavesFactories()
     {
-        var (isError, json, text) = await Call("production_rates", new() { ["save"] = "newest", ["window"] = "10 minutes" });
+        var (isError, json, text) = await Call("production_rates", new() { ["save"] = SaveWithMachines(), ["window"] = "10 minutes" });
 
         Assert.False(isError, text);
         Assert.Equal("10 minutes", json.GetProperty("window").GetString());
@@ -292,9 +293,18 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
-    public async Task CompareSaves_ShowsWhatChangedBetweenTheTwoNewestSaves()
+    public async Task CompareSaves_ShowsWhatChangedBetweenTwoSavesOfOneGame()
     {
-        var two = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").OrderByDescending(File.GetLastWriteTimeUtc).Take(2).Select(Path.GetFileNameWithoutExtension).ToList();
+        var two = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv")
+            .Select(SaveHeaderReader.Read)
+            .Where(s => s.Complete && s.Galaxy is not null)
+            .GroupBy(s => (s.Galaxy!.Seed, s.Galaxy.CreatedAt))
+            .Where(g => g.Count() > 1)
+            .MaxBy(g => g.Max(s => s.SavedAt))!
+            .OrderByDescending(s => s.PlayTime)
+            .Take(2)
+            .Select(s => s.Name)
+            .ToList();
 
         var (isError, json, text) = await Call("compare_saves", new() { ["from"] = two[1], ["to"] = two[0] });
 
@@ -342,6 +352,11 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.Equal(0, buildings.GetProperty("planets").GetArrayLength());
     }
 
+    private static string SaveWithMachines()
+    {
+        return Path.GetFileNameWithoutExtension(Machine.SaveWithMachines);
+    }
+
     private static string NewestCompleteSave()
     {
         var newest = Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv").Where(p => SaveHeaderReader.Read(p).Complete).MaxBy(File.GetLastWriteTimeUtc)!;
@@ -351,7 +366,7 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     [Fact]
     public async Task WhatsBuilt_ListsEachPlanetsBuildingsMachinesAndProduction()
     {
-        var (isError, json, text) = await Call("whats_built", new() { ["save"] = NewestCompleteSave() });
+        var (isError, json, text) = await Call("whats_built", new() { ["save"] = SaveWithMachines() });
 
         Assert.False(isError, text);
         var planets = json.GetProperty("planets").EnumerateArray().ToList();
@@ -370,10 +385,10 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     [Fact]
     public async Task WhatsBuilt_ForOnePlanet_ShowsOnlyThatPlanet()
     {
-        var (_, all, _) = await Call("whats_built", new() { ["save"] = NewestCompleteSave() });
+        var (_, all, _) = await Call("whats_built", new() { ["save"] = SaveWithMachines() });
         var id = all.GetProperty("planets")[0].GetProperty("planet").GetInt32();
 
-        var (isError, json, text) = await Call("whats_built", new() { ["save"] = NewestCompleteSave(), ["planet"] = id });
+        var (isError, json, text) = await Call("whats_built", new() { ["save"] = SaveWithMachines(), ["planet"] = id });
 
         Assert.False(isError, text);
         var planet = Assert.Single(json.GetProperty("planets").EnumerateArray());
@@ -392,7 +407,7 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     [Fact]
     public async Task Stock_AddsUpWhatIsCarriedStoredAndInStations()
     {
-        var (isError, json, text) = await Call("stock", new() { ["save"] = NewestCompleteSave() });
+        var (isError, json, text) = await Call("stock", new() { ["save"] = SaveWithMachines() });
 
         Assert.False(isError, text);
         var items = json.GetProperty("items").EnumerateArray().ToList();
@@ -459,7 +474,7 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     [Fact]
     public async Task PlanPower_WithASave_ListsOnlyWhatItCanBuildAndWhatFuelItMakes()
     {
-        var (isError, json, text) = await Call("plan_power", new() { ["megawatts"] = 20.0, ["save"] = "newest" });
+        var (isError, json, text) = await Call("plan_power", new() { ["megawatts"] = 20.0, ["save"] = SaveWithMachines() });
 
         Assert.False(isError, text);
         Assert.True(json.GetProperty("powerMW").GetProperty("generated").GetDouble() > 0);
