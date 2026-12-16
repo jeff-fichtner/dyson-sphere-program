@@ -177,6 +177,7 @@ namespace Dsp.Live.Tools
         /// <summary>
         /// Empties a machine's output and returns how full the boxes are of the product they have least of.
         /// A machine with two products goes on while one is short, so the other may go over its limit.
+        /// One that gives back an ingredient counts as emptier than any other: it needs its portion to start at all.
         /// </summary>
         private double CollectFrom(RecipeExecuteData recipe, int[] produced)
         {
@@ -193,7 +194,7 @@ namespace Dsp.Live.Tools
                     produced[p] -= Store(recipe.products[p], produced[p], limit);
                 }
             }
-            return filled;
+            return recipe.products.Intersect(recipe.requires).Any() && filled < 1 ? filled - 1 : filled;
         }
 
         private int Store(int item, int count, int limit)

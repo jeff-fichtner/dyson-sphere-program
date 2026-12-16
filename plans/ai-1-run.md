@@ -37,3 +37,11 @@ restart you can restart yourself now".
 - 01:09 loaded `ai-1`: landed, nothing built.
 - 01:12 Electromagnetism, from 10 coils crafted by hand. It gave a miner, a turbine and a tower.
 - 01:13 first miner on the iron patch (6 veins), first turbine.
+- 01:22 first storage box: the foreman starts and the first blue matrices come out.
+- 01:30 outposts for stone and coal, each with its own turbines. Six gauss turrets.
+- 01:33 the Dark Fog's first attack ended without damage. Coal power researched.
+- 01:38 red matrices, 29 minutes after the start, from four oil seeps.
+- 01:43 about 250 machines, 115 turbines and 18 coal plants fill the home island. 112 MW.
+- 01:46 the second attack (8 units) held off by 10 turrets.
+- 01:51 Drive Engine level 2. The game's fast travel only works in sandbox mode, so the trip is flown by the game's autopilot on the mecha's own engines (tool `fly_to`).
+- 01:58 two units left over from the attack sat at the southern stone outpost and shot 26 miners as the script replaced them. Six turrets there ended it; every outpost now gets its own.

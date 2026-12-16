@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Linq;
 using Dsp.Live.Protocol;
@@ -20,37 +21,47 @@ namespace Dsp.Live.Tools
             yield return Place(player, target);
         }
 
-        [LiveTool("teleport", "Puts the player somewhere at once: another place on the same planet, or another planet, where it lands by the game's own fast travel.")]
+        [LiveTool("teleport", "Puts the player at another place on the same planet at once.")]
         public static IEnumerator Teleport(
-            [Arg("Latitude in degrees, north positive; needed on the same planet")] double? latitude = null,
-            [Arg("Longitude in degrees, east positive; needed on the same planet")] double? longitude = null,
-            [Arg("The planet's id; the one the player is on when left out")] int planet = 0)
+            [Arg("Latitude in degrees, north positive")] double latitude,
+            [Arg("Longitude in degrees, east positive")] double longitude)
         {
             var player = Here.Player;
-            var destination = Here.Planet(planet);
-            var ui = UIRoot.instance.uiGame;
-            if (destination != Here.Data.localPlanet)
-            {
-                ui.starmap.StartFastTravelToPlanet(destination);
-                var end = Time.realtimeSinceStartup + 120;
-                while (player.fastTravelling || Here.Data.localPlanet != destination || !destination.factoryLoaded)
-                {
-                    if (Time.realtimeSinceStartup > end)
-                    {
-                        throw new ToolException($"The player hasn't landed on {destination.displayName} after 2 minutes");
-                    }
-                    yield return null;
-                }
-            }
-            if (latitude == null || longitude == null)
-            {
-                yield return Place(player, player.position);
-                yield break;
-            }
-            var target = Here.Ground(destination, latitude.Value, longitude.Value);
-            ui.globemap.LocalPlanetTeleport(target);
+            var target = Here.Ground(Here.Planet(0), latitude, longitude);
+            UIRoot.instance.uiGame.globemap.LocalPlanetTeleport(target);
             yield return new WaitForSecondsRealtime(0.5f);
             yield return Place(player, target);
+        }
+
+        [LiveTool("fly_to", "Flies the mecha to another planet on its own engines and energy, lands on the near side, and answers at once. Call it again without a planet to see how the flight goes.")]
+        public static object FlyTo(
+            [Arg("The planet's id; left out, only tells how the flight is going")] int planet = 0,
+            [Arg("Highest speed, in metres per second; more costs more energy")] double speed = 250,
+            [Arg("Give up the flight")] bool stop = false)
+        {
+            var player = Here.Player;
+            if (stop)
+            {
+                Flight.Stop();
+            }
+            else if (planet != 0)
+            {
+                if (player.mecha.thrusterLevel < 2)
+                {
+                    throw new ToolException("The mecha can't leave a planet before Drive Engine level 2 is researched");
+                }
+                Flight.Start(Here.Planet(planet), Math.Min(speed, player.controller.actionSail.maxSailSpeed));
+            }
+            var flight = Flight.Current;
+            return new
+            {
+                flyingTo = flight?.Destination.displayName,
+                metresLeft = flight?.MetresLeft,
+                metresFromGround = player.planetData == null ? null : (double?)((player.uPosition - player.planetData.uPosition).magnitude - player.planetData.realRadius),
+                planet = player.planetId,
+                movement = player.movementState,
+                energyPercent = Here.EnergyPercent(player),
+            };
         }
 
         [LiveTool("mine_by_hand", "Walks to the nearest vein, tree or rock that gives an item and mines by hand until the player has gained that many, or the time is up.")]
