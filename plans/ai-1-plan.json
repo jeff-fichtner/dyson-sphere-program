@@ -158,12 +158,15 @@
     "farm102d": {"latitude":-10.5,"longitude":-163.5,"within":12}
   },
   "defaultLimit": 200,
-  "limits": {"Iron Ore":2000,"Copper Ore":1500,"Stone":1500,"Iron Ingot":2000,"Copper Ingot":3000,"Wind Turbine":600,"Mining Machine":40,"Arc Smelter":80,"Assembling Machine Mk.I":120,"Tesla Tower":200,"Matrix Lab":80,"Depot Mk.I":16,"Glass":1200,"Stone Brick":400,"Circuit Board":400,"Electromagnetic Matrix":3000,"Gear":600,"Magnetic Coil":600,"Gauss Turret":200,"Magnum Ammo Box":3000,"Coal":3000,"Thermal Power Plant":40,"Steel":600,"Energetic Graphite":1000,"Prism":800,"Plasma Exciter":40,"Oil Extractor":14,"Oil Refinery":60,"Crude Oil":600,"Hydrogen":6000,"Refined Oil":600,"Energy Matrix":3000,"Engine":60,"Chemical Plant":40,"Water Pump":40,"Electric Motor":300,"Processor":200,"Microcrystalline Component":200,"Silicon Ore":2000,"High-purity Silicon":1200,"Plastic":300,"Structure Matrix":3000,"Fire Ice":600,"Titanium Ore":1000,"Titanium Ingot":800,"Magnet":600,"Information Matrix":3000,"Gravity Matrix":3000,"Miniature Particle Collider":12,"Super-magnetic Ring":500,"Titanium Alloy":400,"Frame Material":100,"Deuterium":600,"Strange Matter":200,"Universe Matrix":1,"Electromagnetic Turbine":400,"Particle Container":400,"Water":3000,"Solar Sail":10,"Photon Combiner":20,"EM-Rail Ejector":40,"Ray Receiver":40,"Graphene":400,"Sulfuric Acid":400,"Fractionator":60,"Casimir Crystal":300,"Quantum Chip":400,"Plane Filter":300,"Critical Photon":200,"Antimatter":200,"Spray Coater":100,"Proliferator Mk.I":400,"Proliferator Mk.II":200,"Proliferator Mk.III":600,"Deuteron Fuel Rod":60,"Mini Fusion Power Plant":24,"Crystal Silicon":400,"Graviton Lens":400,"Battlefield Analysis Base":20,"Titanium Ammo Box":1500,"Titanium Glass":500},
+  "limits": {"Iron Ore":2000,"Copper Ore":1500,"Stone":1500,"Iron Ingot":2000,"Copper Ingot":3000,"Wind Turbine":600,"Mining Machine":40,"Arc Smelter":80,"Assembling Machine Mk.I":120,"Tesla Tower":200,"Matrix Lab":80,"Depot Mk.I":16,"Glass":1200,"Stone Brick":400,"Circuit Board":400,"Electromagnetic Matrix":3000,"Gear":600,"Magnetic Coil":600,"Gauss Turret":200,"Magnum Ammo Box":3000,"Coal":3000,"Thermal Power Plant":40,"Steel":600,"Energetic Graphite":1000,"Prism":800,"Plasma Exciter":40,"Oil Extractor":14,"Oil Refinery":60,"Crude Oil":600,"Hydrogen":6000,"Refined Oil":600,"Energy Matrix":1200,"Engine":60,"Chemical Plant":40,"Water Pump":40,"Electric Motor":300,"Processor":200,"Microcrystalline Component":200,"Silicon Ore":2000,"High-purity Silicon":1200,"Plastic":300,"Structure Matrix":2000,"Fire Ice":600,"Titanium Ore":1000,"Titanium Ingot":800,"Magnet":600,"Information Matrix":2000,"Gravity Matrix":1500,"Miniature Particle Collider":12,"Super-magnetic Ring":500,"Titanium Alloy":400,"Frame Material":100,"Deuterium":600,"Strange Matter":150,"Universe Matrix":1,"Electromagnetic Turbine":400,"Particle Container":400,"Water":3000,"Solar Sail":10,"Photon Combiner":20,"EM-Rail Ejector":40,"Ray Receiver":40,"Graphene":400,"Sulfuric Acid":400,"Fractionator":60,"Casimir Crystal":200,"Quantum Chip":200,"Plane Filter":300,"Critical Photon":200,"Antimatter":200,"Spray Coater":100,"Proliferator Mk.I":400,"Proliferator Mk.II":200,"Proliferator Mk.III":600,"Deuteron Fuel Rod":120,"Mini Fusion Power Plant":24,"Crystal Silicon":400,"Graviton Lens":300,"Battlefield Analysis Base":20,"Titanium Ammo Box":1500,"Titanium Glass":500},
   "keep": {"Coal":200},
   "fuels": {"Deuteron Fuel Rod":5,"Refined Oil":590,"Hydrogen":2900,"Coal":100,"Log":0,"Plant Fuel":0},
   "ammo": ["Titanium Ammo Box","Magnum Ammo Box"],
   "research": ["1806","1603","1819","1608","1113","1812","1512","1804","1712","1203","1305","1417","1522","1808","1807","1604","1810","1820","1607","1821","1813","1114","1814","1809","1605","1824","1822","1815","1811","1606","1816","1508","1523","1823","1304","1817","1145","1144","1818"],
   "build": [
+    {"item":"Mini Fusion Power Plant","count":24,"at":"works"},
+    {"name":"Graviton Lens","recipe":101,"item":"Assembling Machine Mk.I","count":20,"at":"works"},
+    {"name":"Strange Matter","recipe":104,"item":"Miniature Particle Collider","count":20,"at":"works"},
     {"name":"Titanium Glass","recipe":30,"item":"Assembling Machine Mk.I","count":24,"at":"works"},
     {"item":"Mini Fusion Power Plant","near":true,"name":"farm102d power","count":1,"at":"farm102d"},
     {"item":"Mini Fusion Power Plant","near":true,"name":"farm102c power","count":1,"at":"farm102c"},
@@ -200,7 +203,6 @@
     {"name":"Particle Broadband","recipe":36,"item":"Assembling Machine Mk.I","count":56,"at":"works5","planet":103},
     {"name":"Information Matrix","recipe":55,"item":"Matrix Lab","count":70,"at":"works5","planet":103},
     {"item":"Mini Fusion Power Plant","count":70,"at":"works5","planet":103},
-    {"item":"Mini Fusion Power Plant","count":14,"at":"works"},
     {"item":"Wind Turbine","near":true,"name":"home turbines east","count":200,"at":"windHome2"},
     {"item":"Water Pump","count":54,"at":"water"},
     {"name":"Glass","recipe":57,"item":"Arc Smelter","count":100,"at":"works5","planet":103},
@@ -562,8 +564,6 @@
     {"name":"Electromagnetic Turbine","recipe":98,"item":"Assembling Machine Mk.I","count":34,"at":"works5","planet":103},
     {"name":"Information Matrix","recipe":55,"item":"Matrix Lab","count":24,"at":"works4","planet":103},
     {"name":"Fractionator","recipe":110,"item":"Assembling Machine Mk.I","count":3,"at":"works4","planet":103},
-    {"name":"Strange Matter","recipe":104,"item":"Miniature Particle Collider","count":8,"at":"works"},
-    {"name":"Graviton Lens","recipe":101,"item":"Assembling Machine Mk.I","count":8,"at":"works"},
     {"name":"Casimir Crystal","recipe":28,"item":"Assembling Machine Mk.I","count":14,"at":"works"},
     {"name":"Particle Container","recipe":99,"item":"Assembling Machine Mk.I","count":8,"at":"works"},
     {"name":"Plane Filter","recipe":38,"item":"Assembling Machine Mk.I","count":16,"at":"works"},
@@ -572,7 +572,7 @@
     {"name":"Graphene","recipe":31,"item":"Chemical Plant","count":15,"at":"works"},
     {"name":"Energetic Graphite","recipe":17,"item":"Arc Smelter","count":60,"at":"works"},
     {"name":"Diamond","recipe":60,"item":"Arc Smelter","count":8,"at":"works"},
-    {"item":"Fractionator","count":40,"at":"works"},
+    {"item":"Fractionator","count":70,"at":"works"},
     {"name":"Structure Matrix","recipe":27,"item":"Matrix Lab","count":70,"at":"works5","planet":103},
     {"name":"Electric Motor","recipe":97,"item":"Assembling Machine Mk.I","count":56,"at":"works5","planet":103},
     {"item":"Ray Receiver","near":true,"name":"receivers 103","count":60,"at":"raysN","planet":103},
@@ -620,7 +620,7 @@
     {"name":"farm102c salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102c","near":true},
     {"name":"farm102d salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102d","near":true}
   ],
-  "first": ["Gravity Matrix","Quantum Chip","Graviton Lens","Strange Matter","Plane Filter","Casimir Crystal","Titanium Glass","Energy Matrix","Deuteron Fuel Rod","Titanium Alloy","Sulfuric Acid","Information Matrix","Particle Broadband","Carbon Nanotube","Plastic","Particle Container","Structure Matrix","Titanium Crystal","Organic Crystal","Diamond","Energetic Graphite","Mini Fusion Power Plant","Super-magnetic Ring","Proliferator Mk.III","Proliferator Mk.II","Proliferator Mk.I","Graphene","Electromagnetic Turbine","Electric Motor","Gear"],
+  "first": ["Deuteron Fuel Rod","Titanium Alloy","Gravity Matrix","Quantum Chip","Graviton Lens","Strange Matter","Plane Filter","Casimir Crystal","Energy Matrix","Titanium Glass","Sulfuric Acid","Information Matrix","Particle Broadband","Carbon Nanotube","Plastic","Particle Container","Structure Matrix","Titanium Crystal","Organic Crystal","Diamond","Energetic Graphite","Mini Fusion Power Plant","Super-magnetic Ring","Proliferator Mk.III","Proliferator Mk.II","Proliferator Mk.I","Graphene","Electromagnetic Turbine","Electric Motor","Gear"],
   "spray": ["Proliferator Mk.III","Proliferator Mk.II"],
   "sprayed": ["Gravity Matrix","Structure Matrix","Energy Matrix","Information Matrix","Electromagnetic Matrix","Universe Matrix","Quantum Chip","Plane Filter","Casimir Crystal","Graviton Lens","Refined Oil","Titanium Crystal","Organic Crystal","Plastic","Particle Broadband","Processor","Microcrystalline Component","Carbon Nanotube","Titanium Alloy","Hydrogen"]
 }

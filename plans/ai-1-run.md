@@ -79,3 +79,10 @@ restart you can restart yourself now".
 - 04:50 turret rings on three sides of that base and one at the planet's other base: 220 kills a minute, and points come faster with every level.
 - 04:54 green matrices take all the hydrogen and red ones stop. Mission Completed needs only white ones, so it runs while red recovers.
 - 04:57 Mission Completed, at 3 h 38 min of game time (save "ai-1 mission completed"). 97 of 109 techs. White matrices stop: each uses up a green one, and the last seven ordinary techs need those.
+- 05:02 twelve fusion plants on Arietis IV and turret rings round its two bases; 05:11 rings round the home base. All five bases at level 3 by 05:30. Battlefield Analysis Bases collect what falls.
+- 05:27 Dyson Sphere Stress System has six levels, so it costs 180k to 1,080k hash each, not 180k once. Crackers, sprayed refineries, quantum chip and titanium glass machines at home take green matrices from 110 to over 500 a minute.
+- 05:36 104 of 109 but for that one.
+- 05:40 the first estimate for the Dark Fog techs was far too high: the stations gather 78 Energy Shards a minute, and the Dark Fog Matrix falls about as often once a base is at level 4.
+- The mecha researches these five itself, not the labs. Four are hidden in the tech tree until their own item has been picked up: Matter Recombinator (level 5), Silicon-based Neuron (6), Negentropy Singularity (7), Core Element (8). The game's queue would take them earlier; this run waits for the items, as a player has to.
+- 05:46 the first base reaches level 4, and no matrix falls. The game's own drop roll (`RandomDropItemOnce`), called 1,500 times per level, shows why: the level in the item table is a third of the one an enemy needs. The Dark Fog Matrix starts at level 12, the hidden techs' items at 15 (Matter Recombinator), 18 (Silicon-based Neuron), 21 (Negentropy Singularity) and 24 (Core Element). The two estimates above are both wrong because of it.
+- A base at level 4 gains about 130 points a minute and needs about 255,000 more for level 12: some 33 hours for the first of the five techs, hundreds for the last. This run ends at 104 of 109.

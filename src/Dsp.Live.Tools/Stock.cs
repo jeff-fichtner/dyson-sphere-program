@@ -77,12 +77,15 @@ namespace Dsp.Live.Tools
             return InBoxes(item) + Carried(item);
         }
 
-        /// <summary>Takes up to this many from the boxes and returns how many there were.</summary>
+        /// <summary>
+        /// Takes up to this many from the boxes and returns how many there were. Battlefield Analysis Bases come first,
+        /// so that they keep room for what enemies drop.
+        /// </summary>
         public int TakeFromBoxes(int item, int count)
         {
             var left = Math.Min(count, InBoxes(item));
             var wanted = left;
-            foreach (var box in _boxes)
+            foreach (var box in _salvage.Concat(_boxes))
             {
                 if (left <= 0)
                 {
