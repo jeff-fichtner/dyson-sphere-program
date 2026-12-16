@@ -40,10 +40,27 @@ namespace Dsp.Live.Tools
             BlueprintUtils.RefreshBuildPreview(planet, data, bpPool, ref previewReform, false, dotsSnapped, dotsCursor, bpGratBoxConditionArr, yaw, false, segment);
         }
 
-        /// <summary>Asks the game whether it would build this here; each preview then holds its own answer.</summary>
+        /// <summary>
+        /// Asks the game whether it would build this here; each preview then holds its own answer. How big a
+        /// blueprint may be depends on research, but one building is what a player places by hand, so the
+        /// limit doesn't count for it.
+        /// </summary>
         public bool Check()
         {
-            return CheckBuildConditionsPrestage() && CheckBuildConditions();
+            var history = GameMain.history;
+            var limit = history.blueprintLimit;
+            if (blueprint.buildings.Length == 1)
+            {
+                history.blueprintLimit = Math.Max(limit, 1);
+            }
+            try
+            {
+                return CheckBuildConditionsPrestage() && CheckBuildConditions();
+            }
+            finally
+            {
+                history.blueprintLimit = limit;
+            }
         }
 
         public void Dispose()

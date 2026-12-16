@@ -93,9 +93,11 @@ namespace Dsp.Live.Tools
                 ordered = ids.Count;
                 built = instant ? ids : null;
             }
+            var allowed = Here.Data.history.blueprintLimit;
             return new
             {
                 accepted,
+                tooBig = previews.Count > 1 && previews.Count > allowed ? $"research allows blueprints of {allowed} buildings" : null,
                 objections,
                 buildings = previews.Count,
                 needs,

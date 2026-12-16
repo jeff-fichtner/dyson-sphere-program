@@ -51,7 +51,8 @@ namespace Dsp.Live.Tools
             var needsCover = (desc.isPowerConsumer || desc.isPowerGen) && !desc.isPowerNode;
             var spots = Spiral(centre, radius);
             var turns = desc.minerType == EMinerType.Water ? new[] { 0f, 90, 180, 270 } : new[] { 0f };
-            var start = 0;
+            // Far from every grid, a generator starts one of its own.
+            var mustJoin = desc.isPowerNode && Nodes().Any(n => Vector3.Distance(n.powerPoint, centre) < radius + n.connectDistance);
             while (Built.Count < count)
             {
                 if (!Carries(item))
@@ -59,7 +60,7 @@ namespace Dsp.Live.Tools
                     yield break;
                 }
                 var found = false;
-                for (var i = start; i < spots.Count && !found; i++)
+                for (var i = 0; i < spots.Count && !found; i++)
                 {
                     if (_frame.ElapsedMilliseconds > FrameMilliseconds)
                     {
@@ -75,7 +76,7 @@ namespace Dsp.Live.Tools
                     {
                         continue;
                     }
-                    if (desc.isPowerNode && !Joins(spot, desc))
+                    if (mustJoin && !Joins(spot, desc))
                     {
                         continue;
                     }
@@ -334,12 +335,11 @@ namespace Dsp.Live.Tools
             return Nodes().Any(n => Vector3.Distance(n.powerPoint, place) < n.coverRadius - ReachMargin);
         }
 
-        /// <summary>Whether a tower or a generator that is one would join a grid here. The first one has none to join.</summary>
+        /// <summary>Whether a tower, or a generator that is one, would join a grid here.</summary>
         private bool Joins(Vector3 spot, PrefabDesc desc)
         {
-            var nodes = Nodes();
             var top = spot + (spot.normalized * desc.powerPoint.y);
-            return nodes.Count == 0 || nodes.Any(n => Vector3.Distance(n.powerPoint, top) < Math.Min(n.connectDistance, desc.powerConnectDistance) - ReachMargin);
+            return Nodes().Any(n => Vector3.Distance(n.powerPoint, top) < Math.Min(n.connectDistance, desc.powerConnectDistance) - ReachMargin);
         }
 
         private bool NearVein(Vector3 spot)

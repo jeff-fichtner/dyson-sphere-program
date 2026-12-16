@@ -1,0 +1,43 @@
+{
+  "home": 102,
+  "sites": {
+    "works": { "latitude": 11.7, "longitude": -31.4, "within": 45 },
+    "wind": { "latitude": 18.5, "longitude": -30, "within": 110 },
+    "iron1": { "latitude": 15.489, "longitude": -35.309, "within": 14 },
+    "copper1": { "latitude": 8.22, "longitude": -29.598, "within": 14 }
+  },
+  "defaultLimit": 200,
+  "limits": {
+    "Iron Ore": 300, "Copper Ore": 300, "Stone": 200, "Iron Ingot": 400, "Copper Ingot": 300,
+    "Wind Turbine": 20, "Mining Machine": 6, "Arc Smelter": 10, "Assembling Machine Mk.I": 10,
+    "Tesla Tower": 20, "Matrix Lab": 6, "Depot Mk.I": 4, "Glass": 60, "Stone Brick": 60
+  },
+  "keep": {},
+  "fuels": ["Coal", "Log", "Plant Fuel"],
+  "ammo": [],
+  "research": [],
+  "build": [
+    { "item": "Wind Turbine", "grid": true, "spare": 1.15, "most": 200, "at": "wind" },
+    { "item": "Depot Mk.I", "count": 2 },
+    { "ore": "Copper Ore", "item": "Mining Machine", "count": 1, "at": "copper1" },
+    { "name": "Iron Ingot", "recipe": 1, "item": "Arc Smelter", "count": 1 },
+    { "name": "Copper Ingot", "recipe": 3, "item": "Arc Smelter", "count": 1 },
+    { "name": "Magnet", "recipe": 2, "item": "Arc Smelter", "count": 1 },
+    { "name": "Circuit Board", "recipe": 50, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Gear", "recipe": 5, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Magnetic Coil", "recipe": 6, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Assembling Machine Mk.I", "recipe": 45, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Wind Turbine", "recipe": 7, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Stone Brick", "recipe": 4, "item": "Arc Smelter", "count": 1 },
+    { "name": "Arc Smelter", "recipe": 56, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Iron Ingot", "recipe": 1, "item": "Arc Smelter", "count": 4 },
+    { "name": "Copper Ingot", "recipe": 3, "item": "Arc Smelter", "count": 2 },
+    { "name": "Mining Machine", "recipe": 48, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Tesla Tower", "recipe": 8, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Glass", "recipe": 57, "item": "Arc Smelter", "count": 1 },
+    { "name": "Matrix Lab", "recipe": 10, "item": "Assembling Machine Mk.I", "count": 1 },
+    { "name": "Electromagnetic Matrix", "recipe": 9, "item": "Matrix Lab", "count": 1 },
+    { "name": "research", "item": "Matrix Lab", "count": 1 },
+    { "name": "Depot Mk.I", "recipe": 86, "item": "Assembling Machine Mk.I", "count": 1 }
+  ]
+}
