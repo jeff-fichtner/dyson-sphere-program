@@ -72,7 +72,10 @@ restart you can restart yourself now".
 - 04:19 Universe Matrix and Miniature Fusion Power Generation are done. 04:23 the first fusion plants; by 04:42 there are 84, fed with deuteron rods made here.
 - 04:30 Mission Completed moves to the end of the list: it waits for white matrices, and the labs stood idle behind it. The other techs then go ten times as fast.
 - 04:33 two sail orbits over the star's poles, 21,500 m out. Their aim point lies 35 degrees north or south of the star, so a launcher at 60 degrees can fire all day instead of one eighth of it. 540 sails a minute become 3,600, more than are made, so the sail line is doubled.
-- 04:37 a ring of Gauss Turrets 60 m from a Dark Fog base on Arietis III. It reaches the units and not the base, so the base keeps sending them: from 50 points of experience an hour to 80 a minute. Level 1 at 04:37.
+- 04:37 a ring of Gauss Turrets 60 m from a Dark Fog base on Arietis III. It reaches the units and not the base, so the base keeps sending them: from about 40 points of experience an hour to 80 a minute. Level 1 at 04:37.
 - 04:38 research stands still for four minutes: proliferators came before yellow matrices and took every diamond. Yellow first, from 0 to 670 a minute.
 - 04:43 24 more machines make graphene from fire ice, which had been lying at its limit.
 - The Dark Fog techs (1509, 1901 to 1904) cost 5,600 Dark Fog Matrices. A kill drops one in a hundred times, 2.5 at a time, and only from level 4: about 190,000 kills.
+- 04:50 turret rings on three sides of that base and one at the planet's other base: 220 kills a minute, and points come faster with every level.
+- 04:54 green matrices take all the hydrogen and red ones stop. Mission Completed needs only white ones, so it runs while red recovers.
+- 04:57 Mission Completed, at 3 h 38 min of game time (save "ai-1 mission completed"). 97 of 109 techs. White matrices stop: each uses up a green one, and the last seven ordinary techs need those.
