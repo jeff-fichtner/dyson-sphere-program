@@ -9,12 +9,14 @@ namespace Dsp.Live.Tools
     {
         private readonly Player _player;
         private readonly List<StorageComponent> _boxes;
+        private readonly HashSet<StorageComponent> _salvage;
         private readonly Dictionary<int, int> _boxed = new Dictionary<int, int>();
 
-        private Stock(Player player, List<StorageComponent> boxes)
+        private Stock(Player player, List<StorageComponent> boxes, HashSet<StorageComponent> salvage)
         {
             _player = player;
             _boxes = boxes;
+            _salvage = salvage;
             foreach (var box in boxes)
             {
                 foreach (var grid in box.grids)
@@ -37,6 +39,7 @@ namespace Dsp.Live.Tools
         public static Stock Read()
         {
             var boxes = new List<StorageComponent>();
+            var salvage = new HashSet<StorageComponent>();
             foreach (var factory in Here.Data.factories)
             {
                 if (factory == null)
@@ -49,10 +52,14 @@ namespace Dsp.Live.Tools
                     if (pool[i] != null && pool[i].id == i && pool[i].entityId > 0)
                     {
                         boxes.Add(pool[i]);
+                        if (factory.entityPool[pool[i].entityId].battleBaseId > 0)
+                        {
+                            salvage.Add(pool[i]);
+                        }
                     }
                 }
             }
-            return new Stock(Here.Player, boxes);
+            return new Stock(Here.Player, boxes, salvage);
         }
 
         public int InBoxes(int item)
@@ -88,11 +95,14 @@ namespace Dsp.Live.Tools
             return taken;
         }
 
-        /// <summary>Puts items in the boxes, beside the same item first, and returns how many fitted.</summary>
+        /// <summary>
+        /// Puts items in the boxes, beside the same item first, and returns how many fitted. Battlefield Analysis Bases
+        /// are left out: they need their room for what enemies drop.
+        /// </summary>
         public int PutInBoxes(int item, int count)
         {
             var left = count;
-            foreach (var box in _boxes.OrderByDescending(b => b.GetItemCount(item) > 0))
+            foreach (var box in _boxes.Where(b => !_salvage.Contains(b)).OrderByDescending(b => b.GetItemCount(item) > 0))
             {
                 if (left <= 0)
                 {

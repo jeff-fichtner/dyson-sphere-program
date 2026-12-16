@@ -151,15 +151,32 @@
     "farm104c": {"latitude":-24,"longitude":-21.5,"within":12},
     "farm104d": {"latitude":-30.5,"longitude":50,"within":12},
     "farm104e": {"latitude":-48,"longitude":77,"within":12},
-    "farm104f": {"latitude":-48,"longitude":23.5,"within":12}
+    "farm104f": {"latitude":-48,"longitude":23.5,"within":12},
+    "farm102a": {"latitude":7.5,"longitude":178.5,"within":12},
+    "farm102b": {"latitude":-10.5,"longitude":160.5,"within":12},
+    "farm102c": {"latitude":-28.2,"longitude":178.5,"within":12},
+    "farm102d": {"latitude":-10.5,"longitude":-163.5,"within":12}
   },
   "defaultLimit": 200,
-  "limits": {"Iron Ore":2000,"Copper Ore":1500,"Stone":1500,"Iron Ingot":2000,"Copper Ingot":3000,"Wind Turbine":600,"Mining Machine":40,"Arc Smelter":80,"Assembling Machine Mk.I":120,"Tesla Tower":200,"Matrix Lab":80,"Depot Mk.I":16,"Glass":1200,"Stone Brick":400,"Circuit Board":400,"Electromagnetic Matrix":3000,"Gear":600,"Magnetic Coil":600,"Gauss Turret":200,"Magnum Ammo Box":3000,"Coal":3000,"Thermal Power Plant":40,"Steel":600,"Energetic Graphite":1000,"Prism":800,"Plasma Exciter":40,"Oil Extractor":14,"Oil Refinery":60,"Crude Oil":600,"Hydrogen":3000,"Refined Oil":600,"Energy Matrix":4000,"Engine":60,"Chemical Plant":40,"Water Pump":40,"Electric Motor":300,"Processor":200,"Microcrystalline Component":200,"Silicon Ore":2000,"High-purity Silicon":1200,"Plastic":300,"Structure Matrix":4000,"Fire Ice":600,"Titanium Ore":1000,"Titanium Ingot":800,"Magnet":600,"Information Matrix":5000,"Gravity Matrix":8000,"Miniature Particle Collider":12,"Super-magnetic Ring":500,"Titanium Alloy":400,"Frame Material":100,"Deuterium":600,"Strange Matter":200,"Universe Matrix":1,"Electromagnetic Turbine":400,"Particle Container":400,"Water":3000,"Solar Sail":10,"Photon Combiner":20,"EM-Rail Ejector":40,"Ray Receiver":40,"Graphene":400,"Sulfuric Acid":400,"Fractionator":60,"Casimir Crystal":300,"Quantum Chip":400,"Plane Filter":300,"Critical Photon":200,"Antimatter":200,"Spray Coater":100,"Proliferator Mk.I":400,"Proliferator Mk.II":200,"Proliferator Mk.III":600,"Deuteron Fuel Rod":120,"Mini Fusion Power Plant":24,"Crystal Silicon":400,"Graviton Lens":400,"Battlefield Analysis Base":20,"Titanium Ammo Box":1500},
+  "limits": {"Iron Ore":2000,"Copper Ore":1500,"Stone":1500,"Iron Ingot":2000,"Copper Ingot":3000,"Wind Turbine":600,"Mining Machine":40,"Arc Smelter":80,"Assembling Machine Mk.I":120,"Tesla Tower":200,"Matrix Lab":80,"Depot Mk.I":16,"Glass":1200,"Stone Brick":400,"Circuit Board":400,"Electromagnetic Matrix":3000,"Gear":600,"Magnetic Coil":600,"Gauss Turret":200,"Magnum Ammo Box":3000,"Coal":3000,"Thermal Power Plant":40,"Steel":600,"Energetic Graphite":1000,"Prism":800,"Plasma Exciter":40,"Oil Extractor":14,"Oil Refinery":60,"Crude Oil":600,"Hydrogen":6000,"Refined Oil":600,"Energy Matrix":3000,"Engine":60,"Chemical Plant":40,"Water Pump":40,"Electric Motor":300,"Processor":200,"Microcrystalline Component":200,"Silicon Ore":2000,"High-purity Silicon":1200,"Plastic":300,"Structure Matrix":3000,"Fire Ice":600,"Titanium Ore":1000,"Titanium Ingot":800,"Magnet":600,"Information Matrix":3000,"Gravity Matrix":3000,"Miniature Particle Collider":12,"Super-magnetic Ring":500,"Titanium Alloy":400,"Frame Material":100,"Deuterium":600,"Strange Matter":200,"Universe Matrix":1,"Electromagnetic Turbine":400,"Particle Container":400,"Water":3000,"Solar Sail":10,"Photon Combiner":20,"EM-Rail Ejector":40,"Ray Receiver":40,"Graphene":400,"Sulfuric Acid":400,"Fractionator":60,"Casimir Crystal":300,"Quantum Chip":400,"Plane Filter":300,"Critical Photon":200,"Antimatter":200,"Spray Coater":100,"Proliferator Mk.I":400,"Proliferator Mk.II":200,"Proliferator Mk.III":600,"Deuteron Fuel Rod":60,"Mini Fusion Power Plant":24,"Crystal Silicon":400,"Graviton Lens":400,"Battlefield Analysis Base":20,"Titanium Ammo Box":1500,"Titanium Glass":500},
   "keep": {"Coal":200},
   "fuels": {"Deuteron Fuel Rod":5,"Refined Oil":590,"Hydrogen":2900,"Coal":100,"Log":0,"Plant Fuel":0},
   "ammo": ["Titanium Ammo Box","Magnum Ammo Box"],
   "research": ["1806","1603","1819","1608","1113","1812","1512","1804","1712","1203","1305","1417","1522","1808","1807","1604","1810","1820","1607","1821","1813","1114","1814","1809","1605","1824","1822","1815","1811","1606","1816","1508","1523","1823","1304","1817","1145","1144","1818"],
   "build": [
+    {"name":"Titanium Glass","recipe":30,"item":"Assembling Machine Mk.I","count":24,"at":"works"},
+    {"item":"Mini Fusion Power Plant","near":true,"name":"farm102d power","count":1,"at":"farm102d"},
+    {"item":"Mini Fusion Power Plant","near":true,"name":"farm102c power","count":1,"at":"farm102c"},
+    {"item":"Mini Fusion Power Plant","near":true,"name":"farm102b power","count":1,"at":"farm102b"},
+    {"item":"Mini Fusion Power Plant","near":true,"name":"farm102a power","count":1,"at":"farm102a"},
+    {"name":"X-ray Cracking","recipe":58,"item":"Oil Refinery","count":75,"at":"works"},
+    {"name":"Casimir Crystal","recipe":28,"item":"Assembling Machine Mk.I","count":30,"at":"works"},
+    {"name":"Plane Filter","recipe":38,"item":"Assembling Machine Mk.I","count":40,"at":"works"},
+    {"name":"Quantum Chip","recipe":52,"item":"Assembling Machine Mk.I","count":16,"at":"works"},
+    {"item":"Gauss Turret","near":true,"name":"farm102d turrets","count":20,"at":"farm102d"},
+    {"item":"Gauss Turret","near":true,"name":"farm102c turrets","count":20,"at":"farm102c"},
+    {"item":"Gauss Turret","near":true,"name":"farm102b turrets","count":20,"at":"farm102b"},
+    {"item":"Gauss Turret","near":true,"name":"farm102a turrets","count":20,"at":"farm102a"},
     {"item":"Mini Fusion Power Plant","count":12,"at":"works2","planet":104},
     {"item":"Gauss Turret","near":true,"name":"farm104f turrets","count":20,"at":"farm104f","planet":104},
     {"item":"Gauss Turret","near":true,"name":"farm104e turrets","count":20,"at":"farm104e","planet":104},
@@ -597,9 +614,13 @@
     {"name":"farm104c salvage","item":"Battlefield Analysis Base","count":1,"at":"farm104c","planet":104,"near":true},
     {"name":"farm104d salvage","item":"Battlefield Analysis Base","count":1,"at":"farm104d","planet":104,"near":true},
     {"name":"farm104e salvage","item":"Battlefield Analysis Base","count":1,"at":"farm104e","planet":104,"near":true},
-    {"name":"farm104f salvage","item":"Battlefield Analysis Base","count":1,"at":"farm104f","planet":104,"near":true}
+    {"name":"farm104f salvage","item":"Battlefield Analysis Base","count":1,"at":"farm104f","planet":104,"near":true},
+    {"name":"farm102a salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102a","near":true},
+    {"name":"farm102b salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102b","near":true},
+    {"name":"farm102c salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102c","near":true},
+    {"name":"farm102d salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102d","near":true}
   ],
-  "first": ["Deuteron Fuel Rod","Titanium Alloy","Sulfuric Acid","Gravity Matrix","Quantum Chip","Graviton Lens","Strange Matter","Information Matrix","Particle Broadband","Carbon Nanotube","Plastic","Plane Filter","Casimir Crystal","Titanium Glass","Energy Matrix","Particle Container","Structure Matrix","Titanium Crystal","Organic Crystal","Diamond","Energetic Graphite","Mini Fusion Power Plant","Super-magnetic Ring","Proliferator Mk.III","Proliferator Mk.II","Proliferator Mk.I","Graphene","Electromagnetic Turbine","Electric Motor","Gear"],
+  "first": ["Gravity Matrix","Quantum Chip","Graviton Lens","Strange Matter","Plane Filter","Casimir Crystal","Titanium Glass","Energy Matrix","Deuteron Fuel Rod","Titanium Alloy","Sulfuric Acid","Information Matrix","Particle Broadband","Carbon Nanotube","Plastic","Particle Container","Structure Matrix","Titanium Crystal","Organic Crystal","Diamond","Energetic Graphite","Mini Fusion Power Plant","Super-magnetic Ring","Proliferator Mk.III","Proliferator Mk.II","Proliferator Mk.I","Graphene","Electromagnetic Turbine","Electric Motor","Gear"],
   "spray": ["Proliferator Mk.III","Proliferator Mk.II"],
-  "sprayed": ["Gravity Matrix","Structure Matrix","Energy Matrix","Information Matrix","Electromagnetic Matrix","Universe Matrix","Quantum Chip","Plane Filter","Casimir Crystal","Graviton Lens","Refined Oil","Titanium Crystal","Organic Crystal","Plastic","Particle Broadband","Processor","Microcrystalline Component","Carbon Nanotube","Solar Sail","Photon Combiner","Prism","Titanium Alloy"]
+  "sprayed": ["Gravity Matrix","Structure Matrix","Energy Matrix","Information Matrix","Electromagnetic Matrix","Universe Matrix","Quantum Chip","Plane Filter","Casimir Crystal","Graviton Lens","Refined Oil","Titanium Crystal","Organic Crystal","Plastic","Particle Broadband","Processor","Microcrystalline Component","Carbon Nanotube","Titanium Alloy","Hydrogen"]
 }
