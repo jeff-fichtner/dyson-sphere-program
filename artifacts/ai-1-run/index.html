@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-1 playthrough audit</title>
+<meta name="claude:search" content="A photo log of an AI playing a Dyson Sphere Program save from landing to the end of the tech tree. A chart shows when each technology was unlocked, then each step has what was done, why, and screenshots from the game. Reads like a factory build diary, oldest step first, with what is not done at the top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4e6c8,#0f2a33);--panel:light-dark(#fffaf0,#163842);--ink:light-dark(#142a30,#f2ead8);--dim:light-dark(#4d5f62,#a9bcbd);--line:light-dark(#dcc99c,#2b525d);--sea:#0b5563;--seaink:#fdf6e6;--hot:#e4572e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Saira Condensed",Saira,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+figure{margin:0}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{position:relative;background:var(--sea);color:var(--seaink)}
+header>img{display:block;width:100%;height:clamp(240px,46vw,560px);object-fit:cover}
+header .in{padding-block:26px 30px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+header p{max-width:66ch;margin:12px 0 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin:24px 0 0}
+dt{font-size:14px;color:#cfe0dd}
+dd{margin:0;font:700 34px/1.1 "Saira Condensed",sans-serif}
+dl div{display:flex;flex-direction:column}dd{order:-1}
+section{padding-block:34px}
+section>p{margin:8px 0 0;max-width:66ch}
+section h2,article h2{font-size:clamp(26px,3.2vw,34px);font-weight:700}
+#chart{width:100%;display:block;height:380px;margin-top:14px}
+#chart text{font:500 13px Saira,sans-serif;fill:var(--ink)}
+.note{background:var(--hot);color:#fff}
+:root .note{background:#a5351a}
+.note p{max-width:72ch;margin:8px 0 0}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding-block:28px;border-top:1px solid var(--line)}
+article.solo{grid-template-columns:minmax(0,1fr)}
+article p{margin:10px 0 0;max-width:66ch}
+.when{color:var(--dim);font-size:14px;margin-top:4px}
+article img{width:100%;display:block;border-radius:4px;cursor:zoom-in;background:#000}
+figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+dialog{border:0;padding:0;background:none;max-width:96vw}
+dialog img{max-width:96vw;max-height:88vh;display:block}
+dialog::backdrop{background:rgba(5,20,25,.88)}
+dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;padding:0 16px;font:600 16px Saira,sans-serif;background:var(--hot);color:#fff;border:0;border-radius:4px}
+button:focus-visible,img:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media(max-width:820px){article{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/16-swarm.jpg" alt="Night on the home planet: thousands of solar sails arch across the sky over a field of wind turbines in the sea">
+  <div class="in">
+    <h1>ai-1: Claude plays the save</h1>
+    <p id="lede"></p>
+    <dl id="figs"></dl>
+  </div>
+</header>
+<section class="in">
+  <h2>When each technology was unlocked</h2>
+  <p>Each dot is one technology, in the colour of the highest matrix it cost; the grey ones at the start needed none.</p>
+  <svg id="chart" role="img" aria-label="Technologies unlocked against hours of game time"></svg>
+</section>
+<section class="note"><div class="in"><h2 id="opentitle"></h2><div id="open"></div></div></section>
+<main class="in" id="log"></main>
+<dialog id="zoom"><button type="button" id="close">Close</button><img id="big" alt=""></dialog>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const colours = { blue: "#2f8fe0", red: "#e0433a", yellow: "#dca400", purple: "#9a55d8", green: "#2fa565", white: "#8fa3a8", none: "#7d8a8c" };
+$("close").addEventListener("click", () => $("zoom").close());
+$("zoom").addEventListener("click", (e) => { if (e.target === $("zoom")) $("zoom").close(); });
+$("log").addEventListener("click", (e) => {
+  const img = e.target.closest("img");
+  if (!img) return;
+  $("big").src = img.src;
+  $("big").alt = img.alt;
+  $("zoom").showModal();
+});
+function draw(techs, total, marks) {
+  const svg = $("chart"), W = svg.clientWidth, H = svg.clientHeight, L = 34, R = 14, T = 16, B = 34;
+  if (!W) return;
+  const most = Math.ceil(Math.max(...techs.map((t) => t.hour)) * 2) / 2;
+  const x = (h) => L + (W - L - R) * h / most, y = (n) => H - B - (H - T - B) * n / total;
+  let out = "";
+  for (const n of [0, 25, 50, 75, total]) out += `<line x1="${L}" x2="${W - R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(n) + 4}" text-anchor="end">${n}</text>`;
+  for (let h = 0; h <= most; h += W < 520 ? 1 : 0.5) out += `<text x="${x(h)}" y="${H - 10}" text-anchor="middle">${h} h</text>`;
+  techs.forEach((t, i) => { out += `<circle cx="${x(t.hour)}" cy="${y(i + 1)}" r="4.5" fill="${colours[t.colour]}"><title>${esc(t.name)}, ${t.hour.toFixed(2)} h</title></circle>`; });
+  for (const m of marks) {
+    const i = techs.findIndex((t) => t.id === m.id);
+    if (i < 0) continue;
+    const px = x(techs[i].hour), py = y(i + 1), left = px > W * 0.45;
+    out += `<text x="${px + (left ? -12 : 12)}" y="${py + (left ? -6 : 14)}" text-anchor="${left ? "end" : "start"}" style="font-weight:600">${esc(m.label)}</text>`;
+  }
+  svg.innerHTML = out;
+}
+fetch("entries.json").then((r) => r.json()).then((data) => {
+  $("lede").textContent = data.lede;
+  $("figs").innerHTML = data.status.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("");
+  $("opentitle").textContent = data.open.title;
+  $("open").innerHTML = data.open.text.map((p) => `<p>${esc(p)}</p>`).join("");
+  $("log").innerHTML = data.entries.map((s) => `<article class="${s.shot ? "" : "solo"}"><div><h2>${esc(s.title)}</h2><div class="when">${esc(s.when)}</div>${s.text.map((p) => `<p>${esc(p)}</p>`).join("")}</div>${s.shot ? `<figure><img loading="lazy" src="${esc(s.shot.src)}" alt="${esc(s.shot.caption)}"><figcaption>${esc(s.shot.caption)}</figcaption></figure>` : ""}</article>`).join("");
+  const ro = new ResizeObserver(() => draw(data.techs, data.total, data.marks));
+  ro.observe($("chart"));
+}).catch(() => { $("log").textContent = "The log could not be loaded."; });
+}
+</script>
+</body>
+</html>

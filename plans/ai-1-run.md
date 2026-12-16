@@ -1,7 +1,8 @@
 # ai-1: Claude plays the save
 
-**Status:** building
+**Status:** finished at 104 of 109, 2026-12-16 06:26 (save "ai-1 tree 104 of 109")
 **Started:** 2026-12-16
+**Page:** [ai-1 playthrough audit](https://claude.ai/artifact/3rtsNr4vMWQNDmLGLNm1oJ), from `artifacts/ai-1-run/`
 
 Jeff, 2026-12-16: "here's what I want / 1 mod as effective / 2 you to play a save to tech tree
 completion with dyson sphere the way you just played satisfactory. check last session and run i'm
@@ -86,3 +87,5 @@ restart you can restart yourself now".
 - The mecha researches these five itself, not the labs. Four are hidden in the tech tree until their own item has been picked up: Matter Recombinator (level 5), Silicon-based Neuron (6), Negentropy Singularity (7), Core Element (8). The game's queue would take them earlier; this run waits for the items, as a player has to.
 - 05:46 the first base reaches level 4, and no matrix falls. The game's own drop roll (`RandomDropItemOnce`), called 1,500 times per level, shows why: the level in the item table is a third of the one an enemy needs. The Dark Fog Matrix starts at level 12, the hidden techs' items at 15 (Matter Recombinator), 18 (Silicon-based Neuron), 21 (Negentropy Singularity) and 24 (Core Element). The two estimates above are both wrong because of it.
 - A base at level 4 gains about 130 points a minute and needs about 255,000 more for level 12: some 33 hours for the first of the five techs, hundreds for the last. This run ends at 104 of 109.
+- 05:59 the last technology's levels use 490 of every matrix a minute, and red runs out because green has first call on hydrogen. Red first brings it from 0 to 1,186 a minute; green and yellow then set the pace.
+- 06:26 Dyson Sphere Stress System finishes its sixth level, at 5 h 5 min of game time. That is every technology but the five from the Dark Fog: 104 of 109. The grower is stopped. The game is left running, with the foreman feeding the turret farms; all five bases are at level 4.

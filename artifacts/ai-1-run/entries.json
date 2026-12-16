@@ -1,0 +1,791 @@
+{
+ "lede": "From landing to Mission Completed in 3 h 38 min of game time, playing seed 11669111 with the Dark Fog on and normal resources. Every building and every research was paid for from what the factories mined and made.",
+ "status": [
+  {
+   "label": "Technologies done of 109",
+   "value": "104"
+  },
+  {
+   "label": "Mission Completed at",
+   "value": "3 h 38 min"
+  },
+  {
+   "label": "Planets built on",
+   "value": "3"
+  },
+  {
+   "label": "Mecha deaths, both undone by loading a save",
+   "value": "2"
+  }
+ ],
+ "techs": [
+  {
+   "id": 1,
+   "name": "Dyson Sphere Program",
+   "hour": 0,
+   "colour": "none"
+  },
+  {
+   "id": 1001,
+   "name": "Electromagnetism",
+   "hour": 0.278,
+   "colour": "none"
+  },
+  {
+   "id": 1601,
+   "name": "Basic Logistics System",
+   "hour": 0.334,
+   "colour": "none"
+  },
+  {
+   "id": 1401,
+   "name": "Automatic Metallurgy",
+   "hour": 0.351,
+   "colour": "none"
+  },
+  {
+   "id": 1201,
+   "name": "Basic Assembling",
+   "hour": 0.362,
+   "colour": "none"
+  },
+  {
+   "id": 1002,
+   "name": "Electromagnetic Matrix",
+   "hour": 0.398,
+   "colour": "none"
+  },
+  {
+   "id": 1801,
+   "name": "Weapon System",
+   "hour": 0.593,
+   "colour": "blue"
+  },
+  {
+   "id": 1402,
+   "name": "Smelting Purification",
+   "hour": 0.614,
+   "colour": "blue"
+  },
+  {
+   "id": 1411,
+   "name": "Steel Smelting",
+   "hour": 0.634,
+   "colour": "blue"
+  },
+  {
+   "id": 1101,
+   "name": "High-Efficiency Plasma Control",
+   "hour": 0.642,
+   "colour": "blue"
+  },
+  {
+   "id": 1120,
+   "name": "Fluid Storage Encapsulation",
+   "hour": 0.646,
+   "colour": "blue"
+  },
+  {
+   "id": 1412,
+   "name": "Thermal Power",
+   "hour": 0.648,
+   "colour": "blue"
+  },
+  {
+   "id": 1102,
+   "name": "Plasma Extract Refining",
+   "hour": 0.665,
+   "colour": "blue"
+  },
+  {
+   "id": 1111,
+   "name": "Energy Matrix",
+   "hour": 0.682,
+   "colour": "blue"
+  },
+  {
+   "id": 1805,
+   "name": "Engine",
+   "hour": 0.705,
+   "colour": "blue"
+  },
+  {
+   "id": 1121,
+   "name": "Basic Chemical Engineering",
+   "hour": 0.718,
+   "colour": "blue"
+  },
+  {
+   "id": 1311,
+   "name": "Semiconductor Material",
+   "hour": 0.756,
+   "colour": "blue"
+  },
+  {
+   "id": 1302,
+   "name": "Processor",
+   "hour": 0.896,
+   "colour": "blue"
+  },
+  {
+   "id": 1131,
+   "name": "Applied Superconductor",
+   "hour": 0.907,
+   "colour": "blue"
+  },
+  {
+   "id": 1701,
+   "name": "Electromagnetic Drive",
+   "hour": 0.908,
+   "colour": "blue"
+  },
+  {
+   "id": 1122,
+   "name": "Polymer Chemical Engineering",
+   "hour": 0.919,
+   "colour": "red"
+  },
+  {
+   "id": 1413,
+   "name": "Titanium Smelting",
+   "hour": 0.925,
+   "colour": "red"
+  },
+  {
+   "id": 1403,
+   "name": "Crystal Smelting",
+   "hour": 0.939,
+   "colour": "red"
+  },
+  {
+   "id": 1123,
+   "name": "High-Strength Crystal",
+   "hour": 0.983,
+   "colour": "red"
+  },
+  {
+   "id": 1124,
+   "name": "Structure Matrix",
+   "hour": 1.087,
+   "colour": "red"
+  },
+  {
+   "id": 1702,
+   "name": "Magnetic Levitation",
+   "hour": 1.108,
+   "colour": "red"
+  },
+  {
+   "id": 1501,
+   "name": "Solar Collection",
+   "hour": 1.111,
+   "colour": "blue"
+  },
+  {
+   "id": 1103,
+   "name": "X-Ray Cracking",
+   "hour": 1.129,
+   "colour": "red"
+  },
+  {
+   "id": 1711,
+   "name": "Super Magnetic Field Generator",
+   "hour": 1.185,
+   "colour": "red"
+  },
+  {
+   "id": 1502,
+   "name": "Photon Frequency Conversion",
+   "hour": 1.199,
+   "colour": "red"
+  },
+  {
+   "id": 1503,
+   "name": "Solar Sail Orbit System",
+   "hour": 1.238,
+   "colour": "red"
+  },
+  {
+   "id": 1504,
+   "name": "Ray Receiver",
+   "hour": 1.31,
+   "colour": "red"
+  },
+  {
+   "id": 1703,
+   "name": "Magnetic Particle Trap",
+   "hour": 1.379,
+   "colour": "red"
+  },
+  {
+   "id": 1132,
+   "name": "High-Strength Material",
+   "hour": 1.513,
+   "colour": "yellow"
+  },
+  {
+   "id": 1133,
+   "name": "Particle Control",
+   "hour": 1.568,
+   "colour": "yellow"
+  },
+  {
+   "id": 1312,
+   "name": "Information Matrix",
+   "hour": 1.63,
+   "colour": "red"
+  },
+  {
+   "id": 1202,
+   "name": "High-Speed Assembling",
+   "hour": 1.647,
+   "colour": "red"
+  },
+  {
+   "id": 1142,
+   "name": "Miniature Particle Collider",
+   "hour": 1.74,
+   "colour": "yellow"
+  },
+  {
+   "id": 1125,
+   "name": "Casimir Crystal",
+   "hour": 1.853,
+   "colour": "yellow"
+  },
+  {
+   "id": 1126,
+   "name": "High-Strength Glass",
+   "hour": 1.881,
+   "colour": "yellow"
+  },
+  {
+   "id": 1414,
+   "name": "High-Strength Titanium Alloy",
+   "hour": 1.893,
+   "colour": "yellow"
+  },
+  {
+   "id": 1521,
+   "name": "High-Strength Lightweight Structure",
+   "hour": 1.916,
+   "colour": "yellow"
+  },
+  {
+   "id": 1141,
+   "name": "Wave Function Interference",
+   "hour": 1.937,
+   "colour": "purple"
+  },
+  {
+   "id": 1143,
+   "name": "Strange Matter",
+   "hour": 1.964,
+   "colour": "yellow"
+  },
+  {
+   "id": 1104,
+   "name": "Reformed Refinement",
+   "hour": 1.996,
+   "colour": "red"
+  },
+  {
+   "id": 1303,
+   "name": "Quantum Chip",
+   "hour": 2.018,
+   "colour": "purple"
+  },
+  {
+   "id": 1704,
+   "name": "Gravitational Wave Refraction",
+   "hour": 2.072,
+   "colour": "yellow"
+  },
+  {
+   "id": 1705,
+   "name": "Gravity Matrix",
+   "hour": 2.207,
+   "colour": "yellow"
+  },
+  {
+   "id": 1134,
+   "name": "Deuterium Fractionation",
+   "hour": 2.514,
+   "colour": "red"
+  },
+  {
+   "id": 1511,
+   "name": "Energy Storage",
+   "hour": 2.517,
+   "colour": "red"
+  },
+  {
+   "id": 1105,
+   "name": "Holo Beacon",
+   "hour": 2.518,
+   "colour": "blue"
+  },
+  {
+   "id": 1602,
+   "name": "Upgraded Logistics System",
+   "hour": 2.518,
+   "colour": "blue"
+  },
+  {
+   "id": 1802,
+   "name": "Combustible Unit",
+   "hour": 2.519,
+   "colour": "blue"
+  },
+  {
+   "id": 1151,
+   "name": "Proliferator Mk.I",
+   "hour": 2.52,
+   "colour": "blue"
+  },
+  {
+   "id": 1826,
+   "name": "Battlefield Analysis Base",
+   "hour": 2.521,
+   "colour": "blue"
+  },
+  {
+   "id": 1112,
+   "name": "Hydrogen Fuel Rod",
+   "hour": 2.523,
+   "colour": "red"
+  },
+  {
+   "id": 1415,
+   "name": "Reclamation",
+   "hour": 2.525,
+   "colour": "blue"
+  },
+  {
+   "id": 1803,
+   "name": "Explosive Unit",
+   "hour": 2.527,
+   "colour": "red"
+  },
+  {
+   "id": 1152,
+   "name": "Proliferator Mk.II",
+   "hour": 2.628,
+   "colour": "red"
+  },
+  {
+   "id": 1153,
+   "name": "Proliferator Mk.III",
+   "hour": 2.67,
+   "colour": "yellow"
+  },
+  {
+   "id": 1505,
+   "name": "Planetary Ionosphere Utilization",
+   "hour": 2.781,
+   "colour": "green"
+  },
+  {
+   "id": 1506,
+   "name": "Dirac Inversion Mechanism",
+   "hour": 2.8,
+   "colour": "green"
+  },
+  {
+   "id": 1507,
+   "name": "Universe Matrix",
+   "hour": 3.007,
+   "colour": "green"
+  },
+  {
+   "id": 1416,
+   "name": "Mini Fusion Power Generation",
+   "hour": 3.01,
+   "colour": "yellow"
+  },
+  {
+   "id": 1513,
+   "name": "Geothermal Extraction",
+   "hour": 3.012,
+   "colour": "red"
+  },
+  {
+   "id": 1806,
+   "name": "Missile Turret",
+   "hour": 3.186,
+   "colour": "blue"
+  },
+  {
+   "id": 1603,
+   "name": "High-Efficiency Logistics System",
+   "hour": 3.187,
+   "colour": "red"
+  },
+  {
+   "id": 1819,
+   "name": "Prototype",
+   "hour": 3.188,
+   "colour": "blue"
+  },
+  {
+   "id": 1608,
+   "name": "Distribution Logistics System",
+   "hour": 3.19,
+   "colour": "red"
+  },
+  {
+   "id": 1113,
+   "name": "Thruster",
+   "hour": 3.193,
+   "colour": "red"
+  },
+  {
+   "id": 1812,
+   "name": "Titanium Ammo Box",
+   "hour": 3.196,
+   "colour": "red"
+  },
+  {
+   "id": 1512,
+   "name": "Interstellar Power Transmission",
+   "hour": 3.2,
+   "colour": "yellow"
+  },
+  {
+   "id": 1804,
+   "name": "Crystal Explosive Unit",
+   "hour": 3.204,
+   "colour": "purple"
+  },
+  {
+   "id": 1712,
+   "name": "Satellite Power Distribution System",
+   "hour": 3.209,
+   "colour": "yellow"
+  },
+  {
+   "id": 1203,
+   "name": "Quantum Printing",
+   "hour": 3.226,
+   "colour": "purple"
+  },
+  {
+   "id": 1305,
+   "name": "Mesoscopic Quantum Entanglement",
+   "hour": 3.247,
+   "colour": "purple"
+  },
+  {
+   "id": 1417,
+   "name": "Plane-Filter Smelting",
+   "hour": 3.35,
+   "colour": "purple"
+  },
+  {
+   "id": 1522,
+   "name": "Vertical Launching Silo",
+   "hour": 3.392,
+   "colour": "purple"
+  },
+  {
+   "id": 1808,
+   "name": "Signal Tower",
+   "hour": 3.394,
+   "colour": "red"
+  },
+  {
+   "id": 1807,
+   "name": "Implosion Cannon",
+   "hour": 3.396,
+   "colour": "red"
+  },
+  {
+   "id": 1604,
+   "name": "Planetary Logistics System",
+   "hour": 3.399,
+   "colour": "red"
+  },
+  {
+   "id": 1810,
+   "name": "Jammer Tower",
+   "hour": 3.404,
+   "colour": "red"
+  },
+  {
+   "id": 1820,
+   "name": "Precision Drone",
+   "hour": 3.415,
+   "colour": "red"
+  },
+  {
+   "id": 1607,
+   "name": "Integrated Logistics System",
+   "hour": 3.425,
+   "colour": "yellow"
+  },
+  {
+   "id": 1821,
+   "name": "Attack Drone",
+   "hour": 3.435,
+   "colour": "yellow"
+  },
+  {
+   "id": 1813,
+   "name": "Superalloy Ammo Box",
+   "hour": 3.448,
+   "colour": "yellow"
+  },
+  {
+   "id": 1114,
+   "name": "Reinforced Thruster",
+   "hour": 3.466,
+   "colour": "red"
+  },
+  {
+   "id": 1814,
+   "name": "High-Explosive Shell Set",
+   "hour": 3.472,
+   "colour": "red"
+  },
+  {
+   "id": 1809,
+   "name": "Planetary Defense System",
+   "hour": 3.479,
+   "colour": "red"
+  },
+  {
+   "id": 1605,
+   "name": "Interstellar Logistics System",
+   "hour": 3.498,
+   "colour": "yellow"
+  },
+  {
+   "id": 1824,
+   "name": "Suppressing Capsule",
+   "hour": 3.508,
+   "colour": "yellow"
+  },
+  {
+   "id": 1822,
+   "name": "Corvette",
+   "hour": 3.516,
+   "colour": "purple"
+  },
+  {
+   "id": 1815,
+   "name": "Supersonic Missile Set",
+   "hour": 3.527,
+   "colour": "yellow"
+  },
+  {
+   "id": 1811,
+   "name": "Plasma Turret",
+   "hour": 3.542,
+   "colour": "purple"
+  },
+  {
+   "id": 1606,
+   "name": "Gas Giants Exploitation",
+   "hour": 3.624,
+   "colour": "yellow"
+  },
+  {
+   "id": 1816,
+   "name": "Crystal Shell Set",
+   "hour": 3.629,
+   "colour": "purple"
+  },
+  {
+   "id": 1508,
+   "name": "Mission Completed !",
+   "hour": 3.631,
+   "colour": "white"
+  },
+  {
+   "id": 1823,
+   "name": "Destroyer",
+   "hour": 3.649,
+   "colour": "green"
+  },
+  {
+   "id": 1304,
+   "name": "Photon Spotlight Mining",
+   "hour": 3.799,
+   "colour": "green"
+  },
+  {
+   "id": 1145,
+   "name": "Controlled Annihilation Reaction",
+   "hour": 3.894,
+   "colour": "green"
+  },
+  {
+   "id": 1817,
+   "name": "Gravity Missile Set",
+   "hour": 4.037,
+   "colour": "green"
+  },
+  {
+   "id": 1144,
+   "name": "Artificial Star",
+   "hour": 4.087,
+   "colour": "green"
+  },
+  {
+   "id": 1818,
+   "name": "Antimatter Capsule",
+   "hour": 4.211,
+   "colour": "green"
+  },
+  {
+   "id": 1523,
+   "name": "Dyson Sphere Stress System",
+   "hour": 5.091,
+   "colour": "green"
+  }
+ ],
+ "total": 109,
+ "marks": [
+  {
+   "id": 1002,
+   "label": "Blue matrix"
+  },
+  {
+   "id": 1111,
+   "label": "Red matrix"
+  },
+  {
+   "id": 1124,
+   "label": "Yellow matrix"
+  },
+  {
+   "id": 1312,
+   "label": "Purple matrix"
+  },
+  {
+   "id": 1705,
+   "label": "Green matrix"
+  },
+  {
+   "id": 1508,
+   "label": "Mission Completed"
+  }
+ ],
+ "open": {
+  "title": "Not done: the five Dark Fog technologies",
+  "text": [
+   "Dark Fog Lens, Matter Recombination, Digital Analog Computation, Negentropy Recursion and High-Density Controlled Annihilation cost 5,600 Dark Fog matrices between them. Enemies drop those from level 12, and four of the five stay hidden until an item from level 15, 18, 21 or 24 has been picked up.",
+   "All five bases are at level 4 after an hour and three quarters of farming. At the pace measured, level 12 is about 33 more hours of play away and level 24 hundreds."
+  ]
+ },
+ "entries": [
+  {
+   "title": "Landing with nothing",
+   "when": "01:09 to 01:30",
+   "text": [
+    "Ore dug by hand paid for the first ten magnetic coils, and those for Electromagnetism. It gave one miner, one turbine and one tower.",
+    "The first storage box changed the game: from then on a foreman inside the mod carried every item, from machines to boxes and from boxes to machines, instead of belts. The first blue matrices came out 13 minutes after landing."
+   ],
+   "shot": {
+    "src": "img/01-first-machines.jpg",
+    "caption": "The first machines at night, ten minutes after landing."
+   }
+  },
+  {
+   "title": "The home island fills up",
+   "when": "01:30 to 01:51",
+   "text": [
+    "Outposts for stone and coal, four oil seeps, and the first red matrices 29 minutes after landing. By 01:43 about 250 machines, 115 wind turbines and 18 coal plants covered the island, and gauss turrets had held off two Dark Fog attacks."
+   ],
+   "shot": {
+    "src": "img/03-campus-from-above.jpg",
+    "caption": "The campus at 01:43. Matrix labs are the white domes, red turbines stand in the sea."
+   }
+  },
+  {
+   "title": "Flying to other planets",
+   "when": "01:51 to 02:28",
+   "text": [
+    "The game's fast travel only works in sandbox mode, so the mod got a pilot that flies the mecha on its own engines and energy.",
+    "At 02:15 the mecha ran out of energy in orbit, fell and was destroyed. I loaded the autosave from a minute before take-off, and the pilot has kept 15% to land with ever since. The second try landed on Arietis IV, where titanium and silicon gave the first yellow matrices."
+   ],
+   "shot": {
+    "src": "img/04-arietis-iv.jpg",
+    "caption": "The yellow matrix site on Arietis IV, seen from high up: from this far the game draws only the machines' icons."
+   }
+  },
+  {
+   "title": "A third planet, and purple and green",
+   "when": "02:38 to 03:14",
+   "text": [
+    "Arietis III became the main site: wind turbines by the hundred, 50 more labs, then processors, quantum chips and deuterium. The first purple matrices came at 02:45 and the first green ones at 03:14.",
+    "The Dark Fog took 43 turbines here and 13 buildings of a silicon mine. Turret groups went up where it had struck."
+   ],
+   "shot": {
+    "src": "img/05-arietis-iii-campus.jpg",
+    "caption": "The first site on Arietis III at night. Each icon is a machine and what it makes."
+   }
+  },
+  {
+   "title": "Finding what everything waits for",
+   "when": "03:17 to 03:41",
+   "text": [
+    "Most of the night went into bottlenecks. Half of all coal was going into generators; coal plants came down and turbines, later fusion, took over. Feeding the scarcest line first took red matrices from 0 to 500 a minute.",
+    "Proliferators then gave up to 25% more from the same ore: yellow went from 144 to 620 a minute."
+   ],
+   "shot": {
+    "src": "img/08-south-campus.jpg",
+    "caption": "The second site on Arietis III, with day turning to night across it."
+   }
+  },
+  {
+   "title": "Sails, photons and white matrices",
+   "when": "03:06 to 04:33",
+   "text": [
+    "Solar sails launched into orbit round the star feed 60 ray receivers near the north pole, where it is light all day. The photons become antimatter, and the first white matrices came at 04:05.",
+    "At 04:07 the mecha landed 60 metres from a Dark Fog base and was shot. I loaded the save of 03:57 and played ten minutes again. The pilot now keeps clear of bases.",
+    "All launchers aimed at one orbit, which they could reach an eighth of the day. Two orbits over the star's poles fixed that: 540 sails a minute became 3,600."
+   ],
+   "shot": {
+    "src": "img/06-receivers.jpg",
+    "caption": "Ray receivers in their grid, with sails streaking up on the left to join the swarm."
+   }
+  },
+  {
+   "title": "Mission Completed",
+   "when": "04:57",
+   "text": [
+    "The game's final research finished at 3 h 38 min of game time. It needs only white matrices, so it ran while the other colours caught up."
+   ],
+   "shot": {
+    "src": "img/12-mission-completed.jpg",
+    "caption": "The game a minute later, with other research already running. Arietis III under attack, as it was most of the night."
+   }
+  },
+  {
+   "title": "Farming the Dark Fog",
+   "when": "04:37 onwards",
+   "text": [
+    "The last five technologies cost 5,600 Dark Fog matrices, which only the Dark Fog drops, and all five of its bases were level 0.",
+    "Rings of turrets 60 metres from each base reach the units it sends out but not the base itself, so it keeps sending them, and every fight makes it stronger. By 05:30 all five were at level 3, and the first reached level 4 at 05:46.",
+    "Then no matrix fell. Trying the game's own drop roll 1,500 times per level showed that matrices start at level 12, not at the 4 in the item table."
+   ],
+   "shot": {
+    "src": "img/10-farm.jpg",
+    "caption": "The first turret ring at dusk, firing at the base on the horizon."
+   }
+  },
+  {
+   "title": "The rest of the tree",
+   "when": "04:57 to 06:26",
+   "text": [
+    "The ordinary technologies that were left all need green matrices, and those need a lot of hydrogen. More crackers, sprayed refineries and quantum chip machines took green from 110 to more than 400 a minute, and at times 525.",
+    "The last of them, Dyson Sphere Stress System, has six levels that each cost more than the one before. It finished at 06:26, after 5 h 5 min of game time."
+   ],
+   "shot": {
+    "src": "img/15-here.jpg",
+    "caption": "The mecha on the home planet, with an oil extractor, a gauss turret and wind turbines."
+   }
+  }
+ ]
+}

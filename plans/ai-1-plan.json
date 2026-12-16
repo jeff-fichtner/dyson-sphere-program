@@ -620,7 +620,7 @@
     {"name":"farm102c salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102c","near":true},
     {"name":"farm102d salvage","item":"Battlefield Analysis Base","count":1,"at":"farm102d","near":true}
   ],
-  "first": ["Deuteron Fuel Rod","Titanium Alloy","Gravity Matrix","Quantum Chip","Graviton Lens","Strange Matter","Plane Filter","Casimir Crystal","Energy Matrix","Titanium Glass","Sulfuric Acid","Information Matrix","Particle Broadband","Carbon Nanotube","Plastic","Particle Container","Structure Matrix","Titanium Crystal","Organic Crystal","Diamond","Energetic Graphite","Mini Fusion Power Plant","Super-magnetic Ring","Proliferator Mk.III","Proliferator Mk.II","Proliferator Mk.I","Graphene","Electromagnetic Turbine","Electric Motor","Gear"],
+  "first": ["Energy Matrix","Deuteron Fuel Rod","Titanium Alloy","Gravity Matrix","Quantum Chip","Graviton Lens","Strange Matter","Plane Filter","Casimir Crystal","Titanium Glass","Sulfuric Acid","Information Matrix","Particle Broadband","Carbon Nanotube","Plastic","Particle Container","Structure Matrix","Titanium Crystal","Organic Crystal","Diamond","Energetic Graphite","Mini Fusion Power Plant","Super-magnetic Ring","Proliferator Mk.III","Proliferator Mk.II","Proliferator Mk.I","Graphene","Electromagnetic Turbine","Electric Motor","Gear"],
   "spray": ["Proliferator Mk.III","Proliferator Mk.II"],
   "sprayed": ["Gravity Matrix","Structure Matrix","Energy Matrix","Information Matrix","Electromagnetic Matrix","Universe Matrix","Quantum Chip","Plane Filter","Casimir Crystal","Graviton Lens","Refined Oil","Titanium Crystal","Organic Crystal","Plastic","Particle Broadband","Processor","Microcrystalline Component","Carbon Nanotube","Titanium Alloy","Hydrogen"]
 }
