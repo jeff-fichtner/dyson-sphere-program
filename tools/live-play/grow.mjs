@@ -90,7 +90,7 @@ async function round(plan) {
         say(name, `short of power: ${grid.capacityMW} of ${grid.neededMW} MW, and no ${group.item}`);
         continue;
       }
-      const built = await call("place", { item: group.item, count: Math.min(has(group.item), 10), ...site });
+      const built = await call("place", { item: group.item, count: Math.min(has(group.item), group.step ?? 10), ...site });
       say(name, { built: built.built.length, stopped: built.stopped });
       all = await look(plan);
       continue;
@@ -116,6 +116,9 @@ async function round(plan) {
       : await call("place", { item: group.item, count: can, recipe: group.recipe?.toString(), ...site });
     if (group.name === "research" && built.built.length > 0) {
       await call("set_recipe", { ids: built.built, recipe: "research" });
+    }
+    if (group.item === "EM-Rail Ejector" && built.built.length > 0) {
+      await call("sail_orbit", { orbit: 1, ejectors: built.built });
     }
     if (built.stopped?.startsWith("no ")) {
       full.set(key, Date.now());

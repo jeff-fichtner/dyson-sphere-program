@@ -19,13 +19,37 @@ namespace Dsp.Live.Tools
         private const float ReachMargin = 0.6f;
         private const int FrameMilliseconds = 12;
 
+        /// <summary>No two buildings that overlap have their middles further apart than this.</summary>
+        private const float CubeMetres = 12;
+
         private readonly PlanetFactory _factory;
         private readonly BlueprintPaster _paster = new BlueprintPaster();
         private readonly Stopwatch _frame = Stopwatch.StartNew();
 
+        /// <summary>What stands where, by cubes of space: asking every building about every spot takes seconds on a full planet.</summary>
+        private readonly Dictionary<(int, int, int), List<(Vector3 Place, float Narrow)>> _standing = new Dictionary<(int, int, int), List<(Vector3, float)>>();
+        private readonly Dictionary<(int, int, int), List<(Vector3 Place, float Narrow)>> _veins = new Dictionary<(int, int, int), List<(Vector3, float)>>();
+
+        /// <summary>The towers of every grid with a generator; read again once another is built.</summary>
+        private List<PowerNodeComponent>? _nodes;
+
         public Placer(PlanetFactory factory)
         {
             _factory = factory;
+            for (var i = 1; i < factory.entityCursor; i++)
+            {
+                if (factory.entityPool[i].id == i)
+                {
+                    Stand(_standing, factory.entityPool[i].pos, Narrow(LDB.items.Select(factory.entityPool[i].protoId).prefabDesc));
+                }
+            }
+            for (var i = 1; i < factory.veinCursor; i++)
+            {
+                if (factory.veinPool[i].id == i)
+                {
+                    Stand(_veins, factory.veinPool[i].pos, 0);
+                }
+            }
             BuildingTools.Builder(factory);
         }
 
@@ -68,8 +92,13 @@ namespace Dsp.Live.Tools
                         _frame.Restart();
                     }
                     var spot = spots[i];
-                    if (spot == Vector3.zero || NearVein(spot) || Taken(spot, desc))
+                    if (spot == Vector3.zero)
                     {
+                        continue;
+                    }
+                    if (NearVein(spot) || Taken(spot, desc))
+                    {
+                        spots[i] = Vector3.zero;
                         continue;
                     }
                     if (needsCover && !Covered(spot))
@@ -318,13 +347,18 @@ namespace Dsp.Live.Tools
                 throw new ToolException($"The player doesn't carry a {item.name}");
             }
             id = BlueprintTools.Order(_factory, _paster, true).Single();
+            Stand(_standing, _factory.entityPool[id].pos, Narrow(item.prefabDesc));
+            if (item.prefabDesc.isPowerNode)
+            {
+                _nodes = null;
+            }
             return true;
         }
 
         private List<PowerNodeComponent> Nodes()
         {
             var power = _factory.powerSystem;
-            return power.nodePool
+            return _nodes ??= power.nodePool
                 .Take(power.nodeCursor)
                 .Where(n => n.id > 0 && power.netPool[n.networkId].generators.Count > 0)
                 .ToList();
@@ -344,29 +378,45 @@ namespace Dsp.Live.Tools
 
         private bool NearVein(Vector3 spot)
         {
-            return _factory.veinPool
-                .Take(_factory.veinCursor)
-                .Any(v => v.id > 0 && (v.pos - spot).sqrMagnitude < VeinMetres * VeinMetres);
+            return Around(_veins, spot).Any(v => (v.Place - spot).sqrMagnitude < VeinMetres * VeinMetres);
         }
 
         /// <summary>Whether a building stands so close that the two must overlap: it saves asking the game.</summary>
         private bool Taken(Vector3 spot, PrefabDesc desc)
         {
             var own = Narrow(desc);
-            for (var i = 1; i < _factory.entityCursor; i++)
+            return Around(_standing, spot).Any(b => (b.Place - spot).sqrMagnitude < (own + b.Narrow) * (own + b.Narrow));
+        }
+
+        private static void Stand(Dictionary<(int, int, int), List<(Vector3 Place, float Narrow)>> cubes, Vector3 place, float narrow)
+        {
+            var cube = Cube(place);
+            if (!cubes.TryGetValue(cube, out var inside))
             {
-                ref var entity = ref _factory.entityPool[i];
-                if (entity.id != i)
+                inside = new List<(Vector3, float)>();
+                cubes[cube] = inside;
+            }
+            inside.Add((place, narrow));
+        }
+
+        private static IEnumerable<(Vector3 Place, float Narrow)> Around(Dictionary<(int, int, int), List<(Vector3 Place, float Narrow)>> cubes, Vector3 spot)
+        {
+            var (x, y, z) = Cube(spot);
+            for (var i = 0; i < 27; i++)
+            {
+                if (cubes.TryGetValue((x - 1 + (i % 3), y - 1 + (i / 3 % 3), z - 1 + (i / 9)), out var inside))
                 {
-                    continue;
-                }
-                var both = own + Narrow(LDB.items.Select(entity.protoId).prefabDesc);
-                if ((entity.pos - spot).sqrMagnitude < both * both)
-                {
-                    return true;
+                    foreach (var one in inside)
+                    {
+                        yield return one;
+                    }
                 }
             }
-            return false;
+        }
+
+        private static (int, int, int) Cube(Vector3 place)
+        {
+            return ((int)Math.Floor(place.x / CubeMetres), (int)Math.Floor(place.y / CubeMetres), (int)Math.Floor(place.z / CubeMetres));
         }
 
         private static float Narrow(PrefabDesc desc)

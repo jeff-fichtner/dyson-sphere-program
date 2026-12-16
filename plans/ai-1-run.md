@@ -48,3 +48,7 @@ restart you can restart yourself now".
 - 02:08 X-ray cracking turns spare refined oil into hydrogen; red matrices go from 12 to 20 working labs.
 - 02:15 the mecha ran out of energy in orbit, fell 48 m and was destroyed. Loaded the autosave of a minute before take-off. The pilot now keeps 15% to land with.
 - 02:27 first landing on Arietis IV (104), flown with the game's own thrust. Titanium, silicon and the yellow-matrix machines go up in 10 seconds from what the boxes hold.
+- 02:28 first yellow matrices (hour 1.47).
+- 02:38 home again: 17 of the 20 oil seeps and all the coal.
+- 02:42 third planet, Arietis III: 246 wind turbines, 250 machines, 50 more labs. The placer was made ten times faster on the way.
+- 02:45 first purple matrices (hour 1.74).
