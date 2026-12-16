@@ -6,13 +6,25 @@ namespace Dsp.Live.Tools
 {
     public static class ViewTools
     {
-        [LiveTool("screenshot", "A picture of what the player sees, with the game's windows, or of the world alone.")]
+        [LiveTool("screenshot", "A picture of what the player sees, with the game's windows, or of the world alone, or of a place on the planet the player is on, seen from the air.")]
         public static IEnumerator Screenshot(
             [Arg("The world alone, without the game's windows")] bool worldOnly = false,
-            [Arg("Its width in pixels")] int width = 1280)
+            [Arg("Its width in pixels")] int width = 1280,
+            [Arg("Look at this latitude instead of the player's view")] double? latitude = null,
+            [Arg("Look at this longitude")] double? longitude = null,
+            [Arg("From this many metres away")] float distance = 60,
+            [Arg("How far down the camera looks, in degrees: 90 is straight down")] float tilt = 45,
+            [Arg("The way the camera looks, in degrees from north")] float heading = 0)
         {
             yield return new WaitForEndOfFrame();
-            var full = worldOnly ? World(width) : ScreenCapture.CaptureScreenshotAsTexture();
+            Pose? from = null;
+            if (latitude != null && longitude != null)
+            {
+                var place = Here.Ground(Here.Planet(0), latitude.Value, longitude.Value);
+                var facing = Maths.SphericalRotation(place, heading) * Quaternion.Euler(tilt, 0, 0);
+                from = new Pose(place - (facing * Vector3.forward * distance), facing);
+            }
+            var full = worldOnly || from != null ? World(width, from) : ScreenCapture.CaptureScreenshotAsTexture();
             var picture = full.width > width ? Shrink(full, width) : full;
             var size = new { picture.width, picture.height };
             var bytes = picture.EncodeToJPG(85);
@@ -21,14 +33,20 @@ namespace Dsp.Live.Tools
             yield return new Answer(size, bytes, "image/jpeg");
         }
 
-        private static Texture2D World(int width)
+        private static Texture2D World(int width, Pose? from)
         {
             var camera = GameCamera.main != null ? GameCamera.main : throw new ToolException("The game has no camera now");
             var target = RenderTexture.GetTemporary(width, Mathf.RoundToInt(width / camera.aspect), 24);
             var before = camera.targetTexture;
+            var view = new Pose(camera.transform.position, camera.transform.rotation);
+            if (from != null)
+            {
+                camera.transform.SetPositionAndRotation(from.Value.position, from.Value.rotation);
+            }
             camera.targetTexture = target;
             camera.Render();
             camera.targetTexture = before;
+            camera.transform.SetPositionAndRotation(view.position, view.rotation);
             return Read(target);
         }
 

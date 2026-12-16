@@ -53,6 +53,14 @@ async function round(plan) {
     const connected = await call("connect_power", { ids: dark });
     say("connecting", { buildings: dark.length, towers: connected.towers, stopped: connected.stopped });
   }
+  if (standing["lab with nothing to do"] > 0) {
+    // A lab set to research while nothing is being researched forgets it.
+    const labs = (await call("buildings", { item: "Matrix Lab", planet: here, limit: 500 })).shown;
+    const idle = labs.filter((l) => !l.recipe && !l.researching).map((l) => l.id);
+    if (idle.length > 0 && all.research.length > 0) {
+      await call("set_recipe", { ids: idle, recipe: "research" });
+    }
+  }
   for (const group of plan.build) {
     if ((group.planet ?? plan.home) !== here) {
       continue;
