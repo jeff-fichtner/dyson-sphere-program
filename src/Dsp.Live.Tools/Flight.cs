@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using Dsp.Live.Protocol;
 using HarmonyLib;
@@ -28,6 +29,17 @@ namespace Dsp.Live.Tools
         /// <summary>Below this share of its energy the mecha lands where it is: without energy it falls, and a fall destroys it.</summary>
         private const double EnergyToLand = 0.15;
 
+        /// <summary>After this many steps at one height something holds the mecha: a machine's arm above it, or a roof below.</summary>
+        private const int WedgedSteps = 120;
+
+        private const float StepAsideMetres = 6;
+
+        /// <summary>The mecha comes down no nearer than this to a base of the Dark Fog, whose units would shoot it.</summary>
+        private const float BaseMetres = 180;
+
+        /// <summary>How high it flies while it gets away from one.</summary>
+        private const float PassingAltitude = 40;
+
         private static readonly Harmony Patches = new Harmony("dsp.live.flight");
 
         private static Flight? _instance;
@@ -35,6 +47,9 @@ namespace Dsp.Live.Tools
         private PlanetData _destination = null!;
         private double _topSpeed;
         private bool _landing;
+        private float _height;
+        private int _stepsAtHeight;
+        private int _stepsAside;
 
         public static Flight? Current
         {
@@ -85,6 +100,10 @@ namespace Dsp.Live.Tools
         {
             if (_instance == null)
             {
+                if (GameMain.localPlanet == null)
+                {
+                    throw new ToolException("There is no planet below to land on; name one to fly to");
+                }
                 Depart(GameMain.localPlanet, 0);
             }
             _instance!._landing = true;
@@ -120,12 +139,20 @@ namespace Dsp.Live.Tools
                 case EMovementState.Sail:
                     Steer(player);
                     break;
+                case EMovementState.Fly when _landing && NearestBase(player) is { } enemy:
+                    player.controller.actionFly.targetAltitude = PassingAltitude;
+                    var up = player.position.normalized;
+                    var away = Vector3.ProjectOnPlane(player.position - enemy, up).normalized;
+                    player.Order(OrderNode.MoveTo(player.position + (away * BaseMetres / 4)), false);
+                    break;
                 case EMovementState.Fly when _landing:
                     var fly = player.controller.actionFly;
                     fly.targetAltitude = Math.Max(fly.currentAltitude - 4, 0);
+                    ComeFree(player);
                     break;
                 case EMovementState.Fly:
                     Climb(player);
+                    ComeFree(player);
                     break;
                 case EMovementState.Walk when _landing:
                 case EMovementState.Drift when _landing:
@@ -137,6 +164,48 @@ namespace Dsp.Live.Tools
                     GoOver(player, EMovementState.Fly);
                     break;
             }
+        }
+
+        /// <summary>Where the nearest base of the Dark Fog stands, when it is too near to land.</summary>
+        private static Vector3? NearestBase(Player player)
+        {
+            var factory = player.planetData?.factory;
+            if (factory == null)
+            {
+                return null;
+            }
+            var bases = factory.enemySystem.bases;
+            var near = Enumerable
+                .Range(1, Math.Max(bases.cursor - 1, 0))
+                .Where(i => bases.buffer[i] != null && bases.buffer[i].id == i)
+                .Select(i => (Vector3)factory.enemyPool[bases.buffer[i].enemyId].pos)
+                .Where(b => Vector3.Distance(b, player.position) < BaseMetres)
+                .OrderBy(b => Vector3.Distance(b, player.position))
+                .ToList();
+            return near.Count == 0 ? (Vector3?)null : near[0];
+        }
+
+        /// <summary>Moves the mecha sideways, each time in another direction, when it neither rises nor sinks any more.</summary>
+        private void ComeFree(Player player)
+        {
+            var height = player.controller.actionFly.currentAltitude;
+            if (Math.Abs(height - _height) > 0.5f)
+            {
+                _height = height;
+                _stepsAtHeight = 0;
+                return;
+            }
+            _stepsAtHeight++;
+            if (_stepsAtHeight < WedgedSteps)
+            {
+                return;
+            }
+            _stepsAtHeight = 0;
+            var up = player.position.normalized;
+            var ahead = Vector3.ProjectOnPlane(player.transform.forward, up).normalized;
+            var aside = Quaternion.AngleAxis(100 * _stepsAside, up) * ahead;
+            _stepsAside++;
+            player.Order(OrderNode.MoveTo(player.position + (aside * StepAsideMetres)), false);
         }
 
         private static bool OnGround(Player player)

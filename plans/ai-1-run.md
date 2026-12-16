@@ -52,3 +52,20 @@ restart you can restart yourself now".
 - 02:38 home again: 17 of the 20 oil seeps and all the coal.
 - 02:42 third planet, Arietis III: 246 wind turbines, 250 machines, 50 more labs. The placer was made ten times faster on the way.
 - 02:45 first purple matrices (hour 1.74).
+- 02:50 pumps at home, two more iron patches; 02:53 the first research that uses all 80 labs.
+- 02:55 the Dark Fog on Arietis III took 43 turbines and, on Arietis IV, 13 buildings of a silicon mine. Turret groups stand at both places since.
+- 03:02 second campus on Arietis III, with solar sails; quantum chips and deuterium.
+- 03:06 the first sails reach orbit. Launchers near the equator hardly ever see the orbit at the right angle; at 58 to 60 degrees they fire nearly half the day. 67 of them by 03:15.
+- 03:14 first gravity matrices (hour 2.2).
+- 03:17 the production tool counted 10 seconds as a minute; corrected, it shows half of all coal going into generators.
+- 03:22 the foreman gets a list of what to feed first: red matrices go from 0 to 500 a minute.
+- 03:25 900 wind turbines at home; its 56 coal plants come down, and graphite goes from 2200 to 3500 a minute.
+- 03:29 a second green-matrix line at home. Hydrogen is now what everything waits for.
+- 03:31 the coal plants go up again on Arietis III, where there was no more room for wind and coal is now to spare.
+- 03:35 fractionators turn hydrogen into deuterium one for one; the foreman feeds them the way a loop of belts does.
+- 03:41 proliferators. The foreman sprays what it carries: it uses the proliferators up, and sprays no more than the coaters in the boxes could. Green goes from 92 to 172 a minute and yellow from 144 to 620, from the same oil.
+- 03:53 Planetary Ionosphere Utilization and Dirac Inversion: photons and antimatter open.
+- 04:01 60 ray receivers near the north pole of Arietis III, in light all day, make critical photons: 31 a minute.
+- 04:05 first white matrices.
+- 04:07 the mecha landed 60 metres from the Dark Fog's base at home and was shot. The save of 03:57 was loaded, so about ten minutes were played again. The game was restarted too: a broken leftover of the first pilot had kept its error flag on, and with it the autosaves off. The pilot now flies clear of bases before it comes down, and works itself free when it is wedged between buildings.
+- 04:13 54 water pumps at home; acid, and with it graphene and purple matrices, waited for water.

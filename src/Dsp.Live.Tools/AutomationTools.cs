@@ -19,7 +19,10 @@ namespace Dsp.Live.Tools
             [Arg("The limit of every other item")] int? defaultLimit = null,
             [Arg("What generators and the mecha burn, first choice first, and how many of it must stay in the boxes: {\"Hydrogen\": 300, \"Coal\": 0}; replaces the list")] JObject? fuels = null,
             [Arg("What turrets fire, first choice first; replaces the list")] string[]? ammo = null,
-            [Arg("What to research, in order, by name or id; replaces the list")] string[]? research = null)
+            [Arg("What to research, in order, by name or id; replaces the list")] string[]? research = null,
+            [Arg("What to feed before anything else while there is less of it than its limit, first choice first; replaces the list")] string[]? first = null,
+            [Arg("Proliferators to spray with, first choice first: they are used up, and each spray coater in the boxes sprays 30 items a second; replaces the list")] string[]? spray = null,
+            [Arg("What to make from sprayed ingredients; matrices for research are sprayed too. Replaces the list")] string[]? sprayed = null)
         {
             var foreman = Foreman.Instance;
             foreman.DefaultLimit = defaultLimit ?? foreman.DefaultLimit;
@@ -28,6 +31,13 @@ namespace Dsp.Live.Tools
             Replace(foreman.Fuels, fuels?.Properties().Select(f => (Here.Item(f.Name).ID, f.Value.Value<int>())));
             Replace(foreman.Ammo, ammo?.Select(a => Here.Item(a).ID));
             Replace(foreman.Research, research?.Select(r => Here.Tech(r).ID));
+            Replace(foreman.First, first?.Select(f => Here.Item(f).ID));
+            Replace(foreman.Spray, spray?.Select(p => Here.Item(p).ID));
+            if (sprayed != null)
+            {
+                foreman.Sprayed.Clear();
+                foreman.Sprayed.UnionWith(sprayed.Select(s => Here.Item(s).ID));
+            }
             foreman.Working = working ?? foreman.Working;
             return new
             {
@@ -39,6 +49,9 @@ namespace Dsp.Live.Tools
                 fuels = foreman.Fuels.ToDictionary(f => Here.ItemName(f.Item), f => f.Above),
                 ammo = foreman.Ammo.Select(Here.ItemName),
                 research = foreman.Research.Select(r => LDB.techs.Select(r).name),
+                first = foreman.First.Select(Here.ItemName),
+                spray = foreman.Spray.Select(Here.ItemName),
+                sprayed = foreman.Sprayed.Select(Here.ItemName),
             };
         }
 

@@ -15,6 +15,9 @@ namespace Dsp.Live.Tools
     internal sealed class Placer : IDisposable
     {
         private const float GridMetres = 1.3f;
+        /// <summary>The room the mecha needs to walk out from between new buildings.</summary>
+        private const float MechaMetres = 4;
+
         private const float VeinMetres = 4;
         private const float ReachMargin = 0.6f;
         private const int FrameMilliseconds = 12;
@@ -381,10 +384,14 @@ namespace Dsp.Live.Tools
             return Around(_veins, spot).Any(v => (v.Place - spot).sqrMagnitude < VeinMetres * VeinMetres);
         }
 
-        /// <summary>Whether a building stands so close that the two must overlap: it saves asking the game.</summary>
+        /// <summary>Whether a building or the mecha stands so close that the two must overlap: it saves asking the game.</summary>
         private bool Taken(Vector3 spot, PrefabDesc desc)
         {
             var own = Narrow(desc);
+            if ((GameMain.mainPlayer.position - spot).sqrMagnitude < (own + MechaMetres) * (own + MechaMetres))
+            {
+                return true;
+            }
             return Around(_standing, spot).Any(b => (b.Place - spot).sqrMagnitude < (own + b.Narrow) * (own + b.Narrow));
         }
 

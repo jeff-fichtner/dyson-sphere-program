@@ -193,6 +193,9 @@ namespace Dsp.Live.Tools
                 throw new ToolException("over is 1m, 10m, 1h, 10h or 100h");
             }
             var minutes = new[] { 1.0, 10, 60, 600, 6000 }[level];
+            // The game keeps a window of 10 seconds before the one of a minute, and what is used 7 places after what is made.
+            var made = level + 1;
+            var used = made + 7;
             var data = Here.Data;
             var only = item == null ? 0 : Here.Item(item).ID;
             var totals = new SortedDictionary<int, (long Made, long Used)>();
@@ -207,7 +210,7 @@ namespace Dsp.Live.Tools
                         continue;
                     }
                     totals.TryGetValue(product.itemId, out var sum);
-                    totals[product.itemId] = (sum.Made + product.total[level], sum.Used + product.total[level + 7]);
+                    totals[product.itemId] = (sum.Made + product.total[made], sum.Used + product.total[used]);
                 }
             }
             return totals

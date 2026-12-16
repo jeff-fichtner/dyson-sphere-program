@@ -37,10 +37,10 @@ const counts = (planet) => Object.fromEntries(Object.entries(planet?.machines ??
 /** The whole factory, after making sure the foreman works with the settings of the plan: a reloaded mod forgets them. */
 async function look(plan) {
   const all = await call("overview");
-  const { limits, keep, defaultLimit, fuels, ammo, research } = plan;
-  const wanted = JSON.stringify([limits, keep, defaultLimit, fuels, ammo, research]);
+  const { limits, keep, defaultLimit, fuels, ammo, research, first, spray, sprayed } = plan;
+  const wanted = JSON.stringify([limits, keep, defaultLimit, fuels, ammo, research, first, spray, sprayed]);
   if (wanted !== settings || !all.foremanWorking) {
-    await call("foreman", { working: true, limits, keep, defaultLimit, fuels, ammo, research });
+    await call("foreman", { working: true, limits, keep, defaultLimit, fuels, ammo, research, first, spray, sprayed });
     settings = wanted;
     log("settings sent");
   }

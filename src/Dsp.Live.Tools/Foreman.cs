@@ -17,10 +17,22 @@ namespace Dsp.Live.Tools
         private const int AmmoPortion = 5;
         private const int MatrixPoints = 3600;
 
+        /// <summary>What a loop of belts holds in front of a fractionator.</summary>
+        private const int FractionatorPortion = 40;
+
+        /// <summary>What one spray coater on the fastest belt sprays between two rounds: 30 items a second.</summary>
+        private const int CoaterPortion = 15;
+
+        private const int SprayCoater = 2313;
+
         private static Foreman? _instance;
 
         private long _lastRound;
         private Stock? _stock;
+
+        /// <summary>The proliferator in use, the sprays left in it, and what the coaters can still spray this round.</summary>
+        private (int Ability, int Sprays) _can;
+        private int _coating;
 
         /// <summary>The foreman; it starts work when it is first asked for.</summary>
         public static Foreman Instance
@@ -45,6 +57,9 @@ namespace Dsp.Live.Tools
         /// <summary>How many of an item machines leave in the boxes, for building.</summary>
         public Dictionary<int, int> Keep { get; } = new Dictionary<int, int>();
 
+        /// <summary>What is fed before anything else while it is short of its limit, first choice first.</summary>
+        public List<int> First { get; } = new List<int>();
+
         public int DefaultLimit { get; set; } = 400;
 
         /// <summary>What generators burn, first choice first, each only while the boxes hold more than its number.</summary>
@@ -55,6 +70,12 @@ namespace Dsp.Live.Tools
 
         /// <summary>What to research, in order.</summary>
         public List<int> Research { get; } = new List<int>();
+
+        /// <summary>The proliferators to spray with, first choice first.</summary>
+        public List<int> Spray { get; } = new List<int>();
+
+        /// <summary>What is made from sprayed ingredients.</summary>
+        public HashSet<int> Sprayed { get; } = new HashSet<int>();
 
         public string? Problem { get; private set; }
 
@@ -74,7 +95,13 @@ namespace Dsp.Live.Tools
 
         private void Update()
         {
-            if (!Working || GameMain.data == null || GameMain.mainPlayer == null || DSPGame.IsMenuDemo || !GameMain.isRunning || GameMain.gameTick - _lastRound < RoundTicks)
+            if (!Working || GameMain.data == null || GameMain.mainPlayer == null || DSPGame.IsMenuDemo || !GameMain.isRunning)
+            {
+                return;
+            }
+            // A save that was just loaded can be earlier than the last round.
+            var since = GameMain.gameTick - _lastRound;
+            if (since >= 0 && since < RoundTicks)
             {
                 return;
             }
@@ -99,22 +126,24 @@ namespace Dsp.Live.Tools
             {
                 return;
             }
+            _coating = CoaterPortion * _stock.InBoxes(SprayCoater);
             var hungry = new List<(double Filled, PlanetFactory Factory, int Id, bool Lab)>();
             foreach (var factory in GameMain.data.factories.Where(f => f != null))
             {
                 Collect(factory, hungry);
+                FeedFractionators(factory);
             }
             foreach (var machine in hungry.OrderBy(h => h.Filled))
             {
                 if (machine.Lab)
                 {
                     ref var lab = ref machine.Factory.factorySystem.labPool[machine.Id];
-                    Feed(lab.recipeExecuteData, lab.served, Math.Max(lab.speed, lab.speedOverride));
+                    Feed(lab.recipeExecuteData, lab.served, lab.incServed, Math.Max(lab.speed, lab.speedOverride));
                 }
                 else
                 {
                     ref var assembler = ref machine.Factory.factorySystem.assemblerPool[machine.Id];
-                    Feed(assembler.recipeExecuteData, assembler.served, Math.Max(assembler.speed, assembler.speedOverride));
+                    Feed(assembler.recipeExecuteData, assembler.served, assembler.incServed, Math.Max(assembler.speed, assembler.speedOverride));
                 }
             }
             foreach (var factory in GameMain.data.factories.Where(f => f != null))
@@ -178,7 +207,7 @@ namespace Dsp.Live.Tools
         /// Empties a machine's output and returns how full the boxes are of the product they have least of.
         /// A machine with two products goes on while one is short, so the other may go over its limit.
         /// One that gives back an ingredient is there for that one alone, and while it is short counts as emptier
-        /// than any other: it needs its portion to start at all.
+        /// than any other: it needs its portion to start at all. What is to come first counts as emptier in that order.
         /// </summary>
         private double CollectFrom(RecipeExecuteData recipe, int[] produced)
         {
@@ -198,7 +227,16 @@ namespace Dsp.Live.Tools
                     produced[p] -= Store(recipe.products[p], produced[p], limit);
                 }
             }
-            return returned.Count > 0 && filled < 1 ? filled - 1 : filled;
+            if (filled >= 1)
+            {
+                return filled;
+            }
+            if (returned.Count > 0)
+            {
+                return filled - First.Count - 1;
+            }
+            var place = First.FindIndex(recipe.products.Contains);
+            return place < 0 ? filled : filled - First.Count + place;
         }
 
         private int Store(int item, int count, int limit)
@@ -213,8 +251,36 @@ namespace Dsp.Live.Tools
             return _stock!.InBoxes(item) - keep;
         }
 
-        private void Feed(RecipeExecuteData recipe, int[] served, int speed)
+        /// <summary>
+        /// Sprays items the way spray coaters do, and returns the points they get together. Proliferators are used up,
+        /// and no more is sprayed than the coaters in the boxes can.
+        /// </summary>
+        private int SprayOn(int count)
         {
+            var points = 0;
+            for (var i = 0; i < count && _coating > 0; i++)
+            {
+                if (_can.Sprays == 0)
+                {
+                    var proliferator = Spray.FirstOrDefault(p => Spare(p) > 0);
+                    if (proliferator == 0)
+                    {
+                        break;
+                    }
+                    _stock!.TakeFromBoxes(proliferator, 1);
+                    var proto = LDB.items.Select(proliferator);
+                    _can = (proto.Ability, proto.HpMax);
+                }
+                _can.Sprays--;
+                _coating--;
+                points += _can.Ability;
+            }
+            return points;
+        }
+
+        private void Feed(RecipeExecuteData recipe, int[] served, int[] points, int speed)
+        {
+            var sprayed = recipe.productive && recipe.products.Any(Sprayed.Contains);
             // Enough for the crafts of two rounds and one more, so a fast machine never waits for a round.
             var crafts = 2 + (int)Math.Ceiling(2.0 * RoundTicks * speed / recipe.timeSpend);
             for (var i = 0; i < recipe.requires.Length; i++)
@@ -223,7 +289,9 @@ namespace Dsp.Live.Tools
                 var wanted = Math.Min((recipe.requireCounts[i] * crafts) - served[i], Spare(item));
                 if (wanted > 0)
                 {
-                    served[i] += _stock!.TakeFromBoxes(item, wanted);
+                    var taken = _stock!.TakeFromBoxes(item, wanted);
+                    served[i] += taken;
+                    points[i] += sprayed ? SprayOn(taken) : 0;
                 }
             }
         }
@@ -253,9 +321,42 @@ namespace Dsp.Live.Tools
                     var wanted = Math.Min(3, Spare(matrix));
                     if (wanted > 0)
                     {
-                        lab.matrixServed[m] += _stock!.TakeFromBoxes(matrix, wanted) * MatrixPoints;
+                        var taken = _stock!.TakeFromBoxes(matrix, wanted);
+                        lab.matrixServed[m] += taken * MatrixPoints;
+                        lab.matrixIncServed[m] += SprayOn(taken) * MatrixPoints;
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// Takes what fractionators made, and turns what went through them back to the front, as a loop of belts does,
+        /// topped up from the boxes while there is room for more of what they make.
+        /// </summary>
+        private void FeedFractionators(PlanetFactory factory)
+        {
+            var system = factory.factorySystem;
+            for (var i = 1; i < system.fractionatorCursor; i++)
+            {
+                ref var fractionator = ref system.fractionatorPool[i];
+                if (fractionator.id != i)
+                {
+                    continue;
+                }
+                if (fractionator.fluidId == 0)
+                {
+                    fractionator.SetRecipe(RecipeProto.fractionatorRecipes[0].Items[0], factory.entitySignPool);
+                }
+                var limit = Limit(fractionator.productId);
+                fractionator.productOutputCount -= Store(fractionator.productId, fractionator.productOutputCount, limit);
+                fractionator.fluidInputCount += fractionator.fluidOutputCount;
+                fractionator.fluidOutputCount = 0;
+                var wanted = Math.Min(FractionatorPortion - fractionator.fluidInputCount, Spare(fractionator.fluidId));
+                if (wanted > 0 && _stock!.InBoxes(fractionator.productId) < limit)
+                {
+                    fractionator.fluidInputCount += _stock.TakeFromBoxes(fractionator.fluidId, wanted);
+                }
+                fractionator.fluidInputCargoCount = fractionator.fluidInputCount;
             }
         }
 

@@ -60,6 +60,38 @@ namespace Dsp.Live.Tools
             return new { orbit, swarm.orbits[orbit].radius, pointed };
         }
 
+        [LiveTool("receiver_mode", "Sets ray receivers to make critical photons, or to give power. What they made goes to the player.")]
+        public static object ReceiverMode(
+            [Arg("True for critical photons, false for power")] bool photons,
+            [Arg("Ids from buildings; every receiver of the planet when left out")] int[]? ids = null,
+            [Arg("The planet's id; the one the player is on when left out")] int planet = 0)
+        {
+            var factory = Here.Factory(planet);
+            var power = factory.powerSystem;
+            var set = new List<int>();
+            for (var i = 1; i < power.genCursor; i++)
+            {
+                ref var receiver = ref power.genPool[i];
+                if (receiver.id != i || !receiver.gamma || !(ids == null || ids.Contains(receiver.entityId)))
+                {
+                    continue;
+                }
+                var photon = LDB.items.Select(factory.entityPool[receiver.entityId].protoId).prefabDesc.powerProductId;
+                if (photons && !Here.Data.history.ItemUnlocked(photon))
+                {
+                    throw new ToolException($"{Here.ItemName(photon)} isn't researched yet");
+                }
+                if (!photons && receiver.productCount >= 1)
+                {
+                    Here.Player.TryAddItemToPackage(receiver.productId, (int)receiver.productCount, 0, true);
+                    receiver.productCount = 0;
+                }
+                receiver.productId = photons ? photon : 0;
+                set.Add(receiver.entityId);
+            }
+            return new { makes = photons ? "critical photons" : "power", receivers = set.Count };
+        }
+
         private static DysonSphere Sphere(int star)
         {
             var data = Here.Data;
