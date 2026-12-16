@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import { call, log, sleep } from "./live.mjs";
 
-const ROUND_MS = 8000;
+const ROUND_MS = 4000;
 const recipes = new Map();
 const problems = new Map();
 let settings = "";
@@ -33,13 +33,13 @@ const counts = (planet) => Object.fromEntries(Object.entries(planet?.machines ??
 
 async function round(plan) {
   const wanted = JSON.stringify([plan.limits, plan.keep, plan.defaultLimit, plan.fuels, plan.ammo, plan.research]);
-  if (wanted !== settings) {
+  let all = await call("overview");
+  if (wanted !== settings || !all.foremanWorking) {
     const { limits, keep, defaultLimit, fuels, ammo, research } = plan;
     await call("foreman", { working: true, limits, keep, defaultLimit, fuels, ammo, research });
     settings = wanted;
     log("settings sent");
   }
-  let all = await call("overview");
   if (all.foremanProblem) {
     say("foreman", all.foremanProblem);
   }
@@ -48,6 +48,11 @@ async function round(plan) {
   const has = (item) => (all.stock[item] ?? 0) + (all.carried[item] ?? 0);
   const standing = counts(planet);
   const buildings = (await call("buildings", { planet: here })).kinds;
+  const dark = (await call("buildings", { planet: here, problems: true, limit: 100 })).shown.filter((b) => b.problem === "not connected to power").map((b) => b.id);
+  if (dark.length > 0 && has("Tesla Tower") > 0) {
+    const connected = await call("connect_power", { ids: dark });
+    say("connecting", { buildings: dark.length, towers: connected.towers, stopped: connected.stopped });
+  }
   for (const group of plan.build) {
     if ((group.planet ?? plan.home) !== here) {
       continue;
@@ -73,8 +78,8 @@ async function round(plan) {
     if (group.ore || group.near) {
       const near = (await call("buildings", { item: group.item, latitude: site.latitude, longitude: site.longitude, within: site.within, limit: 1 })).count;
       missing = group.count - near;
-    } else if (group.recipe) {
-      if (!(await open(group.recipe))) {
+    } else if (group.recipe || group.name === "research") {
+      if (group.recipe && !(await open(group.recipe))) {
         continue;
       }
       missing = group.count - (standing[group.name] ?? 0);

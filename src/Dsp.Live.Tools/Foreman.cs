@@ -47,8 +47,8 @@ namespace Dsp.Live.Tools
 
         public int DefaultLimit { get; set; } = 400;
 
-        /// <summary>What generators burn, first choice first.</summary>
-        public List<int> Fuels { get; } = new List<int>();
+        /// <summary>What generators burn, first choice first, each only while the boxes hold more than its number.</summary>
+        public List<(int Item, int Above)> Fuels { get; } = new List<(int Item, int Above)>();
 
         /// <summary>What turrets fire, first choice first.</summary>
         public List<int> Ammo { get; } = new List<int>();
@@ -264,10 +264,10 @@ namespace Dsp.Live.Tools
                 {
                     continue;
                 }
-                foreach (var fuel in Fuels)
+                foreach (var (fuel, above) in Fuels)
                 {
                     var fits = (LDB.items.Select(fuel).FuelType & generator.fuelMask) != 0 && (generator.fuelCount == 0 || generator.fuelId == fuel);
-                    if (!fits || Spare(fuel) < FuelPortion)
+                    if (!fits || _stock!.InBoxes(fuel) < above + FuelPortion)
                     {
                         continue;
                     }
@@ -345,7 +345,7 @@ namespace Dsp.Live.Tools
             {
                 return;
             }
-            foreach (var fuel in Fuels.Where(f => Spare(f) >= 20))
+            foreach (var (fuel, _) in Fuels.Where(f => _stock!.InBoxes(f.Item) >= 20))
             {
                 reactor.AddItem(fuel, _stock!.TakeFromBoxes(fuel, 20), 0, out _, false);
                 return;

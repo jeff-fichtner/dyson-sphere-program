@@ -17,7 +17,7 @@ namespace Dsp.Live.Tools
             [Arg("Most of each item in the boxes, by name; what makes it waits beyond that. {\"Iron Ingot\": 1000}")] JObject? limits = null,
             [Arg("How many of each item to leave in the boxes for building, by name")] JObject? keep = null,
             [Arg("The limit of every other item")] int? defaultLimit = null,
-            [Arg("What generators and the mecha burn, first choice first; replaces the list")] string[]? fuels = null,
+            [Arg("What generators and the mecha burn, first choice first, and how many of it must stay in the boxes: {\"Hydrogen\": 300, \"Coal\": 0}; replaces the list")] JObject? fuels = null,
             [Arg("What turrets fire, first choice first; replaces the list")] string[]? ammo = null,
             [Arg("What to research, in order, by name or id; replaces the list")] string[]? research = null)
         {
@@ -25,7 +25,7 @@ namespace Dsp.Live.Tools
             foreman.DefaultLimit = defaultLimit ?? foreman.DefaultLimit;
             Merge(foreman.Limits, limits);
             Merge(foreman.Keep, keep);
-            Replace(foreman.Fuels, fuels?.Select(f => Here.Item(f).ID));
+            Replace(foreman.Fuels, fuels?.Properties().Select(f => (Here.Item(f.Name).ID, f.Value.Value<int>())));
             Replace(foreman.Ammo, ammo?.Select(a => Here.Item(a).ID));
             Replace(foreman.Research, research?.Select(r => Here.Tech(r).ID));
             foreman.Working = working ?? foreman.Working;
@@ -36,7 +36,7 @@ namespace Dsp.Live.Tools
                 foreman.DefaultLimit,
                 limits = foreman.Limits.ToDictionary(l => Here.ItemName(l.Key), l => l.Value),
                 keep = foreman.Keep.ToDictionary(k => Here.ItemName(k.Key), k => k.Value),
-                fuels = foreman.Fuels.Select(Here.ItemName),
+                fuels = foreman.Fuels.ToDictionary(f => Here.ItemName(f.Item), f => f.Above),
                 ammo = foreman.Ammo.Select(Here.ItemName),
                 research = foreman.Research.Select(r => LDB.techs.Select(r).name),
             };
@@ -53,6 +53,7 @@ namespace Dsp.Live.Tools
                 hours = GameMain.gameTick / 216000.0,
                 planet = data.localPlanet?.id,
                 energyPercent = Here.EnergyPercent(player),
+                foremanWorking = Foreman.Instance.Working,
                 foremanProblem = Foreman.Instance.Problem,
                 boxes = stock.Boxes,
                 freeSlots = stock.FreeSlots,
@@ -220,6 +221,12 @@ namespace Dsp.Live.Tools
             };
         }
 
+        /// <summary>What a mining machine's first vein gives; the machine itself knows only once it has mined some.</summary>
+        private static int Mined(PlanetFactory factory, MinerComponent miner)
+        {
+            return miner.productId > 0 || miner.veinCount == 0 ? miner.productId : factory.veinPool[miner.veins[0]].productId;
+        }
+
         private static object Factory(PlanetFactory factory)
         {
             var system = factory.factorySystem;
@@ -231,7 +238,7 @@ namespace Dsp.Live.Tools
             }
             foreach (var miner in system.minerPool.Take(system.minerCursor).Where(m => m.id > 0))
             {
-                Count($"mining {Here.ItemName(miner.productId)}", miner.workstate == EWorkState.Running);
+                Count($"mining {Here.ItemName(Mined(factory, miner))}", miner.workstate == EWorkState.Running);
             }
             foreach (var assembler in system.assemblerPool.Take(system.assemblerCursor).Where(a => a.id > 0))
             {
@@ -291,7 +298,7 @@ namespace Dsp.Live.Tools
             }
         }
 
-        private static void Replace(List<int> list, IEnumerable<int>? with)
+        private static void Replace<T>(List<T> list, IEnumerable<T>? with)
         {
             if (with != null)
             {
