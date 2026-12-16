@@ -1,0 +1,372 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Dsp.Live.Tools
+{
+    /// <summary>
+    /// Works the factory the way a player does with their own hands: takes what machines have made to the
+    /// storage boxes, and brings machines, labs and generators what they need from them. It makes nothing
+    /// and loses nothing; every item it moves was mined or made.
+    /// </summary>
+    internal sealed class Foreman : MonoBehaviour
+    {
+        private const int RoundTicks = 30;
+        private const int FuelPortion = 5;
+        private const int AmmoPortion = 5;
+        private const int MatrixPoints = 3600;
+
+        private static Foreman? _instance;
+
+        private long _lastRound;
+        private Stock? _stock;
+
+        /// <summary>The foreman; it starts work when it is first asked for.</summary>
+        public static Foreman Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    var holder = new GameObject("Dsp.Live.Foreman");
+                    DontDestroyOnLoad(holder);
+                    _instance = holder.AddComponent<Foreman>();
+                }
+                return _instance;
+            }
+        }
+
+        public bool Working { get; set; }
+
+        /// <summary>How many of an item the boxes hold at most; what makes it is left alone beyond that.</summary>
+        public Dictionary<int, int> Limits { get; } = new Dictionary<int, int>();
+
+        /// <summary>How many of an item machines leave in the boxes, for building.</summary>
+        public Dictionary<int, int> Keep { get; } = new Dictionary<int, int>();
+
+        public int DefaultLimit { get; set; } = 400;
+
+        /// <summary>What generators burn, first choice first.</summary>
+        public List<int> Fuels { get; } = new List<int>();
+
+        /// <summary>What turrets fire, first choice first.</summary>
+        public List<int> Ammo { get; } = new List<int>();
+
+        /// <summary>What to research, in order.</summary>
+        public List<int> Research { get; } = new List<int>();
+
+        public string? Problem { get; private set; }
+
+        public static void Stop()
+        {
+            if (_instance != null)
+            {
+                Destroy(_instance.gameObject);
+                _instance = null;
+            }
+        }
+
+        public int Limit(int item)
+        {
+            return Limits.TryGetValue(item, out var limit) ? limit : DefaultLimit;
+        }
+
+        private void Update()
+        {
+            if (!Working || GameMain.data == null || GameMain.mainPlayer == null || DSPGame.IsMenuDemo || !GameMain.isRunning || GameMain.gameTick - _lastRound < RoundTicks)
+            {
+                return;
+            }
+            _lastRound = GameMain.gameTick;
+            try
+            {
+                Round();
+                Problem = null;
+            }
+            catch (Exception e)
+            {
+                // A round that fails must not stop the game's frame; the foreman tool shows what went wrong.
+                Problem = e.ToString();
+            }
+        }
+
+        private void Round()
+        {
+            _stock = Stock.Read();
+            NextResearch();
+            if (_stock.Boxes == 0)
+            {
+                return;
+            }
+            var hungry = new List<(double Filled, PlanetFactory Factory, int Id, bool Lab)>();
+            foreach (var factory in GameMain.data.factories.Where(f => f != null))
+            {
+                Collect(factory, hungry);
+            }
+            foreach (var machine in hungry.OrderBy(h => h.Filled))
+            {
+                if (machine.Lab)
+                {
+                    ref var lab = ref machine.Factory.factorySystem.labPool[machine.Id];
+                    Feed(lab.recipeExecuteData, lab.served, Math.Max(lab.speed, lab.speedOverride));
+                }
+                else
+                {
+                    ref var assembler = ref machine.Factory.factorySystem.assemblerPool[machine.Id];
+                    Feed(assembler.recipeExecuteData, assembler.served, Math.Max(assembler.speed, assembler.speedOverride));
+                }
+            }
+            foreach (var factory in GameMain.data.factories.Where(f => f != null))
+            {
+                FeedLabs(factory);
+                FeedGenerators(factory);
+                FeedLaunchers(factory);
+                FeedTurrets(factory);
+            }
+            FuelMecha();
+        }
+
+        /// <summary>Brings in what the machines of a planet made, and notes which of them should go on.</summary>
+        private void Collect(PlanetFactory factory, List<(double Filled, PlanetFactory Factory, int Id, bool Lab)> hungry)
+        {
+            var system = factory.factorySystem;
+            for (var i = 1; i < system.minerCursor; i++)
+            {
+                ref var miner = ref system.minerPool[i];
+                if (miner.id == i && miner.productCount > 0)
+                {
+                    miner.productCount -= Store(miner.productId, miner.productCount, Limit(miner.productId));
+                }
+            }
+            for (var i = 1; i < system.assemblerCursor; i++)
+            {
+                ref var assembler = ref system.assemblerPool[i];
+                if (assembler.id == i && assembler.recipeId > 0)
+                {
+                    var filled = CollectFrom(assembler.recipeExecuteData, assembler.produced);
+                    if (filled < 1)
+                    {
+                        hungry.Add((filled, factory, i, false));
+                    }
+                }
+            }
+            for (var i = 1; i < system.labCursor; i++)
+            {
+                ref var lab = ref system.labPool[i];
+                if (lab.id == i && lab.matrixMode)
+                {
+                    var filled = CollectFrom(lab.recipeExecuteData, lab.produced);
+                    if (filled < 1)
+                    {
+                        hungry.Add((filled, factory, i, true));
+                    }
+                }
+            }
+            var power = factory.powerSystem;
+            for (var i = 1; i < power.genCursor; i++)
+            {
+                ref var generator = ref power.genPool[i];
+                if (generator.id == i && generator.productId > 0 && generator.productCount >= 1)
+                {
+                    generator.productCount -= Store(generator.productId, (int)generator.productCount, Limit(generator.productId));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Empties a machine's output and returns how full the boxes are of the product they have least of.
+        /// A machine with two products goes on while one is short, so the other may go over its limit.
+        /// </summary>
+        private double CollectFrom(RecipeExecuteData recipe, int[] produced)
+        {
+            var filled = double.MaxValue;
+            foreach (var product in recipe.products)
+            {
+                filled = Math.Min(filled, _stock!.InBoxes(product) / (double)Math.Max(Limit(product), 1));
+            }
+            for (var p = 0; p < recipe.products.Length; p++)
+            {
+                if (produced[p] > 0)
+                {
+                    var limit = Limit(recipe.products[p]) * (recipe.products.Length > 1 ? 3 : 1);
+                    produced[p] -= Store(recipe.products[p], produced[p], limit);
+                }
+            }
+            return filled;
+        }
+
+        private int Store(int item, int count, int limit)
+        {
+            var room = Math.Min(count, limit - _stock!.InBoxes(item));
+            return room > 0 ? _stock.PutInBoxes(item, room) : 0;
+        }
+
+        private int Spare(int item)
+        {
+            Keep.TryGetValue(item, out var keep);
+            return _stock!.InBoxes(item) - keep;
+        }
+
+        private void Feed(RecipeExecuteData recipe, int[] served, int speed)
+        {
+            // Enough for the crafts of two rounds and one more, so a fast machine never waits for a round.
+            var crafts = 2 + (int)Math.Ceiling(2.0 * RoundTicks * speed / recipe.timeSpend);
+            for (var i = 0; i < recipe.requires.Length; i++)
+            {
+                var item = recipe.requires[i];
+                var wanted = Math.Min((recipe.requireCounts[i] * crafts) - served[i], Spare(item));
+                if (wanted > 0)
+                {
+                    served[i] += _stock!.TakeFromBoxes(item, wanted);
+                }
+            }
+        }
+
+        private void FeedLabs(PlanetFactory factory)
+        {
+            var system = factory.factorySystem;
+            var tech = LDB.techs.Select(GameMain.data.history.currentTech);
+            if (tech == null)
+            {
+                return;
+            }
+            for (var i = 1; i < system.labCursor; i++)
+            {
+                ref var lab = ref system.labPool[i];
+                if (lab.id != i || !lab.researchMode)
+                {
+                    continue;
+                }
+                for (var m = 0; m < LabComponent.matrixIds.Length; m++)
+                {
+                    var matrix = LabComponent.matrixIds[m];
+                    if (!tech.Items.Contains(matrix) || lab.matrixServed[m] >= 2 * MatrixPoints)
+                    {
+                        continue;
+                    }
+                    var wanted = Math.Min(3, Spare(matrix));
+                    if (wanted > 0)
+                    {
+                        lab.matrixServed[m] += _stock!.TakeFromBoxes(matrix, wanted) * MatrixPoints;
+                    }
+                }
+            }
+        }
+
+        private void FeedGenerators(PlanetFactory factory)
+        {
+            var power = factory.powerSystem;
+            for (var i = 1; i < power.genCursor; i++)
+            {
+                ref var generator = ref power.genPool[i];
+                if (generator.id != i || generator.fuelMask == 0 || generator.fuelCount >= FuelPortion)
+                {
+                    continue;
+                }
+                foreach (var fuel in Fuels)
+                {
+                    var fits = (LDB.items.Select(fuel).FuelType & generator.fuelMask) != 0 && (generator.fuelCount == 0 || generator.fuelId == fuel);
+                    if (!fits || Spare(fuel) < FuelPortion)
+                    {
+                        continue;
+                    }
+                    var taken = _stock!.TakeFromBoxes(fuel, FuelPortion);
+                    if (generator.fuelCount == 0)
+                    {
+                        generator.SetNewFuel(fuel, (short)taken, 0);
+                    }
+                    else
+                    {
+                        generator.fuelCount += (short)taken;
+                    }
+                    break;
+                }
+            }
+        }
+
+        private void FeedLaunchers(PlanetFactory factory)
+        {
+            var system = factory.factorySystem;
+            for (var i = 1; i < system.ejectorCursor; i++)
+            {
+                ref var ejector = ref system.ejectorPool[i];
+                if (ejector.id == i && ejector.bulletCount < 10 && Spare(ejector.bulletId) > 0)
+                {
+                    ejector.bulletCount += _stock!.TakeFromBoxes(ejector.bulletId, Math.Min(10, Spare(ejector.bulletId)));
+                }
+            }
+            for (var i = 1; i < system.siloCursor; i++)
+            {
+                ref var silo = ref system.siloPool[i];
+                if (silo.id == i && silo.bulletCount < 4 && Spare(silo.bulletId) > 0)
+                {
+                    silo.bulletCount += _stock!.TakeFromBoxes(silo.bulletId, Math.Min(4, Spare(silo.bulletId)));
+                }
+            }
+        }
+
+        private void FeedTurrets(PlanetFactory factory)
+        {
+            var turrets = factory.defenseSystem.turrets;
+            for (var i = 1; i < turrets.cursor; i++)
+            {
+                ref var turret = ref turrets.buffer[i];
+                if (turret.id != i || turret.itemCount >= AmmoPortion)
+                {
+                    continue;
+                }
+                foreach (var ammo in Ammo)
+                {
+                    var fits = LDB.items.Select(ammo).AmmoType == turret.ammoType && (turret.itemCount == 0 || turret.itemId == ammo);
+                    if (!fits || Spare(ammo) < AmmoPortion)
+                    {
+                        continue;
+                    }
+                    var taken = (short)_stock!.TakeFromBoxes(ammo, AmmoPortion);
+                    if (turret.itemCount == 0)
+                    {
+                        turret.SetNewItem(ammo, taken, 0);
+                    }
+                    else
+                    {
+                        turret.itemCount += taken;
+                    }
+                    break;
+                }
+            }
+        }
+
+        /// <summary>Keeps some fuel in the mecha's core, from the boxes.</summary>
+        private void FuelMecha()
+        {
+            var reactor = GameMain.mainPlayer.mecha.reactorStorage;
+            if (reactor.grids.Any(g => g.count > 0))
+            {
+                return;
+            }
+            foreach (var fuel in Fuels.Where(f => Spare(f) >= 20))
+            {
+                reactor.AddItem(fuel, _stock!.TakeFromBoxes(fuel, 20), 0, out _, false);
+                return;
+            }
+        }
+
+        private void NextResearch()
+        {
+            var history = GameMain.data.history;
+            if (history.techQueueLength >= 3)
+            {
+                return;
+            }
+            foreach (var tech in Research)
+            {
+                if (!history.TechUnlocked(tech) && !history.TechInQueue(tech) && history.CanEnqueueTech(tech))
+                {
+                    history.EnqueueTech(tech);
+                    return;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,74 @@
+using System.Collections.Generic;
+using System.Linq;
+using Dsp.Live.Protocol;
+using UnityEngine;
+
+namespace Dsp.Live.Tools
+{
+    /// <summary>Dyson spheres and swarms: what flies round a star, and where launched sails go.</summary>
+    public static class DysonTools
+    {
+        [LiveTool("dyson", "The Dyson sphere and swarm of a star: sails on each orbit, layers with their nodes, what it generates and what the ray receivers ask of it.")]
+        public static object Dyson([Arg("The star's id; the one the player is at when left out")] int star = 0)
+        {
+            var sphere = Sphere(star);
+            return new
+            {
+                star = sphere.starData.displayName,
+                generatesMW = sphere.energyGenCurrentTick * 60 / 1e6,
+                askedMW = sphere.energyReqCurrentTick * 60 / 1e6,
+                wattsPerSail = sphere.energyGenPerSail * 60,
+                orbitRadius = new { least = sphere.minOrbitRadius, most = sphere.maxOrbitRadius, standard = sphere.defOrbitRadius },
+                orbits = Enumerable
+                    .Range(1, sphere.swarm.orbitCursor - 1)
+                    .Where(sphere.swarm.OrbitExist)
+                    .Select(i => new { orbit = i, sphere.swarm.orbits[i].radius, sails = sphere.swarm.SailCountOnOrbit(i), enabled = sphere.swarm.OrbitEnabled(i) }),
+                layers = sphere.layersSorted
+                    .Where(l => l != null && l.id > 0)
+                    .Select(l => new { layer = l.id, radius = l.orbitRadius, nodes = l.nodeCount, frames = l.frameCount, shells = l.shellCount }),
+            };
+        }
+
+        [LiveTool("sail_orbit", "Makes a solar sail orbit round the star the player is at and points launchers to it.")]
+        public static object SailOrbit(
+            [Arg("Its radius in metres; the standard one when left out")] float? radius = null,
+            [Arg("How far it tilts, in degrees")] float tilt = 0,
+            [Arg("An orbit that exists already, to point launchers to instead of making one")] int orbit = 0,
+            [Arg("Ids of EM-Rail Ejectors on the planet the player is on; every one when left out")] int[]? ejectors = null)
+        {
+            var sphere = Sphere(0);
+            var swarm = sphere.swarm;
+            if (orbit == 0)
+            {
+                orbit = swarm.NewOrbit(radius ?? sphere.defOrbitRadius, Quaternion.Euler(tilt, 0, 0));
+            }
+            else if (!swarm.OrbitExist(orbit))
+            {
+                throw new ToolException($"There is no sail orbit {orbit}");
+            }
+            var factory = Here.LocalFactory();
+            var pool = factory.factorySystem.ejectorPool;
+            var pointed = new List<int>();
+            for (var i = 1; i < factory.factorySystem.ejectorCursor; i++)
+            {
+                if (pool[i].id == i && (ejectors == null || ejectors.Contains(pool[i].entityId)))
+                {
+                    pool[i].SetOrbit(orbit);
+                    pointed.Add(pool[i].entityId);
+                }
+            }
+            return new { orbit, swarm.orbits[orbit].radius, pointed };
+        }
+
+        private static DysonSphere Sphere(int star)
+        {
+            var data = Here.Data;
+            var of = star == 0 ? data.localStar : data.galaxy.StarById(star);
+            if (of == null)
+            {
+                throw new ToolException(star == 0 ? "The player isn't at a star; name one by its id" : $"There is no star {star}");
+            }
+            return data.dysonSpheres[of.index] ?? data.CreateDysonSphere(of.index);
+        }
+    }
+}

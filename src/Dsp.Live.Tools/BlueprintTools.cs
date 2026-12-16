@@ -38,22 +38,7 @@ namespace Dsp.Live.Tools
             {
                 throw new ToolException($"{proto.name} isn't a building");
             }
-            var blueprint = BlueprintData.CreateNew();
-            blueprint.areas = new[] { new BlueprintArea { parentIndex = -1, areaSegments = 200, width = 1, height = 1 } };
-            blueprint.dragBoxSize_x = 1;
-            blueprint.dragBoxSize_y = 1;
-            blueprint.buildings = new[]
-            {
-                new BlueprintBuilding
-                {
-                    itemId = (short)proto.ID,
-                    modelIndex = (short)proto.ModelIndex,
-                    yaw = yaw,
-                    yaw2 = yaw,
-                    recipeId = recipe == null ? 0 : Here.Recipe(recipe).ID,
-                    parameters = Array.Empty<int>(),
-                },
-            };
+            var blueprint = Single(proto, recipe == null ? 0 : Here.Recipe(recipe).ID, yaw);
             return Build(blueprint, latitude, longitude, 0, checkOnly, instant);
         }
 
@@ -100,16 +85,13 @@ namespace Dsp.Live.Tools
                 .Select(g => new { item = Here.ItemName(g.Key), needed = g.Count(), carried = Here.Player.package.GetItemCount(g.Key) })
                 .ToList();
             var centre = previews.Aggregate(Vector3.zero, (sum, p) => sum + p.lpos) / Math.Max(previews.Count, 1);
-            List<int>? ordered = null;
+            int? ordered = null;
             List<int>? built = null;
             if (accepted && !checkOnly)
             {
-                var before = Waiting(factory);
-                paster.CreatePrebuilds();
-                ordered = Waiting(factory)
-                    .Except(before)
-                    .ToList();
-                built = instant ? Finish(factory, ordered) : null;
+                var ids = Order(factory, paster, instant);
+                ordered = ids.Count;
+                built = instant ? ids : null;
             }
             return new
             {
@@ -119,9 +101,42 @@ namespace Dsp.Live.Tools
                 needs,
                 latitude = Here.Latitude(centre),
                 longitude = Here.Longitude(centre),
-                ordered = ordered?.Count,
+                ordered,
                 built,
             };
+        }
+
+        /// <summary>A blueprint of one building.</summary>
+        internal static BlueprintData Single(ItemProto item, int recipe, float yaw)
+        {
+            var blueprint = BlueprintData.CreateNew();
+            blueprint.areas = new[] { new BlueprintArea { parentIndex = -1, areaSegments = 200, width = 1, height = 1 } };
+            blueprint.dragBoxSize_x = 1;
+            blueprint.dragBoxSize_y = 1;
+            blueprint.buildings = new[]
+            {
+                new BlueprintBuilding
+                {
+                    itemId = (short)item.ID,
+                    modelIndex = (short)item.ModelIndex,
+                    yaw = yaw,
+                    yaw2 = yaw,
+                    recipeId = recipe,
+                    parameters = Array.Empty<int>(),
+                },
+            };
+            return blueprint;
+        }
+
+        /// <summary>Orders what the paster holds and returns the orders' ids, or the new buildings' when they are finished at once.</summary>
+        internal static List<int> Order(PlanetFactory factory, BlueprintPaster paster, bool instant)
+        {
+            var before = Waiting(factory);
+            paster.CreatePrebuilds();
+            var orders = Waiting(factory)
+                .Except(before)
+                .ToList();
+            return instant ? Finish(factory, orders) : orders;
         }
 
         /// <summary>Completes construction orders and returns the new buildings' ids.</summary>
