@@ -29,24 +29,27 @@ namespace Dsp.Live.Tools
             };
         }
 
-        [LiveTool("sail_orbit", "Makes a solar sail orbit round the star the player is at and points launchers to it.")]
+        [LiveTool("sail_orbit", "Makes a solar sail orbit round a planet's star and points the planet's launchers to it.")]
         public static object SailOrbit(
             [Arg("Its radius in metres; the standard one when left out")] float? radius = null,
-            [Arg("How far it tilts, in degrees")] float tilt = 0,
+            [Arg("How far it tilts, in degrees; 90 takes it over the star's poles, which launchers far from the equator reach all day")] float tilt = 0,
+            [Arg("Which way it tilts, in degrees round the star's axis")] float turn = 0,
             [Arg("An orbit that exists already, to point launchers to instead of making one")] int orbit = 0,
-            [Arg("Ids of EM-Rail Ejectors on the planet the player is on; every one when left out")] int[]? ejectors = null)
+            [Arg("True lets launchers pick another orbit while this one is out of their reach")] bool auto = false,
+            [Arg("Ids of EM-Rail Ejectors; every one of the planet when left out")] int[]? ejectors = null,
+            [Arg("The planet's id; the one the player is on when left out")] int planet = 0)
         {
-            var sphere = Sphere(0);
+            var factory = Here.Factory(planet);
+            var sphere = Sphere(factory.planet.star.id);
             var swarm = sphere.swarm;
             if (orbit == 0)
             {
-                orbit = swarm.NewOrbit(radius ?? sphere.defOrbitRadius, Quaternion.Euler(tilt, 0, 0));
+                orbit = swarm.NewOrbit(radius ?? sphere.defOrbitRadius, Quaternion.Euler(tilt, turn, 0));
             }
             else if (!swarm.OrbitExist(orbit))
             {
                 throw new ToolException($"There is no sail orbit {orbit}");
             }
-            var factory = Here.LocalFactory();
             var pool = factory.factorySystem.ejectorPool;
             var pointed = new List<int>();
             for (var i = 1; i < factory.factorySystem.ejectorCursor; i++)
@@ -54,6 +57,7 @@ namespace Dsp.Live.Tools
                 if (pool[i].id == i && (ejectors == null || ejectors.Contains(pool[i].entityId)))
                 {
                     pool[i].SetOrbit(orbit);
+                    pool[i].autoOrbit = auto;
                     pointed.Add(pool[i].entityId);
                 }
             }

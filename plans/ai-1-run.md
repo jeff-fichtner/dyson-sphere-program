@@ -69,3 +69,10 @@ restart you can restart yourself now".
 - 04:05 first white matrices.
 - 04:07 the mecha landed 60 metres from the Dark Fog's base at home and was shot. The save of 03:57 was loaded, so about ten minutes were played again. The game was restarted too: a broken leftover of the first pilot had kept its error flag on, and with it the autosaves off. The pilot now flies clear of bases before it comes down, and works itself free when it is wedged between buildings.
 - 04:13 54 water pumps at home; acid, and with it graphene and purple matrices, waited for water.
+- 04:19 Universe Matrix and Miniature Fusion Power Generation are done. 04:23 the first fusion plants; by 04:42 there are 84, fed with deuteron rods made here.
+- 04:30 Mission Completed moves to the end of the list: it waits for white matrices, and the labs stood idle behind it. The other techs then go ten times as fast.
+- 04:33 two sail orbits over the star's poles, 21,500 m out. Their aim point lies 35 degrees north or south of the star, so a launcher at 60 degrees can fire all day instead of one eighth of it. 540 sails a minute become 3,600, more than are made, so the sail line is doubled.
+- 04:37 a ring of Gauss Turrets 60 m from a Dark Fog base on Arietis III. It reaches the units and not the base, so the base keeps sending them: from 50 points of experience an hour to 80 a minute. Level 1 at 04:37.
+- 04:38 research stands still for four minutes: proliferators came before yellow matrices and took every diamond. Yellow first, from 0 to 670 a minute.
+- 04:43 24 more machines make graphene from fire ice, which had been lying at its limit.
+- The Dark Fog techs (1509, 1901 to 1904) cost 5,600 Dark Fog Matrices. A kill drops one in a hundred times, 2.5 at a time, and only from level 4: about 190,000 kills.
