@@ -37,12 +37,12 @@ namespace Dsp.Live.Tools
         public static object FlyTo(
             [Arg("The planet's id; left out, only tells how the flight is going")] int planet = 0,
             [Arg("Highest speed, in metres per second; more costs more energy")] double speed = 250,
-            [Arg("Give up the flight")] bool stop = false)
+            [Arg("Give up the flight and land on the planet below")] bool stop = false)
         {
             var player = Here.Player;
             if (stop)
             {
-                Flight.Stop();
+                Flight.Land();
             }
             else if (planet != 0)
             {
@@ -50,17 +50,19 @@ namespace Dsp.Live.Tools
                 {
                     throw new ToolException("The mecha can't leave a planet before Drive Engine level 2 is researched");
                 }
-                Flight.Start(Here.Planet(planet), Math.Min(speed, player.controller.actionSail.maxSailSpeed));
+                Flight.Depart(Here.Planet(planet), Math.Min(speed, player.controller.actionSail.maxSailSpeed));
             }
             var flight = Flight.Current;
             return new
             {
                 flyingTo = flight?.Destination.displayName,
+                landing = flight?.Landing,
                 metresLeft = flight?.MetresLeft,
                 metresFromGround = player.planetData == null ? null : (double?)((player.uPosition - player.planetData.uPosition).magnitude - player.planetData.realRadius),
                 planet = player.planetId,
                 movement = player.movementState,
                 energyPercent = Here.EnergyPercent(player),
+                alive = player.isAlive,
             };
         }
 

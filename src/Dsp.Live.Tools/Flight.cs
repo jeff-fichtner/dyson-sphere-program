@@ -1,5 +1,7 @@
 using System;
+using System.Reflection;
 using Dsp.Live.Protocol;
+using HarmonyLib;
 using UnityEngine;
 
 namespace Dsp.Live.Tools
@@ -18,10 +20,21 @@ namespace Dsp.Live.Tools
         /// <summary>How much of the thrusters' pull braking counts on; the rest corrects the course.</summary>
         private const double BrakingShare = 0.5;
 
+        /// <summary>Counts down from the last steering key; with none held the game keeps the mecha in its orbit, against any thrust.</summary>
+        private static readonly FieldInfo SinceInput = typeof(PlayerMove_Sail)
+            .GetField("input_cd", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?? throw new MissingFieldException(nameof(PlayerMove_Sail), "input_cd");
+
+        /// <summary>Below this share of its energy the mecha lands where it is: without energy it falls, and a fall destroys it.</summary>
+        private const double EnergyToLand = 0.15;
+
+        private static readonly Harmony Patches = new Harmony("dsp.live.flight");
+
         private static Flight? _instance;
 
         private PlanetData _destination = null!;
         private double _topSpeed;
+        private bool _landing;
 
         public static Flight? Current
         {
@@ -39,15 +52,24 @@ namespace Dsp.Live.Tools
             }
         }
 
+        /// <summary>Whether the mecha is on its way down, at the destination or after giving up.</summary>
+        public bool Landing
+        {
+            get
+            {
+                return _landing;
+            }
+        }
+
         public double MetresLeft
         {
             get
             {
-                return (_destination.uPosition - GameMain.mainPlayer.uPosition).magnitude - _destination.realRadius;
+                return HeightAbove(_destination, GameMain.mainPlayer);
             }
         }
 
-        public static void Start(PlanetData destination, double topSpeed)
+        public static void Depart(PlanetData destination, double topSpeed)
         {
             Stop();
             var holder = new GameObject("Dsp.Live flight");
@@ -55,6 +77,17 @@ namespace Dsp.Live.Tools
             _instance = holder.AddComponent<Flight>();
             _instance._destination = destination;
             _instance._topSpeed = topSpeed;
+            Patches.PatchAll(typeof(Controls));
+        }
+
+        /// <summary>Gives up and lands gently on the planet the mecha is over.</summary>
+        public static void Land()
+        {
+            if (_instance == null)
+            {
+                Depart(GameMain.localPlanet, 0);
+            }
+            _instance!._landing = true;
         }
 
         [LiveUnload]
@@ -62,6 +95,7 @@ namespace Dsp.Live.Tools
         {
             if (_instance != null)
             {
+                Patches.UnpatchSelf();
                 Destroy(_instance.gameObject);
                 _instance = null;
             }
@@ -74,33 +108,52 @@ namespace Dsp.Live.Tools
                 return;
             }
             var player = GameMain.mainPlayer;
+            if (player.planetData != null && (player.planetId == _destination.id || player.mecha.coreEnergy < player.mecha.coreEnergyCap * EnergyToLand))
+            {
+                _landing |= !OnGround(player) && HeightAbove(player.planetData, player) < SpaceAltitude * 2.5;
+            }
             switch (player.movementState)
             {
+                case EMovementState.Sail when _landing && player.planetData is { } ground && HeightAbove(ground, player) < SpaceAltitude * 2.5:
+                    GoOver(player, EMovementState.Fly);
+                    break;
                 case EMovementState.Sail:
                     Steer(player);
                     break;
-                case EMovementState.Fly when player.planetId == _destination.id:
-                    player.controller.actionFly.targetAltitude = 0;
-                    Stop();
-                    break;
-                case EMovementState.Walk when player.planetId == _destination.id:
-                    Stop();
-                    break;
-                case EMovementState.Walk:
-                    player.controller.actionFly.ResetFlyState();
-                    GoOver(player, EMovementState.Fly);
+                case EMovementState.Fly when _landing:
+                    var fly = player.controller.actionFly;
+                    fly.targetAltitude = Math.Max(fly.currentAltitude - 4, 0);
                     break;
                 case EMovementState.Fly:
                     Climb(player);
                     break;
+                case EMovementState.Walk when _landing:
+                case EMovementState.Drift when _landing:
+                    Stop();
+                    break;
+                case EMovementState.Walk:
+                case EMovementState.Drift:
+                    player.controller.actionFly.ResetFlyState();
+                    GoOver(player, EMovementState.Fly);
+                    break;
             }
+        }
+
+        private static bool OnGround(Player player)
+        {
+            return player.movementState is EMovementState.Walk or EMovementState.Drift;
+        }
+
+        private static double HeightAbove(PlanetData planet, Player player)
+        {
+            return (player.uPosition - planet.uPosition).magnitude - planet.realRadius;
         }
 
         /// <summary>Rises to the edge of the air and goes over to space flight there, as a held climb key does.</summary>
         private static void Climb(Player player)
         {
             var controller = player.controller;
-            controller.actionFly.targetAltitude = SpaceAltitude + 10;
+            controller.actionFly.targetAltitude = Math.Min(controller.actionFly.currentAltitude + 5, SpaceAltitude + 5);
             if (controller.actionFly.currentAltitude > SpaceAltitude)
             {
                 GoOver(player, EMovementState.Sail);
@@ -120,40 +173,43 @@ namespace Dsp.Live.Tools
         private void Steer(Player player)
         {
             var sail = player.controller.actionSail;
-            if (player.mecha.coreEnergy < player.mecha.coreEnergyCap * 0.02)
+            if (Leaving(player))
             {
                 return;
             }
-            if (player.planetId == _destination.id && MetresLeft < SpaceAltitude)
-            {
-                GoOver(player, EMovementState.Fly);
-                return;
-            }
-            var most = sail.max_acc / StepsPerSecond;
-            var change = Leaving(player) ? AlongOrbit(player) * most : CourseChange(player, most);
+            SinceInput.SetValue(sail, 1.0);
+            var change = CourseChange(player, sail.max_acc / StepsPerSecond);
             sail.UseSailEnergy(ref change, 1);
             player.uVelocity += change;
         }
 
-        /// <summary>Whether the planet the mecha leaves still pulls harder than the thrusters can make up for with a margin.</summary>
+        /// <summary>Holds the key for full thrust, looking away from the planet, while the mecha leaves it.</summary>
+        private static class Controls
+        {
+            [HarmonyPrefix]
+            [HarmonyPatch(typeof(PlayerMove_Sail), nameof(PlayerMove_Sail.GameTick))]
+            private static void Thrust(PlayerMove_Sail __instance)
+            {
+                var player = __instance.player;
+                if (_instance == null || _instance._landing || player.movementState != EMovementState.Sail || !_instance.Leaving(player))
+                {
+                    return;
+                }
+                var up = (player.uPosition - player.planetData!.uPosition).normalized;
+                player.controller.input0 = new Vector4(0, 1, 0, 0);
+                player.controller.fwdRayUDir = up;
+            }
+        }
+
+        /// <summary>
+        /// Whether the planet the mecha leaves still pulls hard. There the air brakes the mecha, and only the
+        /// game's own thrust is strong enough.
+        /// </summary>
         private bool Leaving(Player player)
         {
             return player.planetData != null
                 && player.planetId != _destination.id
                 && player.controller.universalGravity.magnitude > player.controller.actionSail.max_acc * 0.4;
-        }
-
-        /// <summary>
-        /// The way to escape a planet whose pull is stronger than the thrusters: faster along the orbit the mecha is
-        /// in, and a little outward, until that speed carries it off.
-        /// </summary>
-        private static VectorLF3 AlongOrbit(Player player)
-        {
-            var origin = player.planetData;
-            var up = (player.uPosition - origin.uPosition).normalized;
-            var speed = player.uVelocity - Speed(origin);
-            var level = speed - up * VectorLF3.Dot(speed, up);
-            return (level.normalized + up * 0.5).normalized;
         }
 
         private static VectorLF3 Speed(PlanetData planet)

@@ -177,12 +177,16 @@ namespace Dsp.Live.Tools
         /// <summary>
         /// Empties a machine's output and returns how full the boxes are of the product they have least of.
         /// A machine with two products goes on while one is short, so the other may go over its limit.
-        /// One that gives back an ingredient counts as emptier than any other: it needs its portion to start at all.
+        /// One that gives back an ingredient is there for that one alone, and while it is short counts as emptier
+        /// than any other: it needs its portion to start at all.
         /// </summary>
         private double CollectFrom(RecipeExecuteData recipe, int[] produced)
         {
+            var returned = recipe.products
+                .Intersect(recipe.requires)
+                .ToList();
             var filled = double.MaxValue;
-            foreach (var product in recipe.products)
+            foreach (var product in returned.Count > 0 ? returned : recipe.products.AsEnumerable())
             {
                 filled = Math.Min(filled, _stock!.InBoxes(product) / (double)Math.Max(Limit(product), 1));
             }
@@ -194,7 +198,7 @@ namespace Dsp.Live.Tools
                     produced[p] -= Store(recipe.products[p], produced[p], limit);
                 }
             }
-            return recipe.products.Intersect(recipe.requires).Any() && filled < 1 ? filled - 1 : filled;
+            return returned.Count > 0 && filled < 1 ? filled - 1 : filled;
         }
 
         private int Store(int item, int count, int limit)
@@ -346,7 +350,10 @@ namespace Dsp.Live.Tools
             {
                 return;
             }
-            foreach (var (fuel, _) in Fuels.Where(f => _stock!.InBoxes(f.Item) >= 20))
+            var best = Fuels
+                .Where(f => _stock!.InBoxes(f.Item) >= 20)
+                .OrderByDescending(f => LDB.items.Select(f.Item).ReactorInc);
+            foreach (var (fuel, _) in best)
             {
                 reactor.AddItem(fuel, _stock!.TakeFromBoxes(fuel, 20), 0, out _, false);
                 return;

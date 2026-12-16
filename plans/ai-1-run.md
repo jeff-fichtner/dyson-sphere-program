@@ -45,3 +45,6 @@ restart you can restart yourself now".
 - 01:46 the second attack (8 units) held off by 10 turrets.
 - 01:51 Drive Engine level 2. The game's fast travel only works in sandbox mode, so the trip is flown by the game's autopilot on the mecha's own engines (tool `fly_to`).
 - 01:58 two units left over from the attack sat at the southern stone outpost and shot 26 miners as the script replaced them. Six turrets there ended it; every outpost now gets its own.
+- 02:08 X-ray cracking turns spare refined oil into hydrogen; red matrices go from 12 to 20 working labs.
+- 02:15 the mecha ran out of energy in orbit, fell 48 m and was destroyed. Loaded the autosave of a minute before take-off. The pilot now keeps 15% to land with.
+- 02:27 first landing on Arietis IV (104), flown with the game's own thrust. Titanium, silicon and the yellow-matrix machines go up in 10 seconds from what the boxes hold.
