@@ -15,7 +15,6 @@ what was passed over.
 |---|---|---|
 | Q1 | What counts as the end of the run? | Launching the space elevator's final phase |
 | Q2 | Does the AI get a body in the game (a bot), or does it only build? | No body: the AI builds, it doesn't walk around. Passed over: a visible companion character |
-| Q5 | How do you talk to the AI while playing? | The live-view mod relays in-game chat to the AI and shows its replies. Passed over: talking only through Claude Code |
 
 ### The repo and the stack
 
@@ -69,7 +68,6 @@ These have no Satisfactory counterpart.
 | # | Question |
 |---|---|
 | Q38 | Does the AI work across planets and star systems, or one planet at a time? |
-| Q39 | Does the AI account for the Dark Fog, or assume games without combat? |
 | Q40 | Does the AI plan the Dyson swarms and spheres themselves? |
 
 ## Decided
@@ -85,3 +83,4 @@ These have no Satisfactory counterpart.
 | 2026-11-29 | How the advisor is built | Directly, shaped as it goes, with tests and the green check gate, like the first stretch | Spec Kit first (spec, plan, tasks, then build) |
 | 2026-12-14 | Q41: the live control starts from an existing mod or our own | Our own, borrowing the building code of Spherewright (MIT, credited in `mods/CREDITS.md`) | Forking Spherewright and taking out its limits: it is further along, but it bans teleporting, instant building and giving items by design, and is untested with the Dark Fog on. Dyson-MCP (`matthewsnow2/mcp-dsp`): aimed at factory analysis, and its source could not be found |
 | 2026-12-14 | Q42, Q43, Q11: the mod loader, how Claude reaches the mod, where its code lives | BepInEx 5.4.17, the game's usual loader; the mod serves MCP itself over HTTP on this machine; the code is in this repo (`src/Dsp.Live.*`), since a DSP mod is an ordinary C# project | A separate MCP program talking to the mod; a repo or folder of its own, as Satisfactory's Unreal project needs |
+| 2026-12-21 | Q5, Q39: how much the mod does in Jeff's own games, and how he talks to it | The mod coaches and does the chores (miners on ore patches, turret rings round outposts, sail launchers and ray receivers placed where they fire and see light longest); Jeff builds the factory with belts. All of it inside the game: chores on keys, a coach panel (what is short, what to research next, low power and mecha energy), and a chat box relayed to a Claude session running beside the game. His new game has the Dark Fog on, so the AI accounts for it. Asked again after his first session (open-items, "Revisit after use") | Coach only; the full foreman of the ai-1 run (no belts, items carried, buildings placed finished); Dark Fog off |

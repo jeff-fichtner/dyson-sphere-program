@@ -41,6 +41,15 @@ Revisit any of these; each names what was passed over.
 | 2026-11-27 | When `whats_built` gives a machine group's share of full speed | Only when the group is the planet's only maker of its main product (otherwise the planet's statistics can't say which group made what); it can pass 1 with proliferator | A share for every group, splitting the planet's output by full speed |
 | 2026-11-27 | What `plan_power` plans for | Megawatts you give; with a save it shows the save's power generated and used beside the options | Planning for the save's shortfall on its own (the statistics may count only the power delivered, not what was asked for, so a shortfall could read as none) |
 
+## Revisit after use
+
+Asked again once Jeff has played with the result: did we want it, did it turn out as imagined,
+or was what was passed over better? An entry stays until Jeff retires it.
+
+| Since | Decision | Chosen | Passed over | Ask when |
+|---|---|---|---|---|
+| 2026-12-21 | How much the mod does in Jeff's own games (decisions.md, Q5 and Q39) | Coach and chores, all inside the game; Jeff builds the factory | Coach only; the full foreman | After his first session with it |
+
 ## Checked in the game
 
 Jeff pasted all four test blueprints on 2026-11-29 (in save-dark-4, which has the research they
