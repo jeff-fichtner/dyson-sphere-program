@@ -1,5 +1,6 @@
 // Client for the live control inside the running game. The address and the token come from the
-// mod's own settings file in the game's folder, found through DSP_INSTALL in .env.
+// mod's own settings file: the one named by DSP_LIVE_SETTINGS (a test game's), else the one in the
+// game's folder, found through DSP_INSTALL in .env.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,10 @@ if (!line) {
   throw new Error("DSP_INSTALL is not set in .env");
 }
 const install = line.slice("DSP_INSTALL=".length).replace(/^["']|["']$/g, "");
-const settings = path.join(install, "BepInEx/plugins/dsp-live/live.json");
+const settings = process.env.DSP_LIVE_SETTINGS ?? path.join(install, "BepInEx/plugins/dsp-live/live.json");
+if (!fs.existsSync(settings)) {
+  throw new Error(`The live control's settings file ${settings} does not exist`);
+}
 const live = JSON.parse(fs.readFileSync(settings, "utf8").replace(/^\uFEFF/, ""));
 
 /** Calls one live tool; a tool's error is thrown. Pictures come back as { picture: Buffer }. */
