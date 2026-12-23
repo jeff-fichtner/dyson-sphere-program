@@ -29,7 +29,7 @@ public sealed record SavedMachine(int EntityId, int BuildingItem, int RecipeId, 
 public sealed partial class SaveProgressReader
 {
     /// <summary>Component kinds an entity can name, in the order the game writes them, with the entity version that added each.</summary>
-    private static readonly int[] EntityComponentSince =
+    internal static readonly int[] EntityComponentSince =
     [
         0, 0, 0, 0, 0, 0, 0, // belt, power consumer, inserter, assembler, lab, power node, power generator
         7, 9,                // combat stat, construction stat
@@ -37,10 +37,10 @@ public sealed partial class SaveProgressReader
         6,                   // dispenser
         7, 7, 7, 7, 7, 7,    // turret, beacon, field generator, battle base, construction module, combat module
         0, 0,                // accumulator, exchanger
-        4, 2, 3, 5, 5, 7,    // warning, monitor, speaker, spray coater, piler, extra info
+        4, 2, 3, 5, 5, 7, 12, // warning, monitor, speaker, spray coater, piler, extra info, marker
     ];
 
-    private List<SavedFactory> ReadFactories(BinaryReader r, Dsp.Core.Saves.SaveHeader header, List<FactoryFlows> statistics)
+    private List<SavedFactory> ReadFactories(BinaryReader r, Dsp.Core.Saves.SaveHeader header, List<FactoryFlows> statistics, SaveMap map)
     {
         if (_hashBuckets <= 0)
         {
@@ -49,13 +49,14 @@ public sealed partial class SaveProgressReader
         var factories = new List<SavedFactory>(statistics.Count);
         foreach (var flows in statistics)
         {
-            factories.Add(ReadFactory(r, header.Name, flows));
+            factories.Add(ReadFactory(r, header.Name, flows, map));
         }
         return factories;
     }
 
-    private SavedFactory ReadFactory(BinaryReader r, string save, FactoryFlows flows)
+    private SavedFactory ReadFactory(BinaryReader r, string save, FactoryFlows flows, SaveMap map)
     {
+        var stream = r.BaseStream;
         var version = r.ReadInt32();
         var planetId = r.ReadInt32();
         if (planetId / 100 is < 1 or > 1024 || planetId % 100 is < 1 or > 99)
@@ -80,13 +81,17 @@ public sealed partial class SaveProgressReader
         if (version >= 8)
         {
             SkipHashSystem(r, where);
+            var hash = stream.Position;
             SkipHashSystem(r, where);
+            map.Add(SavePartKind.StaticHash, hash, stream.Position, planetId, _hashBuckets);
         }
 
         var entities = new Dictionary<int, int>();
         var buildings = new Dictionary<int, int>();
         var planned = new Dictionary<int, int>();
+        var start = stream.Position;
         ReadEntitiesAndPlans(r, where, version, entities, buildings, planned);
+        map.Add(SavePartKind.Entities, start, stream.Position, planetId, version);
 
         if (version >= 8)
         {
@@ -94,20 +99,26 @@ public sealed partial class SaveProgressReader
             SkipPool(r, where, "enemies", SkipEnemy, anim: true);
         }
         SkipPool(r, where, "plants", SkipVege, anim: false);
+        start = stream.Position;
         SkipPool(r, where, "veins", SkipVein, anim: true);
+        map.Add(SavePartKind.Veins, start, stream.Position, planetId, version);
         if (version >= 8)
         {
             SkipPool(r, where, "ruins", SkipRuin, anim: false);
         }
-        SkipCargo(r, where);
+        SkipCargo(r, where, planetId, map);
+        start = stream.Position;
         var stored = ReadStorages(r, where);
+        map.Add(SavePartKind.Storages, start, stream.Position, planetId);
         SkipPower(r, where);
-        var machines = ReadMachines(r, where, entities);
+        var machines = ReadMachines(r, where, entities, planetId, map);
         if (version >= 8)
         {
             SkipCombat(r, where);
         }
+        start = stream.Position;
         var inStations = ReadTransport(r, where);
+        map.Add(SavePartKind.Stations, start, stream.Position, planetId);
         if (version < 4)
         {
             Skip(r, 4 * 4);
@@ -291,10 +302,6 @@ public sealed partial class SaveProgressReader
             {
                 return (id, proto);
             }
-        }
-        if (version >= 12)
-        {
-            ReadComponentId(r, ref sum);
         }
         return (id, proto);
     }
@@ -505,7 +512,7 @@ public sealed partial class SaveProgressReader
     }
 
     /// <summary>The cargo on belts, then the belts, splitters, belt paths, monitors, spray coaters and pilers.</summary>
-    private static void SkipCargo(BinaryReader r, string where)
+    private static void SkipCargo(BinaryReader r, string where, int planetId, SaveMap map)
     {
         var version = r.ReadInt32();
         var capacity = Count(r, where, "cargo slots", 64 << 20);
@@ -559,6 +566,7 @@ public sealed partial class SaveProgressReader
             }
         }
         Skip(r, beltsRecycled * 4L);
+        var start = r.BaseStream.Position;
         for (var i = 1; i < splitters; i++)
         {
             var v = r.ReadInt32();
@@ -574,6 +582,7 @@ public sealed partial class SaveProgressReader
                 Skip(r, 2 * 4);
             }
         }
+        map.Add(SavePartKind.Splitters, start, r.BaseStream.Position, planetId, splitters);
         Skip(r, splittersRecycled * 4L);
         for (var i = 1; i < paths; i++)
         {
@@ -913,8 +922,9 @@ public sealed partial class SaveProgressReader
     }
 
     /// <summary>Miners, sorters, assemblers (every recipe machine), fractionators, ejectors, silos and labs; the machines' recipes are kept.</summary>
-    private static List<SavedMachine> ReadMachines(BinaryReader r, string where, Dictionary<int, int> entities)
+    private static List<SavedMachine> ReadMachines(BinaryReader r, string where, Dictionary<int, int> entities, int planetId, SaveMap map)
     {
+        var stream = r.BaseStream;
         var machines = new List<SavedMachine>();
         var version = r.ReadInt32();
         Count(r, where, "miner slots", 16 << 20);
@@ -939,6 +949,7 @@ public sealed partial class SaveProgressReader
         }
         Skip(r, minersRecycled * 4L);
 
+        var start = stream.Position;
         Count(r, where, "sorter slots", 16 << 20);
         var sorters = Count(r, where, "sorters", 16 << 20);
         var sortersRecycled = Count(r, where, "recycled sorters", 16 << 20);
@@ -993,7 +1004,9 @@ public sealed partial class SaveProgressReader
             }
         }
         Skip(r, sortersRecycled * 4L);
+        map.Add(SavePartKind.Sorters, start, stream.Position, planetId, version);
 
+        start = stream.Position;
         Count(r, where, "assembler slots", 16 << 20);
         var assemblers = Count(r, where, "assemblers", 16 << 20);
         var assemblersRecycled = Count(r, where, "recycled assemblers", 16 << 20);
@@ -1006,6 +1019,7 @@ public sealed partial class SaveProgressReader
             }
         }
         Skip(r, assemblersRecycled * 4L);
+        map.Add(SavePartKind.Assemblers, start, stream.Position, planetId);
 
         Count(r, where, "fractionator slots", 16 << 20);
         var fractionators = Count(r, where, "fractionators", 16 << 20);
@@ -1102,6 +1116,7 @@ public sealed partial class SaveProgressReader
         }
         Skip(r, silosRecycled * 4L);
 
+        start = stream.Position;
         Count(r, where, "lab slots", 16 << 20);
         var labs = Count(r, where, "labs", 16 << 20);
         var labsRecycled = Count(r, where, "recycled labs", 16 << 20);
@@ -1114,6 +1129,7 @@ public sealed partial class SaveProgressReader
             }
         }
         Skip(r, labsRecycled * 4L);
+        map.Add(SavePartKind.Labs, start, stream.Position, planetId);
         return machines;
     }
 

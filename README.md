@@ -13,13 +13,13 @@ choices still open are in [decisions.md](decisions.md).
 | `blueprints/wip/` | Blueprints still being iterated on. |
 | `blueprints/imported/` | Other people's blueprints. Add a line to `imported/CREDITS.md` for each. |
 | `src/Dsp.Core/` | The blueprint format, the game data model, blueprint analysis and the production planner. |
-| `src/Dsp.Extract/` | Reads the game's own tables out of the installed game. |
+| `src/Dsp.Extract/` | Reads the game's own tables out of the installed game, and saves in full; `Editing/` writes changed copies of saves. |
 | `src/Dsp.Mcp/` | The MCP server (`dsp-mcp`). |
 | `src/Dsp.Live.*` | The live control mod: `Protocol` (MCP and reaching game objects by name, tested without the game), `Host` (the plugin that stays loaded) and `Tools` (the tools, swapped while the game runs). |
 | `tests/` | Unit tests (`Dsp.Core.Tests`) and the suite against this machine's game (`Dsp.Real.Tests`). |
 | `specs/` | The work queue and open items; Spec Kit features later. |
 | `data/` | Game data extracted from the installed game, one file per game build (gitignored). |
-| `saves/` | Optional manual save backups (gitignored). |
+| `saves/` | Optional manual save backups, and edited copies of saves in `saves/edited/` (gitignored). |
 | `mods/` | What the live control must do, and credits for code it borrows. |
 | `direction.md` | The goal, and the ideas carried over from the Satisfactory project. |
 | `decisions.md` | Choices: the open ones, and the decided ones with what was passed over. |
@@ -47,7 +47,8 @@ it to `.env` (gitignored) with this machine's values for the check script.
 | `DSP_BLUEPRINT_DIR` | The game's blueprint folder |
 | `DSP_REPO_BLUEPRINTS` | This repo's `blueprints` folder |
 | `DSP_GAME_DATA` | Where extracted game data is written and read (`data/`) |
-| `DSP_SAVE_DIR` | The game's save folder (`.dsv` files) |
+| `DSP_SAVE_DIR` | The game's save folder (`.dsv` files); only read |
+| `DSP_EDITED_SAVE_DIR` | Where edited copies of saves are written (`saves/edited`); outside the game's save folder |
 | `DSP_LIVE_PORT` | The port the live control mod listens on, on this machine only |
 | `DSP_LIVE_TOKEN` | The secret Claude Code sends to the mod; any long random text |
 
@@ -63,7 +64,7 @@ pwsh ./publish-server.ps1
 Register it once (user scope), with this machine's locations:
 
 ```
-claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/steamapps/common/Dyson Sphere Program" -e "DSP_BLUEPRINT_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Blueprint" -e "DSP_REPO_BLUEPRINTS=C:/dev/games/dyson-sphere-program/blueprints" -e "DSP_GAME_DATA=C:/dev/games/dyson-sphere-program/data" -e "DSP_SAVE_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Save" -- C:/dev/games/dyson-sphere-program/server/dsp-mcp.exe
+claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/steamapps/common/Dyson Sphere Program" -e "DSP_BLUEPRINT_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Blueprint" -e "DSP_REPO_BLUEPRINTS=C:/dev/games/dyson-sphere-program/blueprints" -e "DSP_GAME_DATA=C:/dev/games/dyson-sphere-program/data" -e "DSP_SAVE_DIR=C:/Users/jefff/Documents/Dyson Sphere Program/Save" -e "DSP_EDITED_SAVE_DIR=C:/dev/games/dyson-sphere-program/saves/edited" -- C:/dev/games/dyson-sphere-program/server/dsp-mcp.exe
 ```
 
 ### Tools
@@ -89,6 +90,8 @@ claude mcp add dsp --scope user -e "DSP_INSTALL=C:/Program Files (x86)/Steam/ste
 | `plan_opening` | A new game's opening, step by step, to a finish line (blue and red science automated by default): research in order, what to mine and craft for each, when to build each line and what to place, with times |
 | `plan_power` | The ways to make an amount of power: each generator with the count for it, fuelled ones once per fuel with the fuel burned per minute; with a save, only what it can build, its power now and the fuel it makes |
 | `research_path` | The research still needed to make an item from raw materials or to finish a research, in order, with matrices left (from a save, or from a new game) |
+| `inspect_save` | What `edit_save` can change in a save, with the ids its edits take: the player, inventory, research begun and queued; a planet's vein groups; its buildings with their settings and contents |
+| `edit_save` | Writes a changed copy of a save as a new file, and says each value it changed, old and new ([Editing saves](#editing-saves)) |
 | `write_blueprint` | Writes a preview as a new file in the `AI` folder of the game's blueprint folder, checked by the game's own blueprint code first |
 
 Every answer names the game build its data came from. The game data is read from the installed
@@ -98,6 +101,47 @@ game's own files the first time it is needed for a build, in a few seconds, and 
 The same program has commands for trying things from a terminal, with the settings set:
 `dsp-mcp extract`, `dsp-mcp inspect <file>...`, `dsp-mcp plan <item> <per minute>...`,
 `dsp-mcp sync [--apply]`.
+
+## Editing saves
+
+`edit_save` takes a save and a list of changes, and writes a new file in `DSP_EDITED_SAVE_DIR`. The
+save is only read, and no file is ever written over. To play the copy, put it in the game's save
+folder yourself.
+
+| Edit | What it sets |
+|---|---|
+| `Items` | How many of an item the inventory, a logistics slot, a storage box, a tank or a station holds; soil |
+| `Research` | Research done, up to a level, with its recipes, the items it gives and every number it raises |
+| `Queue` | The research queue, in the order the game would accept |
+| `Veins` | What a vein group holds in all, shared over its veins as they are now |
+| `Building` | A machine's or lab's recipe (a lab's whole stack), research in a lab, what sprayed inputs do, a sorter's or splitter's filter, a box's blocked slots, a station slot's item, limit and supply or demand |
+| `Player` | The planet the player is on and the latitude and longitude |
+
+How a copy is known to be right:
+
+- Each part of a save that can be edited is read into its values and written back; a part that
+  doesn't give its own bytes again is refused. Everything else is copied as it is.
+- The new file is read back in full, and compared with the save byte for byte outside the parts
+  that changed.
+- What the game holds twice is checked in the save and in its copy: file size and play time, the
+  player's planet, slots and counts, the research queue against research done, research against
+  recipes, ids and free ids, buildings against their machines, connections from both ends, the lookup
+  of places, veins, recipes against contents and signs, stacked labs, sorter signs. A disagreement
+  the save doesn't have itself stops the copy.
+
+What it doesn't do, and why:
+
+- **Adding buildings from a blueprint.** The save doesn't hold the height of the ground or where water
+  is, and the game checks a placement only when it is made: a planned building is built where it is
+  planned, whatever is there. The live control mod pastes blueprints with the game's own checks.
+- **Removing buildings.** A building is also in the belt paths, power grids, station traffic,
+  warnings and defences, which are carried over as they are. The mod's `dismantle` lets the game do it.
+- **Undoing research, or unlocking a recipe alone.** What a research raised can't be told apart from
+  what others raised, and a recipe without its research would disagree with it.
+- **What a machine is working on**, and what boxes that take only set items hold.
+
+The game watches for numbers it finds abnormal (matrices made against research done, for one) and stops
+counting achievements for such a save. An edited copy can be marked that way; nothing here hides an edit.
 
 ## The live control mod
 

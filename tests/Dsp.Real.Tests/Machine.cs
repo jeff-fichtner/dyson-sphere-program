@@ -11,6 +11,7 @@ internal static class Machine
     private static readonly Lazy<Settings> LazySettings = new(Settings.FromEnvironment);
     private static readonly Lazy<GameData> LazyFresh = new(ExtractFresh);
     private static readonly Lazy<string> LazySaveWithMachines = new(FindSaveWithMachines);
+    private static readonly Lazy<string> LazySaveWithEveryKind = new(FindSaveWithEveryKind);
 
     public static Settings Settings => LazySettings.Value;
 
@@ -22,6 +23,32 @@ internal static class Machine
     /// save itself may be of a game that has only just started, with nothing built in it.
     /// </summary>
     public static string SaveWithMachines => LazySaveWithMachines.Value;
+
+    /// <summary>The smallest complete save with a building of every kind an edit works on, holding something.</summary>
+    public static string SaveWithEveryKind => LazySaveWithEveryKind.Value;
+
+    private static string FindSaveWithEveryKind()
+    {
+        var inspector = new SaveInspector(SaveProgressReader.For(Settings.Install, Fresh), Fresh);
+        Func<BuildingView, bool>[] kinds =
+        [
+            b => b.Building == "Storage Tank" && b.Holds!.Count == 1,
+            b => b.StationSlots?.Any(s => s.Item != "none" && s.Count > 1 && s.Limit >= 1000) == true,
+            b => b.Researching == true,
+            b => b.Slots > 2 && b.BlockedSlots == 0 && b.Holds!.Count == 1,
+            b => b.Building.StartsWith("Sorter", StringComparison.Ordinal) && b.Filter == "none",
+        ];
+        return Directory.EnumerateFiles(Settings.Saves, "*.dsv")
+            .Where(p => SaveHeaderReader.Read(p).Complete)
+            .OrderBy(p => new FileInfo(p).Length)
+            .First(p =>
+            {
+                var buildings = inspector.Save(p).Planets
+                    .SelectMany(planet => inspector.Buildings(p, planet.Planet, null, null))
+                    .ToList();
+                return kinds.All(buildings.Any);
+            });
+    }
 
     private static string FindSaveWithMachines()
     {

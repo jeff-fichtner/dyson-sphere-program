@@ -15,4 +15,9 @@
     <None Include="classdata.tpk" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dsp.Core.Tests" />
+    <InternalsVisibleTo Include="Dsp.Real.Tests" />
+  </ItemGroup>
+
 </Project>

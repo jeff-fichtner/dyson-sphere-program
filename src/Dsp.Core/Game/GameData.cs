@@ -13,7 +13,7 @@ public sealed class GameData
     /// The version of the extractor's output. A file written by another version is extracted
     /// again, so a change to what is extracted reaches the cache.
     /// </summary>
-    public const int CurrentFormat = 8;
+    public const int CurrentFormat = 9;
 
     /// <summary>The build the data came from, as the game names it (for example 0.10.35.29151).</summary>
     public required string GameVersion { get; init; }
@@ -237,7 +237,35 @@ public sealed record Tech
 
     public required long HashNeeded { get; init; }
     public required List<int> UnlockRecipes { get; init; }
+
+    /// <summary>What it changes beside recipes: the game's number for each effect, with its size.</summary>
+    public required List<TechEffect> Effects { get; init; }
+
+    /// <summary>Items the player is given for it.</summary>
+    public required List<ItemCount> Awards { get; init; }
+
+    /// <summary>The research before it must be at its last level, not just started.</summary>
+    public required bool PreTechsMax { get; init; }
+
+    /// <summary>Labs can research it; the rest is researched by the mecha alone.</summary>
+    public required bool InLabs { get; init; }
+
+    /// <summary>What each level adds to the hash needed, times the level.</summary>
+    public required long HashPerLevel { get; init; }
+
+    /// <summary>What each level adds to the hash needed, times the level squared.</summary>
+    public required long HashPerLevelSquared { get; init; }
+
+    /// <summary>The hash the game asks for at a level, which it holds between the first and the last.</summary>
+    public long HashAt(int level)
+    {
+        long at = Math.Clamp(level, Level, MaxLevel);
+        return HashNeeded + (at * HashPerLevel) + (at * at * HashPerLevelSquared);
+    }
 }
+
+/// <summary>One effect of a research: the game's number for what it changes, and by how much.</summary>
+public sealed record TechEffect(int Function, double Value);
 
 /// <summary>A placeable model with the stats the game reads from its prefab.</summary>
 public sealed record Building
@@ -252,12 +280,16 @@ public sealed record Building
     public BeltStats? Belt { get; init; }
     public FractionatorStats? Fractionator { get; init; }
     public PowerStats? Power { get; init; }
+    public StationStats? Station { get; init; }
 }
 
 /// <summary>A building that runs recipes of one type (smelters, assemblers, chemical plants and so on).</summary>
 public sealed record AssemblerStats(RecipeType RecipeType, double Speed);
 
 public sealed record LabStats(double AssembleSpeed, double ResearchSpeed);
+
+/// <summary>A logistics station: how many of an item each slot holds before research adds to it.</summary>
+public sealed record StationStats(int SlotLimit);
 
 public sealed record MinerStats(string MinerType, double Period);
 
@@ -327,4 +359,7 @@ public sealed record NewGameStart
 
     /// <summary>The game's mining speed multiplier for machines.</summary>
     public required double MiningSpeedScale { get; init; }
+
+    /// <summary>The energy a planet's shield takes for each unit of strength.</summary>
+    public required long PlanetShieldEnergyRate { get; init; }
 }

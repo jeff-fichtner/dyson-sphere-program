@@ -35,6 +35,7 @@ public sealed class ServerFixture : IAsyncLifetime
             ["DSP_REPO_BLUEPRINTS"] = s.RepoBlueprints,
             ["DSP_GAME_DATA"] = s.GameData,
             ["DSP_SAVE_DIR"] = s.Saves,
+            ["DSP_EDITED_SAVE_DIR"] = s.EditedSaves,
         };
     }
 
@@ -72,6 +73,37 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         var tools = await server.Client.ListToolsAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Superset(new HashSet<string> { "list_blueprints", "inspect_blueprint", "lookup", "plan_goal" }, tools.Select(t => t.Name).ToHashSet());
+    }
+
+    [Fact]
+    public async Task EditSave_WritesACopyInTheEditedFolder_AndInspectSaveReadsItBack()
+    {
+        var save = Path.GetFileNameWithoutExtension(Machine.SaveWithMachines);
+        var name = $"server-test-{Guid.NewGuid():N}";
+        var written = Path.Combine(Machine.Settings.EditedSaves, name + ".dsv");
+        var before = (new FileInfo(Machine.SaveWithMachines).Length, File.GetLastWriteTimeUtc(Machine.SaveWithMachines));
+        try
+        {
+            var edit = new Dictionary<string, object?> { ["kind"] = "Items", ["holder"] = "inventory", ["item"] = "Soil Pile", ["amount"] = 4321 };
+            var (isError, json, text) = await Call("edit_save", new() { ["save"] = save, ["name"] = name, ["edits"] = new[] { edit } });
+
+            Assert.False(isError, text);
+            var change = json.GetProperty("result").GetProperty("changes")[0];
+            Assert.Equal(4321, change.GetProperty("new").GetInt64());
+            Assert.True(File.Exists(written));
+
+            var (_, shown, _) = await Call("inspect_save", new() { ["save"] = name, ["edited"] = true });
+            Assert.Equal(4321, shown.GetProperty("state").GetProperty("soil").GetInt64());
+
+            var (refused, _, message) = await Call("edit_save", new() { ["save"] = save, ["name"] = name, ["edits"] = new[] { edit } });
+            Assert.True(refused);
+            Assert.Contains("already exists", message, StringComparison.Ordinal);
+            Assert.Equal(before, (new FileInfo(Machine.SaveWithMachines).Length, File.GetLastWriteTimeUtc(Machine.SaveWithMachines)));
+        }
+        finally
+        {
+            File.Delete(written);
+        }
     }
 
     [Fact]
