@@ -166,6 +166,40 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
     }
 
     [Fact]
+    public void ASplittersFilterAndWhatSprayedInputsDo_AreSetAndCanBePutBack()
+    {
+        var recipes = Data.Recipes.Where(r => r.ExtraProducts).Select(r => r.Name).ToHashSet();
+        var (path, planet, splitter) = FindAnywhere(b => b.Building == "Splitter" && b.Filter != "none");
+        var (machinePlanet, machine) = Find(b => b.Recipe is not null && b.Researching is null && recipes.Contains(b.Recipe));
+        SaveEdit Filter(string item) => new() { Kind = SaveEditKind.Building, Planet = planet, BuildingId = splitter.Id, Filter = item };
+        SaveEdit Spray(bool speedUp) => new() { Kind = SaveEditKind.Building, Planet = machinePlanet, BuildingId = machine.Id, SpeedUp = speedUp };
+
+        var filtered = Edit(path, Filter("none"));
+        var sprayed = Edit(Save, Spray(!machine.SpeedUp!.Value));
+
+        Assert.Equal("none", Building(filtered.Path, planet, splitter.Id).Filter);
+        Assert.Equal(!machine.SpeedUp, Building(sprayed.Path, machinePlanet, machine.Id).SpeedUp);
+        AssertPutBack(path, filtered, Filter(splitter.Filter!));
+        AssertPutBack(sprayed, Spray(machine.SpeedUp!.Value));
+    }
+
+    [Fact]
+    public void ALogisticsSlot_HoldsWhatItIsSetTo()
+    {
+        var (path, slot) = SavesBySize()
+            .SelectMany(p => _inspector.Save(p).Logistics.Select(s => (p, s)))
+            .First(x => x.s.Value > 1);
+        SaveEdit Slot(long amount) => new() { Kind = SaveEditKind.Items, Holder = "logistics", Item = slot.Key, Amount = amount };
+
+        var edited = Edit(path, Slot(1));
+
+        Assert.Equal(1, _inspector.Save(edited.Path).Logistics[slot.Key]);
+        Assert.Equal(["LogisticsPackage"], edited.PartsChanged);
+        var refused = Assert.Throws<InvalidOperationException>(() => _editor.Apply(path, Path.Combine(_folder, "too-many.dsv"), [Slot(10_000_000)]));
+        Assert.Contains("at most", refused.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ThePlayer_StandsWherePut()
     {
         var planet = Planets(Save).Last(p => _inspector.Veins(Save, p).Count > 0);
@@ -263,8 +297,13 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
 
     private void AssertPutBack(EditedSave edited, params SaveEdit[] edits)
     {
+        AssertPutBack(Save, edited, edits);
+    }
+
+    private void AssertPutBack(string first, EditedSave edited, params SaveEdit[] edits)
+    {
         var back = Edit(edited.Path, edits);
-        Assert.True(File.ReadAllBytes(Save).AsSpan().SequenceEqual(File.ReadAllBytes(back.Path)), "Putting it back doesn't give the first save's bytes");
+        Assert.True(File.ReadAllBytes(first).AsSpan().SequenceEqual(File.ReadAllBytes(back.Path)), "Putting it back doesn't give the first save's bytes");
     }
 
     private SaveEdit[] EmptyInventory(string? path = null)
@@ -302,6 +341,21 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
     private BuildingView Building(string path, int planet, int id)
     {
         return Assert.Single(_inspector.Buildings(path, planet, null, id));
+    }
+
+    private static IEnumerable<string> SavesBySize()
+    {
+        return Directory.EnumerateFiles(Machine.Settings.Saves, "*.dsv")
+            .Where(p => SaveHeaderReader.Read(p).Complete)
+            .OrderBy(p => new FileInfo(p).Length);
+    }
+
+    /// <summary>For what the usual save may lack: the first building of the kind in any save, the smallest first.</summary>
+    private (string Path, int Planet, BuildingView Building) FindAnywhere(Func<BuildingView, bool> wanted)
+    {
+        return SavesBySize()
+            .SelectMany(path => Planets(path).SelectMany(p => _inspector.Buildings(path, p, null, null).Select(b => (path, p, b))))
+            .First(x => wanted(x.b));
     }
 
     private (int Planet, BuildingView Building) Find(Func<BuildingView, bool> wanted)
