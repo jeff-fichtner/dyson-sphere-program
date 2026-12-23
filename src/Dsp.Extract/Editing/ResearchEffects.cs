@@ -7,7 +7,7 @@ namespace Dsp.Extract;
 /// to every place the save holds it, with the game's own arithmetic and rounding, so the result is
 /// the number the game would have saved.
 /// </summary>
-internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGameStart newGame)
+internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, GameData data, List<SaveChange> changes)
 {
     private MechaPart Mecha => copy.Part<MechaPart>(SavePartKind.Mecha);
 
@@ -114,9 +114,11 @@ internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGam
                 break;
             case 30:
                 Add(research, "localStationExtraStorage", whole);
+                RaiseStationLimits("localStationExtraStorage", value, 50, s => !s.Interstellar || s.Collector || s.Miner);
                 break;
             case 31:
                 Add(research, "remoteStationExtraStorage", whole);
+                RaiseStationLimits("remoteStationExtraStorage", value, 100, s => s.Interstellar && !s.Collector && !s.Miner);
                 break;
             case 32:
                 var package = copy.Part<LogisticsPackagePart>(SavePartKind.LogisticsPackage);
@@ -206,6 +208,7 @@ internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGam
                 break;
             case 74:
                 // The effect counts from the rate a new game starts with.
+                var newGame = data.NewGame!;
                 var scale = Math.Round(((double)newGame.PlanetShieldEnergyRate / Kept(research, "planetaryATFieldEnergyRate")) + value, 2);
                 Upgrades["planetaryATFieldEnergyRate"] = (long)((newGame.PlanetShieldEnergyRate / scale) + 0.5);
                 break;
@@ -358,8 +361,10 @@ internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGam
         var stack = (byte)Upgrades["inserterStackCountObsolete"];
         foreach (var location in copy.Map.Parts.Where(p => p.Kind == SavePartKind.Sorters).ToList())
         {
+            var stacks = new List<(int, int)>();
             foreach (var sorter in copy.Part<SortersPart>(SavePartKind.Sorters, location.Planet).Records.Where(s => s.Id != 0))
             {
+                var (input, output) = ((int)sorter.StackInput, (int)sorter.StackOutput);
                 var pile = sorter.Grade == 4;
                 sorter.StackInput = sorter.Grade switch
                 {
@@ -370,7 +375,34 @@ internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGam
                 sorter.Delay = sorter.StackInput > 1 ? (pile ? 40000 : 110000) : 0;
                 sorter.StackOutput = pile ? (byte)Upgrades["inserterStackOutput"] : (byte)1;
                 sorter.Bidirectional = pile && Upgrades["inserterBidirectional"] != 0;
+                stacks.Add((Math.Max(input, output), Math.Max(sorter.StackInput, sorter.StackOutput)));
             }
+            Tell(location.Planet, "sorters' stack", stacks);
+        }
+    }
+
+    /// <summary>
+    /// Raises what each slot of these stations may hold by the share their most went up, rounded to
+    /// a step, as the game does to every station when the research is done.
+    /// </summary>
+    private void RaiseStationLimits(string extra, double raise, int step, Func<StationRecord, bool> which)
+    {
+        foreach (var location in copy.Map.Parts.Where(p => p.Kind == SavePartKind.Stations).ToList())
+        {
+            var entities = copy.Part<EntitiesPart>(SavePartKind.Entities, location.Planet);
+            var limits = new List<(int, int)>();
+            foreach (var station in copy.Part<StationsPart>(SavePartKind.Stations, location.Planet).Stations.OfType<StationRecord>().Where(which))
+            {
+                var most = data.BuildingsByModel[entities.EntityAt(station.Entity)!.Model].Station!.SlotLimit + Upgrades[extra];
+                var share = most / (most - raise);
+                foreach (var slot in station.Slots)
+                {
+                    var old = slot.Limit;
+                    slot.Limit = (int)Math.Round((float)(old * share / step)) * step;
+                    limits.Add((old, slot.Limit));
+                }
+            }
+            Tell(location.Planet, "station slots' limit", limits);
         }
     }
 
@@ -378,13 +410,25 @@ internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGam
     {
         foreach (var location in copy.Map.Parts.Where(p => p.Kind == SavePartKind.Stations).ToList())
         {
+            var warpers = new List<(int, int)>();
             foreach (var station in copy.Part<StationsPart>(SavePartKind.Stations, location.Planet).Stations)
             {
                 if (station is { GalaxyId: > 0 })
                 {
+                    warpers.Add((station.WarpersMax, count));
                     station.WarpersMax = count;
                 }
             }
+            Tell(location.Planet, "stations' most warpers", warpers);
         }
+    }
+
+    /// <summary>Tells what changed on a planet's buildings, those that went from one number to the same other together.</summary>
+    private void Tell(int planet, string what, List<(int Old, int New)> values)
+    {
+        changes.AddRange(values
+            .Where(v => v.Old != v.New)
+            .GroupBy(v => v)
+            .Select(g => new SaveChange($"planet {planet}", $"{g.Count()} {what}", g.Key.Old, g.Key.New)));
     }
 }

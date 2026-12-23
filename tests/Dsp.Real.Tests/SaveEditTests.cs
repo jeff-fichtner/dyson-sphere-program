@@ -84,6 +84,58 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
     }
 
     [Fact]
+    public void ResearchWithoutLevels_IsDoneByLevelOne()
+    {
+        var tech = NextResearch(Reader.Read(Save), t => t.MaxLevel == 0 && t.Awards.Count == 0);
+
+        var edited = Edit(Save, new SaveEdit { Kind = SaveEditKind.Research, Research = tech.Name, Level = 1 });
+
+        Assert.True(Reader.Read(edited.Path).Research[tech.Id].Unlocked);
+    }
+
+    [Fact]
+    public void APausedQueue_StaysPaused()
+    {
+        var copy = SaveCopy.Open(Reader, Save);
+        var history = copy.Part<HistoryPart>(SavePartKind.History);
+        var tech = NextResearch(copy.Progress, _ => true).Id;
+        history.Queue[0] = tech;
+        history.CurrentResearch = 0;
+
+        _editor.Change(copy, [new SaveEdit { Kind = SaveEditKind.Queue, Queue = [tech.ToString(CultureInfo.InvariantCulture)] }]);
+
+        Assert.Equal((tech, 0), (history.Queue[0], history.CurrentResearch));
+    }
+
+    [Fact]
+    public void StoppingResearch_LeavesALabThatMakesMatricesAlone()
+    {
+        var (path, planet, lab) = FindAnywhere(b => b.Researching == false && b.Recipe != "none");
+        var copy = SaveCopy.Open(Reader, path);
+        var before = SaveFields.Write(copy.Part<LabsPart>(SavePartKind.Labs, planet), copy.Map.Find(SavePartKind.Labs, planet));
+
+        var changes = _editor.Change(copy, [new SaveEdit { Kind = SaveEditKind.Building, Planet = planet, BuildingId = lab.Id, Researching = false }]);
+
+        Assert.Empty(changes);
+        Assert.Equal(before, SaveFields.Write(copy.Part<LabsPart>(SavePartKind.Labs, planet), copy.Map.Find(SavePartKind.Labs, planet)));
+    }
+
+    [Fact]
+    public void AStationSlotsLimitOfNothing_StaysWhenSomethingElseIsSet()
+    {
+        var (planet, station) = Find(b => b.StationSlots?.Any(s => s.Item != "none" && s.Local == "storage") == true);
+        var slot = station.StationSlots!.First(s => s.Item != "none" && s.Local == "storage").Slot;
+
+        var edited = Edit(
+            Save,
+            new SaveEdit { Kind = SaveEditKind.Building, Planet = planet, BuildingId = station.Id, Slot = slot, Limit = 0 },
+            new SaveEdit { Kind = SaveEditKind.Building, Planet = planet, BuildingId = station.Id, Slot = slot, Local = "demand" });
+
+        var after = Building(edited.Path, planet, station.Id).StationSlots![slot - 1];
+        Assert.Equal((0, "demand"), (after.Limit, after.Local));
+    }
+
+    [Fact]
     public void TheQueue_IsSetInOrder()
     {
         var progress = Reader.Read(Save);
@@ -199,17 +251,6 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
         Assert.Contains("at most", refused.Message, StringComparison.Ordinal);
     }
 
-    [Fact]
-    public void ThePlayer_StandsWherePut()
-    {
-        var planet = Planets(Save).Last(p => _inspector.Veins(Save, p).Count > 0);
-
-        var edited = Edit(Save, new SaveEdit { Kind = SaveEditKind.Player, Planet = planet, Latitude = 12.5, Longitude = -30 });
-
-        Assert.Equal(new PlayerView(planet, 12.5, -30), _inspector.Save(edited.Path).Player);
-        Assert.Equal(["PlayerPlace"], edited.PartsChanged);
-    }
-
     /// <summary>Each game build writes its own versions of the parts, so each one's saves are edited.</summary>
     [Fact]
     public void ASaveOfEveryGameBuild_TakesTheEdits()
@@ -230,7 +271,6 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
                 new() { Kind = SaveEditKind.Items, Holder = "inventory", Item = "1099", Amount = 88 },
                 new() { Kind = SaveEditKind.Veins, Planet = planet, VeinGroup = group.VeinGroup, Amount = 99_999 },
                 new() { Kind = SaveEditKind.Research, Research = NextResearch(Reader.Read(header.Path), t => t.Awards.Count == 0).Id.ToString(CultureInfo.InvariantCulture) },
-                new() { Kind = SaveEditKind.Player, Planet = planet, Latitude = 1, Longitude = 2 },
             };
             var machine = buildings.FirstOrDefault(b => b.Recipe is not null and not "none");
             var lab = buildings.FirstOrDefault(b => b.Researching == true);
@@ -242,7 +282,7 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
             var edited = Edit(header.Path, [.. edits]);
 
             var state = _inspector.Save(edited.Path);
-            Assert.Equal((88, new PlayerView(planet, 1, 2)), (state.Soil, state.Player!));
+            Assert.Equal(88, state.Soil);
             Assert.True(state.Inventory["Iron Ingot"] >= 77);
             Assert.Equal(99_999, _inspector.Veins(edited.Path, planet).Single(g => g.VeinGroup == group.VeinGroup).Amount);
             Assert.All(new[] { machine, lab }.OfType<BuildingView>(), b => Assert.Equal("none", Building(edited.Path, planet, b.Id).Recipe));
@@ -263,7 +303,9 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
             new() { Kind = SaveEditKind.Research, Research = locked.Name },
             new() { Kind = SaveEditKind.Veins, Planet = planet, VeinGroup = 9999, Amount = 5 },
             new() { Kind = SaveEditKind.Building, Planet = planet, BuildingId = int.MaxValue, Recipe = "none" },
-            new() { Kind = SaveEditKind.Player, Planet = 999_999, Latitude = 0, Longitude = 0 },
+            new() { Kind = SaveEditKind.Veins, Planet = 999_999, VeinGroup = 1, Amount = 5 },
+            new() { Kind = SaveEditKind.Items, Holder = "inventory", Item = "Iron Ingot", Amount = 5, Planet = planet },
+            new() { Kind = SaveEditKind.Building, Planet = planet, BuildingId = 1, BlockedSlots = 0, Limit = 100 },
         ];
 
         foreach (var edit in refused)

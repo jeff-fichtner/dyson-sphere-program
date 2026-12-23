@@ -115,7 +115,6 @@ folder yourself.
 | `Queue` | The research queue, in the order the game would accept |
 | `Veins` | What a vein group holds in all, shared over its veins as they are now |
 | `Building` | A machine's or lab's recipe (a lab's whole stack), research in a lab, what sprayed inputs do, a sorter's or splitter's filter, a box's blocked slots, a station slot's item, limit and supply or demand |
-| `Player` | The planet the player is on and the latitude and longitude |
 
 How a copy is known to be right:
 
@@ -136,6 +135,9 @@ What it doesn't do, and why:
   planned, whatever is there. The live control mod pastes blueprints with the game's own checks.
 - **Removing buildings.** A building is also in the belt paths, power grids, station traffic,
   warnings and defences, which are carried over as they are. The mod's `dismantle` lets the game do it.
+- **Moving the player.** On load the game works out where on the planet the player stands from the place
+  in space, which goes with where the planet is in its orbit and how far it has turned. The save doesn't
+  hold those; the game makes them again from the galaxy's seed. The mod's `teleport` moves the player.
 - **Undoing research, or unlocking a recipe alone.** What a research raised can't be told apart from
   what others raised, and a recipe without its research would disagree with it.
 - **What a machine is working on**, and what boxes that take only set items hold.

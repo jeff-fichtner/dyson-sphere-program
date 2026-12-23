@@ -134,6 +134,6 @@ Cron jobs: `f587ef0d` and then `d4108a87` (started for item 7) were both deleted
   of each fuel it makes.
 - Save editing: every editable part of a save is read into its values and written back byte for byte (41
   of 41 readable saves). Tools `inspect_save` and `edit_save` write a changed copy into the new required
-  setting `DSP_EDITED_SAVE_DIR`: items, research, the queue, veins, building settings, the player's
-  place (extractor format 9). Research done by an edit gives the numbers the game itself saved, in every
-  save here. Adding and removing buildings is left to the live mod (README, "Editing saves").
+  setting `DSP_EDITED_SAVE_DIR`: items, research, the queue, veins, building settings
+  (extractor format 9). Research done by an edit gives the numbers the game itself saved, in every
+  save here. Moving the player and adding and removing buildings are left to the live mod (README, "Editing saves").

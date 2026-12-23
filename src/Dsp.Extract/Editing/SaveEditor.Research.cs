@@ -25,12 +25,13 @@ public sealed partial class SaveEditor
         {
             throw new InvalidOperationException($"{Title(tech, state.Level)} is done already");
         }
-        var level = edit.Level ?? state.Level;
+        // Research without levels is counted from 0 in the save, and is at 1 once done for everyone else.
+        var level = edit.Level is null || (state.MaxLevel == 0 && edit.Level == 1) ? state.Level : edit.Level.Value;
         if (level < state.Level || level > state.MaxLevel)
         {
             throw new ArgumentException(level < state.Level
                 ? $"{tech.Name} has level {state.Level - 1} done already; research can't be undone, as what it raised can't be told apart from what else did"
-                : $"{tech.Name} ends at level {state.MaxLevel}, so level {level} can't be done");
+                : $"{tech.Name} ends at level {Math.Max(state.MaxLevel, 1)}, so level {level} can't be done");
         }
         var missing = MissingBefore(history, tech, []);
         if (missing.Count > 0)
@@ -82,7 +83,7 @@ public sealed partial class SaveEditor
             state.HashDone = 0;
             state.HashNeeded = tech.HashAt(state.Level);
         }
-        var effects = new ResearchEffects(copy, history, data.NewGame!);
+        var effects = new ResearchEffects(copy, history, data, changes);
         foreach (var effect in tech.Effects)
         {
             effects.Apply(tech.Name, effect, level);
@@ -152,9 +153,16 @@ public sealed partial class SaveEditor
             queued.Add(tech);
         }
         var old = QueueNames(history);
-        history.Queue = [.. queued.Select(t => t.Id), .. new int[history.Queue.Length - queued.Count]];
-        history.CurrentResearch = history.Queue[0];
+        Replace(history, [.. queued.Select(t => t.Id), .. new int[history.Queue.Length - queued.Count]]);
         changes.Add(new SaveChange("research", "queue", old, QueueNames(history)));
+    }
+
+    /// <summary>Puts a queue in place with its first under way, unless research is paused: then it stays paused.</summary>
+    private static void Replace(HistoryPart history, int[] queue)
+    {
+        var paused = history.CurrentResearch == 0 && history.Queue[0] != 0;
+        history.Queue = queue;
+        history.CurrentResearch = paused ? 0 : queue[0];
     }
 
     /// <summary>Takes research out of the queue that has no level left for its place there, as the game does when it is done.</summary>
@@ -175,8 +183,7 @@ public sealed partial class SaveEditor
             return;
         }
         var old = QueueNames(history);
-        history.Queue = queue;
-        history.CurrentResearch = queue[0];
+        Replace(history, queue);
         changes.Add(new SaveChange("research", "queue", old, QueueNames(history)));
     }
 

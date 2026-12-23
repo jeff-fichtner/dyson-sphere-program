@@ -105,7 +105,7 @@ public class GameDataTests
     }
 
     [Fact]
-    public void Store_WritesTheBuildsFileAndReadsItBack()
+    public void Store_ReplacesAFileOfAnOlderFormatAndReadsItsOwnBack()
     {
         var folder = Directory.CreateTempSubdirectory("dsp-data-");
         try
@@ -120,8 +120,10 @@ public class GameDataTests
                 EditedSaves = Machine.Settings.EditedSaves,
             };
 
+            var file = settings.GameDataFile(settings.InstalledGameVersion());
+            File.WriteAllText(file, """{ "format": 8, "techs": [{ "id": 1 }] }""");
+
             var extracted = GameDataStore.Load(settings);
-            var file = settings.GameDataFile(extracted.GameVersion);
             var written = File.GetLastWriteTimeUtc(file);
             var loaded = GameDataStore.Load(settings);
 

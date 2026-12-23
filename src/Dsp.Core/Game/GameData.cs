@@ -108,6 +108,14 @@ public sealed class GameData
         TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver(),
     };
 
+    /// <summary>The format a file was written in, read alone: a file of another format may lack what this one needs.</summary>
+    public static int FormatOf(string path)
+    {
+        using var stream = File.OpenRead(path);
+        using var json = JsonDocument.Parse(stream);
+        return json.RootElement.GetProperty("format").GetInt32();
+    }
+
     public static GameData Load(string path)
     {
         using var stream = File.OpenRead(path);

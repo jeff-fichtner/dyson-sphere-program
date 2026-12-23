@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Dsp.Core.Game;
 
 namespace Dsp.Extract;
@@ -63,6 +64,7 @@ public sealed partial class SaveEditor(SaveProgressReader reader, GameData data)
 
     private void Change(SaveCopy copy, SaveEdit edit, List<SaveChange> changes)
     {
+        RefuseUnused(edit);
         switch (edit.Kind)
         {
             case SaveEditKind.Items:
@@ -80,11 +82,35 @@ public sealed partial class SaveEditor(SaveProgressReader reader, GameData data)
             case SaveEditKind.Building:
                 SetBuilding(copy, edit, changes);
                 break;
-            case SaveEditKind.Player:
-                MovePlayer(copy, edit, changes);
-                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(edit), edit.Kind, "Not a kind of edit");
+        }
+    }
+
+    /// <summary>Refuses an edit that sets something its kind doesn't use, which would otherwise go unmade without a word.</summary>
+    private static void RefuseUnused(SaveEdit edit)
+    {
+        string[] used = edit.Kind switch
+        {
+            SaveEditKind.Items when edit.BuildingId is not null => [nameof(edit.Planet), nameof(edit.BuildingId), nameof(edit.Item), nameof(edit.Amount)],
+            SaveEditKind.Items => [nameof(edit.Holder), nameof(edit.Item), nameof(edit.Amount)],
+            SaveEditKind.Research => [nameof(edit.Research), nameof(edit.Level)],
+            SaveEditKind.Queue => [nameof(edit.Queue)],
+            SaveEditKind.Veins => [nameof(edit.Planet), nameof(edit.VeinGroup), nameof(edit.Amount)],
+            SaveEditKind.Building =>
+            [
+                nameof(edit.Planet), nameof(edit.BuildingId), nameof(edit.Recipe), nameof(edit.Researching), nameof(edit.SpeedUp), nameof(edit.Filter), nameof(edit.BlockedSlots),
+                .. edit.Slot is null ? Array.Empty<string>() : [nameof(edit.Slot), nameof(edit.Item), nameof(edit.Limit), nameof(edit.Local), nameof(edit.Remote)],
+            ],
+            _ => throw new ArgumentOutOfRangeException(nameof(edit), edit.Kind, "Not a kind of edit"),
+        };
+        var unused = typeof(SaveEdit).GetProperties()
+            .Where(p => p.Name != nameof(edit.Kind) && p.GetValue(edit) is not null && !used.Contains(p.Name))
+            .Select(p => JsonNamingPolicy.CamelCase.ConvertName(p.Name))
+            .ToList();
+        if (unused.Count > 0)
+        {
+            throw new ArgumentException($"This {edit.Kind} edit has no use for {string.Join(", ", unused)}{(edit.Kind == SaveEditKind.Building ? "; a station's settings need its slot" : "")}");
         }
     }
 

@@ -79,12 +79,13 @@ public class SavePartTests
     }
 
     [Theory]
-    [InlineData(0, 0)]
-    [InlineData(45.5, -120.25)]
-    [InlineData(-80, 179)]
-    public void APlace_KeepsItsLatitudeAndLongitude(double latitude, double longitude)
+    [InlineData(0, 0, -200, 0, 0)]
+    [InlineData(0, 200, 0, 90, 0)]
+    [InlineData(200, 0, 0, 0, 90)]
+    [InlineData(-141.42136, -141.42136, 0, -45, -90)]
+    public void APlace_IsShownAsLatitudeAndLongitude(float x, float y, float z, double latitude, double longitude)
     {
-        Assert.Equal((latitude, longitude), Place.Of(Place.At(latitude, longitude, 200)));
+        Assert.Equal((latitude, longitude), Place.Of(new Vector3f { X = x, Y = y, Z = z }));
     }
 
     private static SavePartLocation At(SavePartKind kind)

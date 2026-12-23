@@ -10,15 +10,6 @@ public sealed partial class SaveEditor
     /// <summary>A belt port of a station that lets items out.</summary>
     private const int PortOut = 1;
 
-    /// <summary>
-    /// How far from a planet's centre the player is put. The save doesn't hold how high the ground is;
-    /// this is above the highest ground of a planet one can walk on, and the player drops to it.
-    /// </summary>
-    private const double DropRadius = 220;
-
-    /// <summary>Everything on a planet one can walk on is nearer its centre than this; a gas giant's collectors are far outside.</summary>
-    private const double WalkableRadius = 300;
-
     private void SetVeins(SaveCopy copy, SaveEdit edit, List<SaveChange> changes)
     {
         var planet = Need(edit.Planet, "planet", edit.Kind);
@@ -55,45 +46,6 @@ public sealed partial class SaveEditor
         changes.Add(new SaveChange($"planet {planet}", $"vein group {number} ({data.ItemName(group[0].Product)})", old, amount));
     }
 
-    private static void MovePlayer(SaveCopy copy, SaveEdit edit, List<SaveChange> changes)
-    {
-        var planet = Need(edit.Planet, "planet", edit.Kind);
-        var latitude = Need(edit.Latitude, "latitude", edit.Kind);
-        var longitude = Need(edit.Longitude, "longitude", edit.Kind);
-        if (latitude is < -90 or > 90 || longitude is < -180 or > 180)
-        {
-            throw new ArgumentException($"{latitude}, {longitude} is no place on a planet: latitude goes from -90 to 90 and longitude from -180 to 180");
-        }
-        var entities = copy.Part<EntitiesPart>(SavePartKind.Entities, planet);
-        var veins = copy.Part<VeinsPart>(SavePartKind.Veins, planet);
-        var known = entities.Entities.Where(e => e.Id != 0).Select(e => e.Position)
-            .Concat(veins.Records.Where(v => v.Id != 0).Select(v => v.Position));
-        if (!known.Any(p => Place.Radius(p) < WalkableRadius))
-        {
-            throw new InvalidOperationException($"Nothing in the save shows that planet {planet} can be walked on (a gas giant can't), so the player isn't put there");
-        }
-        var place = copy.Part<PlayerPlacePart>(SavePartKind.PlayerPlace);
-        if (place.Version >= 4 && !place.Alive)
-        {
-            throw new InvalidOperationException("The player is dead in this save; the game has to bring them back first");
-        }
-        var mecha = copy.Part<MechaPart>(SavePartKind.Mecha);
-        if (place.Planet != planet && mecha.DronesIdle != mecha.DronesAlive)
-        {
-            throw new InvalidOperationException($"{mecha.DronesAlive - mecha.DronesIdle} construction drones are at work on planet {place.Planet}; save again once they are back, then move the player");
-        }
-        changes.Add(new SaveChange("player", "planet", place.Planet, planet));
-        changes.Add(new SaveChange("player", "place", place.Planet == 0 ? "in space" : Place.Describe(place.Position), Place.Describe(Place.At(latitude, longitude, DropRadius))));
-        place.LocalPlanet = planet;
-        place.Planet = planet;
-        place.Position = Place.At(latitude, longitude, DropRadius);
-        // Walking, not warping and not moving in space: the game works out the place in space from the planet.
-        place.Movement = 0;
-        place.WarpState = 0;
-        place.WarpCommand = false;
-        Array.Clear(place.SpeedInSpace);
-    }
-
     private void SetBuilding(SaveCopy copy, SaveEdit edit, List<SaveChange> changes)
     {
         var planet = Need(edit.Planet, "planet", edit.Kind);
@@ -103,7 +55,7 @@ public sealed partial class SaveEditor
         {
             throw new ArgumentException("A Building edit needs a setting: recipe, researching, speed-up, filter, blocked slots, or a station slot");
         }
-        if (edit.Recipe is not null || edit.Researching is not null)
+        if (edit.Recipe is not null || edit.Researching == true || (edit.Researching == false && Researches(copy, planet, building)))
         {
             SetFunction(copy, planet, building, name, edit, changes);
         }
@@ -125,6 +77,12 @@ public sealed partial class SaveEditor
         }
     }
 
+    private static bool Researches(SaveCopy copy, int planet, Entity building)
+    {
+        var lab = building.Component(EntityComponent.Lab);
+        return lab > 0 && copy.Part<LabsPart>(SavePartKind.Labs, planet).Records[lab - 1].Researching;
+    }
+
     private void SetFunction(SaveCopy copy, int planet, Entity building, string name, SaveEdit edit, List<SaveChange> changes)
     {
         if (edit.Recipe is not null && edit.Researching == true)
@@ -139,7 +97,7 @@ public sealed partial class SaveEditor
         }
         if (building.Component(EntityComponent.Assembler) is > 0 and var machineId)
         {
-            if (edit.Researching is not null)
+            if (edit.Researching == true)
             {
                 throw new InvalidOperationException($"{name} is no lab, so it can't research");
             }
@@ -359,7 +317,8 @@ public sealed partial class SaveEditor
         var slot = station.Slots[number - 1];
         var old = Describe(slot);
         var item = edit.Item is null ? data.ItemsById.GetValueOrDefault(slot.Item) : ItemOrNone(edit.Item);
-        if ((item?.Id ?? 0) != slot.Item)
+        var newItem = (item?.Id ?? 0) != slot.Item;
+        if (newItem)
         {
             ChangeSlotItem(copy, station, slot, number, item, name, changes);
         }
@@ -373,7 +332,7 @@ public sealed partial class SaveEditor
         else
         {
             var most = MostInSlot(copy, building, station);
-            var limit = edit.Limit ?? (slot.Limit == 0 ? most : slot.Limit);
+            var limit = edit.Limit ?? (newItem ? most : slot.Limit);
             if (limit < 0 || limit > most)
             {
                 throw new ArgumentException($"A slot of {name} may hold {most} at most with this save's research, not {limit}");

@@ -16,6 +16,8 @@ public class ResearchEditTests(ITestOutputHelper output)
     private readonly SaveProgressReader _reader = SaveProgressReader.For(Machine.Settings.Install, Machine.Fresh);
     private readonly SortedSet<int> _effects = [];
     private readonly List<string> _differences = [];
+    private int _limitsSame;
+    private int _limitsOther;
 
     [Fact]
     public void ResearchDoneByEdit_GivesWhatTheGameSavedLaterInThatPlaythrough()
@@ -35,6 +37,7 @@ public class ResearchEditTests(ITestOutputHelper output)
                 Do(edits, earlier);
 
                 Compare(earlier, later, $"{saves[i - 1].Name} to {saves[i].Name}");
+                CompareStationLimits(earlier, later, edits);
                 var (made, saved) = (History(earlier), History(later));
                 Assert.Equal(saved.Recipes.Order(), made.Recipes.Order());
                 Assert.Equal(States(saved), States(made));
@@ -44,6 +47,8 @@ public class ResearchEditTests(ITestOutputHelper output)
                 pairs++;
             }
         }
+        output.WriteLine($"{_limitsSame} station limits as the game saved them, {_limitsOther} not");
+        Assert.True(_limitsOther * 10 <= _limitsSame, $"{_limitsOther} station limits differ from the game's, {_limitsSame} don't");
         Report(pairs);
     }
 
@@ -93,6 +98,28 @@ public class ResearchEditTests(ITestOutputHelper output)
             if (numbers[number] != value)
             {
                 _differences.Add($"{name}: {number} is {numbers[number]} by edit and {value} in the game");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Counts the station slots whose limit is the one the game saved, after research that raises them.
+    /// The player sets limits too, so a few differ.
+    /// </summary>
+    private void CompareStationLimits(SaveCopy made, SaveCopy saved, List<SaveEdit> edits)
+    {
+        if (!edits.Any(e => Machine.Fresh.TechsById[Id(e)].Effects.Any(x => x.Function is 30 or 31)))
+        {
+            return;
+        }
+        foreach (var planet in made.Map.Parts.Where(p => p.Kind == SavePartKind.Stations).Select(p => p.Planet))
+        {
+            var now = saved.Part<StationsPart>(SavePartKind.Stations, planet).Stations;
+            foreach (var station in made.Part<StationsPart>(SavePartKind.Stations, planet).Stations.OfType<StationRecord>())
+            {
+                var slots = station.Slots.Zip(now[station.Id - 1]?.Slots ?? []).Where(s => s.First.Item != 0 && s.First.Item == s.Second.Item).ToList();
+                _limitsSame += slots.Count(s => s.First.Limit == s.Second.Limit);
+                _limitsOther += slots.Count(s => s.First.Limit != s.Second.Limit);
             }
         }
     }
