@@ -219,10 +219,10 @@ public sealed partial class SaveEditor
     {
         var byId = int.TryParse(nameOrId, CultureInfo.InvariantCulture, out var id);
         var found = data.Techs
-            .Where(t => t.Published && (byId ? t.Id == id : string.Equals(t.Name, nameOrId.Trim(), StringComparison.OrdinalIgnoreCase)))
+            .Where(t => t is { Published: true, Obsolete: false } && (byId ? t.Id == id : string.Equals(t.Name, nameOrId.Trim(), StringComparison.OrdinalIgnoreCase)))
             .OrderBy(t => t.Level)
             .ToList();
-        return found.Count > 0 ? found : throw new KeyNotFoundException($"No research is \"{nameOrId}\"");
+        return found.Count > 0 ? found : throw new KeyNotFoundException($"The game offers no research \"{nameOrId}\"");
     }
 
     /// <summary>A research's name, with the level meant when it has more than one.</summary>

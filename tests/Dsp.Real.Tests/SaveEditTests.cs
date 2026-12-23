@@ -277,7 +277,7 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
 
     private static Tech NextResearch(SaveProgress progress, Func<Tech, bool> wanted)
     {
-        return Data.Techs.First(t => t.Published
+        return Data.Techs.First(t => t is { Published: true, Obsolete: false }
             && progress.Research.TryGetValue(t.Id, out var state)
             && !state.Unlocked
             && wanted(t)

@@ -233,6 +233,7 @@ public sealed class GameDataExtractor
             InternalName = name,
             Published = f["Published"].AsBool,
             Hidden = f["IsHiddenTech"].AsBool,
+            Obsolete = f["IsObsolete"].AsBool,
             Level = f["Level"].AsInt,
             MaxLevel = f["MaxLevel"].AsInt,
             PreTechs = Ints(f["PreTechs"]),

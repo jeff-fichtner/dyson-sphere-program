@@ -61,10 +61,6 @@ internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGam
             case 13:
                 Multiply(research, "solarEnergyLossRate", value);
                 break;
-            case 14:
-                Set(research, "inserterStackCountObsolete", whole);
-                SetSorters();
-                break;
             case 15:
                 AddFloat(research, "logisticDroneSpeedScale", value);
                 break;
@@ -198,10 +194,6 @@ internal sealed class ResearchEffects(SaveCopy copy, HistoryPart history, NewGam
                 break;
             case 69:
                 AddFloat(research, "combatDroneDurabilityRatio", value);
-                break;
-            case 70:
-                AddFloat(research, "combatDroneSpeedRatio", value);
-                AddFloat(research, "combatShipSpeedRatio", value);
                 break;
             case 71:
                 AddToThousandths(research, "combatShipDamageRatio", value);

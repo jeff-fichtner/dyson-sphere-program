@@ -227,6 +227,9 @@ public sealed record Tech
     public required string InternalName { get; init; }
     public required bool Published { get; init; }
     public required bool Hidden { get; init; }
+
+    /// <summary>Kept for saves that have it done; the game offers it no more.</summary>
+    public required bool Obsolete { get; init; }
     public required int Level { get; init; }
     public required int MaxLevel { get; init; }
     public required List<int> PreTechs { get; init; }
