@@ -26,7 +26,38 @@ public static class UnityPhysics
     /// <summary>The shapes of what is about to be built, which can be in each other's way.</summary>
     private static readonly List<(Collider Collider, Solid Shape)> Previews = [];
 
+    /// <summary>The planet's shapes by the cube their middle is in, and the furthest any of them reaches, while nothing on it changes.</summary>
+    private static (Dictionary<(int X, int Y, int Z), List<(int Id, ColliderData Shape)>> Cubes, float Reach)? _still;
+
     private static PlanetData Planet => GameMain.data.localPlanet;
+
+    /// <summary>Until this is disposed nothing is built or taken down, so what is near a place is found without looking at every shape.</summary>
+    internal static IDisposable HoldStill()
+    {
+        var cubes = new Dictionary<(int X, int Y, int Z), List<(int Id, ColliderData Shape)>>();
+        var reach = 0f;
+        foreach (var (id, shape) in Shapes())
+        {
+            var cube = CubeOf(shape.pos);
+            if (!cubes.TryGetValue(cube, out var inside))
+            {
+                inside = [];
+                cubes[cube] = inside;
+            }
+            inside.Add((id, shape));
+            reach = Math.Max(reach, shape.ext.magnitude + shape.radius);
+        }
+        _still = (cubes, reach);
+        return new Release();
+    }
+
+    private sealed class Release : IDisposable
+    {
+        public void Dispose()
+        {
+            _still = null;
+        }
+    }
 
     [StandsInFor("UnityEngine.Physics", "get_defaultPhysicsScene")]
     public static PhysicsScene Scene()
@@ -189,23 +220,57 @@ public static class UnityPhysics
 
     private static IEnumerable<(int Id, ColliderData Shape)> Near(Vector3 place, float reach, int layerMask)
     {
+        foreach (var (id, shape) in _still is null ? Shapes() : Around(place, reach))
+        {
+            var far = reach + shape.ext.magnitude + shape.radius;
+            if ((shape.pos - place).sqrMagnitude <= far * far && Asks(layerMask, LayerOf(shape)))
+            {
+                yield return (id, shape);
+            }
+        }
+    }
+
+    private static IEnumerable<(int Id, ColliderData Shape)> Shapes()
+    {
         var chunks = Planet.physics.colChunks;
         for (var chunk = 0; chunk < chunks.Length; chunk++)
         {
             for (var i = 1; i < chunks[chunk].cursor; i++)
             {
                 var shape = chunks[chunk].colliderPool[i];
-                if (shape.idType == 0 || !Asks(layerMask, LayerOf(shape)))
-                {
-                    continue;
-                }
-                var far = reach + shape.ext.magnitude + shape.radius;
-                if ((shape.pos - place).sqrMagnitude <= far * far)
+                if (shape.idType != 0)
                 {
                     yield return ((chunk << 20) | i, shape);
                 }
             }
         }
+    }
+
+    /// <summary>The shapes in the cubes that could hold one within reach of a place.</summary>
+    private static IEnumerable<(int Id, ColliderData Shape)> Around(Vector3 place, float reach)
+    {
+        var (cubes, furthest) = _still!.Value;
+        var far = Vector3.one * (reach + furthest);
+        var (from, to) = (CubeOf(place - far), CubeOf(place + far));
+        for (var x = from.X; x <= to.X; x++)
+        {
+            for (var y = from.Y; y <= to.Y; y++)
+            {
+                for (var z = from.Z; z <= to.Z; z++)
+                {
+                    foreach (var shape in cubes.GetValueOrDefault((x, y, z)) ?? [])
+                    {
+                        yield return shape;
+                    }
+                }
+            }
+        }
+    }
+
+    private static (int X, int Y, int Z) CubeOf(Vector3 place)
+    {
+        const float Side = 8;
+        return ((int)Math.Floor(place.x / Side), (int)Math.Floor(place.y / Side), (int)Math.Floor(place.z / Side));
     }
 
     private static bool Asks(int layerMask, int layer)

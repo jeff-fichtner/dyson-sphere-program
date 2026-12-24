@@ -43,6 +43,10 @@ internal static class BuildingEdits
     public static void Add(PlanetUnderfoot ground, AddBlueprint edit, List<SaveChange> changes)
     {
         var blueprint = Read(edit.Blueprint);
+        if (blueprint.buildings.Length == 0)
+        {
+            throw new ArgumentException("This blueprint holds no building");
+        }
         if (ground.Planet.type == EPlanetType.Gas)
         {
             throw new InvalidOperationException("The game takes no blueprint on a gas giant; add its buildings one by one");
@@ -174,6 +178,7 @@ internal static class BuildingEdits
             throw new ArgumentException($"A place is looked for within 0 to {MostMetres} metres, not {place.Within}");
         }
         var wanted = Places.Direction(place.Latitude, place.Longitude);
+        using var still = UnityPhysics.HoldStill();
         string? objections = null;
         var tried = 0;
         foreach (var direction in Places.Around(wanted, place.Within / ground.Planet.realRadius))

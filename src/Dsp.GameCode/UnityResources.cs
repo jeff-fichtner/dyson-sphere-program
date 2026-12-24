@@ -22,11 +22,20 @@ public static class UnityResources
 
     /// <summary>What has been made of an asset. A prefab's parts may point to each other and into other prefabs.</summary>
     private static readonly Dictionary<(string File, long Id), Object> Made = [];
+
+    /// <summary>The game objects whose drawing part was left out.</summary>
+    private static readonly HashSet<GameObject> Drawn = [];
     private static GameAssets? _assets;
 
     internal static void Use(GameAssets assets)
     {
         _assets = assets;
+    }
+
+    /// <summary>Whether the game has a model to draw something with, which here is never loaded.</summary>
+    internal static bool HasModel(GameObject? prefab)
+    {
+        return prefab is not null && UnityObjects.WithChildren(prefab).Any(Drawn.Contains);
     }
 
     [StandsInFor("UnityEngine.ResourcesAPIInternal", "Load")]
@@ -324,7 +333,15 @@ public static class UnityResources
                         AddCollider(made, typeof(CapsuleCollider), part);
                         break;
                     case AssetClassID.MonoBehaviour:
-                        if (GameType(assets.ScriptName(part)) is { } type && type.Name != DrawingPart)
+                        if (GameType(assets.ScriptName(part)) is not { } type)
+                        {
+                            break;
+                        }
+                        if (type.Name == DrawingPart)
+                        {
+                            Drawn.Add(made);
+                        }
+                        else
                         {
                             var script = UnityObjects.AddPart(made, type);
                             Made[(part.File.path, part.PathId)] = script;

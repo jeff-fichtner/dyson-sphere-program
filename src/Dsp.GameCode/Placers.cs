@@ -26,6 +26,11 @@ internal sealed class BlueprintPlacer(BlueprintData blueprint, int quarterTurns)
     public void PutAt(Vector3 place)
     {
         _paster.PutAt(blueprint, place, quarterTurns);
+        foreach (var building in Placed)
+        {
+            // Only what has a model is shown before it is built, and only what is shown is in the way of the rest.
+            building.needModel = UnityResources.HasModel(building.desc.prefab);
+        }
     }
 
     public bool Check()

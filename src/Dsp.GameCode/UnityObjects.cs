@@ -196,6 +196,11 @@ public static class UnityObjects
         return answer;
     }
 
+    internal static IEnumerable<GameObject> WithChildren(GameObject owner)
+    {
+        return Of(TransformOf(owner)).Children.SelectMany(child => WithChildren(OwnerOf(child))).Prepend(owner);
+    }
+
     private static IEnumerable<Component> PartsInChildren(GameObject owner, Type type)
     {
         foreach (var part in Of(owner).Parts.Where(type.IsInstanceOfType))

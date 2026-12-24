@@ -184,6 +184,94 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         Assert.DoesNotContain(_inspector.Buildings(edited.Path, planet, kind, null), b => b.Id == station);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WhatThePlayerHoldsInHand_StaysThere(bool planned)
+    {
+        const int Held = 20;
+        var item = Data.FindItem("Assembling Machine Mk.I").Id;
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var holding = Changed(Save, copy =>
+        {
+            var player = copy.Part<PlayerPlacePart>(SavePartKind.PlayerPlace);
+            (player.HandItem, player.HandCount, player.HandPoints) = (item, Held, 0);
+        });
+
+        var edited = Edit(holding, Add(planet, latitude, longitude) with { Planned = planned });
+
+        var after = SaveCopy.Open(Reader, edited.Path).Part<PlayerPlacePart>(SavePartKind.PlayerPlace);
+        Assert.Equal((item, Held), (after.HandItem, after.HandCount));
+    }
+
+    /// <summary>The game levels the ground under what drones finished while the player was away when they come back, not before.</summary>
+    [Fact]
+    public void ThePlayer_MovesToAPlanetWhereDronesBuiltMeanwhile()
+    {
+        var planet = Planets(Save).First(p => p != _inspector.Save(Save).Player!.Planet && _inspector.Buildings(Save, p, null, null).Count > 0);
+        var id = _inspector.Buildings(Save, planet, null, null)[0].Id;
+        var unlevelled = Changed(Save, copy => copy.Part<EntitiesPart>(SavePartKind.Entities, planet).EntityAt(id)!.State = 0);
+
+        var edited = Edit(unlevelled, new SaveEdit { Kind = SaveEditKind.Move, Planet = planet });
+
+        Assert.Single(edited.PartsChanged);
+        Assert.Equal(0, SaveCopy.Open(Reader, edited.Path).Part<EntitiesPart>(SavePartKind.Entities, planet).EntityAt(id)!.State);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void APlanOnTopOfABuilding_GoesWithIt(bool discard)
+    {
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var depot = Add(planet, latitude, longitude) with { Item = "Depot Mk.I" };
+        var depots = Data.FindItem("Depot Mk.I").Id;
+        var had = _inspector.Buildings(Save, planet, depots, null).Select(b => b.Id).ToHashSet();
+        var plansBefore = PlansOn(Save, planet);
+        var both = Edit(Save, depot, depot with { Planned = true });
+        var standing = _inspector.Buildings(both.Path, planet, depots, null).Single(b => !had.Contains(b.Id)).Id;
+        var plan = PlansOn(both.Path, planet).Except(plansBefore).Single();
+        var stacked = Changed(both.Path, copy =>
+        {
+            var part = copy.Part<EntitiesPart>(SavePartKind.Entities, planet);
+            part.EntityAt(standing)!.Connections[EntitiesPart.AboveSlot] = new Connection(plan, true, EntitiesPart.BelowSlot, false).Pack();
+            part.PlanAt(plan)!.Connections[EntitiesPart.BelowSlot] = new Connection(standing, false, EntitiesPart.AboveSlot, true).Pack();
+        });
+
+        var removed = Edit(stacked, new SaveEdit { Kind = SaveEditKind.Remove, Planet = planet, BuildingIds = [standing], Discard = discard });
+
+        Assert.Equal(plansBefore, PlansOn(removed.Path, planet));
+        Assert.DoesNotContain(_inspector.Buildings(removed.Path, planet, depots, null), b => b.Id == standing);
+    }
+
+    [Fact]
+    public void ABlueprintWhoseOwnBuildingsCollide_IsRefused()
+    {
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var text = File.ReadAllText(Path.Combine(Machine.Settings.RepoBlueprints, "library", "Assembler 12 mk3.txt"));
+
+        Refused("Collide", Two(1));
+        Assert.NotEmpty(Edit(Save, Two(5)).Changes);
+
+        // Two machines side by side, some squares apart; each is three squares wide.
+        SaveEdit Two(int apart)
+        {
+            var blueprint = Core.Blueprints.BlueprintCodec.Parse(text);
+            var item = Data.FindItem("Assembling Machine Mk.II").Id;
+            var machines = blueprint.Buildings.Where(b => b.ItemId == item).Take(2).ToList();
+            for (var i = 0; i < machines.Count; i++)
+            {
+                (machines[i].Index, machines[i].X, machines[i].X2) = (i, 2 + (i * apart), 2 + (i * apart));
+                (machines[i].Y, machines[i].Y2, machines[i].Z, machines[i].Z2) = (2, 2, 0, 0);
+            }
+            blueprint.Buildings = machines;
+            return new SaveEdit { Kind = SaveEditKind.Add, Planet = planet, Latitude = latitude, Longitude = longitude, Within = 20, Blueprint = Core.Blueprints.BlueprintCodec.Write(blueprint) };
+        }
+    }
+
     /// <summary>A server that stays running mustn't keep Steam from updating the game.</summary>
     [Fact]
     public void TheGamesFiles_AreFreeOnceAnEditIsMade()
@@ -277,6 +365,21 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         GameCode.For(Machine.Settings.Install).Rewrite(edited.Path, again, []);
         File.Delete(again);
         return edited;
+    }
+
+    /// <summary>A copy of a save with something in it no edit makes.</summary>
+    private string Changed(string source, Action<SaveCopy> change)
+    {
+        var copy = SaveCopy.Open(Reader, source);
+        change(copy);
+        var path = Path.Combine(_folder, $"{Guid.NewGuid():N}.dsv");
+        copy.Write(path);
+        return path;
+    }
+
+    private static List<int> PlansOn(string path, int planet)
+    {
+        return [.. SaveCopy.Open(Reader, path).Part<EntitiesPart>(SavePartKind.Entities, planet).Plans.Where(p => p.Id != 0).Select(p => p.Id)];
     }
 
     private static IEnumerable<int> Planets(string path)
