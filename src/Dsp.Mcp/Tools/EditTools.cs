@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Dsp.Core.Blueprints;
 using Dsp.Extract;
 using ModelContextProtocol.Server;
 
@@ -88,8 +89,16 @@ public sealed class EditTools(GameContext context)
             var data = context.Data;
             var source = context.SavePath(save, edited);
             var target = Path.Combine(context.Settings.EditedSaves, newName + ".dsv");
-            var result = new SaveEditor(context.SaveReader, data).Apply(source, target, edits);
+            var result = new SaveEditor(context.SaveReader, data, () => GameCode.For(context.Settings.Install)).Apply(source, target, [.. edits.Select(WithBlueprintText)]);
             return new { gameBuild = data.GameVersion, from = Path.GetFileNameWithoutExtension(source), result };
         });
+    }
+
+    /// <summary>A blueprint named by its path is read here, where the blueprint folders are known.</summary>
+    private SaveEdit WithBlueprintText(SaveEdit edit)
+    {
+        return edit.Blueprint is null || edit.Blueprint.TrimStart().StartsWith(BlueprintCodec.Prefix, StringComparison.Ordinal)
+            ? edit
+            : edit with { Blueprint = File.ReadAllText(context.FindCopy(edit.Blueprint, null).FullPath) };
     }
 }

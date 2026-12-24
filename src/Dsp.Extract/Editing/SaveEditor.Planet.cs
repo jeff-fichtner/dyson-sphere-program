@@ -91,9 +91,9 @@ public sealed partial class SaveEditor
         }
         var recipe = edit.Recipe is null || IsNone(edit.Recipe) ? null : data.FindRecipe(edit.Recipe);
         var history = copy.Part<HistoryPart>(SavePartKind.History);
-        if (recipe is not null && !history.Recipes.Contains(recipe.Id))
+        if (recipe is not null)
         {
-            throw new InvalidOperationException($"{recipe.Name} isn't unlocked in this save{(recipe.UnlockedBy is int tech ? $"; {data.TechsById[tech].Name} unlocks it" : "")}");
+            RefuseLocked(history, recipe);
         }
         if (building.Component(EntityComponent.Assembler) is > 0 and var machineId)
         {

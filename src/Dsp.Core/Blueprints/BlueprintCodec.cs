@@ -11,7 +11,8 @@ namespace Dsp.Core.Blueprints;
 /// </summary>
 public static class BlueprintCodec
 {
-    private const string Prefix = "BLUEPRINT:";
+    /// <summary>What every blueprint's text starts with.</summary>
+    public const string Prefix = "BLUEPRINT:";
 
     public static Blueprint Parse(string text)
     {

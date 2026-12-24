@@ -85,7 +85,7 @@ public class ResearchEditTests(ITestOutputHelper output)
         // What research gives as items needs room, and has nothing to do with the numbers.
         var inventory = copy.Part<StoragePart>(SavePartKind.Inventory);
         inventory.Slots = [.. inventory.Slots.Select(_ => new StorageSlot())];
-        new SaveEditor(_reader, Machine.Fresh).Change(copy, edits);
+        new SaveEditor(_reader, Machine.Fresh, Machine.NoGameCode).Change(copy, edits);
         _effects.UnionWith(edits.SelectMany(e => Machine.Fresh.TechsById[Id(e)].Effects).Select(e => e.Function));
     }
 

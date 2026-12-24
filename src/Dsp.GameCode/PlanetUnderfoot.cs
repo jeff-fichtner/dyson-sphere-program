@@ -37,8 +37,14 @@ internal sealed class PlanetUnderfoot : IDisposable
         planet.factoryModel.bpgpuiManager = new BPGPUInstancingManager();
         planet.physics = new PlanetPhysics(planet);
         planet.physics.Init();
+        // Drawing a belt turns it along its path anew; what stands keeps how the save has it.
+        var turned = Factory.entityPool.Select(e => e.rot).ToArray();
         AddShapes();
         Factory.cargoTraffic.CreateRenderingBatches();
+        for (var i = 1; i < Factory.entityCursor; i++)
+        {
+            Factory.entityPool[i].rot = turned[i];
+        }
         planet.factoryLoaded = true;
         Factory.LocalizeEntities();
         GiveHands();
