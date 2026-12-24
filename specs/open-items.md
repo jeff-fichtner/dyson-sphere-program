@@ -42,8 +42,9 @@ Revisit any of these; each names what was passed over.
 | 2026-11-27 | What `plan_power` plans for | Megawatts you give; with a save it shows the save's power generated and used beside the options | Planning for the save's shortfall on its own (the statistics may count only the power delivered, not what was asked for, so a shortfall could read as none) |
 | 2026-12-23 | How a save is edited | Our own code: each editable part read into its values and written back, the rest of the file copied as it is, the copy read back and checked before it gets its name | Writing the whole save from a full model of it (hundreds of parts to keep right for no edit); the game's own writer (it needs the running game) |
 | 2026-12-23 | What a changed recipe does with a machine's contents | They go to the inventory, as in the game; the edit is refused when they don't fit | Dropping what doesn't fit on the ground, as the game does |
-| 2026-12-23 | Moving the player in a save | Left to the live mod: the game works out where the player stands from the place in space, which needs the planet's orbit and turn, and those come from regenerating the galaxy | Porting that part of the game's generator |
-| 2026-12-23 | Buildings in a save | Left to the live mod: the save doesn't hold the ground's height or water, and a planned building is built without another check | Planning them in the save on laid foundation only |
+| 2026-12-24 | How a save gets buildings, loses them, and moves the player | The installed game's own code does it, loaded outside the game: it loads the save, builds with its own checks and saves again. Every edit is held against the same save written by that code without edits | Porting the game's placement, belts, power and traffic to our own code (thousands of lines, and wrong with the next update); through the running game only |
+| 2026-12-24 | What an added building costs | Nothing when it stands at once; left planned, its item comes out of the inventory, as in the game | Always paid from the inventory; planned only |
+| 2026-12-24 | What happens to what a removed building gives back | It goes to the inventory, and the edit is refused when it doesn't fit, unless it is told to discard | Leaving the rest on the ground, as the game does |
 
 ## Revisit after use
 

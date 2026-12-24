@@ -70,8 +70,10 @@ public sealed class EditTools(GameContext context)
         "written. They set: what the inventory, logistics slots, a storage box, tank or station holds, and soil (Items); research " +
         "done, with its recipes and everything it raises (Research); the research queue (Queue); what a vein group holds (Veins); " +
         "and a machine's or lab's recipe, a sorter's or splitter's filter, a box's blocked slots, a station's slots (Building). " +
-        "What a building gives back when its setting changes goes to the inventory. Before the new file gets its name it is read back in full, compared with the save outside the parts changed, and checked for what " +
-        "the game counts twice. Answers with each value changed, old and new, and the checks made. To play the new save, copy it " +
+        "They also move the player to any planet (Move), put up a building or a blueprint (Add) and " +
+        "take buildings down (Remove); those three are made by the game's own code with its own checks, and refuse with the game's reason. " +
+        "What a building gives back when its setting changes goes to the inventory. Before the new file gets its name it is " +
+        "read back in full, compared with the save outside the parts changed, and checked for what the game counts twice. Answers with each value changed, old and new, and the checks made. To play the new save, copy it " +
         "into the game's save folder; the game may stop counting achievements for a save whose numbers it finds abnormal.")]
     public string EditSave(
         [Description("The save to start from: its name as list_saves shows it, or \"newest\"; with edited, the name edit_save gave it.")] string save,
