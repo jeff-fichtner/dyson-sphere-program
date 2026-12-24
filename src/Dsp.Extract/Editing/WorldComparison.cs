@@ -18,6 +18,7 @@ internal sealed class WorldComparison(SaveCopy before, SaveCopy after)
             .Select(e => e.Planet)
             .ToHashSet();
         var moved = edits.Any(e => e is MovePlayer);
+        var shipsTurn = built.Any(p => !Interstellar(before, p).SetEquals(Interstellar(after, p)));
         var old = Stretches(before);
         // A planet without a factory gets one with its first building, after the others.
         var isNew = built.Where(p => before.Map.Parts.All(l => l.Planet != p)).ToHashSet();
@@ -37,7 +38,7 @@ internal sealed class WorldComparison(SaveCopy before, SaveCopy after)
                 compared += old[i].End - old[i].Start;
                 continue;
             }
-            if (!MayDiffer(old[i], built, moved, i == old.Count - 1))
+            if (!MayDiffer(old[i], built, moved, shipsTurn, i == old.Count - 1))
             {
                 throw new InvalidOperationException($"The edits changed {old[i].Name}, which they have no part in, so the save wasn't written");
             }
@@ -53,8 +54,9 @@ internal sealed class WorldComparison(SaveCopy before, SaveCopy after)
     /// <summary>
     /// Building reaches its planet, what the player carries, the sites the mecha's drones know, the records of what was built, and what
     /// the galaxy keeps of every factory: stations' traffic, targets and what lies on the ground.
+    /// Ships of every planet turn back when an interstellar station they serve is gone.
     /// </summary>
-    private static bool MayDiffer(Stretch stretch, HashSet<int> built, bool moved, bool isLast)
+    private static bool MayDiffer(Stretch stretch, HashSet<int> built, bool moved, bool shipsTurn, bool isLast)
     {
         if (stretch.Part?.Kind == SavePartKind.PlayerPlace)
         {
@@ -67,8 +69,17 @@ internal sealed class WorldComparison(SaveCopy before, SaveCopy after)
         return stretch.Part?.Kind switch
         {
             null => isLast || stretch.Planets.Any(p => p == 0 || built.Contains(p)),
+            SavePartKind.Stations when shipsTurn => true,
             _ => stretch.Part.Planet == 0 || built.Contains(stretch.Part.Planet),
         };
+    }
+
+    /// <summary>The galaxy's numbers of the interstellar stations on a planet.</summary>
+    private static HashSet<int> Interstellar(SaveCopy save, int planet)
+    {
+        return save.Map.Parts.Any(p => p.Kind == SavePartKind.Stations && p.Planet == planet)
+            ? [.. save.Part<StationsPart>(SavePartKind.Stations, planet).Stations.OfType<StationRecord>().Where(s => s.Interstellar).Select(s => s.GalaxyId)]
+            : [];
     }
 
     /// <summary>The save from its start to its end, without the size its head records, which goes with the rest.</summary>

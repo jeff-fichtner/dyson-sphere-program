@@ -81,7 +81,12 @@ public static class UnityPhysics
         {
             Meet(Planet.data.QueryModifiedHeight(origin));
         }
-        if (Asks(layerMask, Water) && Planet.waterItemId != 0)
+        if (Asks(layerMask, Water) && Planet.type == EPlanetType.Gas)
+        {
+            // A gas giant is one ball without ground, on the layer of the seas.
+            Meet(Planet.realRadius);
+        }
+        else if (Asks(layerMask, Water) && Planet.waterItemId != 0)
         {
             Meet(Planet.realRadius + Planet.waterHeight);
         }

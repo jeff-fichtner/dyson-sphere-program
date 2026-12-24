@@ -18,7 +18,8 @@ internal sealed class PlanetUnderfoot : IDisposable
     {
         Game = game;
         Planet = planet;
-        Factory = planet.factory;
+        // A planet nobody has built on has its factory made now, as when the player first lands there.
+        Factory = game.GetOrCreateFactory(planet);
         _star = game.localStar;
         _planet = game.localPlanet;
         _playerPlanet = Player.planetId;
@@ -155,6 +156,7 @@ internal sealed class PlanetUnderfoot : IDisposable
         hands.gameData = Game;
         hands.history = Game.history;
         hands.model = new BuildModel();
+        hands.templatePreviews = [];
         if (GameCamera.main is null)
         {
             Hidden.Set(typeof(GameCamera), null, nameof(GameCamera.main), UnityObjects.AddPart(new GameObject("Camera"), typeof(Camera)));

@@ -1,6 +1,5 @@
 using System.Globalization;
 using Dsp.Extract;
-using Dsp.Live.Tools;
 using UnityEngine;
 
 namespace Dsp.GameCode;
@@ -41,32 +40,63 @@ internal static class BuildingEdits
         changes.AddRange(Grouped(edit.Planet, all.Select(id => (kinds[id], id)), "removed", (count, ids) => (new { count, ids }, null)));
     }
 
-    public static void Add(PlanetUnderfoot ground, BlueprintData blueprint, BuildPlace place, int quarterTurns, bool planned, List<SaveChange> changes)
+    public static void Add(PlanetUnderfoot ground, AddBlueprint edit, List<SaveChange> changes)
+    {
+        var blueprint = Read(edit.Blueprint);
+        if (ground.Planet.type == EPlanetType.Gas)
+        {
+            throw new InvalidOperationException("The game takes no blueprint on a gas giant; add its buildings one by one");
+        }
+        using var placer = new BlueprintPlacer(blueprint, edit.QuarterTurns);
+        Add(ground, placer, edit.Place, edit.Planned, changes);
+    }
+
+    public static void Add(PlanetUnderfoot ground, AddBuilding edit, List<SaveChange> changes)
+    {
+        var item = LDB.items.Select(edit.Item);
+        if (item is not { CanBuild: true })
+        {
+            throw new ArgumentException($"{item?.name ?? $"Item {edit.Item}"} isn't a building");
+        }
+        if (item.prefabDesc.isInserter)
+        {
+            throw new ArgumentException($"{item.name} goes between two buildings, so it is put up in a blueprint with them");
+        }
+        if (item.prefabDesc.isCollectStation && ground.Planet.type != EPlanetType.Gas)
+        {
+            throw new InvalidOperationException($"{item.name} is built over a gas giant, which planet {edit.Planet} isn't");
+        }
+        using IPlacer placer = ground.Planet.type == EPlanetType.Gas
+            ? new GasPlacer(item, (float)edit.Yaw, edit.Planned)
+            : new BlueprintPlacer(Single(item, edit), 0);
+        Add(ground, placer, edit.Place, edit.Planned, changes);
+    }
+
+    private static void Add(PlanetUnderfoot ground, IPlacer placer, BuildPlace place, bool planned, List<SaveChange> changes)
     {
         var factory = ground.Factory;
-        using var paster = new BlueprintPaster();
-        Find(ground, paster, blueprint, place, quarterTurns);
+        Find(ground, placer, place);
         var package = ground.Player.package;
         var plansBefore = Plans(factory);
         var before = Buildings(factory);
         if (!planned)
         {
-            Hidden.Set(typeof(Player), ground.Player, nameof(Player.package), Enough(paster.Placed));
+            Hidden.Set(typeof(Player), ground.Player, nameof(Player.package), Enough(placer.Placed));
         }
         // The game tells its scenario of every building; here none is running.
         GameMain.gameScenario = new GameScenarioLogic(ground.Game);
         try
         {
-            paster.CreatePrebuilds();
+            placer.CreatePrebuilds();
             var plans = Plans(factory).Except(plansBefore).ToList();
-            var expected = paster.Placed.Count(p => p.coverObjId == 0);
+            var expected = placer.Placed.Count(p => p.coverObjId == 0);
             if (plans.Count < expected)
             {
                 throw new InvalidOperationException($"The game planned only {plans.Count} of {expected} buildings");
             }
             if (planned)
             {
-                changes.AddRange(Grouped(ground.Planet.id, plans.Select(id => ((int)factory.prebuildPool[id].protoId, id)), "planned", (count, ids) => (null, new { count, near = Near(paster) })));
+                changes.AddRange(Grouped(ground.Planet.id, plans.Select(id => ((int)factory.prebuildPool[id].protoId, id)), "planned", (count, ids) => (null, new { count, near = Near(placer) })));
                 return;
             }
             foreach (var plan in plans)
@@ -80,11 +110,11 @@ internal static class BuildingEdits
             Hidden.Set(typeof(Player), ground.Player, nameof(Player.package), package);
         }
         var built = Buildings(factory).Except(before);
-        changes.AddRange(Grouped(ground.Planet.id, built.Select(id => (ItemOf(factory, id), id)), "built", (count, ids) => (null, new { count, ids, near = Near(paster) })));
+        changes.AddRange(Grouped(ground.Planet.id, built.Select(id => (ItemOf(factory, id), id)), "built", (count, ids) => (null, new { count, ids, near = Near(placer) })));
     }
 
-    /// <summary>Puts the blueprint at the place, or the nearest one around it, where the game's own check takes it.</summary>
-    private static void Find(PlanetUnderfoot ground, BlueprintPaster paster, BlueprintData blueprint, BuildPlace place, int quarterTurns)
+    /// <summary>Puts what is to be built at the place, or the nearest one around it, where the game's own check takes it.</summary>
+    private static void Find(PlanetUnderfoot ground, IPlacer placer, BuildPlace place)
     {
         const double MostMetres = 200;
         if (place.Within is not (>= 0 and <= MostMetres))
@@ -95,19 +125,19 @@ internal static class BuildingEdits
         string? objections = null;
         foreach (var direction in Places.Around(wanted, place.Within / ground.Planet.realRadius))
         {
-            paster.PutAt(blueprint, direction * Places.Surface(ground.Planet, direction), quarterTurns);
-            if (paster.Check())
+            placer.PutAt(direction * Places.Surface(ground.Planet, direction));
+            if (placer.Check())
             {
                 return;
             }
-            objections ??= Objections(ground, paster);
+            objections ??= Objections(ground, placer);
         }
         throw new InvalidOperationException(place.Within == 0
             ? $"The game wouldn't build this there: {objections}"
             : $"The game wouldn't build this anywhere within {place.Within} metres. At the place itself: {objections}");
     }
 
-    public static BlueprintData Read(string text)
+    private static BlueprintData Read(string text)
     {
         var blueprint = BlueprintData.CreateNew(text.Trim());
         return blueprint is { isValid: true }
@@ -116,13 +146,8 @@ internal static class BuildingEdits
     }
 
     /// <summary>A blueprint of one building.</summary>
-    public static BlueprintData Single(AddBuilding edit)
+    private static BlueprintData Single(ItemProto item, AddBuilding edit)
     {
-        var item = LDB.items.Select(edit.Item);
-        if (item is not { CanBuild: true })
-        {
-            throw new ArgumentException($"{item?.name ?? $"Item {edit.Item}"} isn't a building");
-        }
         var blueprint = BlueprintData.CreateNew();
         blueprint.areas = [new BlueprintArea { parentIndex = -1, areaSegments = 200, width = 1, height = 1 }];
         blueprint.dragBoxSize_x = 1;
@@ -173,9 +198,9 @@ internal static class BuildingEdits
         return bag;
     }
 
-    private static string Objections(PlanetUnderfoot ground, BlueprintPaster paster)
+    private static string Objections(PlanetUnderfoot ground, IPlacer placer)
     {
-        var placed = paster.Placed;
+        var placed = placer.Placed;
         var allowed = ground.Game.history.blueprintLimit;
         if (placed.Count > 1 && placed.Count > allowed)
         {
@@ -223,9 +248,9 @@ internal static class BuildingEdits
         return names.Count == 0 ? "" : $", where there is {string.Join(", ", names)}";
     }
 
-    private static string Near(BlueprintPaster paster)
+    private static string Near(IPlacer placer)
     {
-        var placed = paster.Placed;
+        var placed = placer.Placed;
         return Places.Name(placed.Aggregate(Vector3.zero, (sum, p) => sum + p.lpos) / placed.Count);
     }
 

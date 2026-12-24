@@ -113,6 +113,39 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
     }
 
     [Fact]
+    public void APlanetNobodyBuiltOn_GetsItsFactoryWithTheFirstBuilding()
+    {
+        var (planet, edited) = OnTheFirstPlanetThatTakes(new SaveEdit { Kind = SaveEditKind.Add, Latitude = 10, Longitude = 20, Within = 100, Item = "Wind Turbine" });
+
+        Assert.DoesNotContain(planet, Planets(Save));
+        Assert.Equal("Wind Turbine", Assert.Single(_inspector.Buildings(edited.Path, planet, null, null)).Building);
+        Assert.Equal(_inspector.Save(Save).Planets.Count + 1, _inspector.Save(edited.Path).Planets.Count);
+    }
+
+    [Fact]
+    public void AnOrbitalCollector_IsPutOverAGasGiant()
+    {
+        var (planet, edited) = OnTheFirstPlanetThatTakes(new SaveEdit { Kind = SaveEditKind.Add, Latitude = 0, Longitude = 20, Item = "Orbital Collector" });
+
+        var collector = Assert.Single(_inspector.Buildings(edited.Path, planet, Data.FindItem("Orbital Collector").Id, null));
+        Assert.Equal(0, collector.Latitude, 0.1);
+    }
+
+    /// <summary>Its ships and those bound for it are other planets' business too.</summary>
+    [Fact]
+    public void AnInterstellarStation_IsTakenDown()
+    {
+        var kind = Data.FindItem("Interstellar Logistics Station").Id;
+        var (planet, station) = Planets(Save)
+            .SelectMany(p => _inspector.Buildings(Save, p, kind, null).Select(b => (p, b.Id)))
+            .First();
+
+        var edited = Edit(Save, new SaveEdit { Kind = SaveEditKind.Remove, Planet = planet, BuildingIds = [station], Discard = true });
+
+        Assert.DoesNotContain(_inspector.Buildings(edited.Path, planet, kind, null), b => b.Id == station);
+    }
+
+    [Fact]
     public void EditsOfBothSorts_AreMadeInOrder()
     {
         var planet = _inspector.Save(Save).Player!.Planet;
@@ -147,6 +180,25 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
     private static SaveEdit Add(int planet, double latitude, double longitude)
     {
         return new SaveEdit { Kind = SaveEditKind.Add, Planet = planet, Latitude = latitude, Longitude = longitude, Within = 60, Item = "Assembling Machine Mk.I" };
+    }
+
+    private (int Planet, EditedSave Edited) OnTheFirstPlanetThatTakes(SaveEdit edit)
+    {
+        const int Stars = 5;
+        const int PlanetsEach = 5;
+        var built = Planets(Save).ToHashSet();
+        foreach (var planet in Enumerable.Range(1, Stars).SelectMany(star => Enumerable.Range(1, PlanetsEach).Select(n => (star * 100) + n)).Where(p => !built.Contains(p)))
+        {
+            try
+            {
+                return (planet, Edit(Save, edit with { Planet = planet }));
+            }
+            catch (Exception e) when (e is InvalidOperationException or KeyNotFoundException)
+            {
+                output.WriteLine($"{planet}: {e.Message}");
+            }
+        }
+        throw new InvalidOperationException($"No planet nobody built on takes {edit.Item}");
     }
 
     private void Refused(string because, SaveEdit edit)

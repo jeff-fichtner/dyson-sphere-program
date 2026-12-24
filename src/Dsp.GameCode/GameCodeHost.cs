@@ -26,12 +26,25 @@ public sealed class GameCodeHost : IGameCode
             var changes = new List<SaveChange>();
             foreach (var edit in edits)
             {
-                Make(game.Data, edit, changes);
+                MakeOrRefuse(game.Data, edit, changes);
                 RefuseErrors("make the edit");
             }
             game.Write(target);
             RefuseErrors("write the save");
             return changes;
+        }
+    }
+
+    /// <summary>The refusals made here say what to do; anything else is the game's code stopping half-way, which leaves nothing to trust.</summary>
+    private static void MakeOrRefuse(GameData game, GameEdit edit, List<SaveChange> changes)
+    {
+        try
+        {
+            Make(game, edit, changes);
+        }
+        catch (Exception e) when (e is not (InvalidOperationException or ArgumentException or KeyNotFoundException))
+        {
+            throw new InvalidOperationException($"The game's code stopped in {e.TargetSite?.DeclaringType?.Name}.{e.TargetSite?.Name} ({e.Message}), so nothing was written", e);
         }
     }
 
@@ -44,6 +57,8 @@ public sealed class GameCodeHost : IGameCode
             case MovePlayer move:
                 PlayerMove.Make(game, planet, move, changes);
                 break;
+            case RemoveBuildings when planet.factory is null:
+                throw new KeyNotFoundException($"Nothing stands on planet {edit.Planet}");
             case RemoveBuildings remove:
                 using (var ground = new PlanetUnderfoot(game, planet))
                 {
@@ -53,13 +68,13 @@ public sealed class GameCodeHost : IGameCode
             case AddBlueprint add:
                 using (var ground = new PlanetUnderfoot(game, planet))
                 {
-                    BuildingEdits.Add(ground, BuildingEdits.Read(add.Blueprint), add.Place, add.QuarterTurns, add.Planned, changes);
+                    BuildingEdits.Add(ground, add, changes);
                 }
                 break;
             case AddBuilding add:
                 using (var ground = new PlanetUnderfoot(game, planet))
                 {
-                    BuildingEdits.Add(ground, BuildingEdits.Single(add), add.Place, 0, add.Planned, changes);
+                    BuildingEdits.Add(ground, add, changes);
                 }
                 break;
             default:
