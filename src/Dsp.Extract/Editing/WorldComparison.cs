@@ -7,7 +7,7 @@ namespace Dsp.Extract;
 /// </summary>
 internal sealed class WorldComparison(SaveCopy before, SaveCopy after)
 {
-    /// <summary>A stretch of a save: a part, or what lies between two, which belongs to the planets on both sides.</summary>
+    /// <summary>A stretch of a save: a part, or what lies between two, which belongs to the planets on both sides up to where a planet's factory ends.</summary>
     private sealed record Stretch(string Name, SavePartLocation? Part, int[] Planets, long Start, long End);
 
     /// <summary>Returns the parts that differ and how many bytes are the same, or refuses when something else differs.</summary>
@@ -93,6 +93,11 @@ internal sealed class WorldComparison(SaveCopy before, SaveCopy after)
             var end = i < parts.Count ? parts[i].Start : save.Length;
             int[] planets = [.. new[] { i > 0 ? parts[i - 1].Planet : 0, i < parts.Count ? parts[i].Planet : 0 }.Distinct()];
             var name = i == 0 ? "the save's head" : i < parts.Count ? $"what lies between {parts[i - 1].Name} and {parts[i].Name}" : $"what follows {parts[i - 1].Name}";
+            foreach (var planetEnd in save.Map.PlanetEnds.Where(e => i > 0 && e >= at && e <= end))
+            {
+                stretches.Add(new Stretch($"the end of planet {parts[i - 1].Planet}'s factory", null, [parts[i - 1].Planet], at, planetEnd));
+                (at, planets) = (planetEnd, [i < parts.Count ? parts[i].Planet : 0]);
+            }
             stretches.Add(new Stretch(name, null, i == 0 ? [] : planets, at, end));
             if (i < parts.Count)
             {

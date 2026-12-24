@@ -2,6 +2,7 @@ using Dsp.Extract;
 using UnityEngine;
 
 [assembly: DoesNothing("UnityEngine.Debug", "DrawLine")]
+[assembly: DoesNothing("UnityEngine.Collider", "set_enabled")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnVegetableRemoved")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyBlueprintUsed")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnVeinReformed")]

@@ -31,7 +31,7 @@ public sealed partial class SaveEditor
             var after = SaveCopy.Open(reader, target);
             var (changed, compared) = new WorldComparison(before, after).Compare(wanted);
             var checks = Check(before, after, changed);
-            return new Stage(changes, [.. changed.Select(c => c.Name)], compared, [.. checks, "what the save holds is the same after the game's code has read and written it", "everything the edits have no part in is as the game itself would save it"]);
+            return new Stage(changes, [.. changed.Select(c => c.Name)], compared, [.. checks, "the player, the research, the veins and the buildings are the same after the game's code has read and written them", "everything the edits have no part in is as the game itself would save it"]);
         }
         finally
         {

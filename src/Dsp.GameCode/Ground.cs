@@ -9,6 +9,11 @@ internal static class Ground
     {
         if (planet.data is not null)
         {
+            if (planet.modData is not null)
+            {
+                // A factory made since then brought a levelling of its own: the ground takes that one, which is what is saved.
+                planet.data.InitModData(planet.modData);
+            }
             return;
         }
         var levelled = planet.modData;

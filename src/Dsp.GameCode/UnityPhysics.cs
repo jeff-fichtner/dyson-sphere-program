@@ -20,6 +20,12 @@ public static class UnityPhysics
     /// <summary>Which of the game's shapes a collider handed out stands for.</summary>
     private static readonly ConditionalWeakTable<Collider, object> Handed = [];
 
+    /// <summary>The layer the game keeps the shapes of what is about to be built on.</summary>
+    private const int Preview = 18;
+
+    /// <summary>The shapes of what is about to be built, which can be in each other's way.</summary>
+    private static readonly List<(Collider Collider, Solid Shape)> Previews = [];
+
     private static PlanetData Planet => GameMain.data.localPlanet;
 
     [StandsInFor("UnityEngine.Physics", "get_defaultPhysicsScene")]
@@ -32,6 +38,36 @@ public static class UnityPhysics
     public static int FindColliderId(NearColliderLogic self, Collider collider)
     {
         return collider is not null && Handed.TryGetValue(collider, out var id) ? (int)id : 0;
+    }
+
+    [StandsInFor("BuildModel", "AddPreviewModel")]
+    public static void AddPreview(BuildModel self, BuildPreview building, bool needRenderer)
+    {
+        var owner = new GameObject("Preview");
+        UnityObjects.Of(owner).Layer = Preview;
+        var model = (BuildPreviewModel)UnityObjects.AddPart(owner, typeof(BuildPreviewModel));
+        model.index = self.previewModelCursor;
+        model.buildPreview = building;
+        model.cols = [.. building.desc.buildColliders.Select(_ => (BoxCollider)UnityObjects.AddPart(owner, typeof(BoxCollider)))];
+        model.SetCollider(building, Planet.factory);
+        building.previewIndex = self.previewModelCursor;
+        self.previewModelCursor++;
+        var isSorter = building.desc.isInserter;
+        var place = isSorter ? (building.lpos + building.lpos2) * 0.5f : building.lpos;
+        var turn = isSorter
+            ? Quaternion.LookRotation((building.lpos2 - building.lpos).normalized, ((building.lrot * Vector3.up) + (building.lrot2 * Vector3.up)).normalized)
+            : building.lrot;
+        foreach (var part in model.cols)
+        {
+            var native = UnityObjects.Of(part);
+            Previews.Add((part, Solid.Box(place + (turn * native.Center), native.Size * 0.5f, turn)));
+        }
+    }
+
+    [StandsInFor("BuildModel", "ClearAllPreviewsModels")]
+    public static void ClearPreviews(BuildModel self)
+    {
+        Previews.Clear();
     }
 
     [StandsInFor("UnityEngine.PhysicsScene", "OverlapBox")]
@@ -135,6 +171,17 @@ public static class UnityPhysics
                 Handed.Add((Collider)collider, id);
                 results[found] = (Collider)collider;
                 found++;
+            }
+        }
+        if (Asks(layerMask, Preview))
+        {
+            foreach (var (collider, shape) in Previews)
+            {
+                if (found < results.Length && (shape.Center - asked.Center).magnitude <= shape.Reach + asked.Reach && asked.Overlaps(shape, Touch))
+                {
+                    results[found] = collider;
+                    found++;
+                }
             }
         }
         return found;

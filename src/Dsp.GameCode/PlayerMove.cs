@@ -57,7 +57,7 @@ internal static class PlayerMove
         {
             return;
         }
-        using var ground = new PlanetUnderfoot(game, planet);
+        using var ground = new PlanetUnderfoot(game, planet, toBuild: false);
         foreach (var shape in UnityPhysics.Standing(place + (place.normalized * Body), Body))
         {
             if (shape.objType == EObjectType.None && planet.factory.entityPool[shape.objId] is { beltId: 0, inserterId: 0 } building)

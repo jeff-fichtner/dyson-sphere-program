@@ -76,13 +76,18 @@ internal static class BuildingEdits
     {
         var factory = ground.Factory;
         Find(ground, placer, place);
-        var package = ground.Player.package;
+        var player = ground.Player;
+        var package = player.package;
+        var (held, count, inc) = (player.inhandItemId, player.inhandItemCount, player.inhandItemInc);
+        var joined = placer.Placed.Where(p => p.coverObjId != 0).Select(p => (p.item.ID, p.coverObjId)).ToList();
         var plansBefore = Plans(factory);
         var before = Buildings(factory);
         if (!planned)
         {
             Hidden.Set(typeof(Player), ground.Player, nameof(Player.package), Enough(placer.Placed));
         }
+        // The game's tools take a building from the hand first; what is held stays there.
+        Hold(player, 0, 0, 0);
         // The game tells its scenario of every building; here none is running.
         GameMain.gameScenario = new GameScenarioLogic(ground.Game);
         try
@@ -97,6 +102,7 @@ internal static class BuildingEdits
             if (planned)
             {
                 changes.AddRange(Grouped(ground.Planet.id, plans.Select(id => ((int)factory.prebuildPool[id].protoId, id)), "planned", (count, ids) => (null, new { count, near = Near(placer) })));
+                changes.AddRange(Joined());
                 return;
             }
             foreach (var plan in plans)
@@ -108,29 +114,85 @@ internal static class BuildingEdits
         {
             GameMain.gameScenario = null;
             Hidden.Set(typeof(Player), ground.Player, nameof(Player.package), package);
+            Hold(player, held, count, inc);
         }
         var built = Buildings(factory).Except(before);
         changes.AddRange(Grouped(ground.Planet.id, built.Select(id => (ItemOf(factory, id), id)), "built", (count, ids) => (null, new { count, ids, near = Near(placer) })));
+        changes.AddRange(Joined());
+
+        IEnumerable<SaveChange> Joined()
+        {
+            return Grouped(ground.Planet.id, joined, "joined", (count, ids) => (null, new { count, ids }));
+        }
+    }
+
+    private static void Hold(Player player, int item, int count, int inc)
+    {
+        Hidden.Set(typeof(Player), player, nameof(Player.inhandItemId), item);
+        Hidden.Set(typeof(Player), player, nameof(Player.inhandItemCount), count);
+        Hidden.Set(typeof(Player), player, nameof(Player.inhandItemInc), inc);
+    }
+
+    /// <summary>
+    /// Whether the game would go over a building that stands instead of putting up a new one: it gives
+    /// that one the new one's settings, or replaces it. A belt that only goes on from the free end of
+    /// another changes nothing of it.
+    /// </summary>
+    private static bool GoesOver(PlanetFactory factory, BuildPreview building, IReadOnlyList<BuildPreview> placed)
+    {
+        if (building.coverObjId == 0)
+        {
+            return false;
+        }
+        if (!building.desc.isBelt || building.willRemoveCover || building.willReconstructCover)
+        {
+            return true;
+        }
+        var into = placed.Where(p => p.output == building && !p.desc.isInserter).ToList();
+        if (building.output is null && into.Count == 0)
+        {
+            return true;
+        }
+        var goesOn = building.output is null || (building.output.coverObjId == 0 && IsFree(building.outputFromSlot));
+        return !goesOn || !into.All(p => p.coverObjId == 0 && IsFree(p.outputToSlot));
+
+        bool IsFree(int slot)
+        {
+            factory.ReadObjectConn(building.coverObjId, slot, out _, out var other, out _);
+            return other == 0;
+        }
     }
 
     /// <summary>Puts what is to be built at the place, or the nearest one around it, where the game's own check takes it.</summary>
     private static void Find(PlanetUnderfoot ground, IPlacer placer, BuildPlace place)
     {
         const double MostMetres = 200;
+        // Every place is checked for every building, so a large blueprint is tried at fewer places.
+        const int MostChecks = 2_000_000;
         if (place.Within is not (>= 0 and <= MostMetres))
         {
             throw new ArgumentException($"A place is looked for within 0 to {MostMetres} metres, not {place.Within}");
         }
         var wanted = Places.Direction(place.Latitude, place.Longitude);
         string? objections = null;
+        var tried = 0;
         foreach (var direction in Places.Around(wanted, place.Within / ground.Planet.realRadius))
         {
             placer.PutAt(direction * Places.Surface(ground.Planet, direction));
-            if (placer.Check())
+            if (placer.Check() && !placer.Placed.Any(p => GoesOver(ground.Factory, p, placer.Placed)))
             {
                 return;
             }
             objections ??= Objections(ground, placer);
+            tried++;
+            if (IsTooLarge(ground, placer))
+            {
+                throw new InvalidOperationException($"The game wouldn't build this: {objections}");
+            }
+            if ((long)tried * placer.Placed.Count >= MostChecks)
+            {
+                throw new InvalidOperationException($"The game wouldn't build this at any of the {tried} places nearest to the one named, and no more are tried for a blueprint this large. At the place itself: {objections}");
+            }
         }
         throw new InvalidOperationException(place.Within == 0
             ? $"The game wouldn't build this there: {objections}"
@@ -198,13 +260,21 @@ internal static class BuildingEdits
         return bag;
     }
 
+    private static bool IsTooLarge(PlanetUnderfoot ground, IPlacer placer)
+    {
+        return placer.Placed.Count > 1 && placer.Placed.Count > ground.Game.history.blueprintLimit;
+    }
+
     private static string Objections(PlanetUnderfoot ground, IPlacer placer)
     {
         var placed = placer.Placed;
-        var allowed = ground.Game.history.blueprintLimit;
-        if (placed.Count > 1 && placed.Count > allowed)
+        if (IsTooLarge(ground, placer))
         {
-            return $"it is {placed.Count} buildings, and the research done allows blueprints of {allowed}";
+            return $"it is {placed.Count} buildings, and the research done allows blueprints of {ground.Game.history.blueprintLimit}";
+        }
+        if (placed.FirstOrDefault(p => GoesOver(ground.Factory, p, placed)) is { } over)
+        {
+            return $"{Name(ItemOf(ground.Factory, over.coverObjId))} {over.coverObjId} already stands at {Places.Name(over.lpos)}";
         }
         var objections = placed
             .Where(p => p.condition != EBuildCondition.Ok)

@@ -26,6 +26,9 @@ internal sealed class Native
     public int Direction;
     public bool Trigger;
 
+    /// <summary>A game object's layer.</summary>
+    public int Layer;
+
     /// <summary>A text asset's bytes.</summary>
     public byte[] Bytes = [];
 }
@@ -133,11 +136,11 @@ public static class UnityObjects
         return (Transform)Of(owner).Parts[0];
     }
 
-    /// <summary>No object made here is a preview of a building, which is all the game asks a layer for.</summary>
+    /// <summary>Set for the previews of buildings, which is all the game asks a layer for.</summary>
     [StandsInFor("UnityEngine.GameObject", "get_layer")]
     public static int Layer(GameObject owner)
     {
-        return 0;
+        return Of(owner).Layer;
     }
 
     [StandsInFor("UnityEngine.Component", "get_transform")]
@@ -299,6 +302,18 @@ public static class UnityObjects
     public static void Center(BoxCollider self, out Vector3 ret)
     {
         ret = Of(self).Center;
+    }
+
+    [StandsInFor("UnityEngine.BoxCollider", "set_size_Injected")]
+    public static void SetSize(BoxCollider self, ref Vector3 value)
+    {
+        Of(self).Size = value;
+    }
+
+    [StandsInFor("UnityEngine.BoxCollider", "set_center_Injected")]
+    public static void SetCenter(BoxCollider self, ref Vector3 value)
+    {
+        Of(self).Center = value;
     }
 
     [StandsInFor("UnityEngine.BoxCollider", "get_size_Injected")]

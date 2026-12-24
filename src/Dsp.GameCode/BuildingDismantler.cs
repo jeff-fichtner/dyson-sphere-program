@@ -37,6 +37,14 @@ internal sealed class BuildingDismantler : BuildTool_Dismantle, IDisposable
             .Select(p => p.objId)
             .Distinct()
             .ToList();
+        for (var i = 0; i < all.Count; i++)
+        {
+            // What is only planned on top of a building has nothing left to stand on.
+            if (Covering(all[i]) is < 0 and var plan && !all.Contains(plan))
+            {
+                all.Add(plan);
+            }
+        }
         var left = all.ToHashSet();
         foreach (var id in all)
         {

@@ -98,6 +98,45 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         Assert.Equal(_inspector.Save(added.Path).Inventory, _inspector.Save(removed.Path).Inventory);
     }
 
+    /// <summary>The game's own tool would give the machine that stands the new one's settings.</summary>
+    [Fact]
+    public void AMachineAskedForWhereOneStands_LeavesThatOneAlone()
+    {
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var first = Edit(Save, Add(planet, latitude, longitude) with { Recipe = "Gear" });
+        var had = Machines(Save, planet).Select(b => b.Id).ToHashSet();
+        var standing = Machines(first.Path, planet).Single(b => !had.Contains(b.Id));
+
+        var second = Edit(first.Path, Add(planet, standing.Latitude, standing.Longitude));
+
+        var machines = Machines(second.Path, planet);
+        Assert.Equal(had.Count + 2, machines.Count);
+        Assert.Equal("Gear", machines.Single(b => b.Id == standing.Id).Recipe);
+    }
+
+    [Fact]
+    public void APlayerMovedToAPlanetNobodyBuiltOn_LeavesItsGroundToWhatIsBuiltNext()
+    {
+        var (planet, alone) = OnTheFirstPlanetThatTakes(new SaveEdit { Kind = SaveEditKind.Add, Latitude = 10, Longitude = 20, Within = 100, Item = "Assembling Machine Mk.I" });
+
+        var moved = Edit(Save, new SaveEdit { Kind = SaveEditKind.Move, Planet = planet }, Add(planet, 10, 20) with { Within = 100 });
+
+        Assert.Equal(Levelled(alone.Path), Levelled(moved.Path));
+
+        byte[] Levelled(string path)
+        {
+            var copy = SaveCopy.Open(Reader, path);
+            var end = copy.Map.Find(SavePartKind.StaticHash, planet).Start;
+            var start = copy.Map.PlanetEnds[^2];
+            using var file = File.OpenRead(path);
+            file.Position = start;
+            var bytes = new byte[end - start];
+            file.ReadExactly(bytes);
+            return bytes;
+        }
+    }
+
     [Fact]
     public void ABlueprint_IsPutUpInFull()
     {

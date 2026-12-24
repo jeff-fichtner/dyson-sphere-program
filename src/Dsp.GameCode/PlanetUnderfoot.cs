@@ -14,7 +14,8 @@ internal sealed class PlanetUnderfoot : IDisposable
     private readonly Vector3 _position;
     private readonly Vector3 _birthPoint;
 
-    public PlanetUnderfoot(GameData game, PlanetData planet)
+    /// <param name="toBuild">The ground is levelled under what the drones finished while the player was away, as when they come back.</param>
+    public PlanetUnderfoot(GameData game, PlanetData planet, bool toBuild = true)
     {
         Game = game;
         Planet = planet;
@@ -47,7 +48,10 @@ internal sealed class PlanetUnderfoot : IDisposable
             Factory.entityPool[i].rot = turned[i];
         }
         planet.factoryLoaded = true;
-        Factory.LocalizeEntities();
+        if (toBuild)
+        {
+            Factory.LocalizeEntities();
+        }
         GiveHands();
     }
 
