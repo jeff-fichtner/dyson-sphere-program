@@ -136,5 +136,5 @@ live control shows it as it is.
       untested).
 - [x] New tools go into the running game without a restart. Works (`reload_tools`).
 - [ ] A live feed of game events (built, removed, research done, Dark Fog attack, power short)
-      instead of polling. Missing.
+      instead of polling. Exists (`events`: what came after the last number seen, waiting up to 5 minutes for something to happen).
 - [ ] Results that say exactly what happened, read after the game has applied it. Missing.
