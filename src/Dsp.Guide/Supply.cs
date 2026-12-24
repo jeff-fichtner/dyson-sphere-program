@@ -107,7 +107,7 @@ public sealed partial class Judge
             ? $"{Words.Rough(here.Count)} lie in boxes, tanks and stations on {to.Name}. Run a belt and a sorter to where they are missing."
             : made
                 ? "It is made here, but doesn't get there. Look at the belts and sorters between the two."
-                : elsewhere != null
+                : elsewhere != null && (elsewhere.Stock[item].Count >= 100 || FindSource(item) == null)
                     ? $"{Words.Rough(elsewhere.Stock[item].Count)} lie on {elsewhere.Name}. {send}"
                     : $"It is made on {MadeOn(item)}. {send}";
         return new Step

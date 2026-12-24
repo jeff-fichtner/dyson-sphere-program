@@ -74,6 +74,7 @@ public sealed class GuidePlugin : BaseUnityPlugin
             _session.Draw(_view);
         }
         _session.GoOn(_view);
+        _session.Panel.GiveWay();
     }
 
     /// <summary>The guide beside one game.</summary>

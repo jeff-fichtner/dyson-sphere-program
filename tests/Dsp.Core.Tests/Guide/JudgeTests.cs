@@ -76,6 +76,20 @@ public class JudgeTests
         Assert.Contains("5,000 lie in boxes", step.Detail);
     }
 
+    [Theory]
+    [InlineData(2, "It is made on Home. Send it with a logistics station.")]
+    [InlineData(400, "400 lie on Third. Send it with a logistics station.")]
+    public void AFewLeftoversAreNoStockToSend(long leftOver, string detail)
+    {
+        var facts = BlueScience(Situation.Play.ShipTech);
+        Planet(facts).Labs = new LabFacts();
+        facts.Planets.Add(new PlanetFacts { Id = 102, Name = "Next", Star = Situation.Star, Built = true });
+        facts.Planets[1].Labs = new LabFacts { Count = 8, Without = { [Blue] = new Place { Planet = 102, X = 200 } } };
+        facts.Planets.Add(new PlanetFacts { Id = 103, Name = "Third", Star = Situation.Star, Built = true, Stock = { [Blue] = new StockFacts { Count = leftOver } } });
+
+        Assert.Equal(detail, Situation.Choose(facts).Found["science"].First(s => s.Key == $"bring:{Blue}:102").Detail);
+    }
+
     [Fact]
     public void MachinesFullOfAByProductAskForItToBeTakenAway()
     {

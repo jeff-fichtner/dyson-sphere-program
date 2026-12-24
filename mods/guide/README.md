@@ -6,8 +6,8 @@ in the game.
 
 **F8** shortens it to the titles, then hides it, then brings it back.
 
-It sits at the top left, under the research queue and beside the list of Dark Fog bases. The mouse goes through it, and the
-game's windows open over it.
+It sits at the top left, under the research queue and beside the list of Dark Fog bases. The mouse goes through it, the
+game's windows open over it, and it is gone while the tech tree, star map, dashboard, Dyson editor or menu is open.
 
 ## How it chooses
 Every five seconds it looks over the factory and goes through these, in this order. It shows the best of each before a second of any.

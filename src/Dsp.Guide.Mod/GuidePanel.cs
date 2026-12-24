@@ -15,12 +15,12 @@ internal enum View
 }
 
 /// <summary>
-/// The panel at the top left: under the research queue, and to the right of where the game lists the Dark Fog. It lies
-/// under the game's windows, and the mouse goes through it.
+/// The panel at the top left: under the research queue, and to the right of where the game lists the Dark Fog and the
+/// planet's shield. It lies under the game's windows, hides and fades with the rest of the screen, and the mouse goes through it.
 /// </summary>
 internal sealed class GuidePanel
 {
-    private const float Left = 270;
+    private const float Left = 340;
     private const float Top = -110;
     private const float Width = 330;
     private const int Edge = 10;
@@ -32,14 +32,28 @@ internal sealed class GuidePanel
     private static readonly Color Quiet = new(0.68f, 0.68f, 0.68f);
 
     private GameObject? _panel;
+    private bool _covered;
 
     /// <summary>The lines that change while the steps stay: what each needs, and the way there.</summary>
     private readonly List<(Text? Needs, Text? Where)> _live = [];
+
+    /// <summary>Puts the panel out of the way of the screens that fill the window, and back after them.</summary>
+    public void GiveWay()
+    {
+        var game = UIRoot.instance.uiGame;
+        _covered = game.techTree.active || game.starmap.active || game.dashboard.active || game.dysonEditor.active || game.escMenu.active;
+        if (_panel != null && _panel.activeSelf == _covered)
+        {
+            _panel.SetActive(!_covered);
+        }
+    }
 
     public void Remove()
     {
         if (_panel != null)
         {
+            // Unity takes it away at the end of the frame: until then it would show through the next one.
+            _panel.SetActive(false);
             Object.Destroy(_panel);
             _panel = null;
         }
@@ -78,6 +92,7 @@ internal sealed class GuidePanel
         }
         _panel = panel;
         Recount(steps, facts, book);
+        panel.SetActive(!_covered);
     }
 
     /// <summary>Brings what the player carries, and how far each place is, up to date.</summary>
@@ -126,7 +141,6 @@ internal sealed class GuidePanel
         var fit = panel.AddComponent<ContentSizeFitter>();
         fit.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        panel.SetActive(true);
         return panel;
     }
 
