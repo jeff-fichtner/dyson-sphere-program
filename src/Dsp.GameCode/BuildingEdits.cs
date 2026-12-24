@@ -1,0 +1,261 @@
+using System.Globalization;
+using Dsp.Extract;
+using Dsp.Live.Tools;
+using UnityEngine;
+
+namespace Dsp.GameCode;
+
+/// <summary>Buildings put up and taken down by the game's own tools and checks.</summary>
+internal static class BuildingEdits
+{
+    public static void Remove(PlanetUnderfoot ground, RemoveBuildings edit, List<SaveChange> changes)
+    {
+        var factory = ground.Factory;
+        foreach (var id in edit.Buildings)
+        {
+            if (id <= 0 || id >= factory.entityCursor || factory.entityPool[id].id != id)
+            {
+                throw new KeyNotFoundException($"No building on planet {edit.Planet} has id {id}; inspect_save lists them");
+            }
+        }
+        using var tool = new BuildingDismantler();
+        var all = tool.WithWhatComesDown(edit.Buildings);
+        var kinds = all.ToDictionary(id => id, id => ItemOf(factory, id));
+        var litter = ground.Game.trashSystem.trashCount;
+        foreach (var id in all)
+        {
+            if (edit.Discard)
+            {
+                Discard(ground, id);
+            }
+            else if (!ground.Hands.DoDismantleObject(id))
+            {
+                throw new InvalidOperationException($"The game wouldn't take down {Name(kinds[id])} {id}");
+            }
+        }
+        var left = ground.Game.trashSystem.trashCount - litter;
+        if (left > 0)
+        {
+            throw new InvalidOperationException($"What comes back doesn't fit the inventory: {left} stacks would lie on the ground. Make room first, remove fewer, or discard it");
+        }
+        changes.AddRange(Grouped(edit.Planet, all.Select(id => (kinds[id], id)), "removed", (count, ids) => (new { count, ids }, null)));
+    }
+
+    public static void Add(PlanetUnderfoot ground, BlueprintData blueprint, BuildPlace place, int quarterTurns, bool planned, List<SaveChange> changes)
+    {
+        var factory = ground.Factory;
+        using var paster = new BlueprintPaster();
+        Find(ground, paster, blueprint, place, quarterTurns);
+        var package = ground.Player.package;
+        var plansBefore = Plans(factory);
+        var before = Buildings(factory);
+        if (!planned)
+        {
+            Hidden.Set(typeof(Player), ground.Player, nameof(Player.package), Enough(paster.Placed));
+        }
+        // The game tells its scenario of every building; here none is running.
+        GameMain.gameScenario = new GameScenarioLogic(ground.Game);
+        try
+        {
+            paster.CreatePrebuilds();
+            var plans = Plans(factory).Except(plansBefore).ToList();
+            var expected = paster.Placed.Count(p => p.coverObjId == 0);
+            if (plans.Count < expected)
+            {
+                throw new InvalidOperationException($"The game planned only {plans.Count} of {expected} buildings");
+            }
+            if (planned)
+            {
+                changes.AddRange(Grouped(ground.Planet.id, plans.Select(id => ((int)factory.prebuildPool[id].protoId, id)), "planned", (count, ids) => (null, new { count, near = Near(paster) })));
+                return;
+            }
+            foreach (var plan in plans)
+            {
+                factory.BuildFinally(ground.Player, plan);
+            }
+        }
+        finally
+        {
+            GameMain.gameScenario = null;
+            Hidden.Set(typeof(Player), ground.Player, nameof(Player.package), package);
+        }
+        var built = Buildings(factory).Except(before);
+        changes.AddRange(Grouped(ground.Planet.id, built.Select(id => (ItemOf(factory, id), id)), "built", (count, ids) => (null, new { count, ids, near = Near(paster) })));
+    }
+
+    /// <summary>Puts the blueprint at the place, or the nearest one around it, where the game's own check takes it.</summary>
+    private static void Find(PlanetUnderfoot ground, BlueprintPaster paster, BlueprintData blueprint, BuildPlace place, int quarterTurns)
+    {
+        const double MostMetres = 200;
+        if (place.Within is not (>= 0 and <= MostMetres))
+        {
+            throw new ArgumentException($"A place is looked for within 0 to {MostMetres} metres, not {place.Within}");
+        }
+        var wanted = Places.Direction(place.Latitude, place.Longitude);
+        string? objections = null;
+        foreach (var direction in Places.Around(wanted, place.Within / ground.Planet.realRadius))
+        {
+            paster.PutAt(blueprint, direction * Places.Surface(ground.Planet, direction), quarterTurns);
+            if (paster.Check())
+            {
+                return;
+            }
+            objections ??= Objections(ground, paster);
+        }
+        throw new InvalidOperationException(place.Within == 0
+            ? $"The game wouldn't build this there: {objections}"
+            : $"The game wouldn't build this anywhere within {place.Within} metres. At the place itself: {objections}");
+    }
+
+    public static BlueprintData Read(string text)
+    {
+        var blueprint = BlueprintData.CreateNew(text.Trim());
+        return blueprint is { isValid: true }
+            ? blueprint
+            : throw new ArgumentException("The game can't read this as a blueprint");
+    }
+
+    /// <summary>A blueprint of one building.</summary>
+    public static BlueprintData Single(AddBuilding edit)
+    {
+        var item = LDB.items.Select(edit.Item);
+        if (item is not { CanBuild: true })
+        {
+            throw new ArgumentException($"{item?.name ?? $"Item {edit.Item}"} isn't a building");
+        }
+        var blueprint = BlueprintData.CreateNew();
+        blueprint.areas = [new BlueprintArea { parentIndex = -1, areaSegments = 200, width = 1, height = 1 }];
+        blueprint.dragBoxSize_x = 1;
+        blueprint.dragBoxSize_y = 1;
+        blueprint.buildings =
+        [
+            new BlueprintBuilding
+            {
+                itemId = (short)item.ID,
+                modelIndex = (short)item.ModelIndex,
+                yaw = (float)edit.Yaw,
+                yaw2 = (float)edit.Yaw,
+                recipeId = edit.Recipe,
+                parameters = [],
+            },
+        ];
+        return blueprint;
+    }
+
+    /// <summary>Takes a building away with what it holds, as the game does when dismantling is set to be instant.</summary>
+    private static void Discard(PlanetUnderfoot ground, int id)
+    {
+        var preferences = ground.Game.preferences;
+        var instant = preferences.instantDismantle;
+        var sandbox = GameMain.sandboxToolsEnabled;
+        preferences.instantDismantle = true;
+        GameMain.sandboxToolsEnabled = true;
+        try
+        {
+            var item = 0;
+            ground.Factory.DismantleFinally(ground.Player, id, ref item);
+        }
+        finally
+        {
+            preferences.instantDismantle = instant;
+            GameMain.sandboxToolsEnabled = sandbox;
+        }
+    }
+
+    /// <summary>A bag with every item the buildings cost, which is thrown away afterwards with what is left in it.</summary>
+    private static StorageComponent Enough(IReadOnlyList<BuildPreview> placed)
+    {
+        var bag = new StorageComponent(placed.Count + 100);
+        foreach (var item in placed.GroupBy(p => p.item.ID))
+        {
+            bag.AddItemStacked(item.Key, item.Count(), 0, out _);
+        }
+        return bag;
+    }
+
+    private static string Objections(PlanetUnderfoot ground, BlueprintPaster paster)
+    {
+        var placed = paster.Placed;
+        var allowed = ground.Game.history.blueprintLimit;
+        if (placed.Count > 1 && placed.Count > allowed)
+        {
+            return $"it is {placed.Count} buildings, and the research done allows blueprints of {allowed}";
+        }
+        var objections = placed
+            .Where(p => p.condition != EBuildCondition.Ok)
+            .GroupBy(p => p.condition)
+            .Select(g => Objection(ground.Factory, g.Key, [.. g]))
+            .ToList();
+        return objections.Count > 0
+            ? string.Join("; ", objections)
+            : "the area it takes doesn't fit the planet's grid at that latitude";
+    }
+
+    /// <summary>One reason of the game's, with the buildings it holds for and where the first ones would stand.</summary>
+    private static string Objection(PlanetFactory factory, EBuildCondition reason, List<BuildPreview> buildings)
+    {
+        const int Shown = 3;
+        var kinds = buildings
+            .GroupBy(b => b.item.name)
+            .Select(g => g.Count() == 1 ? g.Key : $"{g.Count()} × {g.Key}");
+        var first = buildings.Take(Shown).Select(b => $"at {Places.Name(b.lpos)}{InTheWay(factory, b)}");
+        return $"{buildings[0].conditionText} ({reason}): {string.Join(", ", kinds)}, {(buildings.Count > Shown ? "the first " : "")}{string.Join("; ", first)}";
+    }
+
+    private static string InTheWay(PlanetFactory factory, BuildPreview building)
+    {
+        if (building.condition != EBuildCondition.Collide)
+        {
+            return "";
+        }
+        var names = UnityPhysics.InTheWayOf(building)
+            .Select(shape => shape.objType switch
+            {
+                EObjectType.None => $"{Name(factory.entityPool[shape.objId].protoId)} {shape.objId}",
+                EObjectType.Prebuild => $"a planned {Name(factory.prebuildPool[shape.objId].protoId)}",
+                EObjectType.Vein => $"a vein of group {factory.veinPool[shape.objId].groupIndex}",
+                EObjectType.Enemy => "a Dark Fog building",
+                _ => "something",
+            })
+            .Distinct()
+            .Take(3)
+            .ToList();
+        return names.Count == 0 ? "" : $", where there is {string.Join(", ", names)}";
+    }
+
+    private static string Near(BlueprintPaster paster)
+    {
+        var placed = paster.Placed;
+        return Places.Name(placed.Aggregate(Vector3.zero, (sum, p) => sum + p.lpos) / placed.Count);
+    }
+
+    private static IEnumerable<SaveChange> Grouped(int planet, IEnumerable<(int Item, int Id)> buildings, string what, Func<int, int[], (object? Old, object? New)> values)
+    {
+        foreach (var kind in buildings.GroupBy(b => b.Item))
+        {
+            var ids = kind.Select(b => b.Id).ToArray();
+            var (old, now) = values(ids.Length, ids);
+            yield return new SaveChange(string.Create(CultureInfo.InvariantCulture, $"{Name(kind.Key)} on planet {planet}"), what, old, now);
+        }
+    }
+
+    private static List<int> Buildings(PlanetFactory factory)
+    {
+        return [.. Enumerable.Range(1, factory.entityCursor - 1).Where(id => factory.entityPool[id].id == id)];
+    }
+
+    private static List<int> Plans(PlanetFactory factory)
+    {
+        return [.. Enumerable.Range(1, factory.prebuildCursor - 1).Where(id => factory.prebuildPool[id].id == id)];
+    }
+
+    private static int ItemOf(PlanetFactory factory, int id)
+    {
+        return id > 0 ? factory.entityPool[id].protoId : factory.prebuildPool[-id].protoId;
+    }
+
+    private static string Name(int item)
+    {
+        return LDB.items.Select(item).name;
+    }
+}

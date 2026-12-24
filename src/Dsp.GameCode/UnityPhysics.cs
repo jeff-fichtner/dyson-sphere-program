@@ -1,0 +1,197 @@
+using System.Runtime.CompilerServices;
+using Dsp.Extract;
+using UnityEngine;
+
+namespace Dsp.GameCode;
+
+/// <summary>
+/// What stands on the ground of the planet the player is on, as Unity's physics answers it: what a
+/// shape touches, and what a ray meets. The shapes are the ones the game keeps of every building,
+/// vein, plant and enemy; the ground and the sea are the planet's own numbers.
+/// </summary>
+public static class UnityPhysics
+{
+    private const int Water = 4;
+    private const int Terrain = 9;
+
+    /// <summary>Shapes that only just meet are apart, as they are for the engine.</summary>
+    private const float Touch = 1e-4f;
+
+    /// <summary>Which of the game's shapes a collider handed out stands for.</summary>
+    private static readonly ConditionalWeakTable<Collider, object> Handed = [];
+
+    private static PlanetData Planet => GameMain.data.localPlanet;
+
+    [StandsInFor("UnityEngine.Physics", "get_defaultPhysicsScene")]
+    public static PhysicsScene Scene()
+    {
+        return default;
+    }
+
+    [StandsInFor("NearColliderLogic", "FindColliderId")]
+    public static int FindColliderId(NearColliderLogic self, Collider collider)
+    {
+        return collider is not null && Handed.TryGetValue(collider, out var id) ? (int)id : 0;
+    }
+
+    [StandsInFor("UnityEngine.PhysicsScene", "OverlapBox")]
+    public static int OverlapBox(ref PhysicsScene self, Vector3 center, Vector3 halfExtents, Collider[] results, Quaternion orientation, int layerMask, QueryTriggerInteraction triggers)
+    {
+        return Overlap(Solid.Box(center, halfExtents, orientation), results, layerMask);
+    }
+
+    [StandsInFor("UnityEngine.PhysicsScene", "OverlapSphere")]
+    public static int OverlapSphere(ref PhysicsScene self, Vector3 position, float radius, Collider[] results, int layerMask, QueryTriggerInteraction triggers)
+    {
+        return Overlap(Solid.Capsule(position, position, radius), results, layerMask);
+    }
+
+    [StandsInFor("UnityEngine.PhysicsScene", "OverlapCapsule")]
+    public static int OverlapCapsule(ref PhysicsScene self, Vector3 point0, Vector3 point1, float radius, Collider[] results, int layerMask, QueryTriggerInteraction triggers)
+    {
+        return Overlap(Solid.Capsule(point0, point1, radius), results, layerMask);
+    }
+
+    [StandsInFor("UnityEngine.Physics", "CheckBox_Internal")]
+    public static bool CheckBox(PhysicsScene scene, Vector3 center, Vector3 halfExtents, Quaternion orientation, int layerMask, QueryTriggerInteraction triggers)
+    {
+        return Overlap(Solid.Box(center, halfExtents, orientation), new Collider[1], layerMask) > 0;
+    }
+
+    /// <summary>The game looks down at the ground and the sea from above a place; a ray that goes elsewhere has no answer here.</summary>
+    [StandsInFor("UnityEngine.PhysicsScene", "Raycast")]
+    public static bool Raycast(ref PhysicsScene self, Vector3 origin, Vector3 direction, out RaycastHit hit, float maxDistance, int layerMask, QueryTriggerInteraction triggers)
+    {
+        hit = default;
+        if (Vector3.Dot(direction.normalized, origin.normalized) > -0.9999f)
+        {
+            throw new NotSupportedException("The game asked Unity what a slanted ray meets, which has no answer outside the game");
+        }
+        var nearest = float.PositiveInfinity;
+        void Meet(float height)
+        {
+            var distance = origin.magnitude - height;
+            if (distance >= 0 && distance <= maxDistance)
+            {
+                nearest = Math.Min(nearest, distance);
+            }
+        }
+
+        if (Asks(layerMask, Terrain) && Planet.type != EPlanetType.Gas)
+        {
+            Meet(Planet.data.QueryModifiedHeight(origin));
+        }
+        if (Asks(layerMask, Water) && Planet.waterItemId != 0)
+        {
+            Meet(Planet.realRadius + Planet.waterHeight);
+        }
+        foreach (var (_, shape) in Near(origin, maxDistance, layerMask))
+        {
+            nearest = Math.Min(nearest, Solid.Of(shape).DistanceAlong(origin, direction.normalized, maxDistance));
+        }
+        if (float.IsPositiveInfinity(nearest))
+        {
+            return false;
+        }
+        hit.distance = nearest;
+        hit.point = origin + (direction.normalized * nearest);
+        return true;
+    }
+
+    /// <summary>The things a building's own shapes would touch.</summary>
+    internal static IEnumerable<ColliderData> InTheWayOf(BuildPreview building)
+    {
+        const int Building = 1 << 17;
+        const int Vein = 1 << 11;
+        return building.desc.buildColliders
+            .Select(c => Solid.Box(building.lpos + (building.lrot * c.pos), c.ext, building.lrot * c.q))
+            .SelectMany(asked => Near(asked.Center, asked.Reach, Building | Vein).Where(n => asked.Overlaps(Solid.Of(n.Shape), Touch)))
+            .Select(n => n.Shape);
+    }
+
+    /// <summary>What a body at a place would stand in, by the shapes that stop a player.</summary>
+    internal static IEnumerable<ColliderData> Standing(Vector3 place, float radius)
+    {
+        const int Entity = 1 << 12;
+        var body = Solid.Capsule(place, place, radius);
+        return Near(place, radius, Entity)
+            .Where(n => body.Overlaps(Solid.Of(n.Shape), Touch))
+            .Select(n => n.Shape);
+    }
+
+    private static int Overlap(Solid asked, Collider[] results, int layerMask)
+    {
+        var found = 0;
+        foreach (var (id, shape) in Near(asked.Center, asked.Reach, layerMask))
+        {
+            if (found < results.Length && asked.Overlaps(Solid.Of(shape), Touch))
+            {
+                var collider = UnityObjects.AddPart(new GameObject("Shape"), typeof(BoxCollider));
+                Handed.Add((Collider)collider, id);
+                results[found] = (Collider)collider;
+                found++;
+            }
+        }
+        return found;
+    }
+
+    private static IEnumerable<(int Id, ColliderData Shape)> Near(Vector3 place, float reach, int layerMask)
+    {
+        var chunks = Planet.physics.colChunks;
+        for (var chunk = 0; chunk < chunks.Length; chunk++)
+        {
+            for (var i = 1; i < chunks[chunk].cursor; i++)
+            {
+                var shape = chunks[chunk].colliderPool[i];
+                if (shape.idType == 0 || !Asks(layerMask, LayerOf(shape)))
+                {
+                    continue;
+                }
+                var far = reach + shape.ext.magnitude + shape.radius;
+                if ((shape.pos - place).sqrMagnitude <= far * far)
+                {
+                    yield return ((chunk << 20) | i, shape);
+                }
+            }
+        }
+    }
+
+    private static bool Asks(int layerMask, int layer)
+    {
+        return (layerMask & (1 << layer)) != 0;
+    }
+
+    /// <summary>The layer the game puts a shape on when it hands it to Unity (<c>ColliderPool.TakeCollider</c>).</summary>
+    private static int LayerOf(in ColliderData shape)
+    {
+        if (shape.shape == EColliderShape.Capsule && IsPit(shape))
+        {
+            return Water;
+        }
+        if (shape.usage == EColliderUsage.Build)
+        {
+            return 17;
+        }
+        return shape.objType switch
+        {
+            EObjectType.None or EObjectType.Craft or EObjectType.Enemy => 12,
+            EObjectType.Vegetable => 10,
+            EObjectType.Vein => 11,
+            EObjectType.Prebuild => 1,
+            _ => 0,
+        };
+    }
+
+    /// <summary>The hole a Dark Fog base stands on or left behind, which geothermal power stations are built over.</summary>
+    private static bool IsPit(in ColliderData shape)
+    {
+        const int LeftBehind = 406;
+        var factory = Planet.factory;
+        if (shape.objType == EObjectType.Enemy)
+        {
+            var enemy = factory.enemyPool[shape.objId];
+            return enemy.dfGBaseId != 0 && factory.enemySystem.builders.buffer[enemy.builderId].sp == 0;
+        }
+        return shape.objType == EObjectType.Ruin && factory.ruinPool[shape.objId] is { id: not 0, modelIndex: LeftBehind };
+    }
+}

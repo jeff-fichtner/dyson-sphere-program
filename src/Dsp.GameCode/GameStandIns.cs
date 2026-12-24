@@ -1,6 +1,20 @@
 using Dsp.Extract;
 using UnityEngine;
 
+[assembly: DoesNothing("UnityEngine.Debug", "DrawLine")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnVegetableRemoved")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyBlueprintUsed")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnVeinReformed")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnRemovePit")]
+[assembly: DoesNothing("UICursor", "SetCursor")]
+[assembly: DoesNothing("FactoryModel", "*")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnBuild")]
+[assembly: DoesNothing("UIItemup", "Up")]
+[assembly: DoesNothing("UIRealtimeTip", "Popup")]
+[assembly: DoesNothing("VFAudio", "Create")]
+[assembly: DoesNothing("PlanetAudio", "*")]
+[assembly: DoesNothing("GPUInstancingManager", "*")]
+[assembly: DoesNothing("RaycastLogic", "Init")]
 [assembly: DoesNothing("GamePrefsData", "CollectComplete")]
 [assembly: DoesNothing("UnityEngine.Rendering.CommandBuffer", "*")]
 [assembly: DoesNothing("UnityEngine.RenderTexture", "*")]

@@ -13,6 +13,13 @@ internal static class Hidden
         found.SetValue(of, value);
     }
 
+    /// <summary>Calls a method without arguments that belongs to a class itself.</summary>
+    public static void Call(Type type, string method)
+    {
+        var found = type.GetMethod(method, Any, []) ?? throw new MissingMethodException(type.FullName, method);
+        found.Invoke(null, null);
+    }
+
     public static FieldInfo Field(Type type, string name)
     {
         return type.GetField(name, Any) ?? throw new MissingFieldException(type.FullName, name);

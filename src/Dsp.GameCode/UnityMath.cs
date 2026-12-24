@@ -155,4 +155,49 @@ public static class UnityMath
             return new Quaternion((x.z + z.x) * part, (y.z + z.y) * part, root * 0.5f, (x.y - y.x) * part);
         }
     }
+
+    /// <summary>Turns one direction towards another at an even pace, with the length going evenly too.</summary>
+    [StandsInFor("UnityEngine.Vector3", "Slerp_Injected")]
+    public static void Slerp(ref Vector3 a, ref Vector3 b, float t, out Vector3 ret)
+    {
+        const float Close = 1e-5f;
+        t = Mathf.Clamp01(t);
+        var from = a.magnitude;
+        var to = b.magnitude;
+        var cosine = from < Close || to < Close ? 1 : Vector3.Dot(a, b) / (from * to);
+        if (cosine > 1 - Close)
+        {
+            ret = Vector3.Lerp(a, b, t);
+            return;
+        }
+        if (cosine < -1 + Close)
+        {
+            throw new NotSupportedException("The game asked Unity to turn a direction into its opposite, which has no answer outside the game");
+        }
+        var angle = MathF.Acos(cosine) * t;
+        var first = a / from;
+        var across = ((b / to) - (first * cosine)).normalized;
+        ret = ((first * MathF.Cos(angle)) + (across * MathF.Sin(angle))) * Mathf.Lerp(from, to, t);
+    }
+
+    [StandsInFor("UnityEngine.Bounds", "Contains_Injected")]
+    public static bool Contains(ref Bounds self, ref Vector3 point)
+    {
+        var from = point - self.center;
+        var half = self.extents;
+        return Math.Abs(from.x) <= half.x && Math.Abs(from.y) <= half.y && Math.Abs(from.z) <= half.z;
+    }
+
+    [StandsInFor("UnityEngine.Bounds", "ClosestPoint_Injected")]
+    public static void ClosestPoint(ref Bounds self, ref Vector3 point, out Vector3 ret)
+    {
+        ret = Vector3.Min(Vector3.Max(point, self.min), self.max);
+    }
+
+    /// <summary>The game turns what it draws by chance with this, such as a vein; no save holds it, and an edit made twice gives the same file.</summary>
+    [StandsInFor("UnityEngine.Random", "get_value")]
+    public static float Chance()
+    {
+        return 0.5f;
+    }
 }

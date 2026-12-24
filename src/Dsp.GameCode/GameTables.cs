@@ -76,6 +76,7 @@ internal static class GameTables
         {
             tech.Preload2();
         }
+        Hidden.Call(typeof(PlanetModelingManager), "PrepareWorks");
     }
 
     private static void LoadSettings()

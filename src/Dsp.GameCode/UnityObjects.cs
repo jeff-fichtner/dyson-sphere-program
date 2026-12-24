@@ -133,6 +133,13 @@ public static class UnityObjects
         return (Transform)Of(owner).Parts[0];
     }
 
+    /// <summary>No object made here is a preview of a building, which is all the game asks a layer for.</summary>
+    [StandsInFor("UnityEngine.GameObject", "get_layer")]
+    public static int Layer(GameObject owner)
+    {
+        return 0;
+    }
+
     [StandsInFor("UnityEngine.Component", "get_transform")]
     public static Transform TransformOf(Component part)
     {
