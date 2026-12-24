@@ -1,5 +1,5 @@
 {
- "format": 8,
+ "format": 9,
  "gameVersion": "0.10.35.29151",
  "items": [
   {
@@ -8192,7 +8192,14 @@
    "preTechsImplicit": [],
    "cost": [],
    "hashNeeded": 1,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1001,
@@ -8217,7 +8224,27 @@
     7,
     8,
     48
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2203,
+     "count": 1
+    },
+    {
+     "item": 2201,
+     "count": 1
+    },
+    {
+     "item": 2301,
+     "count": 1
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1002,
@@ -8245,7 +8272,19 @@
    "unlockRecipes": [
     9,
     10
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2901,
+     "count": 1
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1101,
@@ -8270,7 +8309,19 @@
     11,
     12,
     13
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 1401,
+     "count": 10
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1102,
@@ -8296,7 +8347,14 @@
     14,
     15,
     16
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1103,
@@ -8324,7 +8382,14 @@
    "hashNeeded": 72000,
    "unlockRecipes": [
     58
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1104,
@@ -8351,7 +8416,14 @@
    "hashNeeded": 90000,
    "unlockRecipes": [
     121
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1105,
@@ -8374,7 +8446,19 @@
    "hashNeeded": 18000,
    "unlockRecipes": [
     161
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2401,
+     "count": 1
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1111,
@@ -8397,7 +8481,14 @@
    "hashNeeded": 36000,
    "unlockRecipes": [
     18
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1112,
@@ -8420,7 +8511,14 @@
    "hashNeeded": 72000,
    "unlockRecipes": [
     19
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1113,
@@ -8443,7 +8541,14 @@
    "hashNeeded": 180000,
    "unlockRecipes": [
     20
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1114,
@@ -8466,7 +8571,14 @@
    "hashNeeded": 288000,
    "unlockRecipes": [
     21
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1120,
@@ -8490,7 +8602,19 @@
    "unlockRecipes": [
     114,
     49
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2106,
+     "count": 1
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1121,
@@ -8516,7 +8640,14 @@
     22,
     23,
     24
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1122,
@@ -8544,7 +8675,14 @@
    "unlockRecipes": [
     25,
     54
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1123,
@@ -8571,7 +8709,14 @@
    "hashNeeded": 108000,
    "unlockRecipes": [
     26
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1124,
@@ -8598,7 +8743,14 @@
    "hashNeeded": 240000,
    "unlockRecipes": [
     27
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1125,
@@ -8630,7 +8782,14 @@
    "unlockRecipes": [
     28,
     29
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1126,
@@ -8657,7 +8816,14 @@
    "hashNeeded": 240000,
    "unlockRecipes": [
     30
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1131,
@@ -8681,7 +8847,14 @@
    "unlockRecipes": [
     31,
     32
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1132,
@@ -8709,7 +8882,14 @@
    "unlockRecipes": [
     33,
     35
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1133,
@@ -8741,7 +8921,14 @@
    "unlockRecipes": [
     36,
     62
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1134,
@@ -8770,7 +8957,14 @@
    "unlockRecipes": [
     110,
     115
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1141,
@@ -8802,7 +8996,14 @@
    "hashNeeded": 360000,
    "unlockRecipes": [
     38
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1142,
@@ -8834,7 +9035,14 @@
    "unlockRecipes": [
     39,
     40
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1143,
@@ -8865,7 +9073,14 @@
    "hashNeeded": 300000,
    "unlockRecipes": [
     104
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1144,
@@ -8904,7 +9119,14 @@
    "hashNeeded": 432000,
    "unlockRecipes": [
     43
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1145,
@@ -8932,7 +9154,14 @@
    "unlockRecipes": [
     42,
     44
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1151,
@@ -8957,7 +9186,14 @@
    "unlockRecipes": [
     106,
     109
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1152,
@@ -8985,7 +9221,14 @@
    "hashNeeded": 180000,
    "unlockRecipes": [
     107
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1153,
@@ -9017,7 +9260,14 @@
    "hashNeeded": 360000,
    "unlockRecipes": [
     108
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1201,
@@ -9044,7 +9294,19 @@
    "hashNeeded": 1800,
    "unlockRecipes": [
     45
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2303,
+     "count": 1
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1202,
@@ -9072,7 +9334,19 @@
    "hashNeeded": 108000,
    "unlockRecipes": [
     46
-   ]
+   ],
+   "effects": [
+    {
+     "function": 7,
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1203,
@@ -9108,7 +9382,19 @@
    "hashNeeded": 288000,
    "unlockRecipes": [
     47
-   ]
+   ],
+   "effects": [
+    {
+     "function": 7,
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1302,
@@ -9131,7 +9417,14 @@
    "hashNeeded": 144000,
    "unlockRecipes": [
     51
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1303,
@@ -9163,7 +9456,14 @@
    "hashNeeded": 288000,
    "unlockRecipes": [
     52
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1304,
@@ -9202,7 +9502,14 @@
    "hashNeeded": 360000,
    "unlockRecipes": [
     119
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1305,
@@ -9238,7 +9545,14 @@
    "hashNeeded": 360000,
    "unlockRecipes": [
     124
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1311,
@@ -9261,7 +9575,14 @@
    "hashNeeded": 18000,
    "unlockRecipes": [
     53
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1312,
@@ -9289,7 +9610,14 @@
    "hashNeeded": 288000,
    "unlockRecipes": [
     55
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1401,
@@ -9317,7 +9645,19 @@
    "unlockRecipes": [
     56,
     57
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2302,
+     "count": 3
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1402,
@@ -9342,7 +9682,14 @@
     34,
     17,
     59
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1403,
@@ -9371,7 +9718,14 @@
     60,
     61,
     37
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1411,
@@ -9394,7 +9748,23 @@
    "hashNeeded": 21600,
    "unlockRecipes": [
     63
-   ]
+   ],
+   "effects": [
+    {
+     "function": 37,
+     "value": 2203
+    },
+    {
+     "function": 37,
+     "value": 2401
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1412,
@@ -9417,7 +9787,19 @@
    "hashNeeded": 5400,
    "unlockRecipes": [
     64
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2204,
+     "count": 1
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1413,
@@ -9444,7 +9826,14 @@
    "hashNeeded": 36000,
    "unlockRecipes": [
     65
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1414,
@@ -9475,7 +9864,14 @@
    "hashNeeded": 144000,
    "unlockRecipes": [
     66
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1415,
@@ -9498,7 +9894,19 @@
    "hashNeeded": 72000,
    "unlockRecipes": [
     112
-   ]
+   ],
+   "effects": [
+    {
+     "function": 45,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1416,
@@ -9532,7 +9940,14 @@
    "unlockRecipes": [
     113,
     41
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1417,
@@ -9569,7 +9984,14 @@
    "hashNeeded": 360000,
    "unlockRecipes": [
     116
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1501,
@@ -9594,7 +10016,19 @@
    "hashNeeded": 18000,
    "unlockRecipes": [
     67
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2205,
+     "count": 1
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1502,
@@ -9622,7 +10056,14 @@
    "unlockRecipes": [
     68,
     69
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1503,
@@ -9652,7 +10093,14 @@
    "unlockRecipes": [
     70,
     71
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1504,
@@ -9679,7 +10127,14 @@
    "hashNeeded": 108000,
    "unlockRecipes": [
     72
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1505,
@@ -9714,7 +10169,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 8,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1506,
@@ -9753,7 +10220,14 @@
    "hashNeeded": 540000,
    "unlockRecipes": [
     74
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1507,
@@ -9792,7 +10266,14 @@
    "hashNeeded": 720000,
    "unlockRecipes": [
     75
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1508,
@@ -9813,7 +10294,19 @@
     }
    ],
    "hashNeeded": 3600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 99,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1509,
@@ -9836,7 +10329,14 @@
    "hashNeeded": 30000,
    "unlockRecipes": [
     162
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1511,
@@ -9866,7 +10366,14 @@
    "hashNeeded": 108000,
    "unlockRecipes": [
     76
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1512,
@@ -9898,7 +10405,14 @@
    "hashNeeded": 216000,
    "unlockRecipes": [
     77
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1513,
@@ -9927,7 +10441,14 @@
    "hashNeeded": 144000,
    "unlockRecipes": [
     118
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1521,
@@ -9957,7 +10478,14 @@
    "unlockRecipes": [
     80,
     81
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1522,
@@ -9995,7 +10523,14 @@
    "unlockRecipes": [
     82,
     83
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1523,
@@ -10032,7 +10567,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 26,
+     "value": 15
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 180000,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1601,
@@ -10061,7 +10608,23 @@
     84,
     85,
     86
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2001,
+     "count": 20
+    },
+    {
+     "item": 2011,
+     "count": 5
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1602,
@@ -10086,7 +10649,27 @@
     87,
     88,
     117
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 2020,
+     "count": 1
+    },
+    {
+     "item": 2012,
+     "count": 5
+    },
+    {
+     "item": 2030,
+     "count": 5
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1603,
@@ -10117,7 +10700,14 @@
     89,
     90,
     91
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1604,
@@ -10149,7 +10739,14 @@
     92,
     93,
     94
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1605,
@@ -10184,7 +10781,14 @@
    "unlockRecipes": [
     95,
     96
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1606,
@@ -10216,7 +10820,14 @@
    "hashNeeded": 432000,
    "unlockRecipes": [
     111
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1607,
@@ -10250,7 +10861,14 @@
    "unlockRecipes": [
     120,
     160
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1608,
@@ -10280,7 +10898,19 @@
    "unlockRecipes": [
     122,
     123
-   ]
+   ],
+   "effects": [
+    {
+     "function": 32,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1701,
@@ -10303,7 +10933,14 @@
    "hashNeeded": 9000,
    "unlockRecipes": [
     97
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1702,
@@ -10330,7 +10967,14 @@
    "hashNeeded": 72000,
    "unlockRecipes": [
     98
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1703,
@@ -10358,7 +11002,14 @@
    "unlockRecipes": [
     99,
     100
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1704,
@@ -10391,7 +11042,14 @@
    "unlockRecipes": [
     101,
     78
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1705,
@@ -10424,7 +11082,14 @@
    "unlockRecipes": [
     102,
     79
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1711,
@@ -10451,7 +11116,19 @@
    "hashNeeded": 180000,
    "unlockRecipes": [
     103
-   ]
+   ],
+   "effects": [
+    {
+     "function": 42,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1712,
@@ -10484,7 +11161,14 @@
    "hashNeeded": 240000,
    "unlockRecipes": [
     73
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1801,
@@ -10510,7 +11194,19 @@
    "unlockRecipes": [
     125,
     136
-   ]
+   ],
+   "effects": [],
+   "awards": [
+    {
+     "item": 1601,
+     "count": 10
+    }
+   ],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1802,
@@ -10533,7 +11229,14 @@
    "hashNeeded": 21600,
    "unlockRecipes": [
     133
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1803,
@@ -10560,7 +11263,14 @@
    "hashNeeded": 72000,
    "unlockRecipes": [
     134
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1804,
@@ -10595,7 +11305,14 @@
    "hashNeeded": 216000,
    "unlockRecipes": [
     135
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1805,
@@ -10618,7 +11335,14 @@
    "hashNeeded": 7200,
    "unlockRecipes": [
     105
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1806,
@@ -10645,7 +11369,14 @@
    "unlockRecipes": [
     129,
     144
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1807,
@@ -10675,7 +11406,14 @@
    "unlockRecipes": [
     127,
     139
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1808,
@@ -10704,7 +11442,14 @@
    "hashNeeded": 72000,
    "unlockRecipes": [
     131
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1809,
@@ -10734,7 +11479,14 @@
    "unlockRecipes": [
     126,
     132
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1810,
@@ -10764,7 +11516,14 @@
    "unlockRecipes": [
     130,
     158
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1811,
@@ -10803,7 +11562,14 @@
     128,
     142,
     157
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1812,
@@ -10832,7 +11598,14 @@
    "hashNeeded": 180000,
    "unlockRecipes": [
     137
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1813,
@@ -10865,7 +11638,14 @@
    "hashNeeded": 216000,
    "unlockRecipes": [
     138
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1814,
@@ -10894,7 +11674,14 @@
    "hashNeeded": 144000,
    "unlockRecipes": [
     140
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1815,
@@ -10927,7 +11714,14 @@
    "hashNeeded": 240000,
    "unlockRecipes": [
     145
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1816,
@@ -10964,7 +11758,14 @@
    "hashNeeded": 288000,
    "unlockRecipes": [
     141
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1817,
@@ -11005,7 +11806,14 @@
    "hashNeeded": 360000,
    "unlockRecipes": [
     146
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1818,
@@ -11045,7 +11853,14 @@
    "hashNeeded": 540000,
    "unlockRecipes": [
     143
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1819,
@@ -11070,7 +11885,23 @@
    "hashNeeded": 72000,
    "unlockRecipes": [
     147
-   ]
+   ],
+   "effects": [
+    {
+     "function": 77,
+     "value": 1
+    },
+    {
+     "function": 78,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1820,
@@ -11099,7 +11930,14 @@
    "hashNeeded": 144000,
    "unlockRecipes": [
     148
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1821,
@@ -11132,7 +11970,14 @@
    "hashNeeded": 180000,
    "unlockRecipes": [
     149
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1822,
@@ -11168,7 +12013,23 @@
    "hashNeeded": 216000,
    "unlockRecipes": [
     150
-   ]
+   ],
+   "effects": [
+    {
+     "function": 79,
+     "value": 1
+    },
+    {
+     "function": 80,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1823,
@@ -11208,7 +12069,14 @@
    "hashNeeded": 288000,
    "unlockRecipes": [
     151
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1824,
@@ -11239,7 +12107,14 @@
    "hashNeeded": 216000,
    "unlockRecipes": [
     159
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1826,
@@ -11263,7 +12138,14 @@
    "hashNeeded": 36000,
    "unlockRecipes": [
     152
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1901,
@@ -11286,7 +12168,14 @@
    "hashNeeded": 24000,
    "unlockRecipes": [
     153
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1902,
@@ -11309,7 +12198,14 @@
    "hashNeeded": 18000,
    "unlockRecipes": [
     154
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1903,
@@ -11332,7 +12228,14 @@
    "hashNeeded": 36000,
    "unlockRecipes": [
     155
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 1904,
@@ -11355,7 +12258,14 @@
    "hashNeeded": 60000,
    "unlockRecipes": [
     156
-   ]
+   ],
+   "effects": [],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2101,
@@ -11378,7 +12288,27 @@
     }
    ],
    "hashNeeded": 3600,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 6,
+     "value": 80000000
+    },
+    {
+     "function": 81,
+     "value": 30000
+    },
+    {
+     "function": 82,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2102,
@@ -11403,7 +12333,31 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 6,
+     "value": 200000000
+    },
+    {
+     "function": 81,
+     "value": 30000
+    },
+    {
+     "function": 82,
+     "value": 1
+    },
+    {
+     "function": 83,
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2103,
@@ -11432,7 +12386,31 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 6,
+     "value": 400000000
+    },
+    {
+     "function": 81,
+     "value": 30000
+    },
+    {
+     "function": 82,
+     "value": 2
+    },
+    {
+     "function": 83,
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2104,
@@ -11465,7 +12443,31 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 6,
+     "value": 800000000
+    },
+    {
+     "function": 81,
+     "value": 30000
+    },
+    {
+     "function": 82,
+     "value": 2
+    },
+    {
+     "function": 83,
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2105,
@@ -11502,7 +12504,31 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 6,
+     "value": 1600000000
+    },
+    {
+     "function": 81,
+     "value": 30000
+    },
+    {
+     "function": 82,
+     "value": 2
+    },
+    {
+     "function": 83,
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2106,
@@ -11523,7 +12549,27 @@
     }
    ],
    "hashNeeded": 18000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 6,
+     "value": 2400000000
+    },
+    {
+     "function": 81,
+     "value": 20000
+    },
+    {
+     "function": 83,
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -8100000,
+   "hashPerLevelSquared": 900000,
+   "obsolete": false
   },
   {
    "id": 2201,
@@ -11544,7 +12590,19 @@
     }
    ],
    "hashNeeded": 7200,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2202,
@@ -11571,7 +12629,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2203,
@@ -11598,7 +12668,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2204,
@@ -11629,7 +12711,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2205,
@@ -11660,7 +12754,19 @@
     }
    ],
    "hashNeeded": 240000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2206,
@@ -11695,7 +12801,19 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2207,
@@ -11730,7 +12848,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2208,
@@ -11769,7 +12899,19 @@
     }
    ],
    "hashNeeded": 1200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 3,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2301,
@@ -11794,7 +12936,19 @@
     }
    ],
    "hashNeeded": 7200,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 5,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2302,
@@ -11821,7 +12975,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 5,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2303,
@@ -11852,7 +13018,23 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 5,
+     "value": 1
+    },
+    {
+     "function": 33,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2304,
@@ -11883,7 +13065,27 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 5,
+     "value": 1
+    },
+    {
+     "function": 32,
+     "value": 1
+    },
+    {
+     "function": 33,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2305,
@@ -11914,7 +13116,23 @@
     }
    ],
    "hashNeeded": 240000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 5,
+     "value": 2
+    },
+    {
+     "function": 33,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2306,
@@ -11953,7 +13171,23 @@
     }
    ],
    "hashNeeded": 600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 5,
+     "value": 2
+    },
+    {
+     "function": 33,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2307,
@@ -11974,7 +13208,23 @@
     }
    ],
    "hashNeeded": 900000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 38,
+     "value": 2
+    },
+    {
+     "function": 32,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2401,
@@ -11995,7 +13245,19 @@
     }
    ],
    "hashNeeded": 9000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 1,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2402,
@@ -12022,7 +13284,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 1,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2403,
@@ -12049,7 +13323,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 9,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2404,
@@ -12080,7 +13366,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 1,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2405,
@@ -12115,7 +13413,19 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 1,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2406,
@@ -12154,7 +13464,19 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 9,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2407,
@@ -12177,7 +13499,19 @@
     }
    ],
    "hashNeeded": 64800000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 1,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -21600000,
+   "hashPerLevelSquared": 1800000,
+   "obsolete": false
   },
   {
    "id": 2501,
@@ -12206,7 +13540,19 @@
     }
    ],
    "hashNeeded": 7200,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 2,
+     "value": 200000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2502,
@@ -12233,7 +13579,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 2,
+     "value": 200000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2503,
@@ -12264,7 +13622,19 @@
     }
    ],
    "hashNeeded": 216000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 2,
+     "value": 200000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2504,
@@ -12295,7 +13665,19 @@
     }
    ],
    "hashNeeded": 600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 2,
+     "value": 200000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2505,
@@ -12334,7 +13716,19 @@
     }
    ],
    "hashNeeded": 2700000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 2,
+     "value": 800000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2506,
@@ -12357,7 +13751,19 @@
     }
    ],
    "hashNeeded": 36000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 2,
+     "value": 1000000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -16200000,
+   "hashPerLevelSquared": 1800000,
+   "obsolete": false
   },
   {
    "id": 2601,
@@ -12378,7 +13784,19 @@
     }
    ],
    "hashNeeded": 18000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 10,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2602,
@@ -12405,7 +13823,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 10,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2603,
@@ -12436,7 +13866,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 10,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2604,
@@ -12471,7 +13913,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 10,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2605,
@@ -12510,7 +13964,19 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 10,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2606,
@@ -12533,7 +13999,19 @@
     }
    ],
    "hashNeeded": 45000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 10,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -18000000,
+   "hashPerLevelSquared": 1800000,
+   "obsolete": false
   },
   {
    "id": 2701,
@@ -12554,7 +14032,23 @@
     }
    ],
    "hashNeeded": 12000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 28,
+     "value": 150
+    },
+    {
+     "function": 44,
+     "value": 1200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2702,
@@ -12577,7 +14071,23 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 28,
+     "value": 300
+    },
+    {
+     "function": 44,
+     "value": 2400
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2703,
@@ -12604,7 +14114,23 @@
     }
    ],
    "hashNeeded": 60000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 28,
+     "value": 900
+    },
+    {
+     "function": 44,
+     "value": 7200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2704,
@@ -12635,7 +14161,23 @@
     }
    ],
    "hashNeeded": 192000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 28,
+     "value": 3600
+    },
+    {
+     "function": 44,
+     "value": 28800
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2705,
@@ -12670,7 +14212,23 @@
     }
    ],
    "hashNeeded": 240000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 28,
+     "value": 1048576
+    },
+    {
+     "function": 44,
+     "value": 45000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2706,
@@ -12709,7 +14267,19 @@
     }
    ],
    "hashNeeded": 480000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 44,
+     "value": 1048576
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2801,
@@ -12730,7 +14300,27 @@
     }
    ],
    "hashNeeded": 9000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 75,
+     "value": 1
+    },
+    {
+     "function": 65,
+     "value": 2
+    },
+    {
+     "function": 66,
+     "value": 100000000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2802,
@@ -12757,7 +14347,23 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 65,
+     "value": 0.5
+    },
+    {
+     "function": 66,
+     "value": 200000000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2803,
@@ -12788,7 +14394,27 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 65,
+     "value": 0.5
+    },
+    {
+     "function": 66,
+     "value": 200000000
+    },
+    {
+     "function": 86,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2804,
@@ -12821,7 +14447,23 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 65,
+     "value": 1
+    },
+    {
+     "function": 66,
+     "value": 200000000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2805,
@@ -12860,7 +14502,23 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 65,
+     "value": 1
+    },
+    {
+     "function": 66,
+     "value": 300000000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2806,
@@ -12883,7 +14541,23 @@
     }
    ],
    "hashNeeded": 18000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 65,
+     "value": 1
+    },
+    {
+     "function": 66,
+     "value": 500000000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -8100000,
+   "hashPerLevelSquared": 900000,
+   "obsolete": false
   },
   {
    "id": 2807,
@@ -12904,7 +14578,19 @@
     }
    ],
    "hashNeeded": 18000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 66,
+     "value": 500000000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": true,
+   "inLabs": true,
+   "hashPerLevel": -8100000,
+   "hashPerLevelSquared": 900000,
+   "obsolete": false
   },
   {
    "id": 2901,
@@ -12929,7 +14615,19 @@
     }
    ],
    "hashNeeded": 18000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 4,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": false,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2902,
@@ -12956,7 +14654,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 4,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2903,
@@ -12987,7 +14697,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 11,
+     "value": 1000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2904,
@@ -13019,7 +14741,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 4,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2905,
@@ -13052,7 +14786,19 @@
     }
    ],
    "hashNeeded": 1080000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 27,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2906,
@@ -13073,7 +14819,19 @@
     }
    ],
    "hashNeeded": 0,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 27,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -1800000,
+   "hashPerLevelSquared": 360000,
+   "obsolete": false
   },
   {
    "id": 2951,
@@ -13094,7 +14852,19 @@
     }
    ],
    "hashNeeded": 18000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 76,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2952,
@@ -13119,7 +14889,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 76,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2953,
@@ -13148,7 +14930,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 76,
+     "value": 6
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2954,
@@ -13181,7 +14975,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 76,
+     "value": 15
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2955,
@@ -13218,7 +15024,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 76,
+     "value": 30
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 2956,
@@ -13239,7 +15057,19 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 76,
+     "value": 9999
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3101,
@@ -13268,7 +15098,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 12,
+     "value": 300
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3102,
@@ -13297,7 +15139,19 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 12,
+     "value": 300
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3103,
@@ -13326,7 +15180,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 12,
+     "value": 600
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3104,
@@ -13359,7 +15225,19 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 12,
+     "value": 600
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3105,
@@ -13392,7 +15270,19 @@
     }
    ],
    "hashNeeded": 480000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 12,
+     "value": 900
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3106,
@@ -13425,7 +15315,19 @@
     }
    ],
    "hashNeeded": 1200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 12,
+     "value": 900
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4201,
@@ -13462,7 +15364,19 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 43,
+     "value": 240
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4202,
@@ -13499,7 +15413,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 43,
+     "value": 120
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4203,
@@ -13536,7 +15462,19 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 43,
+     "value": 60
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4204,
@@ -13573,7 +15511,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 43,
+     "value": 30
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4205,
@@ -13610,7 +15560,19 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 43,
+     "value": 15
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4206,
@@ -13647,7 +15609,19 @@
     }
    ],
    "hashNeeded": 2160000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 43,
+     "value": 10
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3201,
@@ -13676,7 +15650,19 @@
     }
    ],
    "hashNeeded": 54000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.9
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3202,
@@ -13705,7 +15691,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.9
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3203,
@@ -13734,7 +15732,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.9
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3204,
@@ -13767,7 +15777,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.9
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3205,
@@ -13800,7 +15822,19 @@
     }
    ],
    "hashNeeded": 420000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.9
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3206,
@@ -13837,7 +15871,19 @@
     }
    ],
    "hashNeeded": 480000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.9
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3207,
@@ -13874,7 +15920,19 @@
     }
    ],
    "hashNeeded": 1620000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.85
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3208,
@@ -13895,7 +15953,19 @@
     }
    ],
    "hashNeeded": -12600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 13,
+     "value": 0.85
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 1800000,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3301,
@@ -13924,7 +15994,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 14,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": true
   },
   {
    "id": 3302,
@@ -13953,7 +16035,19 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 14,
+     "value": 5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": true
   },
   {
    "id": 3303,
@@ -13982,7 +16076,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 14,
+     "value": 6
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": true
   },
   {
    "id": 3304,
@@ -14011,7 +16117,19 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 14,
+     "value": 7
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": true
   },
   {
    "id": 3305,
@@ -14040,7 +16158,19 @@
     }
    ],
    "hashNeeded": 900000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 14,
+     "value": 8
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": true
   },
   {
    "id": 3306,
@@ -14071,7 +16201,23 @@
     }
    ],
    "hashNeeded": 1080000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 39,
+     "value": 1
+    },
+    {
+     "function": 40,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": true
   },
   {
    "id": 3311,
@@ -14100,7 +16246,19 @@
     }
    ],
    "hashNeeded": 60000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 39,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3312,
@@ -14129,7 +16287,19 @@
     }
    ],
    "hashNeeded": 96000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 41,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3313,
@@ -14158,7 +16328,19 @@
     }
    ],
    "hashNeeded": 120000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 39,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3314,
@@ -14187,7 +16369,19 @@
     }
    ],
    "hashNeeded": 288000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 41,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3315,
@@ -14216,7 +16410,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 39,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3316,
@@ -14251,7 +16457,19 @@
     }
    ],
    "hashNeeded": 1200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 40,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4001,
@@ -14276,7 +16494,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 36,
+     "value": 20
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4002,
@@ -14305,7 +16535,19 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 36,
+     "value": 20
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4003,
@@ -14334,7 +16576,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 36,
+     "value": 30
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4004,
@@ -14367,7 +16621,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 36,
+     "value": 30
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4005,
@@ -14404,7 +16670,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 36,
+     "value": 40
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3401,
@@ -14433,7 +16711,23 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 15,
+     "value": 0.2
+    },
+    {
+     "function": 34,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3402,
@@ -14462,7 +16756,23 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 15,
+     "value": 0.2
+    },
+    {
+     "function": 34,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3403,
@@ -14493,7 +16803,27 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 15,
+     "value": 0.3
+    },
+    {
+     "function": 34,
+     "value": 0.15
+    },
+    {
+     "function": 16,
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3404,
@@ -14528,7 +16858,31 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 15,
+     "value": 0.3
+    },
+    {
+     "function": 34,
+     "value": 0.15
+    },
+    {
+     "function": 16,
+     "value": 0.5
+    },
+    {
+     "function": 17,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3405,
@@ -14565,7 +16919,27 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 15,
+     "value": 0.4
+    },
+    {
+     "function": 34,
+     "value": 0.15
+    },
+    {
+     "function": 16,
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3406,
@@ -14602,7 +16976,27 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 15,
+     "value": 0.4
+    },
+    {
+     "function": 34,
+     "value": 0.15
+    },
+    {
+     "function": 16,
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3407,
@@ -14623,7 +17017,27 @@
     }
    ],
    "hashNeeded": 64800000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 15,
+     "value": 0.5
+    },
+    {
+     "function": 34,
+     "value": 0.2
+    },
+    {
+     "function": 16,
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -21600000,
+   "hashPerLevelSquared": 1800000,
+   "obsolete": false
   },
   {
    "id": 3501,
@@ -14652,7 +17066,23 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 35,
+     "value": 1
+    },
+    {
+     "function": 18,
+     "value": 5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3502,
@@ -14681,7 +17111,23 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 35,
+     "value": 1
+    },
+    {
+     "function": 18,
+     "value": 5
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3503,
@@ -14712,7 +17158,27 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 35,
+     "value": 2
+    },
+    {
+     "function": 18,
+     "value": 5
+    },
+    {
+     "function": 19,
+     "value": 100
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3504,
@@ -14741,7 +17207,27 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 35,
+     "value": 2
+    },
+    {
+     "function": 18,
+     "value": 10
+    },
+    {
+     "function": 19,
+     "value": 100
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3505,
@@ -14774,7 +17260,27 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 35,
+     "value": 2
+    },
+    {
+     "function": 18,
+     "value": 10
+    },
+    {
+     "function": 19,
+     "value": 100
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3506,
@@ -14807,7 +17313,27 @@
     }
    ],
    "hashNeeded": 960000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 35,
+     "value": 2
+    },
+    {
+     "function": 18,
+     "value": 10
+    },
+    {
+     "function": 19,
+     "value": 100
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3507,
@@ -14844,7 +17370,27 @@
     }
    ],
    "hashNeeded": 2400000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 35,
+     "value": 2
+    },
+    {
+     "function": 18,
+     "value": 10
+    },
+    {
+     "function": 19,
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3508,
@@ -14881,7 +17427,23 @@
     }
    ],
    "hashNeeded": 4800000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 18,
+     "value": 20
+    },
+    {
+     "function": 19,
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3509,
@@ -14902,7 +17464,31 @@
     }
    ],
    "hashNeeded": -14400000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 18,
+     "value": 20
+    },
+    {
+     "function": 19,
+     "value": 200
+    },
+    {
+     "function": 30,
+     "value": 1000
+    },
+    {
+     "function": 31,
+     "value": 2000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 2400000,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3510,
@@ -14923,7 +17509,31 @@
     }
    ],
    "hashNeeded": -43200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 18,
+     "value": 20
+    },
+    {
+     "function": 19,
+     "value": 200
+    },
+    {
+     "function": 30,
+     "value": 1000
+    },
+    {
+     "function": 31,
+     "value": 2000
+    }
+   ],
+   "awards": [],
+   "preTechsMax": true,
+   "inLabs": true,
+   "hashPerLevel": 4800000,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3801,
@@ -14944,7 +17554,19 @@
     }
    ],
    "hashNeeded": 9600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 29,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3802,
@@ -14967,7 +17589,19 @@
     }
    ],
    "hashNeeded": 28800000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 29,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": true,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3803,
@@ -14990,7 +17624,19 @@
     }
    ],
    "hashNeeded": 43200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 29,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": true,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3601,
@@ -15015,7 +17661,27 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 20,
+     "value": 0.94
+    },
+    {
+     "function": 21,
+     "value": 0.1
+    },
+    {
+     "function": 85,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3602,
@@ -15044,7 +17710,27 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 20,
+     "value": 0.94
+    },
+    {
+     "function": 21,
+     "value": 0.1
+    },
+    {
+     "function": 85,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3603,
@@ -15077,7 +17763,27 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 20,
+     "value": 0.94
+    },
+    {
+     "function": 21,
+     "value": 0.1
+    },
+    {
+     "function": 85,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3604,
@@ -15110,7 +17816,27 @@
     }
    ],
    "hashNeeded": 480000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 20,
+     "value": 0.94
+    },
+    {
+     "function": 21,
+     "value": 0.1
+    },
+    {
+     "function": 85,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3605,
@@ -15147,7 +17873,27 @@
     }
    ],
    "hashNeeded": 1800000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 20,
+     "value": 0.94
+    },
+    {
+     "function": 21,
+     "value": 0.1
+    },
+    {
+     "function": 85,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3606,
@@ -15168,7 +17914,27 @@
     }
    ],
    "hashNeeded": -18000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 20,
+     "value": 0.94
+    },
+    {
+     "function": 21,
+     "value": 0.1
+    },
+    {
+     "function": 85,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 3600000,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3701,
@@ -15189,7 +17955,23 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 24,
+     "value": 1
+    },
+    {
+     "function": 25,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3702,
@@ -15210,7 +17992,23 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 24,
+     "value": 1
+    },
+    {
+     "function": 25,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3703,
@@ -15235,7 +18033,23 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 24,
+     "value": 1
+    },
+    {
+     "function": 25,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3704,
@@ -15264,7 +18078,23 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 24,
+     "value": 1
+    },
+    {
+     "function": 25,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3705,
@@ -15293,7 +18123,23 @@
     }
    ],
    "hashNeeded": 480000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 24,
+     "value": 1
+    },
+    {
+     "function": 25,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3706,
@@ -15326,7 +18172,23 @@
     }
    ],
    "hashNeeded": 1200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 24,
+     "value": 1
+    },
+    {
+     "function": 25,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3901,
@@ -15347,7 +18209,19 @@
     }
    ],
    "hashNeeded": 600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 22,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3902,
@@ -15368,7 +18242,19 @@
     }
    ],
    "hashNeeded": 1200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 22,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3903,
@@ -15389,7 +18275,19 @@
     }
    ],
    "hashNeeded": 2400000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 22,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 3904,
@@ -15410,7 +18308,19 @@
     }
    ],
    "hashNeeded": -43200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 22,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 14400000,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4101,
@@ -15429,7 +18339,19 @@
     }
    ],
    "hashNeeded": 1800,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 23,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4102,
@@ -15450,7 +18372,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 23,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4103,
@@ -15481,7 +18415,19 @@
     }
    ],
    "hashNeeded": 300000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 23,
+     "value": 3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 4104,
@@ -15514,7 +18460,19 @@
     }
    ],
    "hashNeeded": 1200000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 23,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5001,
@@ -15535,7 +18493,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 61,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5002,
@@ -15560,7 +18530,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 61,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5003,
@@ -15589,7 +18571,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 61,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5004,
@@ -15622,7 +18616,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 61,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5005,
@@ -15659,7 +18665,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 61,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5006,
@@ -15680,7 +18698,19 @@
     }
    ],
    "hashNeeded": 36000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 61,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -16200000,
+   "hashPerLevelSquared": 1800000,
+   "obsolete": false
   },
   {
    "id": 5101,
@@ -15701,7 +18731,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 62,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5102,
@@ -15726,7 +18768,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 62,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5103,
@@ -15755,7 +18809,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 62,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5104,
@@ -15788,7 +18854,19 @@
     }
    ],
    "hashNeeded": 480000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 62,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5105,
@@ -15825,7 +18903,19 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 62,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5106,
@@ -15846,7 +18936,19 @@
     }
    ],
    "hashNeeded": 135000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 62,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -54000000,
+   "hashPerLevelSquared": 5400000,
+   "obsolete": false
   },
   {
    "id": 5201,
@@ -15867,7 +18969,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 63,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5202,
@@ -15892,7 +19006,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 63,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5203,
@@ -15921,7 +19047,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 63,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5204,
@@ -15954,7 +19092,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 63,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5205,
@@ -15991,7 +19141,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 63,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5206,
@@ -16012,7 +19174,19 @@
     }
    ],
    "hashNeeded": 36000000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 63,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -16200000,
+   "hashPerLevelSquared": 1800000,
+   "obsolete": false
   },
   {
    "id": 5301,
@@ -16037,7 +19211,19 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 67,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5302,
@@ -16066,7 +19252,19 @@
     }
    ],
    "hashNeeded": 180000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 67,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5303,
@@ -16099,7 +19297,23 @@
     }
    ],
    "hashNeeded": 480000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 67,
+     "value": 0.15
+    },
+    {
+     "function": 71,
+     "value": 0.25
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5304,
@@ -16136,7 +19350,23 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 67,
+     "value": 0.15
+    },
+    {
+     "function": 71,
+     "value": 0.25
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5305,
@@ -16157,7 +19387,23 @@
     }
    ],
    "hashNeeded": 84600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 67,
+     "value": 0.2
+    },
+    {
+     "function": 71,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -43200000,
+   "hashPerLevelSquared": 5400000,
+   "obsolete": false
   },
   {
    "id": 5401,
@@ -16182,7 +19428,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 68,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5402,
@@ -16211,7 +19469,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 68,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5403,
@@ -16244,7 +19514,23 @@
     }
    ],
    "hashNeeded": 288000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 68,
+     "value": 0.2
+    },
+    {
+     "function": 72,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5404,
@@ -16281,7 +19567,23 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 68,
+     "value": 0.2
+    },
+    {
+     "function": 72,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5405,
@@ -16302,7 +19604,23 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 68,
+     "value": 0.4
+    },
+    {
+     "function": 72,
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5601,
@@ -16327,7 +19645,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 69,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5602,
@@ -16356,7 +19686,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 69,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5603,
@@ -16389,7 +19731,23 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 69,
+     "value": 0.2
+    },
+    {
+     "function": 73,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5604,
@@ -16426,7 +19784,23 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 69,
+     "value": 0.2
+    },
+    {
+     "function": 73,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5605,
@@ -16447,7 +19821,23 @@
     }
    ],
    "hashNeeded": 1800000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 69,
+     "value": 0.4
+    },
+    {
+     "function": 73,
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5701,
@@ -16476,7 +19866,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 74,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5702,
@@ -16505,7 +19907,19 @@
     }
    ],
    "hashNeeded": 288000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 74,
+     "value": 0.15
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5703,
@@ -16538,7 +19952,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 74,
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5704,
@@ -16575,7 +20001,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 74,
+     "value": 0.25
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5705,
@@ -16596,7 +20034,19 @@
     }
    ],
    "hashNeeded": 1800000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 74,
+     "value": 0.3
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5801,
@@ -16621,7 +20071,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 78,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5802,
@@ -16650,7 +20112,19 @@
     }
    ],
    "hashNeeded": 108000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 78,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5803,
@@ -16683,7 +20157,19 @@
     }
    ],
    "hashNeeded": 288000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 77,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5804,
@@ -16716,7 +20202,19 @@
     }
    ],
    "hashNeeded": 432000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 78,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5805,
@@ -16753,7 +20251,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 77,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5806,
@@ -16774,7 +20284,19 @@
     }
    ],
    "hashNeeded": 1080000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 77,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5807,
@@ -16795,7 +20317,19 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 77,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5901,
@@ -16828,7 +20362,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 80,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5902,
@@ -16861,7 +20407,19 @@
     }
    ],
    "hashNeeded": 288000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 80,
+     "value": 4
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5903,
@@ -16894,7 +20452,19 @@
     }
    ],
    "hashNeeded": 432000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 79,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5904,
@@ -16931,7 +20501,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 79,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5905,
@@ -16968,7 +20550,19 @@
     }
    ],
    "hashNeeded": 1080000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 79,
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5906,
@@ -16989,7 +20583,19 @@
     }
    ],
    "hashNeeded": 1440000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 79,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 5907,
@@ -17010,7 +20616,19 @@
     }
    ],
    "hashNeeded": 2160000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 79,
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6001,
@@ -17031,7 +20649,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 84,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6002,
@@ -17056,7 +20686,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 84,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6003,
@@ -17085,7 +20727,19 @@
     }
    ],
    "hashNeeded": 216000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 84,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6004,
@@ -17118,7 +20772,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 84,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6005,
@@ -17155,7 +20821,19 @@
     }
    ],
    "hashNeeded": 900000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 84,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6006,
@@ -17176,7 +20854,19 @@
     }
    ],
    "hashNeeded": 4500000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 84,
+     "value": 0.04
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": -3150000,
+   "hashPerLevelSquared": 450000,
+   "obsolete": false
   },
   {
    "id": 6101,
@@ -17201,7 +20891,19 @@
     }
    ],
    "hashNeeded": 36000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 64,
+     "value": 0.05
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6102,
@@ -17226,7 +20928,19 @@
     }
    ],
    "hashNeeded": 72000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 64,
+     "value": 0.05
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6103,
@@ -17255,7 +20969,19 @@
     }
    ],
    "hashNeeded": 144000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 64,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6104,
@@ -17288,7 +21014,19 @@
     }
    ],
    "hashNeeded": 360000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 64,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6105,
@@ -17325,7 +21063,19 @@
     }
    ],
    "hashNeeded": 720000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 64,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   },
   {
    "id": 6106,
@@ -17346,7 +21096,19 @@
     }
    ],
    "hashNeeded": 3600000,
-   "unlockRecipes": []
+   "unlockRecipes": [],
+   "effects": [
+    {
+     "function": 64,
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "preTechsMax": false,
+   "inLabs": true,
+   "hashPerLevel": 0,
+   "hashPerLevelSquared": 0,
+   "obsolete": false
   }
  ],
  "buildings": [
@@ -17951,6 +21713,9 @@
     "workWatts": 2940000,
     "idleWatts": 168000,
     "genWatts": 0
+   },
+   "station": {
+    "slotLimit": 5000
    }
   },
   {
@@ -18425,6 +22190,9 @@
     "workWatts": 12000000,
     "idleWatts": 60000,
     "genWatts": 0
+   },
+   "station": {
+    "slotLimit": 5000
    }
   },
   {
@@ -18449,6 +22217,9 @@
     "workWatts": 60000000,
     "idleWatts": 60000,
     "genWatts": 0
+   },
+   "station": {
+    "slotLimit": 10000
    }
   },
   {
@@ -18473,6 +22244,9 @@
     "workWatts": 30000000,
     "idleWatts": 0,
     "genWatts": 0
+   },
+   "station": {
+    "slotLimit": 5000
    }
   },
   {
@@ -18884,6 +22658,7 @@
   "walkSpeed": 6,
   "droneCount": 3,
   "sorterStack": 2,
-  "miningSpeedScale": 1
+  "miningSpeedScale": 1,
+  "planetShieldEnergyRate": 2000
  }
 }

@@ -22,22 +22,25 @@ public sealed class GameContext(Settings settings)
     /// </summary>
     public SaveProgress Progress(string save, bool withFactories = false)
     {
+        return SaveReader.Read(SavePath(save), withFactories);
+    }
+
+    public SaveProgressReader SaveReader => SaveProgressReader.For(settings.Install, Data);
+
+    /// <summary>
+    /// A save's file by its name, or the newest one for "newest": in the game's save folder, or with
+    /// <paramref name="edited"/> on among the edited copies.
+    /// </summary>
+    public string SavePath(string save, bool edited = false)
+    {
+        var folder = edited ? settings.EditedSaves : settings.Saves;
         var path = save.Trim().Equals("newest", StringComparison.OrdinalIgnoreCase)
-            ? Directory.EnumerateFiles(settings.Saves, "*.dsv").MaxBy(File.GetLastWriteTimeUtc)
-                ?? throw new FileNotFoundException($"No saves in {settings.Saves}")
-            : Path.Combine(settings.Saves, save.Trim() + ".dsv");
-        if (!File.Exists(path))
-        {
-            throw new FileNotFoundException($"No save named \"{save}\" in {settings.Saves}; list_saves shows the names");
-        }
-        try
-        {
-            return SaveProgressReader.For(settings.Install, Data).Read(path, withFactories);
-        }
-        catch (InvalidDataException ex)
-        {
-            throw new InvalidOperationException(ex.Message, ex);
-        }
+            ? Directory.EnumerateFiles(folder, "*.dsv").MaxBy(File.GetLastWriteTimeUtc)
+                ?? throw new FileNotFoundException($"No saves in {folder}")
+            : Path.Combine(folder, save.Trim() + ".dsv");
+        return File.Exists(path)
+            ? path
+            : throw new FileNotFoundException($"No save named \"{save}\" in {folder}{(edited ? "" : "; list_saves shows the names")}");
     }
 
     /// <summary>Where the builder writes: the AI folder inside the game's blueprint folder.</summary>
@@ -95,7 +98,7 @@ public sealed class GameContext(Settings settings)
             return ToJson(work());
         }
         catch (Exception ex) when (ex is Core.Planning.PlanException or KeyNotFoundException or BlueprintFormatException or IOException
-            or ArgumentException or InvalidOperationException)
+            or InvalidDataException or ArgumentException or InvalidOperationException)
         {
             throw new McpException(ex.Message);
         }

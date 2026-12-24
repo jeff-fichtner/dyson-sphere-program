@@ -21,6 +21,9 @@ public sealed class Settings
     /// <summary>The game's save folder (.dsv files).</summary>
     public required string Saves { get; init; }
 
+    /// <summary>Where edited copies of saves are written: a folder outside the game's save folder.</summary>
+    public required string EditedSaves { get; init; }
+
     public string DataFolder => Path.Combine(Install, "DSPGAME_Data");
 
     public static Settings FromEnvironment()
@@ -35,13 +38,21 @@ public sealed class Settings
         {
             throw new SettingsException($"DSP_INSTALL ({install}) holds no DSPGAME.exe");
         }
+        var saves = RequiredFolder(variable, "DSP_SAVE_DIR");
+        var editedSaves = RequiredFolder(variable, "DSP_EDITED_SAVE_DIR");
+        var fromSaves = Path.GetRelativePath(saves, editedSaves);
+        if (!Path.IsPathRooted(fromSaves) && fromSaves.Split(Path.DirectorySeparatorChar)[0] != "..")
+        {
+            throw new SettingsException($"DSP_EDITED_SAVE_DIR ({editedSaves}) is the game's save folder or inside it; edited saves go to a folder of their own");
+        }
         return new Settings
         {
             Install = install,
             GameBlueprints = RequiredFolder(variable, "DSP_BLUEPRINT_DIR"),
             RepoBlueprints = RequiredFolder(variable, "DSP_REPO_BLUEPRINTS"),
             GameData = RequiredFolder(variable, "DSP_GAME_DATA"),
-            Saves = RequiredFolder(variable, "DSP_SAVE_DIR"),
+            Saves = saves,
+            EditedSaves = editedSaves,
         };
     }
 

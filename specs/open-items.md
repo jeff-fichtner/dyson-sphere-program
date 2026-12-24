@@ -40,6 +40,10 @@ Revisit any of these; each names what was passed over.
 | 2026-11-27 | What "carried" means in `stock` | The inventory and the logistics package | Also counting the mecha's fuel, warper, ammunition and fleet slots |
 | 2026-11-27 | When `whats_built` gives a machine group's share of full speed | Only when the group is the planet's only maker of its main product (otherwise the planet's statistics can't say which group made what); it can pass 1 with proliferator | A share for every group, splitting the planet's output by full speed |
 | 2026-11-27 | What `plan_power` plans for | Megawatts you give; with a save it shows the save's power generated and used beside the options | Planning for the save's shortfall on its own (the statistics may count only the power delivered, not what was asked for, so a shortfall could read as none) |
+| 2026-12-23 | How a save is edited | Our own code: each editable part read into its values and written back, the rest of the file copied as it is, the copy read back and checked before it gets its name | Writing the whole save from a full model of it (hundreds of parts to keep right for no edit); the game's own writer (it needs the running game) |
+| 2026-12-23 | What a changed recipe does with a machine's contents | They go to the inventory, as in the game; the edit is refused when they don't fit | Dropping what doesn't fit on the ground, as the game does |
+| 2026-12-23 | Moving the player in a save | Left to the live mod: the game works out where the player stands from the place in space, which needs the planet's orbit and turn, and those come from regenerating the galaxy | Porting that part of the game's generator |
+| 2026-12-23 | Buildings in a save | Left to the live mod: the save doesn't hold the ground's height or water, and a planned building is built without another check | Planning them in the save on laid foundation only |
 
 ## Revisit after use
 

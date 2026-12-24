@@ -141,6 +141,21 @@ public sealed partial class SaveProgressReader
     /// </summary>
     public SaveProgress Read(string path, bool withFactories = false)
     {
+        return Read(path, withFactories, new SaveMap());
+    }
+
+    /// <summary>
+    /// Reads a complete save through its factories and says where in the file each part that can be
+    /// edited lies.
+    /// </summary>
+    internal (SaveProgress Progress, SaveMap Map) ReadWithMap(string path)
+    {
+        var map = new SaveMap();
+        return (Read(path, withFactories: true, map), map);
+    }
+
+    private SaveProgress Read(string path, bool withFactories, SaveMap map)
+    {
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         using var r = new BinaryReader(stream, Encoding.UTF8);
         var header = SaveHeaderReader.Read(r, path, out _, withScreenshot: false);
@@ -169,6 +184,7 @@ public sealed partial class SaveProgressReader
                 }
             }
         }
+        var historyStart = stream.Position;
         var historyVersion = r.ReadInt32();
         var count = r.ReadInt32();
         if (count is < 0 or > 10000)
@@ -182,6 +198,7 @@ public sealed partial class SaveProgressReader
         }
         var (research, current, queue) = ReadResearch(r, historyVersion, header.Name);
         var upgrades = ReadUpgrades(r, historyVersion, header.Galaxy.DataPatch, research, recipes);
+        map.Add(SavePartKind.History, historyStart, stream.Position);
         // Saves before data version 13 don't keep scanned planets; the game scans them again on load.
         var planets = dataVersion >= 13 ? ReadScannedPlanets(r, header.Name) : [];
         if (dataVersion >= 2)
@@ -201,14 +218,14 @@ public sealed partial class SaveProgressReader
                 throw new InvalidDataException($"{header.Name} is incomplete: the game didn't finish writing it (its recorded size isn't the file's size), so its factories can't be read");
             }
             SkipStatisticsTail(r, header.Name, statisticsVersion);
-            carried = ReadPlayer(r, header.Name);
+            carried = ReadPlayer(r, header.Name, map);
             var factoryCount = r.ReadInt32();
             if (factoryCount != factories)
             {
                 throw new InvalidDataException($"{header.Name}: it holds {factoryCount} factories after the player but statistics for {factories}; the save's layout isn't what this reader expects");
             }
             SkipLogisticsAndTrash(r, header.Name, dataVersion);
-            built = ReadFactories(r, header, perFactory);
+            built = ReadFactories(r, header, perFactory, map);
             // The Dyson sphere block follows, with one entry per star: the check that every factory was read whole.
             var spheres = r.ReadInt32();
             if (spheres != header.Galaxy.StarCount)
@@ -465,11 +482,11 @@ public sealed partial class SaveProgressReader
         }
         if (version >= 21)
         {
-            var pinned = Count(r, "the save", "pinned planets");
-            for (var i = 0; i < pinned; i++)
+            var doodads = Count(r, "the save", "changed doodads");
+            for (var i = 0; i < doodads; i++)
             {
-                r.ReadInt32();
-                r.ReadInt32();
+                // Its id, then its record: a version, what it was made into and when it can be changed again.
+                Skip(r, (3 * 4) + 8);
             }
         }
         return new SaveUpgrades(observe, miningCost, miningSpeed, labLevel, techSpeed, droneCarries, shipCarries, warpDrive, piler, universePoints, accomplished);

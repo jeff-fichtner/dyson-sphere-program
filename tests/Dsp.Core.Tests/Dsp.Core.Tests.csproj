@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Dsp.Core\Dsp.Core.csproj" />
+    <ProjectReference Include="..\..\src\Dsp.Extract\Dsp.Extract.csproj" />
     <ProjectReference Include="..\..\src\Dsp.Live.Protocol\Dsp.Live.Protocol.csproj" />
   </ItemGroup>
 

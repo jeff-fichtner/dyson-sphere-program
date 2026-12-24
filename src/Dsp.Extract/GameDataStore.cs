@@ -13,15 +13,9 @@ public static class GameDataStore
     {
         var version = settings.InstalledGameVersion();
         var path = settings.GameDataFile(version);
-        if (File.Exists(path))
-        {
-            var cached = GameData.Load(path);
-            if (cached.Format == GameData.CurrentFormat)
-            {
-                return cached;
-            }
-        }
-        return ExtractAndSave(settings);
+        return File.Exists(path) && GameData.FormatOf(path) == GameData.CurrentFormat
+            ? GameData.Load(path)
+            : ExtractAndSave(settings);
     }
 
     public static GameData ExtractAndSave(Settings settings)

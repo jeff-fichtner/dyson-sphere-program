@@ -10,6 +10,9 @@ public static class SaveHeaderReader
 {
     private const string Magic = "VFSAVE";
 
+    /// <summary>Where a save records its own size, right after the text it starts with.</summary>
+    public const int SizeOffset = 6;
+
     public static SaveHeader Read(string path)
     {
         return Read(path, out _, withScreenshot: false);

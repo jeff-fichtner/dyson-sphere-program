@@ -15,8 +15,10 @@ public sealed partial class SaveProgressReader
     /// The player, from the planet it stands on up to the factory count, as the game's Player reader
     /// lays it out. Returns what the player carries: the inventory and the logistics package.
     /// </summary>
-    private static Dictionary<int, long> ReadPlayer(BinaryReader r, string save)
+    private static Dictionary<int, long> ReadPlayer(BinaryReader r, string save, SaveMap map)
     {
+        var stream = r.BaseStream;
+        var start = stream.Position;
         var carried = new Dictionary<int, long>();
         r.ReadInt32();
         var version = r.ReadInt32();
@@ -45,11 +47,18 @@ public sealed partial class SaveProgressReader
         {
             r.ReadInt32();
         }
+        map.Add(SavePartKind.PlayerPlace, start, stream.Position);
+        start = stream.Position;
         SkipMecha(r, save);
+        map.Add(SavePartKind.Mecha, start, stream.Position);
+        start = stream.Position;
         SkipStorage(r, save, carried);
+        map.Add(SavePartKind.Inventory, start, stream.Position);
         if (version >= 3)
         {
+            start = stream.Position;
             SkipDeliveryPackage(r, save, carried);
+            map.Add(SavePartKind.LogisticsPackage, start, stream.Position);
         }
         if (version >= 1)
         {
@@ -92,7 +101,9 @@ public sealed partial class SaveProgressReader
         }
         if (version >= 4)
         {
+            start = stream.Position;
             r.ReadInt64();
+            map.Add(SavePartKind.Soil, start, stream.Position);
         }
         else
         {

@@ -134,6 +134,7 @@ public sealed class GameDataExtractor
             DroneCount = Field("mechaDroneCount").AsInt,
             SorterStack = Field("inserterStackCount").AsInt,
             MiningSpeedScale = Round(Field("miningSpeedScale").AsFloat),
+            PlanetShieldEnergyRate = Field("planetaryATFieldEnergyRate").AsLong,
         };
     }
 
@@ -232,6 +233,7 @@ public sealed class GameDataExtractor
             InternalName = name,
             Published = f["Published"].AsBool,
             Hidden = f["IsHiddenTech"].AsBool,
+            Obsolete = f["IsObsolete"].AsBool,
             Level = f["Level"].AsInt,
             MaxLevel = f["MaxLevel"].AsInt,
             PreTechs = Ints(f["PreTechs"]),
@@ -239,6 +241,12 @@ public sealed class GameDataExtractor
             Cost = Pairs(Ints(f["Items"]), Ints(f["ItemPoints"])),
             HashNeeded = f["HashNeeded"].AsLong,
             UnlockRecipes = Ints(f["UnlockRecipes"]),
+            Effects = [.. Ints(f["UnlockFunctions"]).Zip(f["UnlockValues"]["Array"].Children, (function, value) => new TechEffect(function, value.AsDouble))],
+            Awards = Pairs(Ints(f["AddItems"]), Ints(f["AddItemCounts"])),
+            PreTechsMax = f["PreTechsMax"].AsBool,
+            InLabs = f["IsLabTech"].AsBool,
+            HashPerLevel = f["LevelCoef1"].AsInt,
+            HashPerLevelSquared = f["LevelCoef2"].AsInt,
         };
     }
 
@@ -278,6 +286,7 @@ public sealed class GameDataExtractor
                         frac["productOutputMax"].AsInt,
                         frac["fluidOutputMax"].AsInt)
                     : null,
+                Station = components.TryGetValue("StationDesc", out var station) ? new StationStats(station["maxItemCount"].AsInt) : null,
                 Power = components.TryGetValue("PowerDesc", out var power)
                     ? new PowerStats
                     {
