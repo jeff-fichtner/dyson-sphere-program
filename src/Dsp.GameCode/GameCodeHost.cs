@@ -13,6 +13,7 @@ public sealed class GameCodeHost : IGameCode
         _assets = new GameAssets(install);
         SpeakEnglish(Path.Combine(install, "Locale"));
         GameTables.Load(_assets);
+        _assets.Close();
         UnityLog.Take();
     }
 
@@ -21,17 +22,24 @@ public sealed class GameCodeHost : IGameCode
         lock (_gate)
         {
             UnityLog.Take();
-            var game = LoadedGame.Open(source);
-            RefuseErrors("load the save");
-            var changes = new List<SaveChange>();
-            foreach (var edit in edits)
+            try
             {
-                MakeOrRefuse(game.Data, edit, changes);
-                RefuseErrors("make the edit");
+                var game = LoadedGame.Open(source);
+                RefuseErrors("load the save");
+                var changes = new List<SaveChange>();
+                foreach (var edit in edits)
+                {
+                    MakeOrRefuse(game.Data, edit, changes);
+                    RefuseErrors("make the edit");
+                }
+                game.Write(target);
+                RefuseErrors("write the save");
+                return changes;
             }
-            game.Write(target);
-            RefuseErrors("write the save");
-            return changes;
+            finally
+            {
+                _assets.Close();
+            }
         }
     }
 

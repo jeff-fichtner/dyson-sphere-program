@@ -21,7 +21,7 @@ public static class UnityResources
     private static readonly Dictionary<Type, Dictionary<string, FieldInfo>> Fields = [];
 
     /// <summary>What has been made of an asset. A prefab's parts may point to each other and into other prefabs.</summary>
-    private static readonly Dictionary<(AssetsFileInstance File, long Id), Object> Made = [];
+    private static readonly Dictionary<(string File, long Id), Object> Made = [];
     private static GameAssets? _assets;
 
     internal static void Use(GameAssets assets)
@@ -65,13 +65,13 @@ public static class UnityResources
     /// <summary>An object kept as an asset of its own, such as a table or a group of settings.</summary>
     private static Object Scripted(GameAsset asset)
     {
-        if (Made.TryGetValue((asset.File, asset.PathId), out var earlier))
+        if (Made.TryGetValue((asset.File.path, asset.PathId), out var earlier))
         {
             return earlier;
         }
         var type = GameType(_assets!.ScriptName(asset)) ?? throw new InvalidDataException($"The game's code has no {_assets.ScriptName(asset)}, which its assets name");
         var made = UnityObjects.Create(type);
-        Made[(asset.File, asset.PathId)] = made;
+        Made[(asset.File.path, asset.PathId)] = made;
         UnityObjects.Of(made).Name = asset.Fields["m_Name"].AsString;
         Fill(made, asset.Fields, (pointer, type) => Pointed(asset, pointer, type));
         if (made is ISerializationCallbackReceiver receiver)
@@ -107,7 +107,7 @@ public static class UnityResources
     /// <summary>A game object or a part of one, once the whole prefab it is in has been made.</summary>
     private static Object? PartOfPrefab(GameAsset asset)
     {
-        if (!Made.TryGetValue((asset.File, asset.PathId), out var made))
+        if (!Made.TryGetValue((asset.File.path, asset.PathId), out var made))
         {
             var root = asset.Class == AssetClassID.GameObject ? asset : Owner(asset);
             while (_assets!.Follow(root.File, root.Fields["m_Component.Array"][0]["component"], _ => true) is { } place
@@ -116,7 +116,7 @@ public static class UnityResources
                 root = Owner(above);
             }
             new Prefab(_assets).Build(root);
-            made = Made.GetValueOrDefault((asset.File, asset.PathId));
+            made = Made.GetValueOrDefault((asset.File.path, asset.PathId));
         }
         return made;
     }
@@ -285,7 +285,7 @@ public static class UnityResources
         private GameObject Make(GameAsset asset, Transform? parent)
         {
             var made = new GameObject(asset.Fields["m_Name"].AsString);
-            Made[(asset.File, asset.PathId)] = made;
+            Made[(asset.File.path, asset.PathId)] = made;
             var place = made.transform;
             UnityObjects.SetParent(place, parent);
             var children = new List<GameAsset>();
@@ -299,7 +299,7 @@ public static class UnityResources
                 switch (part.Class)
                 {
                     case AssetClassID.Transform:
-                        Made[(part.File, part.PathId)] = place;
+                        Made[(part.File.path, part.PathId)] = place;
                         var native = UnityObjects.Of(place);
                         native.Position = Vector(part.Fields["m_LocalPosition"]);
                         var turn = part.Fields["m_LocalRotation"];
@@ -327,7 +327,7 @@ public static class UnityResources
                         if (GameType(assets.ScriptName(part)) is { } type && type.Name != DrawingPart)
                         {
                             var script = UnityObjects.AddPart(made, type);
-                            Made[(part.File, part.PathId)] = script;
+                            Made[(part.File.path, part.PathId)] = script;
                             _scripts.Add((script, part));
                         }
                         break;

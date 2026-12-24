@@ -184,6 +184,21 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         Assert.DoesNotContain(_inspector.Buildings(edited.Path, planet, kind, null), b => b.Id == station);
     }
 
+    /// <summary>A server that stays running mustn't keep Steam from updating the game.</summary>
+    [Fact]
+    public void TheGamesFiles_AreFreeOnceAnEditIsMade()
+    {
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        Edit(Save, Add(planet, latitude, longitude));
+
+        var data = Path.Combine(Machine.Settings.Install, "DSPGAME_Data");
+        var files = Directory.EnumerateFiles(data).Concat(Directory.EnumerateFiles(Path.Combine(data, "Managed"))).ToList();
+
+        Assert.NotEmpty(files);
+        Assert.All(files, file => File.Open(file, FileMode.Open, FileAccess.Read, FileShare.None).Dispose());
+    }
+
     [Fact]
     public void EditsOfBothSorts_AreMadeInOrder()
     {

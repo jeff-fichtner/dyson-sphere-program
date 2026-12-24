@@ -6,23 +6,43 @@ namespace Dsp.Extract;
 /// <summary>An asset's fields, with the file it lies in, which its pointers to other assets start from.</summary>
 internal sealed record GameAsset(AssetsFileInstance File, long PathId, AssetClassID Class, AssetTypeValueField Fields);
 
-/// <summary>The installed game's asset files, opened for reading its resources by path.</summary>
-internal sealed class GameAssets : IDisposable
+/// <summary>
+/// The installed game's asset files, for reading its resources by path. They are opened by the first
+/// read and again by the first after <see cref="Close"/>, so that a program that stays running
+/// doesn't keep the game from being updated.
+/// </summary>
+internal sealed class GameAssets(string install) : IDisposable
 {
-    private readonly AssetsManager _manager = new();
-    private readonly AssetsFileInstance _resources;
+    private readonly string _data = Path.Combine(install, "DSPGAME_Data");
     private readonly Dictionary<string, List<(int File, long PathId)>> _container = new(StringComparer.Ordinal);
-    private readonly AssetsFileInstance _globals;
+    private (AssetsManager Manager, AssetsFileInstance Globals)? _open;
 
-    public GameAssets(string install)
+    private (AssetsManager Manager, AssetsFileInstance Globals) Opened => _open ??= Open();
+
+    /// <summary>Lets go of the files. Assets handed out before then can't be followed any further.</summary>
+    public void Close()
     {
-        var data = Path.Combine(install, "DSPGAME_Data");
-        _manager.LoadClassPackage(Path.Combine(AppContext.BaseDirectory, "classdata.tpk"));
-        _globals = _manager.LoadAssetsFile(Path.Combine(data, "globalgamemanagers"), true);
-        _manager.LoadClassDatabaseFromPackage(_globals.file.Metadata.UnityVersion);
-        _manager.MonoTempGenerator = new MonoCecilTempGenerator(Path.Combine(data, "Managed"));
-        _resources = _manager.LoadAssetsFile(Path.Combine(data, "resources.assets"), true);
-        var manager = _manager.GetBaseField(_globals, _globals.file.GetAssetsOfType(AssetClassID.ResourceManager)[0]);
+        _open?.Manager.UnloadAll();
+        _open = null;
+    }
+
+    private (AssetsManager Manager, AssetsFileInstance Globals) Open()
+    {
+        var files = new AssetsManager();
+        files.LoadClassPackage(Path.Combine(AppContext.BaseDirectory, "classdata.tpk"));
+        var globals = files.LoadAssetsFile(Path.Combine(_data, "globalgamemanagers"), true);
+        files.LoadClassDatabaseFromPackage(globals.file.Metadata.UnityVersion);
+        files.MonoTempGenerator = new MonoCecilTempGenerator(Path.Combine(_data, "Managed"));
+        if (_container.Count == 0)
+        {
+            ReadContainer(files, globals);
+        }
+        return (files, globals);
+    }
+
+    private void ReadContainer(AssetsManager files, AssetsFileInstance globals)
+    {
+        var manager = files.GetBaseField(globals, globals.file.GetAssetsOfType(AssetClassID.ResourceManager)[0]);
         foreach (var pair in manager["m_Container.Array"].Children)
         {
             var path = pair["first"].AsString;
@@ -38,13 +58,14 @@ internal sealed class GameAssets : IDisposable
     /// <summary>The resource at a path as the game names it, of one of the classes asked for; null when there is none.</summary>
     public GameAsset? Resource(string path, Func<AssetClassID, bool> wanted)
     {
+        var globals = Opened.Globals;
         if (!_container.TryGetValue(path.ToLowerInvariant(), out var assets))
         {
             return null;
         }
         foreach (var (file, id) in assets)
         {
-            var asset = Follow(_globals, file, id, wanted);
+            var asset = Follow(globals, file, id, wanted);
             if (asset is not null)
             {
                 return asset;
@@ -71,7 +92,7 @@ internal sealed class GameAssets : IDisposable
 
     public void Dispose()
     {
-        _manager.UnloadAll();
+        Close();
     }
 
     private GameAsset? Follow(AssetsFileInstance from, int file, long id, Func<AssetClassID, bool> wanted)
@@ -80,11 +101,12 @@ internal sealed class GameAssets : IDisposable
         {
             return null;
         }
-        var info = _manager.GetExtAsset(from, file, id, onlyGetInfo: true);
+        var manager = Opened.Manager;
+        var info = manager.GetExtAsset(from, file, id, onlyGetInfo: true);
         if (info.info is null || !wanted((AssetClassID)info.info.TypeId))
         {
             return null;
         }
-        return new GameAsset(info.file, id, (AssetClassID)info.info.TypeId, _manager.GetBaseField(info.file, info.info));
+        return new GameAsset(info.file, id, (AssetClassID)info.info.TypeId, manager.GetBaseField(info.file, info.info));
     }
 }
