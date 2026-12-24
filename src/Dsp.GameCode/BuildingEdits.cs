@@ -98,11 +98,16 @@ internal static class BuildingEdits
         {
             placer.CreatePrebuilds();
             var plans = Plans(factory).Except(plansBefore).ToList();
-            var expected = placer.Placed.Count(p => p.coverObjId == 0);
-            if (plans.Count < expected)
+            // The game leaves out what it finds no connection for, such as a sorter with nothing at one end.
+            var leftOut = placer.Placed.Where(p => p.coverObjId == 0 && p.objId == 0).ToList();
+            if (plans.Count == 0 || leftOut.Any(p => p.condition != EBuildCondition.NeedConn))
             {
-                throw new InvalidOperationException($"The game planned only {plans.Count} of {expected} buildings");
+                var reasons = leftOut.GroupBy(p => p.condition).Select(g => Objection(factory, g.Key, [.. g]));
+                throw new InvalidOperationException($"The game planned only {plans.Count} of {plans.Count + leftOut.Count} buildings: {string.Join("; ", reasons)}");
             }
+            changes.AddRange(leftOut
+                .GroupBy(p => p.item.ID)
+                .Select(g => new SaveChange($"{Name(g.Key)} on planet {ground.Planet.id}", "left out", null, Objection(factory, EBuildCondition.NeedConn, [.. g]))));
             if (planned)
             {
                 changes.AddRange(Grouped(ground.Planet.id, plans.Select(id => ((int)factory.prebuildPool[id].protoId, id)), "planned", (count, ids) => (null, new { count, near = Near(placer) })));

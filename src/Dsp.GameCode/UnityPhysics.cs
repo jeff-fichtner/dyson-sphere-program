@@ -88,6 +88,10 @@ public static class UnityPhysics
         var turn = isSorter
             ? Quaternion.LookRotation((building.lpos2 - building.lpos).normalized, ((building.lrot * Vector3.up) + (building.lrot2 * Vector3.up)).normalized)
             : building.lrot;
+        // A sorter with a loose end is hooked onto what is planned beside it by where that stands.
+        model.trans = owner.transform;
+        model.trans.localPosition = place;
+        model.trans.localRotation = turn;
         foreach (var part in model.cols)
         {
             var native = UnityObjects.Of(part);
