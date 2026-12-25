@@ -112,6 +112,9 @@ public sealed class PlanetFacts
     /// <summary>Whether the player has built here.</summary>
     public bool Built { get; set; }
 
+    /// <summary>Whether it is a gas giant, with room for orbital collectors and nothing else.</summary>
+    public bool Gas { get; set; }
+
     public double Wind { get; set; }
 
     public double Sun { get; set; }
@@ -230,7 +233,6 @@ public sealed class PatchFacts
     public double Amount { get; set; }
 
     /// <summary>Whether the game's settings make ore endless.</summary>
-
     public bool Endless { get; set; }
 
     public int Veins { get; set; }
@@ -238,7 +240,8 @@ public sealed class PatchFacts
     /// <summary>How many of its veins have a miner on them.</summary>
     public int Worked { get; set; }
 
-    public Place At { get; set; } = new();
+    /// <summary>Where it is; null when the player can't know yet.</summary>
+    public Place? At { get; set; }
 }
 
 public sealed class StockFacts
@@ -258,6 +261,9 @@ public sealed class GridFacts
     public double Served { get; set; }
 
     public double Required { get; set; }
+
+    /// <summary>What towers that charge the mecha ask for on top of that. It comes and goes with the player.</summary>
+    public double Charging { get; set; }
 
     /// <summary>What its generators give whatever the hour: wind, fuel, heat and rays.</summary>
     public double Steady { get; set; }

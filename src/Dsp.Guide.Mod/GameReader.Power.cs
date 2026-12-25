@@ -40,6 +40,16 @@ internal sealed partial class GameReader
                 }
                 Generator(factory, facts, grid, net.generators[i], suns);
             }
+            if (net.id != n || net.consumers.Count == 0)
+            {
+                // It was taken down or joined to another while it was read.
+                continue;
+            }
+            foreach (var node in net.nodes)
+            {
+                ref var tower = ref power.nodePool[node.id];
+                grid.Charging += tower.id == node.id && tower.isCharger ? Megawatts(tower.requiredEnergy) : 0;
+            }
             foreach (var id in net.accumulators)
             {
                 grid.Stored += power.accPool[id].curEnergy / 1e6;
@@ -48,9 +58,11 @@ internal sealed partial class GameReader
             foreach (var id in net.exchangers)
             {
                 var exchanger = power.excPool[id];
-                if (exchanger.targetState < 0 && (exchanger.currPoolEnergy > 0 || exchanger.fullCount > 0))
+                if (exchanger.state <= -1)
                 {
-                    grid.Steady += Megawatts(exchanger.energyPerTick);
+                    var able = exchanger.CalculateActualEnergyPerTick(isOutput: true);
+                    var next = exchanger.fullCount > 0 && exchanger.emptyCount < 20;
+                    grid.Steady += Megawatts(next ? able : Math.Min(able, exchanger.currPoolEnergy));
                 }
             }
             if (net.generators.Count > 0)
@@ -105,7 +117,8 @@ internal sealed partial class GameReader
         }
         else if (plant.fuelEnergy > 0 || plant.fuelCount > 0)
         {
-            grid.Steady += full;
+            // Sprayed fuel, and that of the strange kind, gives more. The game works it out at its first tick.
+            grid.Steady += plant.capacityCurrentTick > 0 ? Megawatts(plant.capacityCurrentTick) : full;
         }
         else
         {

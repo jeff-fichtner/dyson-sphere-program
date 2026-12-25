@@ -30,7 +30,7 @@ public sealed partial class Judge
         }
         foreach (var hive in _facts.Hives.Where(h => h.Attacking || (h.Level >= rules.HiveLevel && h.Threat >= rules.HiveThreat)).OrderByDescending(h => h.Attacking))
         {
-            var bare = built.FirstOrDefault(p => p.Star == hive.Star && p.Defence.Shields == 0);
+            var bare = built.FirstOrDefault(p => p.Star == hive.Star && !p.Gas && p.Defence.Shields == 0);
             if (bare != null)
             {
                 Add(hive.Attacking ? "now" : "safety", Shield(bare, hive), rules.Goal);
@@ -96,9 +96,9 @@ public sealed partial class Judge
     private Step? Guide(PlanetFacts planet, BaseFacts foe, int turrets, string why)
     {
         var tower = _play.Safety.SignalTower;
-        if (!CanMake(tower))
+        if (Unopened(tower, out var first))
         {
-            return Unopened(tower);
+            return first;
         }
         return new Step
         {
@@ -167,15 +167,22 @@ public sealed partial class Judge
         var why = hive.Attacking
             ? $"{hive.Name} at {hive.StarName} is attacking from space, and {planet.Name} has no shield."
             : $"{hive.Name} at {hive.StarName}, level {hive.Level}, is at {Words.Percent(hive.Threat)} of its next attack from space.";
-        var step = Unopened(shield) ?? new Step
+        if (Unopened(shield, out var first))
+        {
+            if (first != null)
+            {
+                first.Why = why;
+            }
+            return first;
+        }
+        return new Step
         {
             Key = $"shield:{planet.Id}",
             Title = $"Build a {_book.Name(shield)} on {planet.Name}",
             Detail = "It covers a part of the planet and fills with power. Give it a good supply.",
             Needs = [new Need(shield, 1)],
             Planet = planet.Id,
+            Why = why,
         };
-        step.Why = why;
-        return step;
     }
 }

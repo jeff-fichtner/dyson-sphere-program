@@ -21,6 +21,10 @@ internal enum View
 internal sealed class GuidePanel
 {
     private const float Left = 340;
+
+    /// <summary>How far the names in the game's list of the Dark Fog reach from its left edge.</summary>
+    private const float ListWidth = 250;
+
     private const float Top = -110;
     private const float Width = 330;
     private const int Edge = 10;
@@ -37,15 +41,37 @@ internal sealed class GuidePanel
     /// <summary>The lines that change while the steps stay: what each needs, and the way there.</summary>
     private readonly List<(Text? Needs, Text? Where)> _live = [];
 
-    /// <summary>Puts the panel out of the way of the screens that fill the window, and back after them.</summary>
+    /// <summary>
+    /// Keeps the panel out of the way: gone under the screens that fill the window, in a fight, while a blueprint is laid and
+    /// when the mecha is down, as the game has it with its own; and beside the game's list of the Dark Fog.
+    /// </summary>
     public void GiveWay()
     {
         var game = UIRoot.instance.uiGame;
-        _covered = game.techTree.active || game.starmap.active || game.dashboard.active || game.dysonEditor.active || game.escMenu.active;
-        if (_panel != null && _panel.activeSelf == _covered)
+        var player = GameMain.mainPlayer;
+        _covered = game.techTree.active || game.starmap.active || game.dashboard.active || game.dysonEditor.active || game.escMenu.active || game.zScreen.active
+            || !player.isAlive || player.controller.actionBuild.blueprintMode != EBlueprintMode.None;
+        if (_panel == null)
+        {
+            return;
+        }
+        if (_panel.activeSelf == _covered)
         {
             _panel.SetActive(!_covered);
         }
+        // The game moves its list of the Dark Fog aside for its own panels, and this one moves with it.
+        var place = (RectTransform)_panel.transform;
+        var left = LeftEdge();
+        if (Mathf.Abs(place.anchoredPosition.x - left) > 0.5f)
+        {
+            place.anchoredPosition = new Vector2(left, Top);
+        }
+    }
+
+    private static float LeftEdge()
+    {
+        var list = UIRoot.instance.uiGame.dfMonitor;
+        return list.active ? Mathf.Max(Left, ((RectTransform)list.transform).anchoredPosition.x + ListWidth) : Left;
     }
 
     public void Remove()
@@ -123,7 +149,7 @@ internal sealed class GuidePanel
         place.anchorMin = new Vector2(0, 1);
         place.anchorMax = new Vector2(0, 1);
         place.pivot = new Vector2(0, 1);
-        place.anchoredPosition = new Vector2(Left, Top);
+        place.anchoredPosition = new Vector2(LeftEdge(), Top);
         place.sizeDelta = new Vector2(Width, 0);
 
         var ground = panel.AddComponent<Image>();

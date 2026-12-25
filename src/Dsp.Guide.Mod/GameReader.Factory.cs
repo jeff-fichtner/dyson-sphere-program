@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Dsp.Guide;
@@ -12,6 +13,9 @@ internal sealed partial class GameReader
 
     /// <summary>The kinds of machine in a group, to name it after the most common.</summary>
     private readonly Dictionary<MachineGroup, Dictionary<int, int>> _kinds = [];
+
+    /// <summary>What each miner was last seen to dig, by its planet and its number there.</summary>
+    private readonly Dictionary<long, int> _dug = [];
 
     private IEnumerable<int> Factory(PlanetFactory factory, PlanetFacts facts, bool darkFog)
     {
@@ -71,51 +75,18 @@ internal sealed partial class GameReader
         var recipe = machine.recipeExecuteData;
         var trouble = Powered(factory, machine.pcId);
         var group = Group(facts.Machines, machine.recipeId);
-        // The most a machine keeps of what it made, by its kind.
-        var most = machine.recipeType switch
+        if (trouble == Trouble.None)
         {
-            ERecipeType.Smelt => 100,
-            ERecipeType.Assemble => 9 * recipe.productCounts[0],
-            _ => 19 * recipe.productCounts[0],
-        };
-        var waits = !machine.replicating || machine.time >= recipe.timeSpend;
-        if (trouble == Trouble.None && waits)
-        {
-            trouble = Waiting(group, recipe, machine.served, machine.produced, most, machine.replicating);
-        }
-        Tell(group, trouble, factory, machine.entityId, 3600.0 * machine.speed / recipe.timeSpend);
-    }
-
-    /// <summary>What a machine that makes nothing waits for, noted on its group.</summary>
-    private static Trouble Waiting(MachineGroup group, RecipeExecuteData recipe, int[] served, int[] produced, int most, bool replicating)
-    {
-        var full = false;
-        for (var i = 0; i < recipe.products.Length; i++)
-        {
-            if (produced[i] + recipe.productCounts[i] > most)
+            Func<int, int> keeps = machine.recipeType switch
             {
-                full = true;
-                Count(group.Blocked, recipe.products[i], 1);
-            }
+                ERecipeType.Smelt => Works.SmelterKeeps,
+                ERecipeType.Assemble => Works.AssemblerKeeps,
+                _ => Works.PlantKeeps,
+            };
+            var over = machine.time >= recipe.timeSpend;
+            trouble = Works.Waits(group, over, machine.replicating, (recipe.products, recipe.productCounts, machine.produced), (recipe.requires, recipe.requireCounts, machine.served), keeps);
         }
-        if (full)
-        {
-            return Trouble.Full;
-        }
-        if (replicating)
-        {
-            return Trouble.None;
-        }
-        var starved = false;
-        for (var i = 0; i < recipe.requires.Length; i++)
-        {
-            if (served[i] < recipe.requireCounts[i])
-            {
-                starved = true;
-                Count(group.Missing, recipe.requires[i], 1);
-            }
-        }
-        return starved ? Trouble.Starved : Trouble.None;
+        Tell(group, trouble, factory, machine.entityId, Works.Rounds(machine.speed, machine.speedOverride, recipe.timeSpend, machine.extraSpeed, recipe.extraTimeSpend));
     }
 
     private IEnumerable<int> Labs(PlanetFactory factory, PlanetFacts facts)
@@ -166,11 +137,13 @@ internal sealed partial class GameReader
         {
             var recipe = lab.recipeExecuteData;
             var group = Group(facts.Machines, lab.recipeId);
-            if (trouble == Trouble.None && (!lab.replicating || lab.time >= recipe.timeSpend))
+            if (trouble == Trouble.None)
             {
-                trouble = Waiting(group, recipe, lab.served, lab.produced, 10 * ((lab.speed + 9999) / 10000), lab.replicating);
+                var speed = lab.speedOverride;
+                var over = lab.time >= recipe.timeSpend;
+                trouble = Works.Waits(group, over, lab.replicating, (recipe.products, recipe.productCounts, lab.produced), (recipe.requires, recipe.requireCounts, lab.served), count => Works.LabKeeps(count, speed));
             }
-            Tell(group, trouble, factory, lab.entityId, 3600.0 * lab.speed / recipe.timeSpend);
+            Tell(group, trouble, factory, lab.entityId, Works.Rounds(lab.speed, lab.speedOverride, recipe.timeSpend, lab.extraSpeed, recipe.extraTimeSpend));
         }
         else
         {
@@ -206,11 +179,13 @@ internal sealed partial class GameReader
             item = item > 0 ? item : vein.productId;
             oil += vein.amount * VeinData.oilSpeedMultiplier;
         }
-        if (item <= 0)
+        // A miner forgets its ore with its last vein: what it dug is remembered from the looks before.
+        var known = ((long)factory.planetId << 32) | (uint)miner.entityId;
+        if (item <= 0 && !_dug.TryGetValue(known, out item))
         {
-            // It never dug anything, and nothing is left to say what it was for.
             return;
         }
+        _dug[known] = item;
         var trouble = Powered(factory, miner.pcId);
         if (miner.type != EMinerType.Water && miner.veinCount == 0)
         {
@@ -314,6 +289,10 @@ internal sealed partial class GameReader
             }
         }
         yield return 0;
+        // A collector burns a part of what it takes in, and research into mining speeds up the whole.
+        var heat = factory.planet.gasTotalHeat;
+        var costs = factory.transport.collectorsWorkCost;
+        var collects = heat <= costs ? 1 : ((_data.history.miningSpeedScale * heat) - costs) / (heat - costs);
         for (var i = 1; i < factory.transport.stationCursor; i++)
         {
             if (i % Piece == 0)
@@ -331,7 +310,7 @@ internal sealed partial class GameReader
             }
             for (var c = 0; station.isCollector && c < station.collectionIds.Length; c++)
             {
-                var perMinute = station.collectionPerTick[c] * 3600.0 * _data.history.miningSpeedScale;
+                var perMinute = station.collectionPerTick[c] * 3600.0 * collects;
                 Tell(Group(facts.Miners, station.collectionIds[c]), Trouble.None, factory, station.entityId, perMinute);
             }
         }
@@ -380,6 +359,10 @@ internal sealed partial class GameReader
             if (!groups[i].isNull && groups[i].count > 0 && LDB.veins.Select((int)groups[i].type) != null)
             {
                 facts.Patches[at].Worked = worked.TryGetValue(i, out var count) ? count : 0;
+                if (count > 0)
+                {
+                    facts.Patches[at].At = Spot(factory.planetId, groups[i].pos * factory.planet.realRadius);
+                }
                 at++;
             }
         }

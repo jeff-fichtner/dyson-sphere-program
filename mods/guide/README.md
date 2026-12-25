@@ -6,8 +6,9 @@ in the game.
 
 **F8** shortens it to the titles, then hides it, then brings it back.
 
-It sits at the top left, under the research queue and beside the list of Dark Fog bases. The mouse goes through it, the
-game's windows open over it, and it is gone while the tech tree, star map, dashboard, Dyson editor or menu is open.
+It sits at the top left, under the research queue and beside the list of Dark Fog bases, and moves aside with that list. The
+mouse goes through it and the game's windows open over it. It is gone while the tech tree, star map, dashboard, Dyson editor
+or menu is open, while you lay a blueprint, on the combat screen, and when the mecha is down.
 
 ## How it chooses
 Every five seconds it looks over the factory and goes through these, in this order. It shows the best of each before a second of any.
@@ -24,12 +25,14 @@ what to build, when to worry, how often to look. It can be edited beside the plu
 game. A value that is missing or unknown stops the guide, with its name in the log, and leaves the game alone.
 
 ## What it says, and what it leaves out
-It tells only what the game shows you: vein amounts once Universe Exploration shows them, Dark Fog bases on planets you have built on
-or stand on, hives at the stars where you have a factory.
+It tells only what the game shows you: vein amounts, and veins further off than you can see, once Cosmic Exploration shows them;
+Dark Fog bases on planets you have built on or stand on; hives at the stars where you have a factory. While a truce holds, it
+counts no threat.
 
 It does not know:
 - where belts run. When something is made but doesn't arrive, it says so and where, not which belt is wrong.
 - what logistics stations are set to carry.
+- what a miner on used-up veins once dug, when that was before the game was loaded: the game forgets it.
 - where there is room to build.
 - your own plans. It leads to Mission Completed, and after that only speaks up when something goes wrong.
 

@@ -45,6 +45,7 @@ foreach (var save in words.Skip(2))
     var tick = (long)gameAssembly.GetType("GameMain")!.GetProperty("gameTick")!.GetValue(null)!;
     data.galaxy.UpdatePoses(tick / 60.0);
     ShareSunlight(data, tick);
+    CountAttackers(data);
 
     // The first writing settles what the game works out as it saves.
     Written(data);
@@ -115,6 +116,39 @@ static byte[] Written(dynamic data)
     writer.Flush();
     bytes.Position = 0;
     return SHA256.HashData(bytes);
+}
+
+// Also worked out at each tick: how many units of the Dark Fog are on their way, from each base and hive.
+static void CountAttackers(dynamic data)
+{
+    for (var i = 0; i < data.factoryCount; i++)
+    {
+        var ground = data.factories[i].enemySystem;
+        for (var u = 1; u < ground.units.cursor; u++)
+        {
+            var unit = ground.units.buffer[u];
+            var foe = data.factories[i].enemyPool[unit.enemyId];
+            var sender = ground.bases.buffer[unit.baseId];
+            if (unit.id == u && (int)unit.behavior >= 4 && foe.isAssaultingUnit && sender != null)
+            {
+                sender!.currentIncomingAssaultingUnitCount++;
+            }
+        }
+    }
+    foreach (var first in data.spaceSector.dfHives)
+    {
+        for (var hive = first; hive != null; hive = hive.nextSibling)
+        {
+            for (var u = 1; u < hive.units.cursor; u++)
+            {
+                var unit = hive.units.buffer[u];
+                if (unit.id == u && (int)unit.behavior >= 4 && data.spaceSector.enemyPool[unit.enemyId].isAssaultingUnit && unit.assaults.targetAstroId > 0)
+                {
+                    hive.currentIncomingAssaultingUnitCount++;
+                }
+            }
+        }
+    }
 }
 
 // What a running game has worked out by its first tick and a save leaves out: how much of its swarm and sphere each ray receiver gets.

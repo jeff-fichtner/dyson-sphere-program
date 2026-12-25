@@ -56,7 +56,7 @@ public sealed partial class Judge
         {
             if (NextMilestone([research.Current]) is { } next && FirstOpen(next.Tech, [research.Current]) is int open)
             {
-                var step = Research(open);
+                var step = Research(open, [research.Current]);
                 if (step != null)
                 {
                     step.Title = $"Queue {_book.Tech(open).Name}";
@@ -69,7 +69,13 @@ public sealed partial class Judge
         var stage = _play.Packs.IndexOf(Furthest(aim.Tech));
         foreach (var pack in _play.Packs.Take(stage + 2))
         {
-            Add("mission", Supply(pack.Item), pack.Goal, $"For {_book.Name(pack.Item)}, {Words.Whole(pack.Pace)} a minute.");
+            var step = Supply(pack.Item);
+            Add("mission", step, pack.Goal, $"For {_book.Name(pack.Item)}, {Words.Whole(pack.Pace)} a minute.");
+            if (step == null && FindSource(pack.Item) == null)
+            {
+                // It waits for research: the matrix after it is further off still.
+                break;
+            }
         }
 
         if (FindSource(_play.BuildingsAfter) == null || MachineFor("Assemble") == null)

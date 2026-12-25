@@ -63,7 +63,8 @@ public sealed class GuidePlugin : BaseUnityPlugin
             _session.Panel.Remove();
             _session = null;
         }
-        if (data?.mainPlayer == null)
+        // At tick 0 the mecha of a new game is still landing.
+        if (data?.mainPlayer == null || GameMain.gameTick <= 0)
         {
             return;
         }

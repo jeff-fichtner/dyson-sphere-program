@@ -10,6 +10,9 @@ internal sealed partial class GameReader
     /// <summary>Turrets nearer to each other than this stand together, in metres.</summary>
     private const float Together = 40;
 
+    /// <summary>While a truce holds, no threat grows.</summary>
+    private bool Truce => _data.history.dfTruceTimer > 0;
+
     private IEnumerable<int> Defence(PlanetFactory factory, PlanetFacts facts)
     {
         var defence = facts.Defence;
@@ -29,8 +32,8 @@ internal sealed partial class GameReader
             {
                 Id = i,
                 Level = foe.evolve.level,
-                Threat = Share(foe.evolve),
-                Attacking = foe.hasIncomingAssaultingUnit || foe.evolve.waveTicks > 0,
+                Threat = Truce ? 0 : Share(foe.evolve),
+                Attacking = foe.hasIncomingAssaultingUnit && foe.evolve.waveTicks > 0,
                 At = Spot(factory.planetId, at),
                 Nearest = Nearest(factory, at),
             });

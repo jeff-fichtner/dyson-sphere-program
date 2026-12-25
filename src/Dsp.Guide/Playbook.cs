@@ -34,7 +34,15 @@ public sealed class Playbook
 
     public int Pump { get; set; }
 
+    public int Collector { get; set; }
+
+    /// <summary>How many collectors fit round one gas giant.</summary>
+    public int CollectorsRound { get; set; }
+
     public int Sorter { get; set; }
+
+    /// <summary>What grows, and no machine brings in.</summary>
+    public int[] Gathered { get; set; } = [];
 
     public int Tower { get; set; }
 
@@ -201,7 +209,8 @@ public sealed class PowerRules
 
     public List<GeneratorRule> Generators { get; set; } = [];
 
-    public int FuelStock { get; set; }
+    /// <summary>Minutes that fuel in boxes has to last for the plants it is meant for.</summary>
+    public double FuelLasts { get; set; }
 
     public double Weak { get; set; }
 

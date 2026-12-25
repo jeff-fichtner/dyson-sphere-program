@@ -17,6 +17,9 @@ internal sealed partial class GameReader
 
     private const double UnitsInLightYear = 2400000;
 
+    /// <summary>How far a player on foot sees veins, in metres.</summary>
+    private const double Sight = 150;
+
     private readonly Playbook _play;
     private readonly int _fractionating;
     private GameData _data = null!;
@@ -104,6 +107,7 @@ internal sealed partial class GameReader
             Wind = planet.windStrength,
             Sun = planet.luminosity,
             Sea = planet.waterItemId > 0 ? planet.waterItemId : 0,
+            Gas = planet.type == EPlanetType.Gas,
         };
     }
 
@@ -128,7 +132,7 @@ internal sealed partial class GameReader
         {
             return level >= 2;
         }
-        return level >= ((planet.star.uPosition - _data.mainPlayer.uPosition).magnitude < 14400000 ? 3 : 4);
+        return level >= ((planet.uPosition - _data.mainPlayer.uPosition).magnitude < 14400000 ? 3 : 4);
     }
 
     /// <summary>The player as they are now: where, how much energy, and what they carry.</summary>
@@ -170,7 +174,7 @@ internal sealed partial class GameReader
         facts.Warpers = warpers + mecha.warpStorage.grids.Where(g => g.itemId == _play.Mecha.Warper).Sum(g => g.count);
 
         // Planets are numbered from their star's number times 100; above a million are the Dark Fog's hives.
-        var target = player.navigation.indicatorAstroId;
+        var target = player.navigation._indicatorAstroId;
         var star = target is > 100 and < 1000000 ? _data.galaxy.StarById(target / 100) : null;
         if (star != null)
         {
@@ -216,11 +220,16 @@ internal sealed partial class GameReader
             return;
         }
         var counted = Seen(planet);
+        // Before the game shows veins from afar, the player knows of those they have been near.
+        var shown = _data.history.universeObserveLevel > 0;
+        var here = planet == _data.localPlanet ? Spot(planet.id, _data.mainPlayer.position) : null;
         for (var i = 1; i < groups.Length; i++)
         {
             var group = groups[i];
             if (!group.isNull && group.count > 0 && LDB.veins.Select((int)group.type) is { } vein)
             {
+                var at = Spot(planet.id, group.pos * planet.realRadius);
+                var near = here != null && Words.Metres(here, at) <= Sight;
                 facts.Patches.Add(new PatchFacts
                 {
                     Item = vein.MiningItem,
@@ -228,15 +237,15 @@ internal sealed partial class GameReader
                     Amount = !counted ? 0 : group.type == EVeinType.Oil ? group.amount * VeinData.oilSpeedMultiplier * 60 : group.amount,
                     Endless = _data.gameDesc.isInfiniteResource,
                     Veins = group.count,
-                    At = Spot(planet.id, group.pos * planet.realRadius),
+                    At = shown || near ? at : null,
                 });
             }
         }
     }
 
-    private static void Hives(StarData star, Facts facts)
+    private void Hives(StarData star, Facts facts)
     {
-        for (var hive = GameMain.data.spaceSector.dfHives[star.index]; hive != null; hive = hive.nextSibling)
+        for (var hive = _data.spaceSector.dfHives[star.index]; hive != null; hive = hive.nextSibling)
         {
             if (hive.isAlive)
             {
@@ -246,8 +255,8 @@ internal sealed partial class GameReader
                     StarName = star.displayName,
                     Name = hive.displayName.Trim(),
                     Level = hive.evolve.level,
-                    Threat = Share(hive.evolve),
-                    Attacking = hive.hasIncomingAssaultingUnit || hive.evolve.waveTicks > 0,
+                    Threat = Truce ? 0 : Share(hive.evolve),
+                    Attacking = hive.hasIncomingAssaultingUnit && hive.evolve.waveTicks > 0,
                 });
             }
         }

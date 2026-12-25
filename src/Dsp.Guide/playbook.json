@@ -89,7 +89,12 @@
   "extractor": 2307,
   "oil": 1007,
   "pump": 2306,
+  "collector": 2105,
+  // How many of them fit round one gas giant.
+  "collectorsRound": 40,
   "sorter": 2011,
+  // Logs and plant fuel: no machine brings them in, so a line that needs them is made another way.
+  "gathered": [1030, 1031],
   "tower": 2201,
 
   // What a miner on a good spot covers.
@@ -151,8 +156,9 @@
       { "item": 2205, "name": "Solar Panel" },
       { "item": 2203, "name": "Wind Turbine" }
     ],
-    // A minute's worth of that fuel must be made on the planet for every plant, or this much lie in its boxes.
-    "fuelStock": 500,
+    // As many plants are suggested as the planet can feed: from what it makes of their fuel and doesn't use, and from what lies in
+    // its boxes, which has to last this many minutes.
+    "fuelLasts": 60,
     // Light or wind below this gives too little to bother.
     "weak": 0.5,
     "atOnce": 30,

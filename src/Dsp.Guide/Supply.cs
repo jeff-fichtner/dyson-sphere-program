@@ -83,9 +83,13 @@ public sealed partial class Judge
         }
         var missing = group.Missing.OrderByDescending(m => m.Value).First().Key;
         var maker = _book.Name(group.Machine);
+        if (_play.Gathered.Contains(missing))
+        {
+            return SetUp(item);
+        }
         var at = group.At[Trouble.Starved];
         var what = $"the {Words.Many(maker)} for {_book.Name(item)}";
-        var need = _book.Recipes[recipe].In.Where(i => i.Item == missing).Sum(i => i.Count) * group.Capacity * _play.StockLasts;
+        var need = _book.Recipes[recipe].In.Where(i => i.Item == missing).Sum(_book.Recipes[recipe].Uses) * group.Capacity * _play.StockLasts;
         if (InStock(missing, planet.Id) >= Math.Max(100, need))
         {
             return Bring(missing, planet, at, what);
@@ -140,12 +144,26 @@ public sealed partial class Judge
         };
     }
 
-    private Step More(int item, Source source)
+    private Step? More(int item, Source source)
     {
         var (planet, group, recipeId) = source.Groups.OrderByDescending(g => g.Group.Count).First();
+        if (group.Machine == _play.Collector)
+        {
+            if (Collect(item, source) is { } collectors)
+            {
+                return collectors;
+            }
+            // Every gas giant in use is full: machines have to make the rest.
+            var others = source.Groups.Where(g => g.Recipe != 0).OrderByDescending(g => g.Group.Count).ToList();
+            if (others.Count == 0)
+            {
+                return SetUp(item);
+            }
+            (planet, group, recipeId) = others[0];
+        }
         if (recipeId == 0)
         {
-            return Dig(item, Wanted(item) - source.Capacity)!;
+            return Dig(item, Wanted(item) - source.Capacity);
         }
         var recipe = _book.Recipes[recipeId];
         var each = Math.Max(0.01, Each(group.Machine, recipe, item));
@@ -159,6 +177,29 @@ public sealed partial class Judge
             At = source.Somewhere(),
             AtName = "Beside those you have",
             Planet = planet.Id,
+        };
+    }
+
+    /// <summary>More collectors round a gas giant that has some and room for others; null when there is none.</summary>
+    private Step? Collect(int item, Source source)
+    {
+        var (giant, some, _) = source.Groups
+            .Where(g => g.Group.Machine == _play.Collector && g.Group.Count < _play.CollectorsRound)
+            .OrderBy(g => g.Planet.Away)
+            .FirstOrDefault();
+        if (giant == null)
+        {
+            return null;
+        }
+        var each = Math.Max(0.01, some.Capacity / some.Count);
+        var more = Math.Min(_play.CollectorsRound - some.Count, AtOnce((Wanted(item) - source.Capacity) / each));
+        return new Step
+        {
+            Key = $"collect:{item}:{giant.Id}",
+            Title = $"Add {Words.Of(more, _book.Name(_play.Collector))} for {_book.Name(item)}",
+            Detail = $"They go round the middle of {giant.Name}. What stands brings {Words.Whole(source.Capacity)} a minute; {Words.Whole(Wanted(item))} are wanted.",
+            Needs = [new Need(_play.Collector, more)],
+            Planet = giant.Id,
         };
     }
 
@@ -185,9 +226,18 @@ public sealed partial class Judge
         foreach (var part in recipe.In)
         {
             // What comes back out of a recipe only has to be there once.
-            if (FindSource(part.Item) == null && recipe.Yield(part.Item) == 0 && Supply(part.Item) is { } before)
+            if (FindSource(part.Item) != null || recipe.Yield(part.Item) > 0)
+            {
+                continue;
+            }
+            if (Supply(part.Item) is { } before)
             {
                 return before;
+            }
+            // Nothing to do for a part that isn't there: it waits for research. Photons come from receivers, not from machines.
+            if (part.Item != _play.Sails.Photon && InStock(part.Item) + Carried(part.Item) == 0)
+            {
+                return null;
             }
         }
         var each = Math.Max(0.01, Each(machine, recipe, item));
@@ -213,7 +263,7 @@ public sealed partial class Judge
         if (_facts.Planets.Where(p => p.Sea == item).OrderBy(p => p.Id == _home ? 0 : 1).ThenBy(p => p.Away).FirstOrDefault() is { } wet)
         {
             var pumps = AtOnce(rate / 50);
-            return Unopened(_play.Pump) ?? Go(wet) ?? new Step
+            return Unopened(_play.Pump, out var before) || Barred(wet, out before) ? before : new Step
             {
                 Key = $"dig:{item}",
                 Title = $"Put {Words.Of(pumps, _book.Name(_play.Pump))} on the shore for {name}",
@@ -233,6 +283,7 @@ public sealed partial class Judge
             .OrderBy(p => p.Planet.Id == _home || p.Planet.Id == _facts.Player.Planet ? 0 : 1)
             .ThenBy(p => p.Planet.Away)
             .ThenBy(p => oil || p.Patch.Endless || !p.Patch.Counted || p.Patch.Amount >= _play.Supply.Worth ? 0 : 1)
+            .ThenBy(p => p.Patch.At == null ? 1 : 0)
             .ThenBy(p => p.Patch.Worked > 0 ? 0 : 1)
             .ThenBy(p => oil ? -p.Patch.Amount : Near(p.Patch.At))
             .First();
@@ -241,12 +292,12 @@ public sealed partial class Judge
         var fits = oil ? free : Up(free / (double)_play.VeinsPerMiner);
         var perMiner = _play.VeinsPerMiner * 30.0;
         var count = Math.Min(fits, AtOnce(oil ? fits : rate / perMiner));
-        string? holds = null;
+        var holds = best.Patch.At == null ? $"There is some on {best.Planet.Name}. Look round for it." : null;
         if (best.Patch.Counted)
         {
             holds = oil ? $"It gives {Words.Whole(best.Patch.Amount)} a minute." : best.Patch.Endless ? "It never runs out." : $"{Words.Rough(best.Patch.Amount)} left in it.";
         }
-        return Unopened(tool) ?? Go(best.Planet) ?? new Step
+        return Unopened(tool, out var first) || Barred(best.Planet, out first) ? first : new Step
         {
             Key = $"dig:{item}",
             Title = $"Put {Words.Of(count, _book.Name(tool))} on {name}",
@@ -258,31 +309,48 @@ public sealed partial class Judge
         };
     }
 
-    private double Near(Place place)
+    private double Near(Place? place)
     {
+        if (place == null)
+        {
+            return double.MaxValue;
+        }
         var at = _facts.Player.At;
         return at != null && at.Planet == place.Planet ? Words.Metres(at, place) : 0;
     }
 
-    /// <summary>The research for a building that can't be made yet; null when it can.</summary>
-    private Step? Unopened(int building)
+    /// <summary>Whether a building can't be made yet, and the research to pick for it: none when that is on its way.</summary>
+    private bool Unopened(int building, out Step? first)
     {
-        return _book.Recipe(building) is { } recipe && !Open(recipe) ? Unlock(recipe) : null;
+        first = null;
+        if (_book.Recipe(building) is not { } recipe || Open(recipe))
+        {
+            return false;
+        }
+        first = Unlock(recipe);
+        return true;
     }
 
-    /// <summary>What stands between the player and a planet they have to go to; null when they can go.</summary>
-    private Step? Go(PlanetFacts planet)
+    /// <summary>Whether the player can't get to a planet yet, and the research to pick for it: none when that is on its way.</summary>
+    private bool Barred(PlanetFacts planet, out Step? first)
     {
+        first = null;
         var player = _facts.Player;
         if (planet.Id == player.Planet || planet.Built)
         {
-            return null;
+            return false;
         }
         if (planet.Star != player.Star && !player.CanWarp)
         {
-            return Research(_play.WarpTech);
+            first = Research(_play.WarpTech);
+            return true;
         }
-        return player.CanSail ? null : Research(_play.SailTech);
+        if (player.CanSail)
+        {
+            return false;
+        }
+        first = Research(_play.SailTech);
+        return true;
     }
 
     /// <summary>Where to look for an ore that no known planet has.</summary>

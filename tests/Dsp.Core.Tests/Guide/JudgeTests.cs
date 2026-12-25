@@ -161,7 +161,7 @@ public class JudgeTests
     {
         var facts = BlueScience();
         var grid = Grid(facts, required: 10, steady: 4, served: 1);
-        grid.Solar = [.. Enumerable.Repeat(12.0, 6), .. Enumerable.Repeat(0.0, 12), .. Enumerable.Repeat(12.0, 6)];
+        grid.Solar = [.. Enumerable.Repeat(16.0, 6), .. Enumerable.Repeat(0.0, 12), .. Enumerable.Repeat(16.0, 6)];
         grid.HourSeconds = 60;
         grid.Stored = 1000;
         grid.StoredMost = 1000;
@@ -312,6 +312,210 @@ public class JudgeTests
     }
 
     [Fact]
+    public void ABuildingWhoseResearchRunsIsNotAskedForYet()
+    {
+        var facts = BeforeRefining();
+        Situation.Make(facts, 1109, 5000);
+        Situation.Running(facts, 1102, 0.5);
+
+        Assert.DoesNotContain(Situation.Choose(facts).Found.Values.SelectMany(l => l), s => s.Needs.Any(n => n.Item == Situation.Play.Extractor));
+    }
+
+    [Fact]
+    public void AMechaThatCannotSailYetIsNotSentToAnotherPlanet()
+    {
+        var facts = BlueScience(1413, 4102, 2901, 2102, 1402, 1701);
+        facts.Planets.Add(new PlanetFacts { Id = 102, Name = "Next", Star = Situation.Star, Patches = [new PatchFacts { Item = 1004, Veins = 10, Amount = 1e6, Counted = true, At = new Place { Planet = 102, X = 200 } }] });
+        Situation.Make(facts, Blue, 200, Trouble.Starved).Missing[1106] = 4;
+        Situation.Running(facts, Situation.Play.SailTech, 0.5);
+
+        Assert.DoesNotContain(Situation.Choose(facts).Found.Values.SelectMany(l => l), s => s.Key is "dig:1004" or "make:1106");
+    }
+
+    [Fact]
+    public void AShieldIsAskedForWhereOneCanStand()
+    {
+        var facts = Threatened(level: 0);
+        Planet(facts).Defence.Bases.Clear();
+        facts.Research.Recipes.Add(Situation.Book.Recipe(Situation.Play.Safety.Shield)!.Id);
+        facts.Hives.Add(new HiveFacts { Star = Situation.Star, StarName = "Sol", Name = "Hive", Level = 5, Attacking = true });
+        facts.Planets.Insert(0, new PlanetFacts { Id = 102, Name = "Giant", Star = Situation.Star, Built = true, Gas = true });
+
+        var step = Assert.Single(Situation.Choose(facts).Found["now"], s => s.Key.StartsWith("shield:"));
+        Assert.Equal(Situation.Home, step.Planet);
+
+        Planet(facts).Defence.Shields = 1;
+        Assert.DoesNotContain(Situation.Choose(facts).Found["now"], s => s.Key.StartsWith("shield:"));
+    }
+
+    [Fact]
+    public void AFractionatorUsesUpOneHydrogenForEachDeuterium()
+    {
+        var recipe = Situation.Book.Recipes[115];
+        Assert.Equal("Fractionate", recipe.Kind);
+        Assert.Equal(100, recipe.In[0].Count);
+        Assert.Equal(1, recipe.Uses(recipe.In[0]));
+
+        // For the research that takes every matrix, 6,000 hydrogen a minute is plenty.
+        var facts = BlueScience([.. Situation.Book.Techs.Keys]);
+        var every = Situation.Book.Techs.Values.First(t => t.InLabs && t.Set.Any(s => s.Item == Blue) && t.Set.Any(s => s.Item == 6005));
+        Situation.Running(facts, every.Id, 0.5);
+        Situation.Make(facts, Blue, 200, Trouble.Starved).Missing[1121] = 4;
+        Planet(facts).Machines[115] = new MachineGroup { Count = 4, Machine = 2314, Capacity = 72, States = { [Trouble.Starved] = 4 }, At = { [Trouble.Starved] = Situation.Spot(5, 5) }, Missing = { [1120] = 4 } };
+        Planet(facts).Machines[16] = new MachineGroup { Count = 100, Machine = 2308, Capacity = 6000, States = { [Trouble.None] = 100 } };
+
+        Assert.DoesNotContain(Situation.Choose(facts).Found["science"], s => s.Key == "more:1120");
+        Assert.Contains(Situation.Choose(facts).Found["science"], s => s.Key == "bring:1120:101");
+    }
+
+    [Fact]
+    public void DuringAWarpThereIsNothingLeftToPack()
+    {
+        var facts = Situation.Begin(2904);
+        facts.Player.CanSail = true;
+        facts.Player.CanWarp = true;
+        facts.Player.HeadedFor = 2;
+        facts.Player.HeadedForName = "Vega";
+        facts.Player.Warpers = 0;
+        facts.Player.Star = 0;
+        Assert.DoesNotContain(Situation.Choose(facts).Top, s => s.Key == "warpers");
+
+        // At a star without a factory, the way home takes one.
+        facts.Player.Star = 3;
+        var step = Situation.Choose(facts).Top[0];
+        Assert.Equal("Take 1 Space Warper before you leave", step.Title);
+        facts.Player.Warpers = 1;
+        Assert.DoesNotContain(Situation.Choose(facts).Top, s => s.Key == "warpers");
+    }
+
+    [Fact]
+    public void AtNightAccumulatorsThatLastAreLeftAlone()
+    {
+        var facts = BlueScience();
+        var grid = Grid(facts, required: 10, steady: 4, served: 1);
+        grid.Solar = [.. Enumerable.Repeat(0.0, 6), .. Enumerable.Repeat(24.0, 12), .. Enumerable.Repeat(0.0, 6)];
+        grid.HourSeconds = 60;
+        grid.Stored = 5000;
+        grid.StoredMost = 6000;
+        Assert.Empty(Situation.Choose(facts).Found["power"]);
+
+        // 6 MW missing: 720 MJ last two hours of a minute each.
+        grid.Stored = 720;
+        var step = Situation.Choose(facts).Found["power"][0];
+        Assert.Contains("lives on its accumulators", step.Why);
+        Assert.Contains("They last about 2 minutes more", step.Why);
+    }
+
+    [Fact]
+    public void CollectorsThatBringTooLittleGetMoreOfTheirKind()
+    {
+        var facts = HydrogenFrom(collectors: 10);
+        var step = Situation.Choose(facts).Found["mission"].Single(s => s.Key == "collect:1120:102");
+        Assert.StartsWith("Add 12 Orbital Collectors for Hydrogen", step.Title);
+
+        // A gas giant holds forty of them: then refineries make the rest.
+        var full = Situation.Choose(HydrogenFrom(collectors: 40)).Found["mission"].Select(s => s.Key).ToList();
+        Assert.Contains("make:1120", full);
+        Assert.DoesNotContain("look:1120", full);
+    }
+
+    [Fact]
+    public void TheResearchAfterTheOneThatRunsIsQueuedAlsoWhenItWaitsForIt()
+    {
+        var facts = BeforeRefining();
+        Situation.Running(facts, 1102, 0.5);
+
+        var step = Situation.Choose(facts).Found["mission"][0];
+
+        Assert.Equal("Queue Energy Matrix", step.Title);
+    }
+
+    [Theory]
+    [InlineData(5000, "Build 25 Thermal Power Plants")]
+    [InlineData(900, "Build 15 Thermal Power Plants")]
+    [InlineData(100, "Build 30 Wind Turbines")]
+    public void NoMorePlantsAreAskedForThanThePlanetCanFeed(double coal, string title)
+    {
+        var facts = BlueScience(1413);
+        Planet(facts).Miners.Clear();
+        Planet(facts).Machines.Clear();
+        Situation.Make(facts, 1006, coal);
+        Grid(facts, required: 40, steady: 0, served: 0.6).Steady = 0;
+
+        Assert.Equal(title, Situation.Choose(facts).Found["power"][0].Title);
+    }
+
+    [Fact]
+    public void AGridNothingCanFeedYetAsksForFuel()
+    {
+        var facts = BlueScience(1413);
+        Planet(facts).Wind = 0;
+        Planet(facts).Sun = 0;
+        Planet(facts).Patches.Add(new PatchFacts { Item = 1006, Amount = 1e6, Counted = true, Veins = 12, At = Situation.Spot(8, 8) });
+        Grid(facts, required: 40, steady: 0, served: 0.6);
+
+        var step = Situation.Choose(facts).Found["power"][0];
+
+        Assert.NotEmpty(step.Title);
+        Assert.Contains("60% of the power", step.Why);
+    }
+
+    [Fact]
+    public void AVeinThePlayerHasNotSeenIsNotPointedAt()
+    {
+        var facts = Situation.Begin(1001, 1401);
+        Situation.Running(facts, 1601, 0);
+        foreach (var patch in Planet(facts).Patches)
+        {
+            patch.At = null;
+            patch.Counted = false;
+        }
+
+        var dig = Situation.Choose(facts).Found["science"].First(s => s.Key == $"dig:{Iron}");
+
+        Assert.Null(dig.At);
+        Assert.Equal("There is some on Home. Look round for it.", dig.Detail);
+        Assert.Null(Panel.Where(dig, facts));
+    }
+
+    [Fact]
+    public void ALineThatLivesOnLogsIsMadeAnotherWay()
+    {
+        var facts = BlueScience(1121, 1122, 1123);
+        var organic = Situation.Book.Recipe(1117)!;
+        facts.Research.Recipes.Add(organic.Id);
+        Situation.Make(facts, Blue, 200, Trouble.Starved).Missing[1117] = 4;
+        Planet(facts).Machines[54] = new MachineGroup { Count = 2, Machine = 2303, Capacity = 10, States = { [Trouble.Starved] = 2 }, At = { [Trouble.Starved] = Situation.Spot(5, 5) }, Missing = { [1030] = 2 } };
+        foreach (var part in organic.In)
+        {
+            Situation.Make(facts, part.Item, 5000);
+        }
+
+        Assert.Equal("make:1117", Situation.Choose(facts).Found["science"][0].Key);
+    }
+
+    [Fact]
+    public void ChargingTheMechaIsNoReasonToCallAGridFull()
+    {
+        var facts = BlueScience();
+        var grid = Grid(facts, required: 5, steady: 10, served: 1);
+        grid.Charging = 4.8;
+        Assert.Empty(Situation.Choose(facts).Found["power"]);
+    }
+
+    [Fact]
+    public void OnlyWhatIsStillMissingIsCraftedByHand()
+    {
+        var facts = Situation.Begin();
+        facts.Player.Bag[Coil] = 8;
+
+        var craft = Situation.Choose(facts).Found["science"].Single(s => s.Key == $"craft:{Coil}");
+
+        Assert.Equal("Craft 2 Magnetic Coil by hand", craft.Title);
+        Assert.Equal(2, craft.Needs.Single(n => n.Item == Iron).Count);
+    }
+
+    [Fact]
     public void WithTheMissionDoneAndNothingWrongItIsQuiet()
     {
         var facts = Situation.Begin([.. Situation.Book.Techs.Keys]);
@@ -330,6 +534,35 @@ public class JudgeTests
         }
         Situation.Running(facts, 1411, 0.5);
         Situation.Labs(facts, 4);
+        return facts;
+    }
+
+    /// <summary>A factory with blue science and all that comes before oil.</summary>
+    private static Facts BeforeRefining()
+    {
+        var facts = BlueScience(1701, 1402, 1602, 4101, 1411);
+        foreach (var tech in new[] { 1102, 1111 })
+        {
+            facts.Research.Done.Remove(tech);
+            facts.Research.Recipes.ExceptWith(Situation.Book.Tech(tech).Opens);
+        }
+        return facts;
+    }
+
+    /// <summary>A factory on its way to red science, whose hydrogen comes from collectors round one gas giant.</summary>
+    private static Facts HydrogenFrom(int collectors)
+    {
+        var facts = BlueScience(1102, 1111, 1120);
+        foreach (var building in new[] { Situation.Play.Collector, 2308, Situation.Play.Extractor })
+        {
+            facts.Research.Recipes.Add(Situation.Book.Recipe(building)!.Id);
+        }
+        facts.Research.Recipes.Add(16);
+        Situation.Make(facts, 1007, 5000);
+        Situation.Make(facts, 1109, 5000);
+        Situation.Make(facts, Red, 100, Trouble.Starved).Missing[1120] = 4;
+        var group = new MachineGroup { Count = collectors, Machine = Situation.Play.Collector, Capacity = 10, States = { [Trouble.None] = collectors } };
+        facts.Planets.Add(new PlanetFacts { Id = 102, Name = "Giant", Star = Situation.Star, Built = true, Gas = true, Miners = { [1120] = group } });
         return facts;
     }
 

@@ -114,6 +114,12 @@ public sealed class BookRecipe
 
     public List<Amount> Out { get; set; } = [];
 
+    /// <summary>What one round uses up of one of its parts. A fractionator passes on all it takes but what it turns.</summary>
+    public int Uses(Amount part)
+    {
+        return Kind == "Fractionate" ? Out[0].Count : part.Count;
+    }
+
     public int Yield(int item)
     {
         return Out.Where(o => o.Item == item).Sum(o => o.Count);

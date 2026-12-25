@@ -35,29 +35,32 @@ public sealed partial class Judge
         {
             return Join(planet, grid);
         }
+        // Accumulators carry the day's light over the night: with them, what counts is what comes in on average.
+        var lasting = grid.StoredMost > 0 ? grid.Steady + grid.Solar.DefaultIfEmpty(0).Average() : gives;
         string? why = null;
         double lacks;
-        if (shortNow || gives < grid.Required)
+        if (shortNow)
+        {
+            lacks = Math.Max(grid.Required + grid.Charging - gives, (grid.Required + grid.Charging) * (1 - grid.Served));
+            why = $"The machines on {planet.Name} get {Words.Percent(grid.Served)} of the power they ask for, and {(grid.Served < rules.Down ? "nearly stand still" : "slow down")}.";
+        }
+        else if (gives < grid.Required && grid.StoredMost <= 0)
         {
             // What it serves is the game's own word; what it gives is worked out, and says nothing where the two disagree.
-            if (!shortNow && grid.StoredMost <= 0)
-            {
-                return null;
-            }
-            lacks = Math.Max(grid.Required - gives, grid.Required * (1 - grid.Served));
-            why = shortNow
-                ? $"The machines on {planet.Name} get {Words.Percent(grid.Served)} of the power they ask for, and {(grid.Served < rules.Down ? "nearly stand still" : "slow down")}."
-                : $"{planet.Name} lives on its accumulators: it takes {Words.Megawatts(grid.Required)} and makes {Words.Megawatts(gives)}.";
+            return null;
         }
         else if (Night(grid) is { } night)
         {
             lacks = night.Lacks;
-            why = $"In about {Words.Of(Math.Max(1, Up(night.Seconds / 60)), "minute")} the sun is off the panels of {planet.Name}, and {Words.Megawatts(night.Lacks)} will be missing.";
+            var left = Words.Of(Math.Max(1, Up(night.Seconds / 60)), "minute");
+            why = gives < grid.Required
+                ? $"{planet.Name} lives on its accumulators: it takes {Words.Megawatts(grid.Required)} and makes {Words.Megawatts(gives)}. They last about {left} more."
+                : $"In about {left} the sun is off the panels of {planet.Name}, and {Words.Megawatts(night.Lacks)} will be missing.";
         }
-        else if (grid.Required > gives * rules.Full && grid == Largest(planet))
+        else if (grid.Required > lasting * rules.Full && grid == Largest(planet))
         {
-            lacks = grid.Required - (gives * rules.Full);
-            why = $"{Words.Percent(grid.Required / gives)} of what {planet.Name} can give is in use, and every machine you add takes more.";
+            lacks = grid.Required - (lasting * rules.Full);
+            why = $"{Words.Percent(grid.Required / lasting)} of what {planet.Name} can give is in use, and every machine you add takes more.";
         }
         else
         {
@@ -132,27 +135,41 @@ public sealed partial class Judge
     private Step? Plants(PlanetFacts planet, GridFacts grid, double megawatts, string why)
     {
         var rules = _play.Power;
+        Step? few = null;
+        var most = 0.0;
+        var unfed = 0;
+        Step? poor = null;
+        int Asked(double each)
+        {
+            return Math.Max(1, Math.Min(rules.AtOnce, Up(megawatts / each)));
+        }
         foreach (var plant in rules.Generators.Where(g => CanMake(g.Item)))
         {
             var machine = _book.Items[plant.Item].Machine!;
             var gives = machine.Gives;
+            var fits = int.MaxValue;
+            var weak = false;
             string how;
             if (plant.Fuel.Length > 0)
             {
-                var fuel = plant.Fuel.FirstOrDefault(f => Fed(planet, f));
-                if (fuel == 0)
+                double Burn(int fuel)
                 {
+                    return machine.Burns * 60 / _book.Items[fuel].Heat;
+                }
+                var fuel = plant.Fuel.OrderByDescending(f => Math.Min(Asked(gives), Feeds(planet, f, Burn(f)))).First();
+                fits = Feeds(planet, fuel, Burn(fuel));
+                if (fits == 0)
+                {
+                    // The simplest kind comes last, and its fuel is the easiest to get.
+                    unfed = plant.Fuel.FirstOrDefault(CanGet) is var easy and not 0 ? easy : unfed;
                     continue;
                 }
-                var burn = machine.Burns * 60 / _book.Items[fuel].Heat;
+                var burn = Burn(fuel);
                 how = $"Each burns {(burn < 1.5 ? "about one" : Words.Whole(burn))} {_book.Name(fuel)} a minute.";
             }
             else if (machine.Wind)
             {
-                if (planet.Wind < rules.Weak)
-                {
-                    continue;
-                }
+                weak = planet.Wind < rules.Weak;
                 gives *= planet.Wind;
                 how = "They need room between them, and nothing to burn.";
             }
@@ -160,18 +177,20 @@ public sealed partial class Judge
             {
                 // Panels see the sun half the time.
                 gives *= planet.Sun / 2;
-                if (planet.Sun < rules.Weak || Night(grid) != null)
-                {
-                    continue;
-                }
+                weak = planet.Sun < rules.Weak || Night(grid) != null;
                 how = "Set them round the whole planet, or in a ring near a pole, so that some always see the sun.";
             }
             else
             {
                 continue;
             }
-            var count = Math.Max(1, Math.Min(rules.AtOnce, Up(megawatts / gives)));
-            return new Step
+            if (gives <= 0)
+            {
+                continue;
+            }
+            var asked = Asked(gives);
+            var count = Math.Min(asked, fits);
+            var step = new Step
             {
                 Key = $"power:{planet.Id}",
                 Title = $"Build {Words.Of(count, _book.Name(plant.Item))}",
@@ -182,14 +201,54 @@ public sealed partial class Judge
                 Planet = planet.Id,
                 Why = why,
             };
+            if (weak)
+            {
+                // Little for each of them, or nothing at night: better than none at all.
+                poor = step;
+                continue;
+            }
+            if (count * 2 >= asked)
+            {
+                return step;
+            }
+            // Fuel for a few of them only: another kind may do better.
+            if (count * gives > most)
+            {
+                (few, most) = (step, count * gives);
+            }
         }
-        return null;
+        if (few != null || unfed == 0)
+        {
+            return few ?? poor;
+        }
+        var first = Supply(unfed) ?? poor;
+        if (first != null)
+        {
+            first.Why = why;
+        }
+        return first;
     }
 
-    /// <summary>Whether a planet has a fuel to spare: a source on it, or a good store.</summary>
-    private bool Fed(PlanetFacts planet, int fuel)
+    private bool CanGet(int item)
     {
-        var makes = FindSource(fuel) is { } source && source.Groups.Any(g => g.Planet == planet);
-        return makes || InStock(fuel, planet.Id) >= _play.Power.FuelStock;
+        return _book.Items[item].Mined || CanMake(item);
+    }
+
+    /// <summary>How many plants a planet can feed, each burning so much a minute: from what it makes and doesn't use, or from its boxes.</summary>
+    private int Feeds(PlanetFacts planet, int fuel, double burn)
+    {
+        var makes = 0.0;
+        foreach (var (at, group, recipe) in FindSource(fuel)?.Groups ?? [])
+        {
+            if (at == planet)
+            {
+                // Those that are full would run again for a plant.
+                var able = (group.In(Trouble.None) + group.In(Trouble.Full)) / (double)Math.Max(1, group.Count);
+                makes += group.Capacity * able * (recipe == 0 ? 1 : _book.Recipes[recipe].Yield(fuel));
+            }
+        }
+        var spare = makes - (planet.Used.TryGetValue(fuel, out var used) ? used : 0);
+        var stored = InStock(fuel, planet.Id) / _play.Power.FuelLasts;
+        return (int)Math.Min(10000, Math.Max(0, Math.Max(spare, stored)) / burn);
     }
 }

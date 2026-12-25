@@ -136,7 +136,7 @@ public sealed partial class Judge
         }
         foreach (var one in recipe.In)
         {
-            Spread(into, one.Item, rate * one.Count / Math.Max(1, recipe.Yield(item)), depth + 1);
+            Spread(into, one.Item, rate * recipe.Uses(one) / Math.Max(1, recipe.Yield(item)), depth + 1);
         }
     }
 
@@ -276,9 +276,10 @@ public sealed partial class Judge
     }
 
     /// <summary>The step to a research that isn't done: the first that can be started on the way to it. Null when it is under way.</summary>
-    private Step? Research(int tech)
+    /// <param name="coming">Research to take as done, for a step that waits its turn after it.</param>
+    private Step? Research(int tech, ICollection<int>? coming = null)
     {
-        if (FirstOpen(tech) is not int id || id == _facts.Research.Current || _facts.Research.Queue.Contains(id))
+        if (FirstOpen(tech, [.. coming ?? []]) is not int id || id == _facts.Research.Current || _facts.Research.Queue.Contains(id))
         {
             return null;
         }
@@ -323,7 +324,7 @@ public sealed partial class Judge
                 AtName = "Where they lie",
             };
         }
-        return ByHand(item, count) ?? Supply(item);
+        return ByHand(item, count - Carried(item)) ?? Supply(item);
     }
 
     /// <summary>Crafting something in the mecha, with the ore and the like it takes; null when it can't be made by hand.</summary>
