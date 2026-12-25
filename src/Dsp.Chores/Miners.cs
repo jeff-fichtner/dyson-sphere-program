@@ -77,7 +77,7 @@ public sealed class MinerPlan
 
     public double NewAmount { get; internal set; }
 
-    /// <summary>How many more miners would find something left to mine.</summary>
+    /// <summary>Whether another miner would still find something to mine.</summary>
     public bool More { get; internal set; }
 
     /// <summary>The veins too far away to build at from here.</summary>

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Runtime.Loader;
 using Dsp.Chores;
+using Dsp.Core.Tests.Chores;
 using Dsp.Extract;
 
 // What each chore would place at each save given, and whether the game agrees. Arguments: the game's folder, the mod's DLL, then
@@ -14,9 +15,18 @@ var words = args.ToList();
 // Every patch on the planet the player is on, instead of the three nearest.
 var all = words.Remove("--all");
 var texts = words.Remove("--text");
+// Writes what the mod read, for the unit tests: at the nearest patch, at the farthest building, and of the sky.
+string? records = null;
+var option = words.IndexOf("--facts");
+if (option >= 0)
+{
+    records = words[option + 1];
+    words.RemoveRange(option, 2);
+    Directory.CreateDirectory(records);
+}
 if (words.Count < 3)
 {
-    Console.Error.WriteLine("Usage: Dsp.Chores.Saves [--all] [--text] <game folder> <Dsp.Chores.Mod.dll> <save>...");
+    Console.Error.WriteLine("Usage: Dsp.Chores.Saves [--all] [--text] [--facts <folder>] <game folder> <Dsp.Chores.Mod.dll> <save>...");
     return 1;
 }
 
@@ -43,10 +53,19 @@ foreach (var save in words.Skip(2))
             break;
         }
         var bench = new Bench(parts, mod, game, data);
-        failed |= !bench.Run(chore, all, texts);
+        failed |= !bench.Run(chore, all, texts, records == null ? null : Path.Combine(records, $"{chore.ToLowerInvariant()}.json"));
         if (chore == "Launchers")
         {
-            failed |= !new SkyCheck(mod, game, data).Run();
+            var check = new SkyCheck(mod, game, data);
+            failed |= !check.Run();
+            if (records != null)
+            {
+                var file = Path.Combine(records, "launchers.json");
+                var sky = Recorded.Read(file);
+                // The machines of the planet the player is on: the others have a sky of their own.
+                sky.Machines = check.Seen.TryGetValue((int)data.localPlanet.id, out var seen) ? seen : [];
+                sky.Write(file);
+            }
         }
     }
 }

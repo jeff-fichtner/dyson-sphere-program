@@ -24,6 +24,10 @@ public static class Words
         lines.Add($"{ore}: {plan.Miners.Count} {plan.Drill.Kind.Name} for {plan.NewVeins} of {free} {(plan.MinedVeins > 0 ? "free " : "")}veins ({Percent(plan.NewAmount / Math.Max(1, plan.Amount - plan.MinedAmount))} of the ore)");
         lines.Add(Cost(plan.Miners.Concat(plan.Wires.Towers)));
         lines.Add(Power(plan.Wires));
+        if (plan.More)
+        {
+            lines.Add("+ adds a miner for some of the veins left over");
+        }
         if (plan.FarVeins > 0)
         {
             lines.Add($"{Count(plan.FarVeins, "vein is", "veins are")} out of reach from here: walk closer for more");

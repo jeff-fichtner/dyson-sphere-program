@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Reflection;
 using Dsp.Chores;
+using Dsp.Core.Tests.Chores;
 
 /// <summary>The mod's tool in the hands of a player who stands on a planet of a loaded save.</summary>
 internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic data)
@@ -11,7 +12,8 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
     private object _tool = null!;
     private dynamic _factory = null!;
 
-    public bool Run(string chore, bool all, bool texts)
+    /// <param name="record">Where to write what the mod read at the last place.</param>
+    public bool Run(string chore, bool all, bool texts, string? record)
     {
         var good = true;
         object planet = data.localPlanet;
@@ -21,7 +23,12 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         _tool = Activator.CreateInstance(_toolType)!;
         Call("_Init", (object)data);
         Call("SetFactoryReferences");
-        foreach (var (name, at) in Targets(chore, all))
+        var targets = Targets(chore, all);
+        if (record != null && targets.Count > 0)
+        {
+            Record(targets[^1].At).Write(record);
+        }
+        foreach (var (name, at) in targets)
         {
             good &= Try(chore, name, at, texts);
         }
@@ -129,6 +136,40 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
             return true;
         }
         return Build(chore, spots) && refused == 0;
+    }
+
+    private Recorded Record(Vec at)
+    {
+        data.mainPlayer.transform.localPosition = To(at);
+        var type = mod.GetType("Dsp.Chores.Mod.GameFacts")!;
+        var facts = Activator.CreateInstance(type, (object)data, (object)_factory)!;
+        object Read(string what, params object[] with)
+        {
+            return type.GetMethod(what, with.Select(w => w.GetType()).ToArray())!.Invoke(facts, with)!;
+        }
+        var ground = (Ground)Read("Ground");
+        bool Near(Vec place)
+        {
+            return place.To(at) < 95;
+        }
+        return new Recorded
+        {
+            Pointed = at,
+            Radius = ground.Radius,
+            Reach = ground.Reach,
+            Standing = ground.Standing.Where(r => Near(r.Centre)).ToList(),
+            Grid = ground.Grid.Where(n => n.At.To(at) < 150).ToList(),
+            Veins = ((List<Vein>)Read("Veins", (object)To(at))).Where(v => Near(v.At)).ToList(),
+            Drill = ((List<Drill>)Read("Drills")).FirstOrDefault(),
+            Tower = (Kind)Read("Tower"),
+            Houses = ((List<House>)Read("Houses")).Where(h => Near(h.At)).ToList(),
+            Guards = (List<Guard>)Read("Guards"),
+            Guns = (List<Gun>)Read("Guns"),
+            Threat = (Threat)Read("Threat"),
+            Sky = (Sky)Read("Sky"),
+            Launcher = (Dish)Read("Dish", true),
+            Receiver = (Dish)Read("Dish", false),
+        };
     }
 
     /// <summary>The player is given what is missing, the tool places, and the game builds.</summary>

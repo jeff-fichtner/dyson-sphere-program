@@ -11,6 +11,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\Dsp.Core.Tests\Chores\Recorded.cs" Link="Recorded.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Dsp.Chores\Dsp.Chores.csproj" />
     <ProjectReference Include="$(GameCodeRepo)\src\Dsp.Extract\Dsp.Extract.csproj" />
   </ItemGroup>

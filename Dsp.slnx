@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Dsp.Chores/Dsp.Chores.csproj" />
     <Project Path="src/Dsp.Core/Dsp.Core.csproj" />
     <Project Path="src/Dsp.Extract/Dsp.Extract.csproj" />
     <Project Path="src/Dsp.Guide/Dsp.Guide.csproj" />

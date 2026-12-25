@@ -1,5 +1,6 @@
 using System.Reflection;
 using Dsp.Chores;
+using Dsp.Core.Tests.Chores;
 
 /// <summary>
 /// The reckoned shares beside the game's own machines: ejectors and ray receivers that stand are run by the game's code at moments
@@ -13,6 +14,9 @@ internal sealed class SkyCheck(Assembly mod, Assembly game, dynamic data)
 
     /// <summary>How many machines of each kind are run on a planet.</summary>
     private const int Machines = 12;
+
+    /// <summary>What the machines did, by planet, at a few moments of each.</summary>
+    public Dictionary<int, List<Recorded.Did>> Seen { get; } = [];
 
     public bool Run()
     {
@@ -99,14 +103,24 @@ internal sealed class SkyCheck(Assembly mod, Assembly game, dynamic data)
         var ground = new Ground { Radius = at.Length };
         var differ = 0;
         var sum = 0.0;
+        var sampled = 0;
         foreach (var time in times)
         {
             data.galaxy.UpdatePoses(time);
             var does = machine(time);
             sum += does;
+            if (sampled++ % 15 == 0)
+            {
+                Of(facts.Sky.Here).Add(new Recorded.Did { At = at, Orbit = orbit?.Id ?? 0, Time = time, Works = does });
+            }
             differ += Math.Abs(does - SkyWork.Share(ground, facts.Sky, facts.Dish, orbit, at, [time])) > 0.02 ? 1 : 0;
         }
         return (SkyWork.Share(ground, facts.Sky, facts.Dish, orbit, at, facts.Sky.Times(SkyWork.Moments)), sum / times.Length, differ);
+    }
+
+    private List<Recorded.Did> Of(int planet)
+    {
+        return Seen.TryGetValue(planet, out var seen) ? seen : Seen[planet] = [];
     }
 
     private static bool Tell(dynamic factory, string what, List<(double Mine, double Game, int Differ)> results)

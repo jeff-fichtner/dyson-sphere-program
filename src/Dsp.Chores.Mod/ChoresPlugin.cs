@@ -14,7 +14,7 @@ namespace Dsp.Chores.Mod;
 [BepInProcess("DSPGAME.exe")]
 public sealed class ChoresPlugin : BaseUnityPlugin
 {
-    /// <summary>Keys the game leaves alone during play; F8 is the guide's.</summary>
+    /// <summary>Keys the game uses only to pick from an open category of its build menu; F8 is the guide's.</summary>
     private static readonly Dictionary<Chore, KeyCode> Keys = new()
     {
         [Chore.Miners] = KeyCode.F9,
@@ -61,6 +61,11 @@ public sealed class ChoresPlugin : BaseUnityPlugin
         var pressed = Keys.Where(k => Input.GetKeyDown(k.Value)).Select(k => (Chore?)k.Key).FirstOrDefault();
         if (pressed is not { } chore || VFInput.inputing || !VFInput.readyToBuild || build.planet == null || build.planet.type == EPlanetType.Gas)
         {
+            return;
+        }
+        if (UIRoot.instance.uiGame.buildMenu.childGroup.activeInHierarchy)
+        {
+            // A category of the build menu is open, and there the same keys pick its buildings.
             return;
         }
         if (_tool == null || !build.tools.Contains(_tool))

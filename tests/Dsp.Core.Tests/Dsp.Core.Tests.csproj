@@ -5,6 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Dsp.Chores\Dsp.Chores.csproj" />
     <ProjectReference Include="..\..\src\Dsp.Core\Dsp.Core.csproj" />
     <ProjectReference Include="..\..\src\Dsp.Extract\Dsp.Extract.csproj" />
     <ProjectReference Include="..\..\src\Dsp.Guide\Dsp.Guide.csproj" />
