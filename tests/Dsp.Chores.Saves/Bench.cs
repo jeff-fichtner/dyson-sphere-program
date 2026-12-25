@@ -187,6 +187,11 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         Call("CreatePrebuilds");
         var plans = Plans().Except(plansBefore).ToList();
         var same = standing.SequenceEqual(Standing());
+        // The towers the save had planned already count as part of the grid, so they are built first.
+        foreach (var tower in plansBefore.Where(id => (bool)Items.Select((int)_factory.prebuildPool[id].protoId).prefabDesc.isPowerNode))
+        {
+            _factory.BuildFinally(data.mainPlayer, tower);
+        }
         var before = Entities();
         foreach (var plan in plans)
         {

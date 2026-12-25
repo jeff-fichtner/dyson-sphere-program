@@ -53,12 +53,14 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
 
     public List<Vein> Veins(Vector3 around)
     {
+        // Foundation laid over veins sinks them 50 m or more: out of sight, and out of any miner's reach.
+        var buried = factory.planet.realRadius - (PlanetFactory.VEIN_BURIED_OFS / 2);
         var mined = Mined();
         var veins = new List<Vein>();
         for (var i = 1; i < factory.veinCursor; i++)
         {
             ref var vein = ref factory.veinPool[i];
-            if (vein.id == i && vein.type != EVeinType.Oil && vein.type != EVeinType.None && (vein.pos - around).sqrMagnitude < 120 * 120)
+            if (vein.id == i && vein.type != EVeinType.Oil && vein.type != EVeinType.None && vein.pos.magnitude > buried && (vein.pos - around).sqrMagnitude < 120 * 120)
             {
                 veins.Add(new Vein
                 {

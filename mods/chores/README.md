@@ -26,7 +26,8 @@ It changes nothing that stands, and lays no belts.
 ## How it chooses
 **Miners.** It tries every place and angle round the patch and picks the set that gets the most ore with the fewest miners. Veins that
 have a miner already are left out. The way straight ahead of each miner's outlet stays free for your belt. A miner that would add
-fewer than three veins isn't shown until you press **+**. Oil and water are not its work.
+fewer than three veins isn't shown until you press **+**. Oil and water are not its work, and veins buried under
+foundation don't count.
 
 **Turrets.** An outpost is the buildings that stand close together, up to 60 m from the one you point at; a large factory is guarded a
 part at a time. The first turret goes to the side of the nearest Dark Fog base, the next ones wherever the ring is most open, until
@@ -40,8 +41,8 @@ says how good the best place on the whole planet is, and which way that lies.
 
 ## What to know
 - Turrets come without ammunition: put it in by hand, or run a belt under them. Without power they do nothing.
-- Power is brought by towers from the nearest grid, as long as they stay in your reach. Otherwise it says how far the grid is. It doesn't
-  look at whether the grid has power to spare.
+- Power is brought by towers from the nearest grid, as long as they stay in your reach. Otherwise it says how far the grid is. Towers
+  you have planned count as if they stood. It doesn't look at whether the grid has power to spare.
 - The towers are Tesla Towers unless you carry none and do carry satellite substations or wireless towers.
 - The share of the time a launcher or receiver works is right to about two in a hundred, for the long run. On a planet with a long year
   it can be better or worse for hours.
