@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\Dsp.Live.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dsp.Chores\Dsp.Chores.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(DSP_INSTALL)/BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(GameLibraries)/UnityEngine.InputLegacyModule.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

@@ -118,10 +118,10 @@ public static class SkyWork
         return plan;
     }
 
-    /// <summary>The part of the time one of them works at a place, in the long run.</summary>
-    public static double Share(Ground ground, Sky sky, Dish dish, SailOrbit? orbit, Vec at)
+    /// <summary>The part of the given moments one of them works at a place; for a receiver, the part of its full strength.</summary>
+    public static double Share(Ground ground, Sky sky, Dish dish, SailOrbit? orbit, Vec at, double[] times)
     {
-        return Look(sky, dish, orbit, ground, sky.Times(Moments)).Share(at);
+        return Look(sky, dish, orbit, ground, times).Share(at);
     }
 
     private static Watcher Look(Sky sky, Dish dish, SailOrbit? orbit, Ground ground, double[] times)

@@ -151,17 +151,17 @@ public static class Turrets
     }
 
     /// <summary>
-    /// The turret for what threatens: one that hits it, that is carried and has something to fire, before one that isn't.
-    /// Among equals the order given counts.
+    /// The turrets for what threatens, the most fitting first: one that is carried before one that isn't, then one that hits what
+    /// comes, then one that has something to fire. Among equals the order given counts.
     /// </summary>
-    public static Gun? Choose(IReadOnlyList<Gun> guns, Threat threat)
+    public static List<Gun> Order(IReadOnlyList<Gun> guns, Threat threat)
     {
         return guns
             .Where(g => g.Range > 0 && (g.Kind.Known || g.Kind.Carried > 0))
             .OrderByDescending(g => g.Kind.Carried > 0)
             .ThenByDescending(g => !threat.FromSpace || g.HitsSpace)
             .ThenByDescending(g => g.Armed)
-            .FirstOrDefault();
+            .ToList();
     }
 
     /// <param name="limit">How many turrets at most; as many as the ring takes when it has no value.</param>

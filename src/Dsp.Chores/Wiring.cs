@@ -36,6 +36,8 @@ internal static class Wiring
             return wires;
         }
         var all = needy.Concat(carriers).ToList();
+        // Towers stand within the player's reach, so what is farther than a line past that can't be joined.
+        var grid = ground.Grid.Where(n => n.At.To(ground.Player) < ground.Reach + Math.Max(n.Connects, tower.Connects)).ToList();
         wires.Away = ground.Grid.Count == 0 ? null : all.Min(s => ground.Grid.Min(n => n.At.To(s.At)));
 
         Tower? Best(IReadOnlyList<Vec> open)
@@ -50,8 +52,8 @@ internal static class Wiring
                     continue;
                 }
                 // Among equals the one nearest to power makes the shortest line.
-                var line = ground.Grid.Concat(planned).Select(n => n.At.To(at)).DefaultIfEmpty(0).Min();
-                if ((best == null || powers > best.Powers || line < best.Line) && Fits(ground, site, planned, spot))
+                var line = grid.Concat(planned).Select(n => n.At.To(at)).DefaultIfEmpty(0).Min();
+                if ((best == null || powers > best.Powers || line < best.Line) && Fits(grid, site, planned, spot))
                 {
                     best = new Tower(spot, powers, line);
                 }
@@ -70,7 +72,7 @@ internal static class Wiring
         {
             var open = needy
                 .Select(n => n.At)
-                .Where(at => !ground.Grid.Concat(planned).Any(n => n.At.To(at) < n.Powers - Margin))
+                .Where(at => !grid.Concat(planned).Any(n => n.At.To(at) < n.Powers - Margin))
                 .ToList();
             if (open.Count == 0)
             {
@@ -83,18 +85,18 @@ internal static class Wiring
             Put(next.Spot);
         }
 
-        wires.Connected = Join(ground, site, tower, planned, Put);
+        wires.Connected = Join(ground, grid, site, tower, planned, Put);
         return wires;
     }
 
     /// <summary>Joins the planned towers to the grid and to each other, the shortest gap first.</summary>
-    private static bool Join(Ground ground, Site site, Kind tower, List<Node> planned, Action<Spot> put)
+    private static bool Join(Ground ground, List<Node> grid, Site site, Kind tower, List<Node> planned, Action<Spot> put)
     {
         if (planned.Count == 0)
         {
             return true;
         }
-        var live = ground.Grid.ToList();
+        var live = grid.ToList();
         if (live.Count == 0)
         {
             // Without a grid the towers still become one, for the player to feed.
@@ -111,14 +113,14 @@ internal static class Wiring
                 live.Add(to);
                 continue;
             }
-            if (++line > LongestLine || Toward(ground, site, tower, planned, from, to) is not { } next)
+            if (++line > LongestLine || Toward(ground, grid, site, tower, planned, from, to) is not { } next)
             {
                 return false;
             }
             put(next);
             live.Add(planned[planned.Count - 1]);
         }
-        return ground.Grid.Count > 0;
+        return grid.Count > 0;
     }
 
     private static (Node From, Node To) Nearest(List<Node> live, List<Node> loose)
@@ -141,20 +143,20 @@ internal static class Wiring
     }
 
     /// <summary>The next tower of a line: as far on as a line reaches, and beside the straight way where that is taken.</summary>
-    private static Spot? Toward(Ground ground, Site site, Kind tower, List<Node> planned, Node from, Node to)
+    private static Spot? Toward(Ground ground, List<Node> grid, Site site, Kind tower, List<Node> planned, Node from, Node to)
     {
         var reach = Math.Max(from.Connects, tower.Connects) - Margin;
         return Around(ground, from.At, reach)
             .Where(at => at.To(to.At) < from.At.To(to.At) - Step)
             .OrderBy(at => at.To(to.At))
             .Select(at => new Spot(tower, at, Turn.Standing(at, 0)))
-            .FirstOrDefault(s => Fits(ground, site, planned, s));
+            .FirstOrDefault(s => Fits(grid, site, planned, s));
     }
 
-    private static bool Fits(Ground ground, Site site, List<Node> planned, Spot spot)
+    private static bool Fits(List<Node> grid, Site site, List<Node> planned, Spot spot)
     {
         // The game keeps power lines' ends 3.5 m apart.
-        return !ground.Grid.Concat(planned).Any(n => n.At.To(spot.At) < 3.6) && site.Takes(spot);
+        return !grid.Concat(planned).Any(n => n.At.To(spot.At) < 3.6) && site.Takes(spot);
     }
 
     private static IEnumerable<Vec> Around(Ground ground, Vec middle, double far)

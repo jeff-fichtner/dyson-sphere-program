@@ -68,7 +68,7 @@ public sealed class Ground
 
     public double Reach { get; set; }
 
-    /// <summary>What stands, is planned or lies in the way.</summary>
+    /// <summary>What stands, is planned or lies in the way: the game keeps every building off the veins, belts too.</summary>
     public List<Room> Standing { get; set; } = [];
 
     public List<Node> Grid { get; set; } = [];

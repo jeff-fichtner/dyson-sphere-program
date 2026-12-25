@@ -77,14 +77,15 @@ public sealed class Sky
         return globe.Axis * Turn.About(-Vec.Up, (day - Math.Floor(day)) * 360);
     }
 
-    /// <summary>Times that together stand for the long run: evenly through many of the longest rounds, and out of step with all of them.</summary>
+    /// <summary>Times that together stand for the long run: one in each part of many of the longest rounds, by chance within it, for even steps fall in with the days.</summary>
     public double[] Times(int count)
     {
         var longest = Globes.Max(g => Math.Max(Math.Abs(g.OrbitPeriod), Math.Abs(g.DayPeriod)));
-        var span = longest * 200;
-        var golden = (Math.Sqrt(5) - 1) / 2;
+        var step = longest * 200 / count;
+        // Always the same ones, so that the same place gets the same share.
+        var chance = new Random(1);
         return Enumerable.Range(0, count)
-            .Select(i => Now + ((i + (i * golden % 1)) * span / count))
+            .Select(i => Now + ((i + chance.NextDouble()) * step))
             .ToArray();
     }
 }

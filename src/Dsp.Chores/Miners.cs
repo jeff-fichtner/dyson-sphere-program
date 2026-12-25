@@ -125,11 +125,6 @@ public static class Miners
             .Take(Most)
             .ToList();
         var land = new Site(ground);
-        // A belt can't cross a vein, so an outlet's way keeps clear of them; and so do towers and the miners themselves.
-        foreach (var vein in veins)
-        {
-            land.Add(Room.Ball(vein.At + (vein.At.Unit * 0.4), 0.5));
-        }
 
         var places = Places(ground, land, drill, open, veins.Where(v => v.Ore != ore).ToList());
         var amounts = open.Select(v => Math.Max(v.Amount, 1)).ToArray();
@@ -387,9 +382,14 @@ public static class Miners
         public double Sum(double[] amounts)
         {
             var sum = 0.0;
-            for (var i = 0; i < amounts.Length; i++)
+            var (low, high) = (_low, _high);
+            for (var i = 0; low != 0; i++, low >>= 1)
             {
-                sum += Has(i) ? amounts[i] : 0;
+                sum += (low & 1) != 0 ? amounts[i] : 0;
+            }
+            for (var i = 64; high != 0; i++, high >>= 1)
+            {
+                sum += (high & 1) != 0 ? amounts[i] : 0;
             }
             return sum;
         }
