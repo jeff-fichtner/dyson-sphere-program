@@ -2,7 +2,7 @@
 # control answers, and loads a save when one is named, once the game says its saves are in that folder. The
 # game stays out of the player's way: a window behind the others, without sound, below normal priority. The mod
 # keeps it from reporting to the player's Steam account or the Milky Way. publish-mod.ps1 -BepInEx … -Port … -DocumentsFolder …
-# makes the folder ready first. Prints the process id, which is what to stop it by.
+# makes the folder ready first. It isn't started while any program runs from a Steam library folder. Prints the process id, which is what to stop it by.
 param(
     # The test game's folder: it holds BepInEx, and gets unity.log and pid.txt.
     [Parameter(Mandatory)][string]$Folder,
@@ -15,6 +15,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . $PSScriptRoot/read-env.ps1
+. $PSScriptRoot/steam-programs.ps1
 $game = Join-Path (Get-Setting 'DSP_INSTALL') 'DSPGAME.exe'
 $Folder = (Resolve-Path $Folder).Path
 $loader = Join-Path $Folder 'BepInEx/core/BepInEx.Preloader.dll'
@@ -65,6 +66,7 @@ if (Test-Answering)
 {
     throw "A game already answers at $address"
 }
+Assert-NoSteamProgram
 $free = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
 if ($free -lt $FreeGigabytes)
 {

@@ -1,7 +1,8 @@
 # Tries the live tools in the game itself, in one go: makes a test game with a mod folder, saves and settings of
 # its own, puts a copy of a save into it, starts it, goes through the steps of tools/live-play/try-tools.mjs, and
 # stops it. The results and pictures go into the test game's results folder. The save named is only read.
-# start-test-game.ps1 says what it refuses to start over: too little memory, or saves that aren't its own.
+# Nothing is done while any program runs from a Steam library folder, a game of the player's or a test game.
+# start-test-game.ps1 says what else it refuses: too little memory, or saves that aren't its own.
 param(
     # A save file to copy: one with a planet that is built on and with the player on it.
     [Parameter(Mandatory)][string]$Save,
@@ -19,6 +20,8 @@ $ErrorActionPreference = 'Stop'
 $Save = (Resolve-Path $Save).Path
 Set-Location $PSScriptRoot
 . ./read-env.ps1
+. ./steam-programs.ps1
+Assert-NoSteamProgram
 $Folder = [IO.Path]::GetFullPath($Folder, $PSScriptRoot)
 $loader = Join-Path $Folder 'BepInEx'
 if (-not (Test-Path (Join-Path $loader 'core/BepInEx.dll')))

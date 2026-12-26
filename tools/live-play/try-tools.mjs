@@ -1,9 +1,11 @@
 // Tries the live tools in a running test game, one step after another, and writes what each one did:
 //   node tools/live-play/try-tools.mjs <results folder> [step name …]
-// try-live-tools.ps1 starts the game for it. It changes the open game freely, so it wants a copy of a save.
+// try-live-tools.ps1 starts the game for it. It changes the open game freely, so it refuses every game but a test game
+// that keeps to itself (test-game.mjs).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { proveTestGame } from "./test-game.mjs";
 
 const DEPOT = "Depot Mk.I";
 const BELT = "Conveyor Belt Mk.I";
@@ -411,6 +413,7 @@ async function* freePlaces(call) {
 async function main() {
   const [folder, ...only] = process.argv.slice(2);
   must(folder, "name a folder for the results");
+  await proveTestGame();
   const { call, sleep, log } = await import("./live.mjs");
   fs.mkdirSync(folder, { recursive: true });
   const results = [];

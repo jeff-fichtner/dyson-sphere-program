@@ -193,7 +193,8 @@ it. Steam has to be running, and shows the game as being played.
 pwsh ./try-live-tools.ps1 -Save <save file>
 ```
 
-does all of that with a copy of a save, tries the live tools one after another, and stops the game. What each step did is in
+does all of that with a copy of a save, tries the live tools one after another, and stops the game. It starts
+nothing while any program runs from a Steam library folder. What each step did is in
 `live-test/try-tools/results`. Without the game, `./check.ps1 -Real` runs many of the tools on a copy of a save.
 
 ## Checks
