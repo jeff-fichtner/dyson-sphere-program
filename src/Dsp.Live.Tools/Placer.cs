@@ -345,7 +345,8 @@ namespace Dsp.Live.Tools
                 }
                 return false;
             }
-            if (Here.Player.package.TakeItem(item.ID, 1, out _) == 0)
+            // The order itself takes the item from the player.
+            if (Here.Player.package.GetItemCount(item.ID) == 0)
             {
                 throw new ToolException($"The player doesn't carry a {item.name}");
             }
