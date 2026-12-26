@@ -6,7 +6,8 @@ in the game.
 
 **F8** shortens it to the titles, then hides it, then brings it back.
 
-It sits at the top left, under the research queue and beside the list of Dark Fog bases, and moves aside with that list. The
+It sits at the top left, under the research queue and beside the list of Dark Fog bases, and moves aside with that list; while the
+game's attack alarm shows, it drops below that. The
 mouse goes through it and the game's windows open over it. It is gone while the tech tree, star map, dashboard, Dyson editor
 or menu is open, while you lay a blueprint, on the combat screen, and when the mecha is down.
 
