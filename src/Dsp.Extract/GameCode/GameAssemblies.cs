@@ -91,6 +91,10 @@ internal sealed class GameAssemblies : AssemblyLoadContext
         AssemblyNameReference? own = null;
         foreach (var type in module.GetTypes())
         {
+            if (SharesReferences(type))
+            {
+                LayOutInOrder(type);
+            }
             var saves = type.Methods.Any(m => m.Parameters.Any(p => p.ParameterType.Name is nameof(BinaryReader) or nameof(BinaryWriter)));
             foreach (var method in type.Methods)
             {
@@ -122,6 +126,28 @@ internal sealed class GameAssemblies : AssemblyLoadContext
         module.Write(stream);
         stream.Position = 0;
         return LoadFromStream(stream);
+    }
+
+    /// <summary>
+    /// Whether a struct keeps a reference and a number in the same place, which .NET refuses to load and the
+    /// game's runtime allows. Steam's network options do, and the game's code holds them without using them here.
+    /// </summary>
+    private static bool SharesReferences(TypeDefinition type)
+    {
+        var fields = type.Fields.Where(f => !f.IsStatic).ToList();
+        return type.IsValueType
+            && type.IsExplicitLayout
+            && fields.Any(f => !f.FieldType.IsValueType && !f.FieldType.IsPointer)
+            && fields.GroupBy(f => f.Offset).Any(g => g.Count() > 1);
+    }
+
+    private static void LayOutInOrder(TypeDefinition type)
+    {
+        type.IsSequentialLayout = true;
+        foreach (var field in type.Fields)
+        {
+            field.Offset = -1;
+        }
     }
 
     /// <summary>What a type writes to a save is never part of "every method".</summary>

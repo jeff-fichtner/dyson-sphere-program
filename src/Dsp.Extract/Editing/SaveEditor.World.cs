@@ -42,16 +42,57 @@ public sealed partial class SaveEditor
     /// <summary>
     /// Both copies come from the game's code, so comparing them can't show something it lost on the
     /// way: what the save holds is read from it and from the unedited copy, and has to be the same.
+    /// Left out is what the game works out anew when it loads: a technology's last level and cost come
+    /// from its own tables, and vein groups close up where one has run out.
     /// </summary>
     private void RefuseLost(string source, string unedited)
     {
         var inspector = new SaveInspector(reader, data);
-        var had = inspector.Save(source);
-        RefuseUnlike("the player, what they carry or the research", had, inspector.Save(unedited));
+        var (from, to) = (SaveCopy.Open(reader, source), SaveCopy.Open(reader, unedited));
+        var had = inspector.Save(from);
+        RefuseUnlike("the player, what they carry or the research", OfTheSave(had), OfTheSave(inspector.Save(to)));
         foreach (var planet in had.Planets.Select(p => p.Planet))
         {
-            RefuseUnlike($"the veins of planet {planet}", inspector.Veins(source, planet), inspector.Veins(unedited, planet));
-            RefuseUnlike($"the buildings of planet {planet}", inspector.Buildings(source, planet, null, null), inspector.Buildings(unedited, planet, null, null));
+            RefuseUnlike($"the veins of planet {planet}", OfTheSave(inspector.Veins(from, planet)), OfTheSave(inspector.Veins(to, planet)));
+            RefuseUnlike($"the buildings of planet {planet}", inspector.Buildings(from, planet, null, null), inspector.Buildings(to, planet, null, null));
+        }
+    }
+
+    private static SaveView OfTheSave(SaveView view)
+    {
+        return view with
+        {
+            Queue = [.. view.Queue.Select(r => r with { LastLevel = 0, HashNeeded = 0 })],
+            ResearchStarted = [.. view.ResearchStarted.Select(r => r with { LastLevel = 0, HashNeeded = 0 })],
+        };
+    }
+
+    private static List<VeinGroupView> OfTheSave(IReadOnlyList<VeinGroupView> veins)
+    {
+        return [.. veins.Select(v => v with { VeinGroup = 0 })];
+    }
+
+    /// <summary>The edits still to be made, with the vein groups they name under the numbers the game has given them in the new file.</summary>
+    private List<SaveEdit> Renumbered(IReadOnlyList<SaveEdit> edits, string before, string after)
+    {
+        if (edits.All(e => e.VeinGroup is null))
+        {
+            return [.. edits];
+        }
+        var (old, now) = (SaveCopy.Open(reader, before), SaveCopy.Open(reader, after));
+        return [.. edits.Select(e => e is { VeinGroup: int number, Planet: int planet } ? e with { VeinGroup = Number(planet, number) } : e)];
+
+        int Number(int planet, int number)
+        {
+            if (old.Map.Parts.All(p => p.Kind != SavePartKind.Veins || p.Planet != planet))
+            {
+                return number;
+            }
+            var veins = old.Part<VeinsPart>(SavePartKind.Veins, planet).Records.Where(v => v.Id != 0 && v.Group == number).Select(v => v.Id).ToHashSet();
+            var same = now.Part<VeinsPart>(SavePartKind.Veins, planet).Records.FirstOrDefault(v => veins.Contains(v.Id));
+            return same is not null || veins.Count == 0
+                ? same?.Group ?? number
+                : throw new KeyNotFoundException($"Vein group {number} on planet {planet} is gone after the edits before this one");
         }
     }
 

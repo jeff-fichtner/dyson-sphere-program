@@ -8,6 +8,8 @@ using UnityEngine;
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnVeinReformed")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnRemovePit")]
 [assembly: DoesNothing("UICursor", "SetCursor")]
+[assembly: DoesNothing("DysonShell", "GenerateModelObjects")]
+[assembly: DoesNothing("PlanetATField", "RecalculatePhysicsShape")]
 [assembly: DoesNothing("FactoryModel", "*")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnBuild")]
 [assembly: DoesNothing("UIItemup", "Up")]
@@ -59,6 +61,7 @@ public static class GameStandIns
         Set(nameof(Player.protoId), protoId);
         Set(nameof(Player.gameObject), body);
         Set(nameof(Player.transform), body.transform);
+        Set(nameof(Player.mechaArmorModel), UnityObjects.AddPart(body, typeof(MechaArmorModel)));
         Set(nameof(Player.mecha), new Mecha());
         player.mecha.Init(gameData, player);
         Set(nameof(Player.deliveryPackage), new DeliveryPackage());

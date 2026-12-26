@@ -36,7 +36,16 @@ public sealed partial class SaveEditor(SaveProgressReader reader, GameData data,
             for (var i = 0; i < stages.Count; i++)
             {
                 var from = i == 0 ? source : files[i - 1];
-                made.Add(IsMadeByTheGame(stages[i][0]) ? MakeByTheGame(from, files[i], stages[i]) : MakeInPlace(from, files[i], stages[i]));
+                if (!IsMadeByTheGame(stages[i][0]))
+                {
+                    made.Add(MakeInPlace(from, files[i], stages[i]));
+                    continue;
+                }
+                made.Add(MakeByTheGame(from, files[i], stages[i]));
+                for (var later = i + 1; later < stages.Count; later++)
+                {
+                    stages[later] = Renumbered(stages[later], from, files[i]);
+                }
             }
             var changes = made.SelectMany(m => m.Changes).ToList();
             if (changes.Count == 0)

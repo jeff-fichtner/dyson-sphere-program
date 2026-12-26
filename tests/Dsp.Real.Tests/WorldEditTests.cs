@@ -272,6 +272,49 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         }
     }
 
+    [Fact]
+    public void ASaveWithADestroyedMecha_TakesABuildingAndKeepsThePlayerWhereTheyAre()
+    {
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var destroyed = Changed(Save, copy => copy.Part<PlayerPlacePart>(SavePartKind.PlayerPlace).Alive = false);
+
+        var edited = Edit(destroyed, Add(planet, latitude, longitude));
+
+        var place = SaveCopy.Open(Reader, edited.Path).Part<PlayerPlacePart>(SavePartKind.PlayerPlace);
+        Assert.False(place.Alive);
+        Assert.Equal(SaveCopy.Open(Reader, Save).Part<PlayerPlacePart>(SavePartKind.PlayerPlace).Position, place.Position);
+        var refused = Assert.Throws<InvalidOperationException>(() => Edit(destroyed, new SaveEdit { Kind = SaveEditKind.Move, Planet = planet }));
+        Assert.Contains("mecha is destroyed", refused.Message, StringComparison.Ordinal);
+    }
+
+    /// <summary>The game closes the gap a vein group leaves when it runs out, so the numbers after it change under the edits still to come.</summary>
+    [Fact]
+    public void AVeinGroupNamedAfterAnEditTheGameMakes_IsStillTheSameOne()
+    {
+        const int Amount = 12_345;
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var groups = _inspector.Veins(Save, planet);
+        var (gone, wanted) = (groups[0], groups[^1]);
+        var withGap = Changed(Save, copy =>
+        {
+            foreach (var vein in copy.Part<VeinsPart>(SavePartKind.Veins, planet).Records.Where(v => v.Group == gone.VeinGroup))
+            {
+                vein.Id = 0;
+            }
+        });
+
+        var edited = Edit(withGap, Add(planet, latitude, longitude), new SaveEdit { Kind = SaveEditKind.Veins, Planet = planet, VeinGroup = wanted.VeinGroup, Amount = Amount });
+
+        var after = _inspector.Veins(edited.Path, planet);
+        var changed = Assert.Single(after, v => v.Latitude == wanted.Latitude && v.Longitude == wanted.Longitude);
+        Assert.NotEqual(wanted.VeinGroup, changed.VeinGroup);
+        Assert.Equal(Amount, changed.Amount);
+        Assert.Equal(groups.Count - 1, after.Count);
+        Assert.Equal(groups.Skip(1).SkipLast(1).Select(v => v.Amount), after.SkipLast(1).Select(v => v.Amount));
+    }
+
     /// <summary>A server that stays running mustn't keep Steam from updating the game.</summary>
     [Fact]
     public void TheGamesFiles_AreFreeOnceAnEditIsMade()
