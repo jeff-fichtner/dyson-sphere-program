@@ -200,6 +200,47 @@ public partial class LiveToolTests(LiveSaveFixture save, ITestOutputHelper outpu
     }
 
     [Fact]
+    public void ABeltThatComesBackOnItself_IsRefusedBeforeAnythingIsOrdered()
+    {
+        var (latitude, longitude) = save.Place();
+        var there = At(latitude, longitude + 5);
+
+        var back = Call("belt", new { item = Belt, path = new object[] { At(latitude, longitude), there, At(latitude, longitude + 2) }, instant = true });
+        var round = Call("belt", new { item = Belt, path = new object[] { At(latitude, longitude), there, At(latitude + 3, longitude + 5) }, checkOnly = true, instant = true });
+
+        Assert.False(Flag(back, "accepted"), back.ToJsonString());
+        Assert.Contains("Collide", back.ToJsonString(), StringComparison.Ordinal);
+        Assert.True(Flag(round, "accepted"), round.ToJsonString());
+    }
+
+    [Fact]
+    public void AMarkersNote_IsCopiedWithIt()
+    {
+        var (latitude, longitude) = save.Place();
+        var beacon = save.Build("Holo Beacon", latitude, longitude);
+
+        Call("marker", new { id = beacon, note = "Mind the gap" });
+        var copy = Call("save_blueprint", new { ids = new[] { beacon } });
+
+        Assert.Single(copy["buildings"]!.AsObject());
+    }
+
+    [Fact]
+    public void AnOrderOfResearchThatCannotBe_ChangesNothing()
+    {
+        const string SailLife = "3101";
+        const string LongerSailLife = "3102";
+        const string DroneEngine = "2603";
+        Call("queue_research", new { names = new[] { LongerSailLife } });
+        var before = Call("research_queue").ToJsonString();
+
+        save.Game.Refusal("research_queue", new { remove = new[] { DroneEngine }, first = new[] { LongerSailLife, SailLife } });
+
+        Assert.Equal(before, Call("research_queue").ToJsonString());
+        Call("research_queue", new { remove = new[] { LongerSailLife } });
+    }
+
+    [Fact]
     public void ACallThatWouldDoNothing_IsRefused()
     {
         var fleet = save.Game.Refusal("fleet", new { order = "launch" });

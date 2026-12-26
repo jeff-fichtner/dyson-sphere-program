@@ -206,6 +206,11 @@ namespace Dsp.Live.Tools
             if (note != null)
             {
                 factory.WriteMarkerComment(number, note);
+                if (marker.todo != null)
+                {
+                    // One colour for each letter, as the window writes them; copying a beacon reads as many.
+                    marker.todo.contentColorIndex = Enumerable.Repeat((short)-1, note.Length).ToArray();
+                }
             }
             if (tags != null)
             {

@@ -20,6 +20,7 @@ namespace Dsp.Live.Tools
         private const float Joins = 0.6f;
 
         private readonly int _tilt;
+        private readonly List<Vector3> _planned = new List<Vector3>();
 
         public BeltLayer(ItemProto belt, int lean)
         {
@@ -64,6 +65,7 @@ namespace Dsp.Live.Tools
             var pieces = 0;
             var needed = 0;
             var ends = new List<object>();
+            _planned.Clear();
             Start(places[0]);
             for (var i = 1; i < places.Count; i++)
             {
@@ -90,6 +92,7 @@ namespace Dsp.Live.Tools
                 {
                     ends.Add(End(buildPreviews[buildPreviews.Count - 1], castObjectId));
                 }
+                _planned.AddRange(buildPreviews.Select(p => p.lpos));
                 GoOnFromHere();
             }
             return new Checked(wrong.Count == 0, ways, pieces, needed, Previews.Objections(wrong), ends);
@@ -163,9 +166,27 @@ namespace Dsp.Live.Tools
             tmpPackage = Hands.Copy(player.package);
             tmpInhandId = handItem.ID;
             tmpInhandCount = Most;
-            var isGood = Try(place, way, isLast);
+            var isGood = Try(place, way, isLast) & !MeetsItself(isLast);
             var wrong = buildPreviews.Count(p => p.condition != EBuildCondition.Ok);
             return isGood ? 0 : Math.Max(wrong, 1);
+        }
+
+        /// <summary>
+        /// Marks the pieces that would lie on an earlier stretch of the same belt, which the game can't see before it is
+        /// ordered. The first piece is the end of the stretch before, and the belt's own end may join it.
+        /// </summary>
+        private bool MeetsItself(bool isLast)
+        {
+            var on = buildPreviews
+                .Skip(1)
+                .Take(buildPreviews.Count - (isLast ? 2 : 1))
+                .Where(p => _planned.Any(laid => (laid - p.lpos).magnitude < Joins))
+                .ToList();
+            foreach (var piece in on)
+            {
+                piece.condition = EBuildCondition.Collide;
+            }
+            return on.Count > 0;
         }
 
         private bool Try(BeltPlace place, int way, bool isLast)

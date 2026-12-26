@@ -26,7 +26,6 @@ namespace Dsp.Live.Tools
             [Arg("True turns the laser on")] bool? laser = null,
             [Arg("How the laser fires: auto, manual or both")] string? laserMode = null)
         {
-            const int Manual = 2;
             const int Auto = 1;
             var player = Here.Player;
             var mecha = player.mecha;
@@ -63,8 +62,9 @@ namespace Dsp.Live.Tools
             mecha.ammoSelectSlotState = ammo;
             mecha.laserActive = laserThen;
             mecha.laserActiveState = beam;
-            if ((slotThen > 0 && ammo == Manual) || (laserThen && beam == Manual))
+            if ((slotThen > 0 && ammo != Auto) || (laserThen && beam != Auto))
             {
+                // The mouse fires one thing at a time, and a weapon on both fires by the mouse too.
                 mecha.bombActive = false;
             }
             player.combatState = combat ?? player.combatState;

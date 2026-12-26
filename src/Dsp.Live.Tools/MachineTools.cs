@@ -696,7 +696,13 @@ namespace Dsp.Live.Tools
                 }
                 if (count > have)
                 {
-                    have += Exchange.Take(item, count - have, out var inc);
+                    var added = Exchange.Take(item, count - have, out var inc);
+                    if (added == 0)
+                    {
+                        // Writing would clear what a turret has in its chamber.
+                        return have;
+                    }
+                    have += added;
                     points += inc;
                 }
                 else if (count < have)

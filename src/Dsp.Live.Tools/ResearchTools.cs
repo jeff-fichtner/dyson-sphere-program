@@ -58,6 +58,29 @@ namespace Dsp.Live.Tools
             var history = Here.Data.history;
             var gone = Queued(remove);
             var leading = Queued(first);
+            var lost = new HashSet<int>(gone);
+            var rest = new List<int>();
+            foreach (var tech in history.techQueue.Where(t => t > 0))
+            {
+                // The queue has everything after what it needs.
+                if (lost.Contains(tech) || Needs(tech).Any(lost.Contains))
+                {
+                    lost.Add(tech);
+                }
+                else
+                {
+                    rest.Add(tech);
+                }
+            }
+            var planned = leading.Where(rest.Contains).Concat(rest).Distinct().ToList();
+            for (var i = 0; i < planned.Count; i++)
+            {
+                var early = planned.Skip(i + 1).FirstOrDefault(Needs(planned[i]).Contains);
+                if (early > 0)
+                {
+                    throw new ToolException($"{LDB.techs.Select(planned[i]).name} needs {LDB.techs.Select(early).name} first");
+                }
+            }
             foreach (var tech in gone)
             {
                 // What needs research that goes has gone with it.
@@ -74,17 +97,6 @@ namespace Dsp.Live.Tools
                     .Concat(Enumerable.Range(0, history.techQueue.Length))
                     .Distinct()
                     .ToArray();
-                var queue = order.Select(i => history.techQueue[i]).ToArray();
-                for (var i = 0; i < queue.Length; i++)
-                {
-                    var early = queue[i] == 0
-                        ? 0
-                        : queue.Skip(i + 1).FirstOrDefault(later => later > 0 && LDB.techs.Select(queue[i]).PreTechs.Concat(LDB.techs.Select(queue[i]).PreTechsImplicit).Contains(later));
-                    if (early > 0)
-                    {
-                        throw new ToolException($"{LDB.techs.Select(queue[i]).name} needs {LDB.techs.Select(early).name} first");
-                    }
-                }
                 history.SortTechQueue(order);
             }
             if (pause == true)
@@ -96,6 +108,12 @@ namespace Dsp.Live.Tools
                 history.ResumeTechQueue();
             }
             return new { paused = history.currentTech == 0 && history.techQueue[0] > 0, queue = history.techQueue.Where(t => t > 0).Select(t => Progress(history, t)) };
+
+            static List<int> Needs(int tech)
+            {
+                var proto = LDB.techs.Select(tech);
+                return proto.PreTechs.Concat(proto.PreTechsImplicit).ToList();
+            }
 
             // All names are looked up before anything changes.
             List<int> Queued(string[]? names)
