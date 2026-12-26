@@ -131,12 +131,13 @@ live control shows it as it is.
 - [ ] The camera and the open view: planet, star map, Dyson sphere editor. Missing.
 
 ## 7. The mod itself
-- [ ] Start a test game with its own mods and saves, and load a save in it. Exists (`start-test-game.ps1`: it
-      refuses when the game would use the player's own saves or leave too little memory).
+- [x] Start a test game with its own mods and saves, and load a save in it. Works (`start-test-game.ps1`: it
+      refuses when the game would use the player's own saves or leave too little memory, and nothing
+      done in it reaches the player's Steam account or the Milky Way).
 - [ ] One generic way to read and set any field or property of any game object by name, and call
       any method, for whatever the dedicated tools don't cover yet. Works (`get_value`, `set_value`, `call_function`; `find_members`
       untested).
 - [x] New tools go into the running game without a restart. Works (`reload_tools`).
-- [ ] A live feed of game events (built, removed, research done, Dark Fog attack, power short)
-      instead of polling. Exists (`events`: what came after the last number seen, waiting up to 5 minutes for something to happen).
+- [x] A live feed of game events (built, removed, research done, Dark Fog attack, power short)
+      instead of polling. Works (`events`: what came after the last number seen, waiting up to 5 minutes for something to happen).
 - [ ] Results that say exactly what happened, read after the game has applied it. Missing.

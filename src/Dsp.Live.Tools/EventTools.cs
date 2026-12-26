@@ -142,24 +142,12 @@ namespace Dsp.Live.Tools
             }
 
             [HarmonyPostfix]
-            [HarmonyPatch(typeof(GameScenarioLogic), nameof(GameScenarioLogic.NotifyOnVeinExhausted))]
-            private static void VeinRanOut()
+            [HarmonyPatch(typeof(CustomCharts), nameof(CustomCharts.NotifyOnVeinExhausted))]
+            private static void VeinRanOut(int planetAstroId, int veinGroupIndex)
             {
-                Add("vein", "A vein ran out");
-            }
-
-            [HarmonyPostfix]
-            [HarmonyPatch(typeof(GameScenarioLogic), nameof(GameScenarioLogic.NotifyOnLandPlanet))]
-            private static void Landed(PlanetData planet)
-            {
-                Add("landed", On(planet.id));
-            }
-
-            [HarmonyPostfix]
-            [HarmonyPatch(typeof(GameScenarioLogic), nameof(GameScenarioLogic.NotifyOnLaunchFromPlanet))]
-            private static void Left(PlanetData planet)
-            {
-                Add("left", On(planet.id));
+                var groups = GameMain.galaxy.PlanetById(planetAstroId)?.factory?.veinGroups;
+                var ore = groups != null && veinGroupIndex > 0 && veinGroupIndex < groups.Length ? LDB.veins.Select((int)groups[veinGroupIndex].type)?.name : null;
+                Add("vein", $"{ore ?? "A vein"} ran out on {On(planetAstroId)}, group {veinGroupIndex}");
             }
 
             [HarmonyPostfix]
@@ -177,7 +165,7 @@ namespace Dsp.Live.Tools
             }
         }
 
-        /// <summary>Looks at what the game gives no notice of: a grid that can't feed its machines, and a base that sends units.</summary>
+        /// <summary>Looks at what the game gives no notice of: a grid that can't feed its machines, a base that sends units, and which planet the player is on.</summary>
         private sealed class Watch : MonoBehaviour
         {
             private const float Seconds = 1;
@@ -185,6 +173,9 @@ namespace Dsp.Live.Tools
             private readonly HashSet<(int Planet, int Network)> _short = new HashSet<(int Planet, int Network)>();
             private readonly HashSet<(int Planet, int Base)> _attacking = new HashSet<(int Planet, int Base)>();
             private GameData? _data;
+
+            /// <summary>The planet the player walks or flies on; 0 out in space.</summary>
+            private int? _on;
             private float _next;
 
             private void Update()
@@ -199,16 +190,35 @@ namespace Dsp.Live.Tools
                     _data = GameMain.data;
                     _short.Clear();
                     _attacking.Clear();
+                    _on = null;
                 }
                 if (_data == null || DSPGame.IsMenuDemo || !GameMain.isRunning)
                 {
                     return;
                 }
+                LookAtThePlayer(_data);
                 for (var i = 0; i < _data.factoryCount; i++)
                 {
                     LookAtPower(_data.factories[i]);
                     LookAtBases(_data.factories[i]);
                 }
+            }
+
+            private void LookAtThePlayer(GameData data)
+            {
+                var on = data.mainPlayer.movementState < EMovementState.Sail ? data.localPlanet?.id ?? 0 : 0;
+                if (_on is int before && before != on)
+                {
+                    if (before > 0)
+                    {
+                        Add("left", On(before));
+                    }
+                    if (on > 0)
+                    {
+                        Add("landed", On(on));
+                    }
+                }
+                _on = on;
             }
 
             private void LookAtPower(PlanetFactory factory)

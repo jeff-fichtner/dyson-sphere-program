@@ -174,6 +174,20 @@ builds it and puts it into the game's BepInEx folder. New tools go into a runnin
 `reload_tools` tool; a change to the host or the protocol needs the game closed. The mod's settings
 are in `live.json` beside it, which the script writes from `.env`.
 
+### A test game
+
+A second copy of the game with a mod folder, saves and settings of its own, so that nothing is tried on the
+player's:
+
+```
+pwsh ./publish-mod.ps1 -BepInEx <folder>/BepInEx -Port <port> -DocumentsFolder <folder>/documents
+pwsh ./start-test-game.ps1 -Folder <folder> -Save <save>
+```
+
+`<folder>` holds a BepInEx of its own; saves go to `documents/Dyson Sphere Program/Save` in it. The game runs
+in a window behind the others, without sound. Achievements, leaderboards and the Milky Way get nothing from
+it. Steam has to be running, and shows the game as being played.
+
 ## Checks
 
 `pwsh ./check.ps1` runs formatting, a build with warnings as errors, and the unit tests.

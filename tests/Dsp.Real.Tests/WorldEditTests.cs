@@ -188,6 +188,22 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         Assert.Equal(0, collector.Latitude, 0.1);
     }
 
+    /// <summary>A wind turbine carries the power it makes, as towers do.</summary>
+    [Fact]
+    public void WhatStandsWithoutPowerAfterARemoval_IsNamed()
+    {
+        var (planet, first) = OnTheFirstPlanetThatTakes(new SaveEdit { Kind = SaveEditKind.Add, Latitude = 10, Longitude = 20, Within = 100, Item = "Wind Turbine" });
+        var turbine = _inspector.Buildings(first.Path, planet, null, null).Single();
+        var built = Edit(first.Path, Add(planet, turbine.Latitude, turbine.Longitude + 2) with { Within = 10 });
+        var machine = Assert.Single(Machines(built.Path, planet)).Id;
+
+        var removed = Edit(built.Path, new SaveEdit { Kind = SaveEditKind.Remove, Planet = planet, BuildingIds = [turbine.Id], Discard = true });
+
+        var cutOff = Assert.Single(removed.Changes, c => c.What == "left without power");
+        Assert.Contains("Assembling Machine Mk.I", cutOff.Where, StringComparison.Ordinal);
+        Assert.Contains(machine.ToString(System.Globalization.CultureInfo.InvariantCulture), System.Text.Json.JsonSerializer.Serialize(cutOff.New), StringComparison.Ordinal);
+    }
+
     /// <summary>Its ships and those bound for it are other planets' business too.</summary>
     [Fact]
     public void AnInterstellarStation_IsTakenDown()

@@ -21,6 +21,7 @@ internal static class BuildingEdits
         var all = tool.WithWhatComesDown(edit.Buildings);
         var kinds = all.ToDictionary(id => id, id => ItemOf(factory, id));
         var litter = ground.Game.trashSystem.trashCount;
+        var powered = OnAGrid(factory);
         foreach (var id in all)
         {
             if (edit.Discard)
@@ -38,6 +39,20 @@ internal static class BuildingEdits
             throw new InvalidOperationException($"What comes back doesn't fit the inventory: {left} stacks would lie on the ground. Make room first, remove fewer, or discard it");
         }
         changes.AddRange(Grouped(edit.Planet, all.Select(id => (kinds[id], id)), "removed", (count, ids) => (new { count, ids }, null)));
+        var cutOff = powered.Except(all).Except(OnAGrid(factory)).Select(id => (ItemOf(factory, id), id));
+        changes.AddRange(Grouped(edit.Planet, cutOff, "left without power", (count, ids) => (null, new { count, ids })));
+    }
+
+    /// <summary>The buildings that use power and are on a grid with something that gives it.</summary>
+    private static List<int> OnAGrid(PlanetFactory factory)
+    {
+        var power = factory.powerSystem;
+        return [.. Buildings(factory).Where(id =>
+        {
+            var consumer = factory.entityPool[id].powerConId;
+            var grid = consumer > 0 ? power.netPool[power.consumerPool[consumer].networkId] : null;
+            return grid is not null && grid.generators.Count + grid.accumulators.Count + grid.exchangers.Count > 0;
+        })];
     }
 
     public static void Add(PlanetUnderfoot ground, AddBlueprint edit, List<SaveChange> changes)

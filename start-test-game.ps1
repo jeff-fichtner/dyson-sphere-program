@@ -1,7 +1,7 @@
 # Starts a second copy of the game with a mod folder, saves and settings of its own, waits until its live
 # control answers, and loads a save when one is named, once the game says its saves are in that folder. The
-# game stays out of the player's way: a window behind the others, without sound, below normal priority, and
-# nothing sent to the Milky Way. publish-mod.ps1 -BepInEx … -Port … -DocumentsFolder …
+# game stays out of the player's way: a window behind the others, without sound, below normal priority. The mod
+# keeps it from reporting to the player's Steam account or the Milky Way. publish-mod.ps1 -BepInEx … -Port … -DocumentsFolder …
 # makes the folder ready first. Prints the process id, which is what to stop it by.
 param(
     # The test game's folder: it holds BepInEx, and gets unity.log and pid.txt.
@@ -70,7 +70,7 @@ else
 $quiet = @(
     @('Video', 'ResolutionWidth', '1280'), @('Video', 'ResolutionHeight', '720'), @('Video', 'DisplayMode', '3'), @('Video', 'MaxFPS', '30'), @('Video', 'VSync', '0'),
     @('Audio', 'GameMainVolume', '0'),
-    @('Gameplay', 'DataUploadToTheMilkyWay', '0'), @('Gameplay', 'BackgroundPause', '0'))
+    @('Gameplay', 'DataUploadToTheMilkyWay', '2'), @('Gameplay', 'BackgroundPause', '0'))
 foreach ($setting in $quiet)
 {
     $part, $name, $value = $setting
@@ -140,6 +140,11 @@ while (-not (Test-Answering))
 }
 Move-Behind
 
+if (-not (Invoke-RestMethod "$address/health").nothingGoesOut)
+{
+    Stop-Process -Id $started.Id
+    throw "The mod in $Folder would let this game report to the player's Steam account and the Milky Way, so the game was stopped; publish the mod again"
+}
 $used = (Invoke-Tool 'get_value' @{ path = 'GameConfig.gameSaveFolder' } | ConvertFrom-Json).value
 $own = Join-Path $documents 'Save'
 if (-not $used -or [IO.Path]::GetFullPath($used).TrimEnd('\', '/') -ne [IO.Path]::GetFullPath($own).TrimEnd('\', '/'))
