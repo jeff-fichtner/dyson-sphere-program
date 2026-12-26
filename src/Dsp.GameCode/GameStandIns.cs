@@ -12,6 +12,8 @@ using UnityEngine;
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnAddTrash")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnPlanetNameChange")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnPlanDysonShell")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnUnlockRecipe")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnUnlockTech")]
 [assembly: DoesNothing("UICursor", "SetCursor")]
 [assembly: DoesNothing("VFInput", "*")]
 [assembly: DoesNothing("NearColliderLogic", "UpdateCursorNear")]
