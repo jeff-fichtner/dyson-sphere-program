@@ -1,4 +1,8 @@
 <Solution>
+  <Project Path="src/Dsp.Chores.Mod/Dsp.Chores.Mod.csproj" />
+  <Project Path="src/Dsp.Chores/Dsp.Chores.csproj" />
+  <Project Path="src/Dsp.Guide.Mod/Dsp.Guide.Mod.csproj" />
+  <Project Path="src/Dsp.Guide/Dsp.Guide.csproj" />
   <Project Path="src/Dsp.Live.Host/Dsp.Live.Host.csproj" />
   <Project Path="src/Dsp.Live.Protocol/Dsp.Live.Protocol.csproj" />
   <Project Path="src/Dsp.Live.Tools/Dsp.Live.Tools.csproj" />

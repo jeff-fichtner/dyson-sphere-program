@@ -1,0 +1,236 @@
+{
+  // The guide's judgment: what a good player has at each point, and what follows what. Everything counted (costs, rates, what stands,
+  // what is short) comes from the game. Things are named by the game's own numbers; the name beside each is for the reader, and a test
+  // holds the two together. Rates are per minute.
+
+  // The order of the kinds of step. The first of each kind is shown before a second of any.
+  "order": ["now", "science", "power", "safety", "supply", "mission"],
+
+  // The matrices in order, and what a factory that uses each one has: labs that research, and sets a minute. A set of white matrices
+  // costs one of each, and Mission Completed takes 4,000, so 40 a minute is under two hours.
+  "packs": [
+    { "item": 6001, "name": "Electromagnetic Matrix", "labs": 4, "pace": 60, "goal": "Blue science, so research runs by itself" },
+    { "item": 6002, "name": "Energy Matrix", "labs": 8, "pace": 60, "goal": "Red science, the way to other planets" },
+    { "item": 6003, "name": "Structure Matrix", "labs": 12, "pace": 60, "goal": "Yellow science, the way to other stars" },
+    { "item": 6004, "name": "Information Matrix", "labs": 16, "pace": 45, "goal": "Purple science, for quantum chips" },
+    { "item": 6005, "name": "Gravity Matrix", "labs": 20, "pace": 45, "goal": "Green science, for photons and antimatter" },
+    { "item": 6006, "name": "Universe Matrix", "labs": 24, "pace": 40, "goal": "White science, for Mission Completed" }
+  ],
+
+  // What the first machines should bring before anything is made by machine.
+  "basics": [
+    { "item": 1101, "name": "Iron Ingot", "rate": 60, "why": "Everything is made of it." },
+    { "item": 1104, "name": "Copper Ingot", "rate": 30, "why": "For coils and circuit boards." },
+    { "item": 1005, "name": "Stone", "rate": 30, "why": "For smelters, labs and foundations." }
+  ],
+  "basicsGoal": "The first ingots, for machines that do the work",
+
+  // Research in the order that leads to Mission Completed, each with the bigger goal it serves. What a research waits for comes before
+  // it by itself. (The game writes "Mission Completed !" with a space that doesn't break.) Those with a "why" are not on the straight way and are here because of it.
+  "path": [
+    { "tech": 1001, "name": "Electromagnetism", "goal": "Getting machines to do the work" },
+    { "tech": 1401, "name": "Automatic Metallurgy", "goal": "Getting machines to do the work" },
+    { "tech": 1601, "name": "Basic Logistics System", "goal": "Getting machines to do the work", "why": "Belts and sorters, so that nothing is carried by hand." },
+    { "tech": 1201, "name": "Basic Assembling", "goal": "Getting machines to do the work" },
+    { "tech": 1002, "name": "Electromagnetic Matrix", "goal": "Getting to blue science" },
+    { "tech": 1701, "name": "Electromagnetic Drive", "goal": "Getting ready for red science" },
+    { "tech": 1411, "name": "Steel Smelting", "goal": "Getting ready for red science" },
+    { "tech": 4101, "name": "Cosmic Exploration", "goal": "Getting to other planets", "why": "It shows how much ore a planet has. Cheap." },
+    { "tech": 1412, "name": "Thermal Power", "goal": "Getting ready for red science", "why": "One plant gives as much as seven wind turbines, and burns coal." },
+    { "tech": 1402, "name": "Smelting Purification", "goal": "Getting ready for red science" },
+    { "tech": 1602, "name": "Upgraded Logistics System", "goal": "Getting ready for red science", "why": "Splitters and faster sorters." },
+    { "tech": 1102, "name": "Plasma Extract Refining", "goal": "Getting ready for red science" },
+    { "tech": 1111, "name": "Energy Matrix", "goal": "Getting to red science" },
+    { "tech": 1121, "name": "Basic Chemical Engineering", "goal": "Getting ready for yellow science" },
+    { "tech": 4102, "name": "Cosmic Exploration", "goal": "Getting to other planets", "why": "It shows the ore of every planet of this star, before you fly there." },
+    { "tech": 2902, "name": "Drive Engine", "goal": "Getting to other planets", "why": "With it the mecha flies to other planets. Titanium and silicon are seldom on the first." },
+    { "tech": 1413, "name": "Titanium Smelting", "goal": "Getting ready for yellow science" },
+    { "tech": 1403, "name": "Crystal Smelting", "goal": "Getting ready for yellow science" },
+    { "tech": 1302, "name": "Processor", "goal": "Getting ready for yellow science" },
+    { "tech": 1124, "name": "Structure Matrix", "goal": "Getting to yellow science" },
+    { "tech": 1131, "name": "Applied Superconductor", "goal": "Getting ready for purple science" },
+    { "tech": 1604, "name": "Planetary Logistics System", "goal": "Moving things without belts", "why": "Drones carry between stations on one planet." },
+    { "tech": 1414, "name": "High-Strength Titanium Alloy", "goal": "Moving things between planets" },
+    { "tech": 1605, "name": "Interstellar Logistics System", "goal": "Moving things between planets", "why": "Vessels bring titanium and silicon home by themselves." },
+    { "tech": 1312, "name": "Information Matrix", "goal": "Getting to purple science" },
+    { "tech": 1503, "name": "Solar Sail Orbit System", "goal": "Getting to the Dyson swarm" },
+    { "tech": 1504, "name": "Ray Receiver", "goal": "Getting to the Dyson swarm" },
+    { "tech": 1303, "name": "Quantum Chip", "goal": "Getting ready for green science" },
+    { "tech": 1134, "name": "Deuterium Fractionation", "goal": "Getting ready for green science", "why": "The cheap way to deuterium, for strange matter." },
+    { "tech": 1704, "name": "Gravitational Wave Refraction", "goal": "Getting ready for green science" },
+    { "tech": 2904, "name": "Drive Engine", "goal": "Getting to other stars", "why": "With it the mecha warps, on Space Warpers. Rare ore lies at other stars." },
+    { "tech": 1705, "name": "Gravity Matrix", "goal": "Getting to green science" },
+    { "tech": 1505, "name": "Planetary Ionosphere Utilization", "goal": "Getting to antimatter" },
+    { "tech": 1506, "name": "Dirac Inversion Mechanism", "goal": "Getting to antimatter" },
+    { "tech": 1507, "name": "Universe Matrix", "goal": "Getting to white science" },
+    { "tech": 1508, "name": "Mission Completed\u2006!", "goal": "Completing the mission" }
+  ],
+
+  // The recipe meant for an item where the game's first one is not it.
+  "recipes": [
+    { "item": 1120, "name": "Hydrogen", "recipe": 16, "recipeName": "Plasma Refining" },
+    { "item": 1114, "name": "Refined Oil", "recipe": 16, "recipeName": "Plasma Refining" },
+    { "item": 1121, "name": "Deuterium", "recipe": 115, "recipeName": "Deuterium Fractionation" },
+    { "item": 1122, "name": "Antimatter", "recipe": 74, "recipeName": "Mass-energy Storage" }
+  ],
+
+  // Which machine to suggest for a kind of recipe: the first one that can be built.
+  "machines": {
+    "Smelt": [2315, 2302],
+    "Assemble": [2305, 2304, 2303],
+    "Chemical": [2317, 2309],
+    "Refine": [2308],
+    "Particle": [2310],
+    "Fractionate": [2314],
+    "Research": [2901]
+  },
+  "researchLab": 2901,
+  "miner": 2301,
+  "extractor": 2307,
+  "oil": 1007,
+  "pump": 2306,
+  "collector": 2105,
+  // How many of them fit round one gas giant.
+  "collectorsRound": 40,
+  "sorter": 2011,
+  // Logs and plant fuel: no machine brings them in, so a line that needs them is made another way.
+  "gathered": [1030, 1031],
+  "tower": 2201,
+
+  // What a miner on a good spot covers.
+  "veinsPerMiner": 6,
+
+  // The most machines one step asks for, so that a step stays something to do now.
+  "atOnce": 12,
+  // Demand on top of science, for buildings and ammunition.
+  "spare": 1.25,
+  // Deuterium a minute from one fractionator with a full Mk.III belt running through it.
+  "fractionatorMakes": 18,
+  // Matrices in boxes that last this many minutes are enough for now.
+  "stockLasts": 5,
+
+  // Buildings worth a machine of their own, once assemblers and belts are there. Each from the research that opens it, and as soon as
+  // science is made by machine.
+  "buildings": [
+    { "item": 2001, "name": "Conveyor Belt Mk.I", "rate": 120, "why": "Every line takes hundreds." },
+    { "item": 2011, "name": "Sorter Mk.I", "rate": 40, "why": "Every machine takes two or three." },
+    { "item": 2303, "name": "Assembling Machine Mk.I", "rate": 10, "why": "Dozens go into every new line." },
+    { "item": 2302, "name": "Arc Smelter", "rate": 10, "why": "Dozens go into every new line." },
+    { "item": 2301, "name": "Mining Machine", "rate": 5, "why": "Every new patch takes a handful." },
+    { "item": 2201, "name": "Tesla Tower", "rate": 20, "why": "Every line takes a row of them." }
+  ],
+  // Only once this matrix is made by machine.
+  "buildingsAfter": 6001,
+  "buildingsGoal": "Buildings by machine, so you don't craft them",
+
+  "sails": {
+    // The Dyson swarm that photons for white science ask for.
+    "photon": 1208,
+    "sail": 1501,
+    "ejector": 2311,
+    "receiver": 2208,
+    "photonTech": 1505,
+    "receiverTech": 1504,
+    "ejectors": 10,
+    "receivers": 10,
+    // Megawatts of swarm for each receiver that makes photons.
+    "powerEach": 120,
+    "goal": "A Dyson swarm, for antimatter"
+  },
+
+  "power": {
+    "goal": "Power for what stands",
+    // Of all the generators can give, the share in use from which more is wanted.
+    "full": 0.9,
+    // Below this share of what machines ask for, it is the first thing to do.
+    "down": 0.5,
+    // What a new plant brings on top of what is short.
+    "spare": 1.3,
+    // Grids that take less than this many megawatts are left out: a lone pump or beacon.
+    "least": 0.5,
+    // Which generator to suggest: the first one that can be built and that this planet can feed. "fuel" is what it burns, best first.
+    "generators": [
+      { "item": 2210, "name": "Artificial Star", "fuel": [1804, 1803] },
+      { "item": 2211, "name": "Mini Fusion Power Plant", "fuel": [1802] },
+      { "item": 2204, "name": "Thermal Power Plant", "fuel": [1109, 1006, 1120, 1114] },
+      { "item": 2205, "name": "Solar Panel" },
+      { "item": 2203, "name": "Wind Turbine" }
+    ],
+    // As many plants are suggested as the planet can feed: from what it makes of their fuel and doesn't use, and from what lies in
+    // its boxes, which has to last this many minutes.
+    "fuelLasts": 60,
+    // Light or wind below this gives too little to bother.
+    "weak": 0.5,
+    "atOnce": 30,
+    "accumulator": 2206
+  },
+
+  "mecha": {
+    "goal": "Keeping your mecha going",
+    // Of a full core: below the first it is the first thing to do, below the second it is worth a step, and below the third a flight waits.
+    "empty": 0.15,
+    "low": 0.35,
+    "flight": 0.7,
+    // What to burn, best first.
+    "fuel": [1804, 1803, 1802, 1801, 1109, 1128, 1006, 1031, 1030],
+    "fuelCount": 20,
+    // Fuel in the chamber for a flight, in full cores.
+    "flightFuel": 2,
+    "warper": 1210,
+    // There, back, and one for a missed turn.
+    "warpers": 3
+  },
+
+  "safety": {
+    "goal": "Keeping the factory standing",
+    // How near a base's next attack is, of 1, from which it is worth a step, and from which it comes before the other kinds of safety.
+    "threat": 0.3,
+    "near": 0.75,
+    // Missile turrets reach whatever comes near a signal tower, wherever they stand on the planet.
+    "guided": 3005,
+    "signalTower": 3007,
+    // Turrets with something to fire that hold a side, by the level of the base.
+    "turrets": [{ "from": 0, "count": 4 }, { "from": 3, "count": 8 }, { "from": 7, "count": 14 }, { "from": 12, "count": 24 }, { "from": 20, "count": 36 }],
+    // The turret to suggest: the first one that can be built. "takes" is what each is loaded with, best first.
+    "kinds": [
+      { "item": 3002, "name": "Laser Turret", "takes": [] },
+      { "item": 3005, "name": "Missile Turret", "takes": [1611, 1610, 1609] },
+      { "item": 3001, "name": "Gauss Turret", "takes": [1603, 1602, 1601] }
+    ],
+    "load": 10,
+    // Research that has to be there before a base reaches a level.
+    "research": [
+      { "level": 0, "tech": 1801, "name": "Weapon System", "why": "Gauss turrets. The Dark Fog comes for whatever makes power." },
+      { "level": 1, "tech": 5001, "name": "Kinetic Weapon Damage", "why": "Turrets that hit harder." },
+      { "level": 3, "tech": 1806, "name": "Missile Turret", "why": "It reaches further than their units." },
+      { "level": 5, "tech": 5002, "name": "Kinetic Weapon Damage", "why": "Their units take more hits with each level." },
+      { "level": 6, "tech": 1809, "name": "Planetary Defense System", "why": "Laser turrets need no ammunition, and a shield stops what comes from space." }
+    ],
+    "shield": 3008,
+    // A hive of this level comes with ships that only a shield stops.
+    "hiveLevel": 5,
+    "hiveThreat": 0.5
+  },
+
+  "supply": {
+    "goal": "Ore that lasts",
+    // Patches in use that last fewer hours than this call for the next one.
+    "hours": 2,
+    // A patch smaller than this is not worth the way.
+    "worth": 30000,
+    "ores": [1001, 1002, 1003, 1004, 1005, 1006]
+  },
+
+  // The research that lets the mecha fly to other planets, shows their ore, lets the mecha warp, and sends things between planets.
+  "sailTech": 2902,
+  "seeTech": 4102,
+  "warpTech": 2904,
+  "shipTech": 1605,
+
+  "look": {
+    // Seconds from one look at the game to the next.
+    "every": 5,
+    // Milliseconds of a frame that reading the game may take.
+    "slice": 0.3
+  }
+}
