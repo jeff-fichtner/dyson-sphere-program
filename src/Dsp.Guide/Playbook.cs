@@ -83,6 +83,12 @@ public sealed class Playbook
 
     public LookRules Look { get; set; } = new();
 
+    /// <summary>
+    /// Newtonsoft works out which values are required the first time it reads this type, and until that is done a second
+    /// thread is told that none are. So one reads at a time.
+    /// </summary>
+    private static readonly object OneAtATime = new();
+
     public static Playbook Load(string file)
     {
         return Parse(File.ReadAllText(file), file);
@@ -94,7 +100,10 @@ public sealed class Playbook
         Playbook play;
         try
         {
-            play = JsonConvert.DeserializeObject<Playbook>(text, strict) ?? throw new InvalidDataException($"{name} is empty");
+            lock (OneAtATime)
+            {
+                play = JsonConvert.DeserializeObject<Playbook>(text, strict) ?? throw new InvalidDataException($"{name} is empty");
+            }
         }
         catch (JsonException e)
         {

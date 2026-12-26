@@ -75,7 +75,8 @@ internal sealed partial class GameReader
         for (var i = 1; i < turrets.cursor; i++)
         {
             ref var turret = ref turrets.buffer[i];
-            if (turret.id != i)
+            // A Jammer Tower slows what comes near and kills nothing, so it holds no side.
+            if (turret.id != i || turret.type == ETurretType.Disturb)
             {
                 continue;
             }

@@ -173,9 +173,8 @@ internal sealed partial class GameReader
         facts.Bag.TryGetValue(_play.Mecha.Warper, out var warpers);
         facts.Warpers = warpers + mecha.warpStorage.grids.Where(g => g.itemId == _play.Mecha.Warper).Sum(g => g.count);
 
-        // Planets are numbered from their star's number times 100; above a million are the Dark Fog's hives.
-        var target = player.navigation._indicatorAstroId;
-        var star = target is > 100 and < 1000000 ? _data.galaxy.StarById(target / 100) : null;
+        var marked = Sky.StarOf(player.navigation._indicatorAstroId);
+        var star = marked == 0 ? null : _data.galaxy.StarById(marked);
         if (star != null)
         {
             facts.HeadedFor = star.id;
