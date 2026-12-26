@@ -1,4 +1,4 @@
-# Dot-sourced by the scripts that start a test game. Get-SteamProgram gives every program that runs from a Steam
+# Dot-sourced by the scripts that start a test game, after read-env.ps1. Get-SteamProgram gives every program that runs from a Steam
 # library folder, whatever it is: the player's own game goes before a test game.
 function Get-SteamProgram
 {
@@ -37,6 +37,22 @@ public static string PathOf(int id)
         {
             [pscustomobject]@{ Id = $process.Id; Name = $process.ProcessName; Path = $path }
         }
+    }
+}
+
+# A test game's folder is written to freely, so it can't be the game's own, nor one whose documents folder is the player's.
+function Assert-TestFolder([string]$Folder)
+{
+    $full = [IO.Path]::GetFullPath($Folder).TrimEnd('\', '/') + '\'
+    $install = [IO.Path]::GetFullPath((Get-Setting 'DSP_INSTALL')).TrimEnd('\', '/') + '\'
+    $own = [Environment]::GetFolderPath('MyDocuments').TrimEnd('\', '/') + '\'
+    if ($full.StartsWith($install, [StringComparison]::OrdinalIgnoreCase) -or (Test-Path (Join-Path $full 'DSPGAME.exe')))
+    {
+        throw "$Folder is the game's own folder; a test game needs one of its own"
+    }
+    if ("$($full)documents\".StartsWith($own, [StringComparison]::OrdinalIgnoreCase))
+    {
+        throw "The test game's documents would lie in the player's own Documents folder; name another folder than $Folder"
     }
 }
 

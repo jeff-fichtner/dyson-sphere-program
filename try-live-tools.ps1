@@ -23,6 +23,7 @@ Set-Location $PSScriptRoot
 . ./steam-programs.ps1
 Assert-NoSteamProgram
 $Folder = [IO.Path]::GetFullPath($Folder, $PSScriptRoot)
+Assert-TestFolder $Folder
 $loader = Join-Path $Folder 'BepInEx'
 if (-not (Test-Path (Join-Path $loader 'core/BepInEx.dll')))
 {

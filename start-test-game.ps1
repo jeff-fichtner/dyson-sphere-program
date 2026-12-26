@@ -18,6 +18,7 @@ $ErrorActionPreference = 'Stop'
 . $PSScriptRoot/steam-programs.ps1
 $game = Join-Path (Get-Setting 'DSP_INSTALL') 'DSPGAME.exe'
 $Folder = (Resolve-Path $Folder).Path
+Assert-TestFolder $Folder
 $loader = Join-Path $Folder 'BepInEx/core/BepInEx.Preloader.dll'
 $settingsFile = Join-Path $Folder 'BepInEx/plugins/dsp-live/live.json'
 foreach ($needed in $game, $loader, $settingsFile)
