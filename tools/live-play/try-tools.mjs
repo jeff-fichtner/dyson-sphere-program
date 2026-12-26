@@ -296,19 +296,6 @@ export function stepsWith({ call, sleep, picture, evidence }) {
       },
     },
     {
-      name: "death-and-respawn",
-      time: true,
-      async run() {
-        const after = await nextEvent();
-        await call("call_function", { path: "GameMain.mainPlayer.Kill" });
-        evidence(await event(after, "mecha", ""));
-        await sleep(6000);
-        evidence(await call("respawn"));
-        await until("the mecha's return", 60, async () => (await call("mecha")).whole);
-        await picture("respawned");
-      },
-    },
-    {
       name: "save-and-load",
       time: true,
       async run() {
@@ -363,6 +350,22 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         const arrived = await call("fast_travel", { planet: other.id });
         must(arrived.arrived, text(arrived));
         await picture("fast-travel");
+      },
+    },
+    {
+      name: "death-and-respawn",
+      time: true,
+      async run() {
+        // Coming back costs metadata of the account, except in a sandbox game.
+        must((await call("game_state")).galaxy.sandbox, "sandbox-game has to run first");
+        const after = await nextEvent();
+        await call("call_function", { path: "GameMain.mainPlayer.Kill" });
+        evidence(await event(after, "mecha", ""));
+        await sleep(6000);
+        evidence(await call("respawn"));
+        evidence(await call("respawn", { how: "home" }));
+        await until("the mecha's return", 60, async () => (await call("mecha")).whole);
+        await picture("respawned");
       },
     },
     {
