@@ -131,6 +131,7 @@ public sealed partial class SaveProgressReader
         {
             SkipDigital(r, where);
         }
+        map.EndPlanet(stream.Position);
         return new SavedFactory(planetId, buildings, planned, machines, flows.Items, flows.Power, stored, inStations);
     }
 

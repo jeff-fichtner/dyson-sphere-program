@@ -130,7 +130,9 @@ internal sealed class Entity
     public Vector3f Position;
     public Rotation Rotation;
     private float _tilt;
-    private byte _state;
+
+    /// <summary>Flags, of which the highest says that the ground under the building is levelled.</summary>
+    public byte State;
     public uint PlaceBits;
     public int HashAddress;
     private readonly int[] _components = new int[SaveProgressReader.EntityComponentSince.Length];
@@ -160,7 +162,7 @@ internal sealed class Entity
         f.Vector(ref Position);
         f.Rotation(ref Rotation);
         f.Float(ref _tilt);
-        f.Byte(ref _state);
+        f.Byte(ref State);
         f.UInt(ref PlaceBits);
         f.Int(ref HashAddress);
         var left = _components.Sum();
@@ -203,6 +205,8 @@ internal sealed class EntitySign
     public ushort Icon;
     private float _number;
     private byte[] _place = [];
+
+    public float Number => _number;
 
     public byte IconKind
     {

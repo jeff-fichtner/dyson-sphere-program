@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Runs the installed game's own code outside the game. It builds against the game's files, so it needs DSP_INSTALL. -->
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GameLibraries>$(DSP_INSTALL)/DSPGAME_Data/Managed</GameLibraries>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dsp.Extract\Dsp.Extract.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(GameLibraries)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameLibraries)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(GameLibraries)/UnityEngine.PhysicsModule.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- The placement tool of the live mod: the same one that works in the running game. -->
+  <ItemGroup>
+    <Compile Include="..\Dsp.Live.Tools\BlueprintPaster.cs" Link="BlueprintPaster.cs" />
+  </ItemGroup>
+
+  <Target Name="RequireGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(DSP_INSTALL)' == ''" Text="DSP_INSTALL is not set: it is the game's install folder (see .env.example)" />
+    <Error Condition="!Exists('$(GameLibraries)/Assembly-CSharp.dll')" Text="DSP_INSTALL has no game in it: $(DSP_INSTALL)" />
+  </Target>
+
+</Project>

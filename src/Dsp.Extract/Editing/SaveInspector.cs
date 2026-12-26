@@ -13,7 +13,11 @@ public sealed class SaveInspector(SaveProgressReader reader, GameData data)
     /// <summary>The player, the inventory, the research going on, and the planets with a factory.</summary>
     public SaveView Save(string path)
     {
-        var copy = SaveCopy.Open(reader, path);
+        return Save(SaveCopy.Open(reader, path));
+    }
+
+    internal SaveView Save(SaveCopy copy)
+    {
         var place = copy.Part<PlayerPlacePart>(SavePartKind.PlayerPlace);
         var history = copy.Part<HistoryPart>(SavePartKind.History);
         var inventory = copy.Part<StoragePart>(SavePartKind.Inventory);
@@ -41,7 +45,12 @@ public sealed class SaveInspector(SaveProgressReader reader, GameData data)
     /// <summary>A planet's vein groups as they are now.</summary>
     public IReadOnlyList<VeinGroupView> Veins(string path, int planet)
     {
-        return SaveCopy.Open(reader, path).Part<VeinsPart>(SavePartKind.Veins, planet).Records
+        return Veins(SaveCopy.Open(reader, path), planet);
+    }
+
+    internal IReadOnlyList<VeinGroupView> Veins(SaveCopy copy, int planet)
+    {
+        return copy.Part<VeinsPart>(SavePartKind.Veins, planet).Records
             .Where(v => v.Id != 0)
             .GroupBy(v => v.Group)
             .OrderBy(g => g.Key)
@@ -64,7 +73,11 @@ public sealed class SaveInspector(SaveProgressReader reader, GameData data)
     /// <summary>A planet's buildings of one kind, or one building by its id, with their settings and what they hold.</summary>
     public IReadOnlyList<BuildingView> Buildings(string path, int planet, int? kind, int? id)
     {
-        var copy = SaveCopy.Open(reader, path);
+        return Buildings(SaveCopy.Open(reader, path), planet, kind, id);
+    }
+
+    internal IReadOnlyList<BuildingView> Buildings(SaveCopy copy, int planet, int? kind, int? id)
+    {
         return copy.Part<EntitiesPart>(SavePartKind.Entities, planet).Entities
             .Where(e => e.Id != 0 && (kind is null || e.Item == kind) && (id is null || e.Id == id))
             .Select(e => View(copy, planet, e))

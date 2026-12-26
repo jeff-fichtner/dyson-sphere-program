@@ -25,6 +25,8 @@ if ($Real)
     . ./read-env.ps1
     Invoke-Step 'live mod format' { dotnet format Dsp.Live.slnx --verify-no-changes }
     Invoke-Step 'live mod build' { dotnet build Dsp.Live.slnx -warnaserror --nologo -v q }
+    Invoke-Step 'game code format' { dotnet format Dsp.Game.slnx --verify-no-changes }
+    Invoke-Step 'game code build' { ./build-game-code.ps1 -To tests/Dsp.Real.Tests/bin/Debug/net10.0, src/Dsp.Mcp/bin/Debug/net10.0 }
     Invoke-Step 'real tests' { dotnet test --project tests/Dsp.Real.Tests --no-build }
 }
 

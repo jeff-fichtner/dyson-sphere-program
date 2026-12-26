@@ -14,6 +14,7 @@ choices still open are in [decisions.md](decisions.md).
 | `blueprints/imported/` | Other people's blueprints. Add a line to `imported/CREDITS.md` for each. |
 | `src/Dsp.Core/` | The blueprint format, the game data model, blueprint analysis and the production planner. |
 | `src/Dsp.Extract/` | Reads the game's own tables out of the installed game, and saves in full; `Editing/` writes changed copies of saves. |
+| `src/Dsp.GameCode/` | Runs the installed game's own code outside the game, for the save edits only it can make; built against the game's files. |
 | `src/Dsp.Mcp/` | The MCP server (`dsp-mcp`). |
 | `src/Dsp.Live.*` | The live control mod: `Protocol` (MCP and reaching game objects by name, tested without the game), `Host` (the plugin that stays loaded) and `Tools` (the tools, swapped while the game runs). |
 | `tests/` | Unit tests (`Dsp.Core.Tests`) and the suite against this machine's game (`Dsp.Real.Tests`). |
@@ -55,7 +56,8 @@ it to `.env` (gitignored) with this machine's values for the check script.
 ### Running it
 
 Claude Code runs the published copy in `server/`, so building never fights a running session
-over its files. Publish after a change, then start a new Claude Code session:
+over its files. The script builds against the installed game, found through `.env`. Publish after a
+change, then start a new Claude Code session:
 
 ```
 pwsh ./publish-server.ps1
@@ -115,6 +117,19 @@ folder yourself.
 | `Queue` | The research queue, in the order the game would accept |
 | `Veins` | What a vein group holds in all, shared over its veins as they are now |
 | `Building` | A machine's or lab's recipe (a lab's whole stack), research in a lab, what sprayed inputs do, a sorter's or splitter's filter, a box's blocked slots, a station slot's item, limit and supply or demand |
+| `Move` | Where the player stands: a planet of any star, at a place or where the game's fast travel arrives |
+| `Add` | A building, or a whole blueprint, put up standing or left planned; on any planet, also one nobody has built on, and orbital collectors over gas giants |
+| `Remove` | Buildings taken down, with the sorters and belt ends attached to them; what they give back goes to the inventory, or away with `Discard` |
+
+The last three are made by the game's own code, which runs here without the game: the program loads
+the installed game's code into memory, answers what it asks of the Unity engine (shapes in the way,
+the height of the ground, worked out from the galaxy's seed), and lets it load the save, build or
+dismantle, and save again. So the game's rules decide: `Add` is refused with the game's reason, the
+place and the building in the way, and with `Within` it takes the nearest spot the game allows. What
+stands at once costs nothing and may be a building not researched yet; what is planned takes its items
+from the inventory, as in the game. `Remove` refuses a building that another one stands on, and one
+whose contents don't fit the inventory. The first such edit in a session takes about 10 seconds and
+0.7 GB of memory, later ones one to three.
 
 How a copy is known to be right:
 
@@ -127,17 +142,16 @@ How a copy is known to be right:
   recipes, ids and free ids, buildings against their machines, connections from both ends, the lookup
   of places, veins, recipes against contents and signs, stacked labs, sorter signs. A disagreement
   the save doesn't have itself stops the copy.
+- For the edits the game's code makes, the save is also written by that code with nothing changed.
+  What the save holds has to be the same in it, and everything an edit has no part in has to be the
+  same, byte for byte, with and without the edits. An error the game's code logs stops the copy.
 
 What it doesn't do, and why:
 
-- **Adding buildings from a blueprint.** The save doesn't hold the height of the ground or where water
-  is, and the game checks a placement only when it is made: a planned building is built where it is
-  planned, whatever is there. The live control mod pastes blueprints with the game's own checks.
-- **Removing buildings.** A building is also in the belt paths, power grids, station traffic,
-  warnings and defences, which are carried over as they are. The mod's `dismantle` lets the game do it.
-- **Moving the player.** On load the game works out where on the planet the player stands from the place
-  in space, which goes with where the planet is in its orbit and how far it has turned. The save doesn't
-  hold those; the game makes them again from the galaxy's seed. The mod's `teleport` moves the player.
+- **What the game wouldn't build.** A single sorter has no ends, so sorters go up in a blueprint with
+  their machines; no blueprint goes over a gas giant, and none over a tropic line it can't cross.
+- **Dyson spheres, terrain and foundations** as edits of their own. `Add` levels the ground under what
+  it builds, as the game does.
 - **Undoing research, or unlocking a recipe alone.** What a research raised can't be told apart from
   what others raised, and a recipe without its research would disagree with it.
 - **What a machine is working on**, and what boxes that take only set items hold.
@@ -159,6 +173,20 @@ pwsh ./publish-mod.ps1
 builds it and puts it into the game's BepInEx folder. New tools go into a running game with the
 `reload_tools` tool; a change to the host or the protocol needs the game closed. The mod's settings
 are in `live.json` beside it, which the script writes from `.env`.
+
+### A test game
+
+A second copy of the game with a mod folder, saves and settings of its own, so that nothing is tried on the
+player's:
+
+```
+pwsh ./publish-mod.ps1 -BepInEx <folder>/BepInEx -Port <port> -DocumentsFolder <folder>/documents
+pwsh ./start-test-game.ps1 -Folder <folder> -Save <save>
+```
+
+`<folder>` holds a BepInEx of its own; saves go to `documents/Dyson Sphere Program/Save` in it. The game runs
+in a window behind the others, without sound. Achievements, leaderboards and the Milky Way get nothing from
+it. Steam has to be running, and shows the game as being played.
 
 ## Checks
 

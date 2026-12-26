@@ -18,6 +18,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Dsp.Core.Tests" />
     <InternalsVisibleTo Include="Dsp.Real.Tests" />
+    <InternalsVisibleTo Include="Dsp.GameCode" />
   </ItemGroup>
 
 </Project>

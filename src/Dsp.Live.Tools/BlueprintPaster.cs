@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Dsp.Live.Protocol;
 using UnityEngine;
 
 namespace Dsp.Live.Tools
@@ -55,7 +54,20 @@ namespace Dsp.Live.Tools
             }
             try
             {
-                return CheckBuildConditionsPrestage() && CheckBuildConditions();
+                if (!CheckBuildConditionsPrestage())
+                {
+                    return false;
+                }
+                // The blueprint's own buildings are in each other's way too, once their shapes are there.
+                ActiveColliders(actionBuild.model);
+                try
+                {
+                    return CheckBuildConditions();
+                }
+                finally
+                {
+                    DeactiveColliders(actionBuild.model);
+                }
             }
             finally
             {

@@ -10,6 +10,9 @@ public enum SaveEditKind
     Queue,
     Veins,
     Building,
+    Move,
+    Add,
+    Remove,
 }
 
 /// <summary>
@@ -18,10 +21,10 @@ public enum SaveEditKind
 /// </summary>
 public sealed record SaveEdit
 {
-    [Description("Items: how many of an item something holds. Research: research done, up to a level. Queue: the research queue. Veins: what a vein group holds. Building: a building's settings.")]
+    [Description("Items: how many of an item something holds. Research: research done, up to a level. Queue: the research queue. Veins: what a vein group holds. Building: a building's settings. Move: the player to another place or planet. Add: a building or a blueprint put up, where the game would let the player. Remove: buildings taken down.")]
     public required SaveEditKind Kind { get; init; }
 
-    [Description("Items (when a building holds them), Veins, Building: the planet's id, star number × 100 + planet number.")]
+    [Description("Items (when a building holds them), Veins, Building, Move, Add, Remove: the planet's id, star number × 100 + planet number.")]
     public int? Planet { get; init; }
 
     [Description("Items, Building: the building's id on its planet, as inspect_save gives it.")]
@@ -30,7 +33,7 @@ public sealed record SaveEdit
     [Description("Items without a building: \"inventory\" (also for soil), or \"logistics\" for the logistics slots beside it.")]
     public string? Holder { get; init; }
 
-    [Description("Items: the item, by English name or id. Building: the item a station slot is for, or \"none\" to empty the slot.")]
+    [Description("Items: the item, by English name or id. Building: the item a station slot is for, or \"none\" to empty the slot. Add: the building to put up.")]
     public string? Item { get; init; }
 
     [Description("Items: how many of the item it holds after the edit, in all. Veins: how much the group holds after the edit, in all, as inspect_save shows it.")]
@@ -48,7 +51,7 @@ public sealed record SaveEdit
     [Description("Veins: the vein group's number, as inspect_save gives it.")]
     public int? VeinGroup { get; init; }
 
-    [Description("Building: the recipe a machine or lab makes, by English name or id, or \"none\".")]
+    [Description("Building: the recipe a machine or lab makes, by English name or id, or \"none\". Add: what the building makes.")]
     public string? Recipe { get; init; }
 
     [Description("Building: true sets a lab to research; false stops one that does.")]
@@ -74,6 +77,33 @@ public sealed record SaveEdit
 
     [Description("Building: what an interstellar station's slot does between planets: \"supply\", \"demand\" or \"storage\".")]
     public string? Remote { get; init; }
+
+    [Description("Move, Add: degrees north. Move without a place sets the player down where the game's own fast travel would.")]
+    public double? Latitude { get; init; }
+
+    [Description("Move, Add: degrees east.")]
+    public double? Longitude { get; init; }
+
+    [Description("Add: how many metres around the place to look for the nearest spot the game takes; left out, only the grid point at the place itself.")]
+    public double? Within { get; init; }
+
+    [Description("Add: a blueprint instead of a building, by its path as list_blueprints shows it, or its own text.")]
+    public string? Blueprint { get; init; }
+
+    [Description("Add, a blueprint: quarter turns clockwise, 0 to 3.")]
+    public int? Turns { get; init; }
+
+    [Description("Add, a building: degrees turned clockwise.")]
+    public double? Yaw { get; init; }
+
+    [Description("Add: true leaves the buildings planned, for drones to build from what the player carries; otherwise they stand at once and cost nothing.")]
+    public bool? Planned { get; init; }
+
+    [Description("Remove: the buildings' ids on their planet, as inspect_save gives them. Sorters and belt ends attached to them come down too, as in the game.")]
+    public IReadOnlyList<int>? BuildingIds { get; init; }
+
+    [Description("Remove: true throws the buildings and what they hold away; otherwise it all goes to the inventory, and what doesn't fit refuses the edit.")]
+    public bool? Discard { get; init; }
 }
 
 /// <summary>One value an edit changed, as it was and as it is in the new save.</summary>
