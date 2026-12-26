@@ -5,7 +5,8 @@ key and panel that lets a player change something. This is each thing that no to
 became of it. What the tools already did is in [live-control-checklist.md](live-control-checklist.md).
 
 Each tool calls the function that the game calls for the player, or writes the field that the game's window
-writes, and makes the window's checks where the function doesn't. Costs are the game's own, unless an
+writes, and makes the window's checks where the function doesn't, except those that are only about the mouse or an item
+in the hand. Costs are the game's own, unless an
 argument says otherwise (`instant`).
 
 How each was tried:
@@ -27,10 +28,10 @@ How each was tried:
 | Hears of a station that has run dry, or has the item again | `events` | save |
 | Hears of a building built, removed or destroyed, research done, the mecha destroyed or whole again, a vein run out | `events` | read |
 | Waits for the next one | `events` with `wait` and `kinds` | read |
-| Lays a belt from place to place, up and down, tilted, from and into buildings | `belt` | test |
+| Lays a belt from place to place, up and down, tilted, from and into buildings | `belt` | test (level, and out of a station), the rest save |
 | Puts a sorter between two buildings or belts | `sorter` | test |
 | Places one building, or one onto another | `build`, `put_on` | test |
-| Levels ground, lays foundation in a style and colour, buries veins, keeps plants, gives the ground its shape back | `foundation` | test |
+| Levels ground, lays foundation in a style and colour, buries veins, keeps plants, gives the ground its shape back | `foundation` | test (laying, its cost, the own shape), style, colour and veins save, plants read |
 | Fills the pit of a destroyed Dark Fog base | `foundation` | read |
 | Covers a whole planet, or uncovers it (a sandbox button) | `whole_planet_foundation` | test |
 | Adds, tilts and removes layers of a Dyson sphere | `dyson_layer` | test |
@@ -43,7 +44,7 @@ How each was tried:
 
 | What a player does | Tool | Tried |
 |---|---|---|
-| A station's name, drones, vessels, warpers, refill, charging power, ranges, loads, warp distance, stack size, priority and groups of its routes, orbital collectors, an advanced miner's speed | `station` | test |
+| A station's name, drones, vessels, warpers, refill, charging power, ranges, loads, warp distance, stack size, priority and groups of its routes, orbital collectors, an advanced miner's speed | `station` | test (name, drones, drone range, loads), the rest save, but collectors and mining speed read |
 | A station's slot: refuses an item another slot has, as the window does | `set_station_item` | test |
 | Moves items into and out of a station's slot by hand | `station_stock` | save |
 | Which item a belt out of a station carries | `station_output`, `belt` with `takes` | test |
@@ -53,14 +54,14 @@ How each was tried:
 | Copies one building's settings onto others | `copy_settings` | test |
 | Extra products or more speed; the alarm of one building | `machine` | save |
 | Takes a recipe away; only recipes that the machine can make and that are researched | `set_recipe` | test |
-| Takes some of one item out of a machine, station or sorter | `take_from_building` | save |
+| Takes some of one item out of a storage box | `take_from_building` | test |
 | A sorter's filter | `sorter_filter` | save |
 | A splitter's priorities and filter | `splitter` | save |
 | A box's open slots, what slots are kept for, its order | `box` | test |
 | A tank's way in and out | `tank` | save |
 | A belt's icon and number; turning a belt round | `belt_sign`, `reverse_belt` | save, `reverse_belt` test |
 | Traffic monitors and speakers | `traffic_monitor`, `speaker` | save |
-| Fuel, graviton lenses and ammunition: put in, swapped, taken out | `load` | save |
+| Fuel, graviton lenses and ammunition: put in, swapped, taken out | `load` | test |
 | An energy exchanger's mode | `exchanger` | save |
 
 ## The mecha
@@ -74,7 +75,7 @@ How each was tried:
 | Sorts the inventory, keeps slots for an item | `arrange_inventory` | save |
 | Drops items, picks litter up, removes all litter | `litter` | test |
 | Which spoils are dropped and picked up | `loot` | save |
-| Refill switches, shield, construction drones, matrices from the inventory, the burning fuel | `mecha` | test |
+| Refill switches, shield, construction drones, matrices from the inventory, the burning fuel | `mecha` | test (shield speed, one refill switch), the rest save |
 | Takes things out of the mecha's own slots | `take_from_mecha` | save |
 | Builds by hand, without the drones | `build_by_hand` | save |
 
@@ -96,8 +97,8 @@ How each was tried:
 
 | What a player does | Tool | Tried |
 |---|---|---|
-| Takes research out of the queue, changes the order, pauses | `research_queue` | save |
-| Sees metadata, pays research with it, turns it into items | `metadata`, `buy_research`, `metadata_to_items` | read (reading and refusals: save) |
+| Takes research out of the queue, changes the order, pauses | `research_queue` | test (taking out), the rest save |
+| Sees metadata, pays research with it, turns it into items | `metadata`, `buy_research`, `metadata_to_items` | read (seeing it, and the refusal to spend unasked: test) |
 
 Metadata belongs to the player's account and not to a save, so every tool that can spend it does so
 only with `spendMetadata: true`.
@@ -140,6 +141,8 @@ and too rare for a tool:
 ## Not built, and why
 
 - **Switching a machine off**: the game has no such switch.
+- **Taking only the products out of a machine**: `take_from_building` takes everything a machine holds, like the game's
+  quick take-out. Some of one item comes out of boxes (`take_from_building`) and stations (`station_stock`).
 - **Game speed**: the player can't change it.
 - **Shooting at one chosen enemy**: the game aims at what is under the mouse. Weapons on auto shoot at what is
   in reach (`fight`), and `fleet` attacks a place.
