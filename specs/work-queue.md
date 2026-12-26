@@ -49,9 +49,10 @@ Cron jobs: `f587ef0d` and then `d4108a87` (started for item 7) were both deleted
    Satisfactory live mod (Jeff's direction, 2026-12-13; [direction.md](../direction.md), "Live
    control"). The checklist of what it must do is
    [mods/live-control-checklist.md](../mods/live-control-checklist.md). Built so far, in `src/Dsp.Live.*`:
-   the host, which can swap the tools while the game runs, and 48 tools. The mod is in Jeff's game and
+   the host, which can swap the tools while the game runs, and 114 tools; each thing a player can do and its tool are in
+   [mods/live-control-gaps.md](../mods/live-control-gaps.md). The mod is in Jeff's game and
    played the save `ai-1` to Mission Completed on 2026-12-16 ([plans/ai-1-run.md](../plans/ai-1-run.md)).
-   Left: register it in Claude Code, then work down the checklist.
+   Left: register it in Claude Code, run `try-live-tools.ps1` in the game, then work down the checklist.
 
 ## Done
 
