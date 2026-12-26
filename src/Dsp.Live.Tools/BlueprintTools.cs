@@ -17,10 +17,11 @@ namespace Dsp.Live.Tools
             [Arg("The blueprint's file: a full path, or one inside the game's blueprint folder")] string? file = null,
             [Arg("Or the blueprint's own text")] string? text = null,
             [Arg("Quarter turns clockwise, 0 to 3")] int turns = 0,
+            [Arg("True first levels the ground and lays the blueprint's own foundation, for the foundations and soil it costs")] bool foundation = false,
             [Arg("Only check it, build nothing")] bool checkOnly = false,
             [Arg("Finish every building at once, without drones or the items it costs")] bool instant = false)
         {
-            return Build(Read(file, text), latitude, longitude, turns, checkOnly, instant);
+            return Build(Read(file, text), latitude, longitude, turns, checkOnly, instant, foundation);
         }
 
         [LiveTool("build", "Builds one building on the planet the player is on, at the grid point nearest to a place: a mining machine on ore, a wind turbine, a storage box, a machine with its recipe.")]
@@ -273,13 +274,22 @@ namespace Dsp.Live.Tools
             };
         }
 
-        private static object Build(BlueprintData blueprint, double latitude, double longitude, int turns, bool checkOnly, bool instant)
+        private static object Build(BlueprintData blueprint, double latitude, double longitude, int turns, bool checkOnly, bool instant, bool foundation = false)
         {
+            var cells = blueprint.reformData?.reformCount ?? 0;
+            if (foundation && cells == 0)
+            {
+                throw new ToolException("The blueprint has no foundation");
+            }
             var factory = Here.LocalFactory();
             BuildingTools.Builder(factory);
             using var paster = new BlueprintPaster();
             paster.PutAt(blueprint, Here.Ground(factory.planet, latitude, longitude), turns);
-            var accepted = paster.Check();
+            if (foundation && !checkOnly && !paster.LayFoundation(instant))
+            {
+                throw new ToolException($"The foundation can't be laid: there are too few foundations or too little soil for its {cells} cells, it is more than research allows, or the place isn't on the blueprint's grid");
+            }
+            var accepted = blueprint.buildings.Length == 0 || paster.Check();
             var previews = paster.Placed;
             var objections = Previews.Objections(previews);
             var needs = previews
@@ -292,7 +302,15 @@ namespace Dsp.Live.Tools
             List<int>? built = null;
             if (accepted && !checkOnly)
             {
+                var package = Here.Player.package;
+                var carried = (StorageComponent.GRID[])package.grids.Clone();
                 var ids = Order(factory, paster, instant);
+                if (instant)
+                {
+                    // An order takes what it can from the player at once; building at once costs nothing.
+                    Array.Copy(carried, package.grids, package.size);
+                    package.NotifyStorageChange();
+                }
                 ordered = ids.Count;
                 built = instant ? ids : null;
             }
@@ -303,6 +321,8 @@ namespace Dsp.Live.Tools
                 tooBig = previews.Count > 1 && previews.Count > allowed ? $"research allows blueprints of {allowed} buildings" : null,
                 objections,
                 buildings = previews.Count,
+                foundationCells = cells > 0 ? cells : (int?)null,
+                foundationLaid = foundation && !checkOnly ? true : (bool?)null,
                 needs,
                 latitude = Here.Latitude(centre),
                 longitude = Here.Longitude(centre),

@@ -174,6 +174,7 @@ internal sealed class PlanetUnderfoot : IDisposable
         }
         var none = new BuildTool_None();
         hands.noneTool = none;
+        hands.reformTool ??= new BuildTool_Reform();
         hands.blueprintCopyTool = new BuildTool_BlueprintCopy();
         Hidden.Set(typeof(BuildTool), hands.blueprintCopyTool, "actionBuild", hands);
         hands.tools = [none];

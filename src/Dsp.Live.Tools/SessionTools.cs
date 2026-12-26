@@ -48,6 +48,7 @@ namespace Dsp.Live.Tools
             [Arg("The resource multiplier; 100 is infinite")] float resources = 1,
             [Arg("With the Dark Fog")] bool darkFog = true,
             [Arg("With the game's sandbox tools")] bool sandbox = false,
+            [Arg("True lets hot and hostile surroundings damage the mecha")] bool environmentDamage = false,
             [Arg("How the Dark Fog behaves: Dummy, Passive, Torpid, Normal, Sharp or Rampage; the game's default when left out, as for all that follow")] string? aggressiveness = null,
             [Arg("Its level at the start, 0 to 10")] int? startLevel = null,
             [Arg("How far its first base has grown, 0 to 2")] double? startGrowth = null,
@@ -85,6 +86,7 @@ namespace Dsp.Live.Tools
             game.SetForNewGame(UniverseGen.algoVersion, seed, stars, 1, resources);
             game.isPeaceMode = !darkFog;
             game.isSandboxMode = sandbox;
+            game.isEnvDamageMode = environmentDamage;
             game.goalLevel = EGoalLevel.Off;
             game.combatSettings = settings;
             DSPGame.StartGameSkipPrologue(game);

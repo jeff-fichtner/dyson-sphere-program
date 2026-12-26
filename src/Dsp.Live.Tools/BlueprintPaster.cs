@@ -12,7 +12,7 @@ namespace Dsp.Live.Tools
     /// nothing and needs none of the pictures the game's own one sets up.
     /// Setting it up this way comes from Spherewright (MIT, see mods/CREDITS.md).
     /// </summary>
-    internal sealed class BlueprintPaster : BuildTool_BlueprintPaste, IDisposable
+    internal sealed partial class BlueprintPaster : BuildTool_BlueprintPaste, IDisposable
     {
         private static readonly FieldInfo ReformGridIds = typeof(BuildTool_BlueprintPaste)
             .GetField("reformGridIds", BindingFlags.Instance | BindingFlags.NonPublic)
@@ -36,7 +36,7 @@ namespace Dsp.Live.Tools
             BlueprintUtils.SnapTropic(actionBuild, data, dotsSnapped, dotsCursor, yaw, segment);
             gratBoxCursor = BlueprintUtils.GenerateAreaGratBoxByBPData(data, bpGratBoxArr, bpGratBoxConditionArr, dotsSnapped, dotsCursor, yaw, segment);
             bpCursor = BlueprintUtils.InitBuildPreviewByBPData(data, ref bpPool, dotsCursor);
-            BlueprintUtils.RefreshBuildPreview(planet, data, bpPool, ref previewReform, false, dotsSnapped, dotsCursor, bpGratBoxConditionArr, yaw, false, segment);
+            Refresh(false);
         }
 
         /// <summary>
@@ -78,6 +78,11 @@ namespace Dsp.Live.Tools
         public void Dispose()
         {
             _Free();
+        }
+
+        private void Refresh(bool withFoundation)
+        {
+            BlueprintUtils.RefreshBuildPreview(planet, blueprint, bpPool, ref previewReform, withFoundation, dotsSnapped, dotsCursor, bpGratBoxConditionArr, yaw, false, segment);
         }
 
         protected override void _OnInit()

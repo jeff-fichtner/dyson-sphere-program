@@ -51,7 +51,7 @@ public class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : ICl
     {
         var (latitude, longitude) = save.Place();
         var box = save.Build(Depot, latitude, longitude);
-        var machine = save.Build("Assembling Machine Mk.I", latitude, longitude + 2.4);
+        var machine = save.Build("Assembling Machine Mk.I", latitude + 1.6, longitude);
 
         var put = Call("sorter", new { item = "Sorter Mk.I", from = box, to = machine, filter = "Iron Ingot", instant = true });
 
@@ -173,13 +173,30 @@ public class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : ICl
         save.Build("Tesla Tower", latitude, longitude + 1.5);
         var copy = Call("save_blueprint", new { latitude = latitude - 1, longitude = longitude - 1, toLatitude = latitude + 1, toLongitude = longitude + 3, foundation = true });
         var (there, east) = save.Place();
+        Call("foundation", new { latitude = there, longitude = east, size = 5, restore = true, instant = true });
+        var soil = Call("inventory").ToJsonString();
 
-        var pasted = Call("paste_blueprint", new { latitude = there, longitude = east, text = copy["text"]!.GetValue<string>(), instant = true });
+        var pasted = Call("paste_blueprint", new { latitude = there, longitude = east, text = copy["text"]!.GetValue<string>(), foundation = true, instant = true });
 
         Assert.True(Flag(copy, "foundation"));
         Assert.Equal(2, copy["buildings"]!.AsObject().Count);
         Assert.True(Flag(pasted, "accepted"), pasted.ToJsonString());
         Assert.Equal(2, Number(pasted, "buildings"));
+        Assert.True(Number(pasted, "foundationCells") > 0);
+        Assert.Equal(soil, Call("inventory").ToJsonString());
+        Assert.Equal(0, Number(Call("foundation", new { latitude = there, longitude = east, size = 1, checkOnly = true }), "foundationsNeeded"));
+    }
+
+    [Fact]
+    public void PlacedBuildings_ArePaidForOnceEach()
+    {
+        var (latitude, longitude) = save.Place();
+        var before = Number(Call("give_items", new { item = Depot, count = 10 }), "carried");
+
+        var placed = Call("place", new { item = Depot, count = 2, latitude, longitude, within = 15 });
+
+        Assert.True(Ids(placed["built"]).Length == 2, placed.ToJsonString());
+        Assert.Equal(before - 2, Number(Call("remove_items", new { item = Depot, count = 0 }), "carried"));
     }
 
     [Fact]
