@@ -430,6 +430,19 @@ public class JudgeTests
         Assert.Equal("Queue Energy Matrix", step.Title);
     }
 
+    [Fact]
+    public void ALaterScienceWaitsWhileAnEarlierOneWaitsForResearch()
+    {
+        var facts = Situation.Begin(1001, 1401, 1601, 1201);
+        Situation.Running(facts, 1002, 0.5);
+        foreach (var item in new[] { Iron, Copper, IronIngot, CopperIngot, Magnet, Coil, Circuit })
+        {
+            Situation.Make(facts, item, 5000);
+        }
+
+        Assert.DoesNotContain(Situation.Choose(facts).Found["mission"], s => s.Goal == "Red science, the way to other planets");
+    }
+
     [Theory]
     [InlineData(5000, "Build 25 Thermal Power Plants")]
     [InlineData(900, "Build 15 Thermal Power Plants")]
