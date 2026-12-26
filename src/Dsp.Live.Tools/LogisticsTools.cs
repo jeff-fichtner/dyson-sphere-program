@@ -179,6 +179,51 @@ namespace Dsp.Live.Tools
             return Seen(factory, station);
         }
 
+        [LiveTool("carriers", "The drones, vessels and bots that are under way from a station or distributor now: what each carries, how much, and where to.")]
+        public static object Carriers(
+            [Arg("The station's or distributor's id, from buildings")] int id,
+            [Arg("The planet's id; the one the player is on when left out")] int planet = 0)
+        {
+            var factory = Here.Factory(planet);
+            BuildingTools.CheckEntity(factory, id);
+            var entity = factory.entityPool[id];
+            if (entity.dispenserId > 0)
+            {
+                var distributor = factory.transport.dispenserPool[entity.dispenserId];
+                return new
+                {
+                    bots = distributor.workCourierDatas
+                        .Take(distributor.workCourierCount)
+                        .Select(c => new { item = Load(c.itemId), count = c.itemCount, going = c.direction > 0, to = c.endId < 0 ? "the player" : $"distributor {factory.transport.dispenserPool[c.endId]?.entityId}" }),
+                };
+            }
+            var station = Of(factory, id);
+            var stations = Here.Data.galacticTransport.stationPool;
+            return new
+            {
+                drones = station.workDroneDatas?
+                    .Take(station.workDroneCount)
+                    .Select(d => new { item = Load(d.itemId), count = d.itemCount, going = d.direction > 0, station = factory.transport.stationPool[d.endId]?.entityId }),
+                vessels = station.workShipDatas?
+                    .Take(station.workShipCount)
+                    .Select(v => new
+                    {
+                        item = Load(v.itemId),
+                        count = v.itemCount,
+                        going = v.direction > 0,
+                        toPlanet = v.planetB,
+                        station = v.otherGId > 0 && v.otherGId < stations.Length ? stations[v.otherGId]?.entityId : null,
+                        warping = v.warpState > 0,
+                        warpers = v.warperCnt,
+                    }),
+            };
+
+            static string? Load(int item)
+            {
+                return item > 0 ? Here.ItemName(item) : null;
+            }
+        }
+
         [LiveTool("station_stock", "Moves items by hand between the player's inventory and a slot of a logistics station, as in its window.")]
         public static object StationStock(
             [Arg("The station's id, from buildings")] int id,

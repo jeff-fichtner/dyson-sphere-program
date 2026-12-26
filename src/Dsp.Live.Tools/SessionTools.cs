@@ -160,6 +160,18 @@ namespace Dsp.Live.Tools
             }
         }
 
+        [LiveTool("goals", "Which of the game's goals are shown: None, Off, Key for the main ones, or Full. Without a level it only says which.")]
+        public static object Goals([Arg("None, Off, Key or Full")] string? level = null)
+        {
+            var game = Here.Data.gameDesc;
+            if (level != null)
+            {
+                game.goalLevel = Exchange.Named<EGoalLevel>("level", level);
+                GameMain.gameScenario?.goalLogic?.NotifyOnGoalLevelChanged();
+            }
+            return new { level = game.goalLevel.ToString() };
+        }
+
         private static float Setting(string what, double? value, double least, double most, float standard)
         {
             if (value is double given)

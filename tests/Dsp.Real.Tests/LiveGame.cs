@@ -15,6 +15,7 @@ internal sealed class LiveGame : IDisposable
     private readonly Func<string, string, string> _call;
     private readonly Action<string> _write;
     private readonly Action<int> _goTo;
+    private readonly Func<string[]> _look;
 
     /// <param name="save">A save file, which is only read.</param>
     /// <param name="planet">The planet the player stands on; where the save has them for 0.</param>
@@ -25,6 +26,7 @@ internal sealed class LiveGame : IDisposable
         _call = _save.GetType().GetMethod("Call")!.CreateDelegate<Func<string, string, string>>(_save);
         _write = _save.GetType().GetMethod("Write")!.CreateDelegate<Action<string>>(_save);
         _goTo = _save.GetType().GetMethod("GoTo")!.CreateDelegate<Action<int>>(_save);
+        _look = _save.GetType().GetMethod("Look")!.CreateDelegate<Func<string[]>>(_save);
     }
 
     /// <summary>Calls a tool with its arguments and returns its answer.</summary>
@@ -39,6 +41,12 @@ internal sealed class LiveGame : IDisposable
         var refusal = Assert.ThrowsAny<Exception>(() => _call(tool, Text(arguments)));
         Assert.Equal("ToolException", refusal.GetType().Name);
         return refusal.Message;
+    }
+
+    /// <summary>What the events' watch tells when it looks now, each as its kind and its words.</summary>
+    public string[] Look()
+    {
+        return _look();
     }
 
     public void GoTo(int planet)

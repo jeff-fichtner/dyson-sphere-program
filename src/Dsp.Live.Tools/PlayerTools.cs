@@ -33,6 +33,30 @@ namespace Dsp.Live.Tools
             yield return Place(player, target);
         }
 
+        [LiveTool("fast_travel", "Puts the player on another planet at once, as a right click in the star map does. Only in a sandbox game with its tools on.")]
+        public static IEnumerator FastTravel([Arg("The planet's id")] int planet)
+        {
+            const double Longest = 60;
+            var player = Here.Player;
+            var destination = Here.Planet(planet);
+            if (!GameMain.sandboxToolsEnabled)
+            {
+                throw new ToolException("This isn't a sandbox game with its tools on; fly_to flies there");
+            }
+            if (player.warping || !player.isAlive)
+            {
+                throw new ToolException("The mecha can't travel while it is warping or destroyed");
+            }
+            Flight.Stop();
+            player.controller.actionSail.StartFastTravelToPlanet(destination);
+            var end = Time.realtimeSinceStartup + Longest;
+            while (player.controller.actionSail.fastTravelling && Time.realtimeSinceStartup < end)
+            {
+                yield return null;
+            }
+            yield return new Answer(new { planet = player.planetId, arrived = player.planetId == planet, movement = player.movementState });
+        }
+
         [LiveTool("fly_to", "Flies the mecha to another planet on its own engines and energy, lands on the near side, and answers at once. Call it again without a planet to see how the flight goes.")]
         public static object FlyTo(
             [Arg("The planet's id; left out, only tells how the flight is going")] int planet = 0,

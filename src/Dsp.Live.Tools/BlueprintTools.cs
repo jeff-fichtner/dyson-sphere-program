@@ -210,6 +210,52 @@ namespace Dsp.Live.Tools
             return File.Exists(path) ? throw new ToolException($"There is a blueprint {file} already") : path;
         }
 
+        [LiveTool("build_by_hand", "Finishes waiting buildings with the mecha's own hands instead of its drones, as holding the mouse on one does: each costs its item and energy. Within the mecha's reach.")]
+        public static object BuildByHand([Arg("Ids of waiting buildings, below zero as the building tools give them; the nearest ones when left out")] int[]? ids = null)
+        {
+            const double Seconds = 0.65;
+            const int BuildEnergy = 15;
+            var factory = Here.LocalFactory();
+            var player = Here.Player;
+            var mecha = player.mecha;
+            var waiting = Waiting(factory);
+            if (ids?.FirstOrDefault(id => !waiting.Contains(-id)) is int unknown && unknown != 0)
+            {
+                throw new ToolException($"No building waits under the id {unknown}");
+            }
+            var built = new List<int>();
+            var refused = new List<string>();
+            foreach (var waits in (ids?.Select(id => -id) ?? waiting.Where(InReach).OrderBy(id => Here.Distance(factory.prebuildPool[id].pos, player.position))).ToList())
+            {
+                var plan = factory.prebuildPool[waits];
+                var energy = mecha.instantBuildEnergy * mecha.reactorPowerConsRatio * Seconds;
+                var no = !InReach(waits) ? "is out of the mecha's reach"
+                    : factory.HasDestroyedPrebuildUnder(-waits) ? "stands on something that isn't built"
+                    : plan.itemRequired > player.package.GetItemCount(plan.protoId) ? $"needs {plan.itemRequired} {Here.ItemName(plan.protoId)}, which the player doesn't carry"
+                    : factory.HasEnemyBuildingNear(-waits) ? "is too near to a building of the Dark Fog"
+                    : mecha.coreEnergy < energy ? "needs more energy than the mecha has"
+                    : null;
+                if (no != null)
+                {
+                    refused.Add($"{-waits} {no}");
+                    continue;
+                }
+                var (item, count) = ((int)plan.protoId, plan.itemRequired);
+                player.package.TakeTailItems(ref item, ref count, out _);
+                mecha.coreEnergy -= energy;
+                mecha.MarkEnergyChange(BuildEnergy, -energy);
+                factory.BuildFinally(player, waits);
+                built.Add(plan.protoId);
+            }
+            return new { built = Here.Count(built.Select(item => (item, 1))), refused, waiting = Waiting(factory).Count(), energyPercent = Here.EnergyPercent(player) };
+
+            bool InReach(int id)
+            {
+                var reach = LDB.items.Select(factory.prebuildPool[id].protoId).prefabDesc.selectDistance;
+                return Here.Distance(factory.prebuildPool[id].pos, player.position) <= reach;
+            }
+        }
+
         [LiveTool("construction", "What still waits to be built on the planet the player is on: how many of each building, and which items are missing for it. Can finish it all at once.")]
         public static object Construction([Arg("Finish everything that waits, without drones or the items it costs")] bool finishNow = false)
         {
