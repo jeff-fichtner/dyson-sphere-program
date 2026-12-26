@@ -1,5 +1,7 @@
 # Starts a second copy of the game with a mod folder, saves and settings of its own, waits until its live
-# control answers, and loads a save when one is named. publish-mod.ps1 -BepInEx … -Port … -DocumentsFolder …
+# control answers, and loads a save when one is named, once the game says its saves are in that folder. The
+# game stays out of the player's way: a window behind the others, without sound, below normal priority, and
+# nothing sent to the Milky Way. publish-mod.ps1 -BepInEx … -Port … -DocumentsFolder …
 # makes the folder ready first. Prints the process id, which is what to stop it by.
 param(
     # The test game's folder: it holds BepInEx, and gets unity.log and pid.txt.
@@ -53,8 +55,70 @@ if ($free -lt $FreeGigabytes)
     throw ('{0:0.0} GB of memory is free and {1:0.0} is needed, so the game was not started' -f $free, $FreeGigabytes)
 }
 
+# The game applies its options over the command line's, so the window and the sound are set there.
+$documents = Join-Path $settings.documentsFolder 'Dyson Sphere Program'
+$optionsFile = Join-Path $documents 'options.xml'
+$options = [xml]'<Options><CurrentVersion><VersionNumber>6</VersionNumber></CurrentVersion></Options>'
+if (Test-Path $optionsFile)
+{
+    $options.Load($optionsFile)
+}
+else
+{
+    New-Item -ItemType Directory -Force $documents | Out-Null
+}
+$quiet = @(
+    @('Video', 'ResolutionWidth', '1280'), @('Video', 'ResolutionHeight', '720'), @('Video', 'DisplayMode', '3'), @('Video', 'MaxFPS', '30'), @('Video', 'VSync', '0'),
+    @('Audio', 'GameMainVolume', '0'),
+    @('Gameplay', 'DataUploadToTheMilkyWay', '0'), @('Gameplay', 'BackgroundPause', '0'))
+foreach ($setting in $quiet)
+{
+    $part, $name, $value = $setting
+    $place = $options.DocumentElement
+    foreach ($step in $part, $name)
+    {
+        $next = $place.SelectSingleNode($step) ?? $place.AppendChild($options.CreateElement($step))
+        $place = $next
+    }
+    $place.InnerText = $value
+}
+$options.Save($optionsFile)
+
+$window = Add-Type -PassThru -Namespace TestGame -Name Window -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+'@
+function Move-Behind
+{
+    $started.Refresh()
+    if (-not $started.HasExited)
+    {
+        # The game raises its own priority while it starts.
+        $started.PriorityClass = 'BelowNormal'
+    }
+    if (-not $started.HasExited -and $started.MainWindowHandle -ne [IntPtr]::Zero)
+    {
+        # To the bottom (1), with its size and place kept and without being made the active window.
+        $window::SetWindowPos($started.MainWindowHandle, [IntPtr]1, 0, 0, 0, 0, 0x0001 -bor 0x0002 -bor 0x0010) | Out-Null
+    }
+}
+
+function Invoke-Tool([string]$Name, $Arguments)
+{
+    $call = @{ jsonrpc = '2.0'; id = 1; method = 'tools/call'; params = @{ name = $Name; arguments = $Arguments } }
+    $answer = Invoke-RestMethod "$address/mcp" -Method Post -ContentType 'application/json' -TimeoutSec 600 `
+        -Headers @{ Authorization = "Bearer $($settings.token)" } -Body ($call | ConvertTo-Json -Depth 5)
+    $problem = $answer.error.message ?? ($answer.result.isError ? $answer.result.content[0].text : $null)
+    if ($problem)
+    {
+        throw "The game runs (process $($started.Id)) but $Name didn't work: $problem"
+    }
+    return $answer.result.content[0].text
+}
+
 $log = Join-Path $Folder 'unity.log'
-$started = Start-Process $game -PassThru -WorkingDirectory (Split-Path $game) -ArgumentList @(
+# Started outside Steam, the game closes unless it is told its number there.
+$steam = @{ SteamAppId = '1366540'; SteamGameId = '1366540' }
+$started = Start-Process $game -PassThru -Environment $steam -WorkingDirectory (Split-Path $game) -ArgumentList @(
     '--doorstop-enable', 'true', '--doorstop-target', "`"$loader`"",
     '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '720', '-logFile', "`"$log`"")
 $started.PriorityClass = 'BelowNormal'
@@ -71,18 +135,22 @@ while (-not (Test-Answering))
     {
         throw "The game (process $($started.Id)) runs, but its live control didn't answer within $WaitSeconds seconds; $log and BepInEx/LogOutput.log say why"
     }
+    Move-Behind
     Start-Sleep -Milliseconds 500
+}
+Move-Behind
+
+$used = (Invoke-Tool 'get_value' @{ path = 'GameConfig.gameSaveFolder' } | ConvertFrom-Json).value
+$own = Join-Path $documents 'Save'
+if (-not $used -or [IO.Path]::GetFullPath($used).TrimEnd('\', '/') -ne [IO.Path]::GetFullPath($own).TrimEnd('\', '/'))
+{
+    Stop-Process -Id $started.Id
+    throw "The game keeps its saves in '$used' and not in $own, so it was stopped before it loaded one"
 }
 
 if ($Save)
 {
-    $call = @{ jsonrpc = '2.0'; id = 1; method = 'tools/call'; params = @{ name = 'load_game'; arguments = @{ name = $Save } } }
-    $answer = Invoke-RestMethod "$address/mcp" -Method Post -ContentType 'application/json' -TimeoutSec 600 `
-        -Headers @{ Authorization = "Bearer $($settings.token)" } -Body ($call | ConvertTo-Json -Depth 5)
-    $problem = $answer.error.message ?? ($answer.result.isError ? $answer.result.content[0].text : $null)
-    if ($problem)
-    {
-        throw "The game runs (process $($started.Id)) but didn't load ${Save}: $problem"
-    }
+    Invoke-Tool 'load_game' @{ name = $Save } | Out-Null
+    Move-Behind
 }
 $started.Id
