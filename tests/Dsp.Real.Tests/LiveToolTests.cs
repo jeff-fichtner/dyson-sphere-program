@@ -7,7 +7,7 @@ namespace Dsp.Real.Tests;
 /// What needs time to pass in the game (drones, flights, fights) isn't tried here.
 /// </summary>
 [Collection(LiveSaves.Name)]
-public class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : IClassFixture<LiveSaveFixture>
+public partial class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : IClassFixture<LiveSaveFixture>
 {
     private const string Depot = "Depot Mk.I";
     private const string Belt = "Conveyor Belt Mk.I";
@@ -139,7 +139,8 @@ public class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : ICl
     [Fact]
     public void ADysonSphere_IsPlannedLookedAtAndTakenApart()
     {
-        var layer = Number(Call("dyson_layer"), "layer");
+        var layer = Number(Call("dyson_layer", new { inclination = 20, longitude = 40 }), "layer");
+        var turned = Call("dyson_layer", new { layer, inclination = 10 });
 
         var ring = new object[] { new { latitude = 0, longitude = 0 }, new { latitude = 0, longitude = 15 }, new { latitude = 13, longitude = 7 } };
         var planned = Call("dyson_structure", new { layer, nodes = ring, frames = new[] { new[] { -1, -2 }, [-2, -3], [-3, -1] }, fillShells = true });
@@ -148,6 +149,8 @@ public class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : ICl
         save.Game.Refusal("dyson_layer", new { layer, remove = true });
         Call("dyson_layer", new { layer, remove = true, withStructure = true });
 
+        Assert.Equal(10, turned["inclination"]!.GetValue<double>(), 1);
+        Assert.Equal(40, turned["longitude"]!.GetValue<double>(), 1);
         Assert.Contains("DYBP", code.ToJsonString(), StringComparison.Ordinal);
         save.Game.Refusal("dyson_structure", new { layer, nodes = ring });
     }
@@ -163,6 +166,46 @@ public class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : ICl
         Assert.Equal(30, tilted["inclination"]!.GetValue<double>(), 1);
         Assert.False(Flag(tilted, "enabled"));
         save.Game.Refusal("swarm_orbit", new { orbit, inclination = 10 });
+    }
+
+    [Fact]
+    public void ALaunchersOrbit_KeepsItsTiltWhenOnlyItsRadiusChanges()
+    {
+        var orbit = Number(Call("sail_orbit", new { tilt = 60, turn = 25, ejectors = Array.Empty<int>() }), "orbit");
+        var before = Call("swarm_orbit", new { orbit, open = true });
+        var radius = before["radius"]!.GetValue<double>() + 5000;
+
+        var wider = Call("swarm_orbit", new { orbit, radius });
+        var turned = Call("swarm_orbit", new { orbit, longitude = 0 });
+        Call("swarm_orbit", new { orbit, remove = true });
+
+        Assert.Equal(60, before["inclination"]!.GetValue<double>(), 1);
+        Assert.Equal(60, wider["inclination"]!.GetValue<double>(), 1);
+        Assert.Equal(before["longitude"]!.GetValue<double>(), wider["longitude"]!.GetValue<double>(), 1);
+        Assert.Equal(60, turned["inclination"]!.GetValue<double>(), 1);
+        Assert.Equal(0, turned["longitude"]!.GetValue<double>(), 1);
+    }
+
+    [Fact]
+    public void ResearchThatIsTakenOut_TakesWhatNeedsItAlong()
+    {
+        const string SailLife = "3101";
+        const string LongerSailLife = "3102";
+        Call("queue_research", new { names = new[] { LongerSailLife } });
+
+        var left = Call("research_queue", new { remove = new[] { SailLife, LongerSailLife } });
+
+        Assert.DoesNotContain("Solar Sail Life", left["queue"]!.ToJsonString(), StringComparison.Ordinal);
+        Call("queue_research", new { names = new[] { SailLife } });
+    }
+
+    [Fact]
+    public void ACallThatWouldDoNothing_IsRefused()
+    {
+        var fleet = save.Game.Refusal("fleet", new { order = "launch" });
+        save.Game.Refusal("build_by_hand", new { ids = new[] { 0 } });
+
+        Assert.Contains("Name the fleet", fleet, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -247,14 +290,6 @@ public class LiveToolTests(LiveSaveFixture save, ITestOutputHelper output) : ICl
         Assert.Equal(1, Number(set["shield"]!, "speed"));
         save.Game.Refusal("mecha", new { shieldSpeed = 4 });
         save.Game.Refusal("respawn");
-    }
-
-    [Fact]
-    public void Metadata_IsNeverSpentUnlessTheCallSaysSo()
-    {
-        save.Game.Refusal("metadata_to_items", new { item = "Electromagnetic Matrix", count = 1 });
-        save.Game.Refusal("dark_fog_truce", new { pay = "Electromagnetic Matrix", count = 60 });
-        Assert.All(Call("metadata")["has"]!.AsObject(), kind => Assert.Equal(0, kind.Value!.GetValue<long>()));
     }
 
     [Fact]

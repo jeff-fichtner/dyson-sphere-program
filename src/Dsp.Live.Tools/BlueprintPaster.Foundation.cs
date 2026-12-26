@@ -14,13 +14,14 @@ namespace Dsp.Live.Tools
         public bool LayFoundation(bool isFree)
         {
             const int Plenty = 100000;
-            const long PlentyOfSoil = 1000000000000;
+            const long PlentyOfSoil = 1000000000;
             if (!CheckBuildConditionsPrestage())
             {
                 return false;
             }
             var package = player.package;
-            var (carried, soil) = ((StorageComponent.GRID[])package.grids.Clone(), player.sandCount);
+            var history = GameMain.data.history;
+            var (carried, soil, soilGot) = ((StorageComponent.GRID[])package.grids.Clone(), player.sandCount, history.GetFeatureValue(FeatureID.SAND_GOT));
             if (isFree)
             {
                 for (var i = 0; i < package.size; i++)
@@ -46,6 +47,8 @@ namespace Dsp.Live.Tools
                 {
                     Array.Copy(carried, package.grids, package.size);
                     player.SetSandCount(soil, ESandSource.Other);
+                    // The game counts every change of the soil as soil the player got.
+                    history.SetFeatureValue(FeatureID.SAND_GOT, soilGot);
                 }
                 package.NotifyStorageChange();
             }

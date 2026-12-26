@@ -430,7 +430,7 @@ namespace Dsp.Live.Tools
             for (var i = distributor.holdupItemCount - 1; i >= 0; i--)
             {
                 var held = distributor.holdupPackage[i];
-                if (held.itemId > 0 && Exchange.Give(held.itemId, held.count, held.inc) is var given && given > 0)
+                if (held.itemId > 0 && Exchange.Give(held.itemId, held.count, held.inc, out var incLeft) is var given && given > 0)
                 {
                     if (given >= held.count)
                     {
@@ -439,6 +439,7 @@ namespace Dsp.Live.Tools
                     else
                     {
                         distributor.holdupPackage[i].count -= given;
+                        distributor.holdupPackage[i].inc = incLeft;
                     }
                 }
             }

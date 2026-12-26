@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Dsp.Live.Protocol;
 
@@ -55,14 +56,21 @@ namespace Dsp.Live.Tools
             [Arg("True pauses all research, false lets it go on")] bool? pause = null)
         {
             var history = Here.Data.history;
-            foreach (var tech in remove ?? Array.Empty<string>())
+            var gone = Queued(remove);
+            var leading = Queued(first);
+            foreach (var tech in gone)
             {
-                history.RemoveTechInQueue(Place(history, tech));
+                // What needs research that goes has gone with it.
+                if (Array.IndexOf(history.techQueue, tech) is var at && at >= 0)
+                {
+                    history.RemoveTechInQueue(at);
+                }
             }
             if (first != null)
             {
-                var order = first
-                    .Select(tech => Place(history, tech))
+                var order = leading
+                    .Select(tech => Array.IndexOf(history.techQueue, tech))
+                    .Where(at => at >= 0)
                     .Concat(Enumerable.Range(0, history.techQueue.Length))
                     .Distinct()
                     .ToArray();
@@ -88,6 +96,14 @@ namespace Dsp.Live.Tools
                 history.ResumeTechQueue();
             }
             return new { paused = history.currentTech == 0 && history.techQueue[0] > 0, queue = history.techQueue.Where(t => t > 0).Select(t => Progress(history, t)) };
+
+            // All names are looked up before anything changes.
+            List<int> Queued(string[]? names)
+            {
+                return (names ?? Array.Empty<string>())
+                    .Select(name => history.techQueue[Place(history, name)])
+                    .ToList();
+            }
         }
 
         /// <summary>Where research stands in the queue. Levels of one research share a name, so the queue is asked first.</summary>

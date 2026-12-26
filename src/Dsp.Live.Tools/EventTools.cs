@@ -100,7 +100,8 @@ namespace Dsp.Live.Tools
         /// <summary>The notices the game gives its own scenario, tutorial and achievements.</summary>
         private static class Notices
         {
-            private static readonly HashSet<(EBroadcastVocal What, int Enemy)> Coming = new HashSet<(EBroadcastVocal What, int Enemy)>();
+            /// <summary>When the game last spoke of one that comes, by its number, which another one gets after it.</summary>
+            private static readonly Dictionary<(EBroadcastVocal What, int Enemy), long> Coming = new Dictionary<(EBroadcastVocal What, int Enemy), long>();
 
             [HarmonyPostfix]
             [HarmonyPatch(typeof(GameScenarioLogic), nameof(GameScenarioLogic.NotifyOnBuild))]
@@ -147,14 +148,21 @@ namespace Dsp.Live.Tools
                 Add("enemy", "A Dark Fog unit or building was destroyed");
             }
 
-            /// <summary>The game says this again and again while one comes nearer; it is told once.</summary>
+            /// <summary>The game says this again and again while one comes nearer; it is told once for each time it comes.</summary>
             [HarmonyPostfix]
             [HarmonyPatch(typeof(WarningSystem), nameof(WarningSystem.Broadcast), typeof(EBroadcastVocal), typeof(int), typeof(int), typeof(int))]
             private static void DarkFogComes(EBroadcastVocal vocal, int astroId, int context)
             {
+                const int QuietTicks = 30 * 60;
+                if (vocal is not (EBroadcastVocal.LandingRelay or EBroadcastVocal.ApproachingSeed))
+                {
+                    return;
+                }
                 lock (Coming)
                 {
-                    if (vocal is not (EBroadcastVocal.LandingRelay or EBroadcastVocal.ApproachingSeed) || !Coming.Add((vocal, context)))
+                    var isKnown = Coming.TryGetValue((vocal, context), out var last) && GameMain.gameTick - last < QuietTicks;
+                    Coming[(vocal, context)] = GameMain.gameTick;
+                    if (isKnown)
                     {
                         return;
                     }

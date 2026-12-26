@@ -22,6 +22,7 @@ namespace Dsp.Live.Tools
         private readonly float _reach;
         private readonly (int Item, int Count, int Inc) _held;
         private readonly bool _lent;
+        private readonly bool _putAside;
 
         /// <param name="item">What is built.</param>
         /// <param name="lend">How many of it to lend the hand; none when the player pays.</param>
@@ -35,6 +36,7 @@ namespace Dsp.Live.Tools
             _reach = _player.mecha.buildArea;
             _held = (_player.inhandItemId, _player.inhandItemCount, _player.inhandItemInc);
             _lent = lend > 0;
+            _putAside = !_lent && _held.Item != item.ID;
             _action.templatePreviews = new List<BuildPreview>();
             // The panels beside the cursor stay shut.
             VFInput.readyToBuild = false;
@@ -42,6 +44,11 @@ namespace Dsp.Live.Tools
             {
                 _player.mecha.buildArea = WholePlanet;
                 Hold(item.ID, lend, 0);
+            }
+            else if (_putAside)
+            {
+                // Some of the game's tools use up what is in the hand without looking what it is.
+                Hold(0, 0, 0);
             }
         }
 
@@ -57,6 +64,12 @@ namespace Dsp.Live.Tools
             {
                 _player.mecha.buildArea = _reach;
                 Hold(_held.Item, _held.Count, _held.Inc);
+            }
+            else if (_putAside)
+            {
+                var (item, count, inc) = (_player.inhandItemId, _player.inhandItemCount, _player.inhandItemInc);
+                Hold(_held.Item, _held.Count, _held.Inc);
+                _player.TryAddItemToPackage(item, count, inc, true);
             }
         }
 
@@ -87,6 +100,54 @@ namespace Dsp.Live.Tools
                 ? id < factory.entityCursor && factory.entityPool[id].id == id
                 : -id < factory.prebuildCursor && id != 0 && factory.prebuildPool[-id].id == -id;
             return exists ? id : throw new ToolException($"There is no building {id} on {factory.planet.displayName}");
+        }
+
+        private void Hold(int item, int count, int inc)
+        {
+            _player.SetHandItemId_Unsafe(item);
+            _player.SetHandItemCount_Unsafe(count);
+            _player.SetHandItemInc_Unsafe(inc);
+        }
+    }
+
+    /// <summary>
+    /// While orders are given that cost nothing: the hand is put aside, and at the end the inventory gets back what the
+    /// orders took of it. What came in meanwhile stays.
+    /// </summary>
+    internal sealed class Unpaid : IDisposable
+    {
+        private readonly Player _player = Here.Player;
+        private readonly (int Item, int Count, int Inc) _held;
+        private readonly Dictionary<int, (int Count, int Inc)> _carried;
+
+        public Unpaid()
+        {
+            _held = (_player.inhandItemId, _player.inhandItemCount, _player.inhandItemInc);
+            _carried = Carried();
+            Hold(0, 0, 0);
+        }
+
+        public void Dispose()
+        {
+            Hold(_held.Item, _held.Count, _held.Inc);
+            var now = Carried();
+            foreach (var before in _carried)
+            {
+                now.TryGetValue(before.Key, out var left);
+                var taken = before.Value.Count - left.Count;
+                if (taken > 0)
+                {
+                    _player.TryAddItemToPackage(before.Key, taken, Math.Max(0, before.Value.Inc - left.Inc), true);
+                }
+            }
+        }
+
+        private Dictionary<int, (int Count, int Inc)> Carried()
+        {
+            return _player.package.grids
+                .Where(g => g.itemId > 0 && g.count > 0)
+                .GroupBy(g => g.itemId)
+                .ToDictionary(g => g.Key, g => (g.Sum(x => x.count), g.Sum(x => x.inc)));
         }
 
         private void Hold(int item, int count, int inc)

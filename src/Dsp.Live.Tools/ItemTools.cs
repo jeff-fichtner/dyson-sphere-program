@@ -32,9 +32,8 @@ namespace Dsp.Live.Tools
         public static object GiveItems([Arg("The item's name or id")] string item, [Arg("How many")] int count)
         {
             var proto = Here.Item(item);
-            var player = Here.Player;
-            var given = player.TryAddItemToPackage(proto.ID, count, 0, false);
-            return new { item = proto.name, given, carried = player.package.GetItemCount(proto.ID) };
+            var given = Exchange.Give(proto.ID, count, 0);
+            return new { item = proto.name, given, carried = Here.Player.package.GetItemCount(proto.ID) };
         }
 
         [LiveTool("remove_items", "Takes items from the player's inventory and destroys them.")]
@@ -106,10 +105,10 @@ namespace Dsp.Live.Tools
             var storage = factory.factoryStorage.storagePool[box];
             var wanted = Math.Min(count, storage.GetItemCount(proto.ID));
             var lifted = factory.PickFromStorage(id, proto.ID, wanted, out var inc);
-            var taken = Here.Player.TryAddItemToPackage(proto.ID, lifted, inc, false);
+            var taken = Exchange.Give(proto.ID, lifted, inc, out var incLeft);
             if (taken < lifted)
             {
-                factory.InsertIntoStorage(id, proto.ID, lifted - taken, 0, out _, false);
+                factory.InsertIntoStorage(id, proto.ID, lifted - taken, incLeft, out _, false);
             }
             return new { item = proto.name, taken, leftInside = storage.GetItemCount(proto.ID) };
         }

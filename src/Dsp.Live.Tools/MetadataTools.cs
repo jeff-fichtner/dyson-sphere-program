@@ -90,6 +90,7 @@ namespace Dsp.Live.Tools
             var history = Here.Data.history;
             if (end)
             {
+                AtCommunicator();
                 history.dfTruceTimer = 0;
             }
             else if (count > 0)
@@ -100,6 +101,10 @@ namespace Dsp.Live.Tools
                     throw new ToolException("The Dark Fog doesn't attack in this game, so there is nothing to agree on");
                 }
                 Exchange.Within("count", count, Step, Most);
+                if (count % Step != 0)
+                {
+                    throw new ToolException($"count goes in steps of {Step}, not {count}");
+                }
                 var kind = Array.IndexOf(PropertySystem.matrixIds, Here.Item(pay).ID);
                 if (kind < 0)
                 {

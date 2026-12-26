@@ -39,7 +39,30 @@ namespace Dsp.Live.Tools
         /// <summary>Puts into the inventory, and says how many there was room for.</summary>
         public static int Give(int item, int count, int inc)
         {
-            return count <= 0 ? 0 : Here.Player.TryAddItemToPackage(item, count, inc, false);
+            return Give(item, count, inc, out _);
+        }
+
+        /// <summary>
+        /// Puts into the inventory alone, and says how many there was room for and the points of those that didn't fit.
+        /// The game's own way of giving puts the rest into the logistics slots or the hand and doesn't count them.
+        /// </summary>
+        public static int Give(int item, int count, int inc, out int incLeft)
+        {
+            const int Soil = 1099;
+            incLeft = 0;
+            var player = Here.Player;
+            if (count <= 0)
+            {
+                return 0;
+            }
+            if (item == Soil)
+            {
+                player.SetSandCount(player.sandCount + count, ESandSource.Other);
+                return count;
+            }
+            var given = player.package.AddItemStacked(item, count, inc, out incLeft);
+            player.NotifyPackageAddItem(item, given, inc - incLeft);
+            return given;
         }
 
         /// <summary>Refuses a value the game doesn't offer.</summary>

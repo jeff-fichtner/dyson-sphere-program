@@ -81,7 +81,12 @@ namespace Dsp.Live.Tools
                 {
                     throw new ToolException("Give ids, or all four edges of an area");
                 }
+                const double Circle = 360;
                 var width = Turn(toLongitude.Value - longitude.Value);
+                if (width == 0 && toLongitude != longitude)
+                {
+                    width = Circle;
+                }
                 chosen = Enumerable
                     .Range(1, Math.Max(0, factory.entityCursor - 1))
                     .Where(i => factory.entityPool[i].id == i && Inside(factory.entityPool[i].pos))
@@ -220,13 +225,16 @@ namespace Dsp.Live.Tools
             var player = Here.Player;
             var mecha = player.mecha;
             var waiting = Waiting(factory);
-            if (ids?.FirstOrDefault(id => !waiting.Contains(-id)) is int unknown && unknown != 0)
+            var unknown = ids?
+                .Where(id => !waiting.Contains(-id))
+                .ToList();
+            if (unknown?.Count > 0)
             {
-                throw new ToolException($"No building waits under the id {unknown}");
+                throw new ToolException($"No building waits under the id {string.Join(", ", unknown)}");
             }
             var built = new List<int>();
             var refused = new List<string>();
-            foreach (var waits in (ids?.Select(id => -id) ?? waiting.Where(InReach).OrderBy(id => Here.Distance(factory.prebuildPool[id].pos, player.position))).ToList())
+            foreach (var waits in (ids?.Distinct().Select(id => -id) ?? waiting.Where(InReach).OrderBy(id => Here.Distance(factory.prebuildPool[id].pos, player.position))).ToList())
             {
                 var plan = factory.prebuildPool[waits];
                 var energy = mecha.instantBuildEnergy * mecha.reactorPowerConsRatio * Seconds;
@@ -302,15 +310,9 @@ namespace Dsp.Live.Tools
             List<int>? built = null;
             if (accepted && !checkOnly)
             {
-                var package = Here.Player.package;
-                var carried = (StorageComponent.GRID[])package.grids.Clone();
+                // An order takes what it can from the player at once; building at once costs nothing.
+                using var unpaid = instant ? new Unpaid() : null;
                 var ids = Order(factory, paster, instant);
-                if (instant)
-                {
-                    // An order takes what it can from the player at once; building at once costs nothing.
-                    Array.Copy(carried, package.grids, package.size);
-                    package.NotifyStorageChange();
-                }
                 ordered = ids.Count;
                 built = instant ? ids : null;
             }

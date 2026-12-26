@@ -56,6 +56,7 @@ namespace Dsp.Live.Tools
 
         private static Flight? _instance;
 
+        private GameData _game = null!;
         private PlanetData _destination = null!;
         private double _topSpeed;
         private bool _landing;
@@ -113,6 +114,7 @@ namespace Dsp.Live.Tools
             var holder = new GameObject("Dsp.Live flight");
             DontDestroyOnLoad(holder);
             _instance = holder.AddComponent<Flight>();
+            _instance._game = GameMain.data;
             _instance._destination = destination;
             _instance._topSpeed = topSpeed;
             _instance._warp = warp;
@@ -150,6 +152,12 @@ namespace Dsp.Live.Tools
 
         private void FixedUpdate()
         {
+            if (GameMain.data != _game)
+            {
+                // Another game was opened; its mecha isn't under way.
+                Stop();
+                return;
+            }
             if (!GameMain.isRunning || GameMain.isPaused)
             {
                 return;

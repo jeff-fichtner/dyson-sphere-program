@@ -189,6 +189,10 @@ namespace Dsp.Live.Tools
             {
                 throw new ToolException("The mecha has no fleets yet: the technology for them isn't researched");
             }
+            if (fleet == null && (fighters != null || formation != null || enabled != null || order != null))
+            {
+                throw new ToolException("Name the fleet, from 0; without one this only shows them, sends them, or sets what all of them do");
+            }
             module.attackBuilding = attackBuildings ?? module.attackBuilding;
             module.autoReplenishFleet = refill ?? module.autoReplenishFleet;
             if (fleet is int index)
@@ -588,9 +592,28 @@ namespace Dsp.Live.Tools
                 {
                     continue;
                 }
+                if (wanted > 0)
+                {
+                    var (item, one) = (wanted, 1);
+                    hangar.TakeTailItems(ref item, ref one, out _);
+                    var fromHangar = item == wanted && one == 1;
+                    if (!fromHangar && Exchange.Take(wanted, 1, out _) == 0)
+                    {
+                        break;
+                    }
+                }
                 var there = 0;
                 var count = 0;
                 fleet.TakeFighterFromPort(port, ref there, ref count);
+                if (wanted > 0 && !fleet.AddFighterToPort(port, wanted))
+                {
+                    player.TryAddItemToPackage(wanted, 1, 0, true);
+                    if (count > 0)
+                    {
+                        fleet.AddFighterToPort(port, there);
+                    }
+                    throw new ToolException($"{fighter} doesn't fit into this fleet");
+                }
                 if (count > 0)
                 {
                     var stored = hangar.AddItemStacked(there, count, 0, out _);
@@ -598,22 +621,6 @@ namespace Dsp.Live.Tools
                     {
                         player.TryAddItemToPackage(there, count - stored, 0, true);
                     }
-                }
-                if (wanted == 0)
-                {
-                    continue;
-                }
-                var (item, one) = (wanted, 1);
-                hangar.TakeTailItems(ref item, ref one, out _);
-                var from = item == wanted && one == 1;
-                if (!from && Exchange.Take(wanted, 1, out _) == 0)
-                {
-                    break;
-                }
-                if (!fleet.AddFighterToPort(port, wanted))
-                {
-                    player.TryAddItemToPackage(wanted, 1, 0, true);
-                    throw new ToolException($"{fighter} doesn't fit into this fleet");
                 }
             }
         }

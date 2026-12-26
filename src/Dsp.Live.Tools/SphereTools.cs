@@ -19,20 +19,19 @@ namespace Dsp.Live.Tools
             [Arg("The star's id; the one the player is at when left out")] int star = 0,
             [Arg("The layer to tilt or remove, from dyson; a new one when left out")] int layer = 0,
             [Arg("A new layer's radius in metres; the nearest free one to the standard when left out")] double? radius = null,
-            [Arg("How far its orbit tilts, in degrees")] double inclination = 0,
-            [Arg("The longitude of its ascending node, in degrees")] double longitude = 0,
+            [Arg("How far its orbit tilts, in degrees; what a layer has stays when left out")] double? inclination = null,
+            [Arg("The longitude of its ascending node, in degrees; what a layer has stays when left out")] double? longitude = null,
             [Arg("Removes the layer")] bool remove = false,
             [Arg("With remove: also when nodes, frames and shells stand on it. What was built of them becomes sails")] bool withStructure = false)
         {
             var sphere = Editable(star);
-            var rotation = Turned(inclination, longitude);
             if (layer == 0)
             {
                 if (remove)
                 {
                     throw new ToolException("Name the layer to remove; dyson lists them");
                 }
-                return Seen(AddLayer(sphere, radius, rotation));
+                return Seen(AddLayer(sphere, radius, Turned(inclination ?? 0, longitude ?? 0)));
             }
             var of = LayerOf(sphere, layer);
             if (remove)
@@ -50,8 +49,12 @@ namespace Dsp.Live.Tools
             {
                 throw new ToolException("The game can't change the radius of a layer that is there; add another one instead");
             }
-            of.targetOrbitRotation = rotation;
-            of.InitOrbitRotation(of.orbitRotation, rotation);
+            if (inclination != null || longitude != null)
+            {
+                var rotation = Turned(of.targetOrbitRotation, inclination, longitude);
+                of.targetOrbitRotation = rotation;
+                of.InitOrbitRotation(of.orbitRotation, rotation);
+            }
             return Seen(of);
         }
 
@@ -331,8 +334,7 @@ namespace Dsp.Live.Tools
             if (radius != null || inclination != null || longitude != null)
             {
                 var was = swarm.orbits[orbit];
-                var angles = was.rotation.eulerAngles;
-                swarm.EditOrbit(orbit, (float)(radius ?? was.radius), Turned(inclination ?? -angles.z, longitude ?? -angles.y));
+                swarm.EditOrbit(orbit, (float)(radius ?? was.radius), Turned(was.rotation, inclination, longitude));
             }
             if (open != null)
             {
@@ -376,13 +378,13 @@ namespace Dsp.Live.Tools
 
         internal static object Seen(DysonSphereLayer layer)
         {
-            var angles = layer.targetOrbitRotation.eulerAngles;
+            var (inclination, longitude) = Angles(layer.targetOrbitRotation);
             return new
             {
                 layer = layer.id,
                 radius = layer.orbitRadius,
-                inclination = Around(-angles.z),
-                longitude = Around(-angles.y),
+                inclination = Around(inclination),
+                longitude = Around(longitude),
                 nodes = layer.nodeCount,
                 frames = layer.frameCount,
                 shells = layer.shellCount,
@@ -392,13 +394,13 @@ namespace Dsp.Live.Tools
 
         internal static object SeenOrbit(DysonSwarm swarm, int orbit)
         {
-            var angles = swarm.orbits[orbit].rotation.eulerAngles;
+            var (inclination, longitude) = Angles(swarm.orbits[orbit].rotation);
             return new
             {
                 orbit,
                 swarm.orbits[orbit].radius,
-                inclination = Around(-angles.z),
-                longitude = Around(-angles.y),
+                inclination = Around(inclination),
+                longitude = Around(longitude),
                 sails = swarm.SailCountOnOrbit(orbit),
                 enabled = swarm.OrbitEnabled(orbit),
             };
@@ -456,7 +458,32 @@ namespace Dsp.Live.Tools
             return Quaternion.Euler(0f, -(float)longitude, -(float)inclination);
         }
 
-        private static double Around(float degrees)
+        /// <summary>An orbit's rotation with one of its angles changed, or both.</summary>
+        private static Quaternion Turned(Quaternion was, double? inclination, double? longitude)
+        {
+            if (inclination == null && longitude == null)
+            {
+                return was;
+            }
+            var (tilt, node) = Angles(was);
+            return Turned(inclination ?? tilt, longitude ?? node);
+        }
+
+        /// <summary>The inclination and the ascending node of an orbit, whichever way its rotation was put together.</summary>
+        private static (double Inclination, double Longitude) Angles(Quaternion rotation)
+        {
+            const double Slight = 0.01;
+            var angles = rotation.eulerAngles;
+            if (Around(angles.x) is < Slight or > 360 - Slight)
+            {
+                return (-angles.z, -angles.y);
+            }
+            var pole = rotation * Vector3.up;
+            const double Degrees = 180 / Math.PI;
+            return (Math.Acos(Math.Max(-1, Math.Min(1, pole.y))) * Degrees, Math.Atan2(pole.z, pole.x) * Degrees);
+        }
+
+        private static double Around(double degrees)
         {
             const double Circle = 360;
             return Math.Round(((degrees % Circle) + Circle) % Circle, 2) % Circle;

@@ -364,9 +364,11 @@ namespace Dsp.Live.Tools
             const int Places = 12;
             var factory = Here.Factory(planet);
             var station = LogisticsTools.Of(factory, id);
-            var place = belt < Places
-                ? belt
-                : Enumerable.Range(0, Places).Where(p => At(p) == belt).DefaultIfEmpty(-1).First();
+            var place = Enumerable
+                .Range(0, Places)
+                .Where(p => At(p) == belt)
+                .DefaultIfEmpty(belt < Places ? belt : -1)
+                .First();
             if (place < 0 || place >= station.slots.Length || station.slots[place].dir != IODir.Output)
             {
                 throw new ToolException($"No belt leaves the station there; belts out are at {string.Join(", ", station.slots.Select((s, i) => (s, i)).Where(s => s.s.dir == IODir.Output).Select(s => s.i))}");
@@ -684,9 +686,13 @@ namespace Dsp.Live.Tools
                     {
                         return 0;
                     }
-                    Here.Player.TryAddItemToPackage(there, have, points, true);
-                    (have, points) = (0, 0);
-                    _write(there, 0, 0);
+                    var fresh = Exchange.Take(item, count, out var freshPoints);
+                    if (fresh > 0)
+                    {
+                        Here.Player.TryAddItemToPackage(there, have, points, true);
+                        _write(item, fresh, freshPoints);
+                    }
+                    return fresh;
                 }
                 if (count > have)
                 {

@@ -169,10 +169,10 @@ namespace Dsp.Live.Tools
                 {
                     var wanted = -count;
                     package.TakeItemFromGrid(index, ref itemId, ref wanted, out var inc);
-                    var given = Exchange.Give(itemId, wanted, inc);
+                    var given = Exchange.Give(itemId, wanted, inc, out var incLeft);
                     if (given < wanted)
                     {
-                        package.AddItem(index, itemId, wanted - given, 0, out _);
+                        package.AddItem(index, itemId, wanted - given, incLeft, out _);
                     }
                 }
                 return package.grids[index].count;
@@ -221,9 +221,13 @@ namespace Dsp.Live.Tools
             {
                 throw new ToolException("Rebuilding by itself isn't researched yet");
             }
-            if (dropBurningFuel && mecha.reactorStorage.isEmpty)
+            if (dropBurningFuel && mecha.reactorItemId != 0)
             {
-                throw new ToolException("There is no other fuel in the chamber");
+                var next = mecha.reactorStorage.grids.LastOrDefault(g => g.count > 0);
+                if (next.count == 0 || (next.itemId == mecha.reactorItemId && next.inc / next.count == mecha.reactorItemInc))
+                {
+                    throw new ToolException("There is no other fuel in the chamber, so nothing would be gained");
+                }
             }
             mecha.autoReplenishFuel = refillFuel ?? mecha.autoReplenishFuel;
             mecha.autoReplenishAmmo = refillAmmo ?? mecha.autoReplenishAmmo;
@@ -278,10 +282,10 @@ namespace Dsp.Live.Tools
             var player = Here.Player;
             var slots = ItemTools.MechaSlots(player.mecha, proto);
             var taken = slots.TakeItem(proto.ID, Math.Min(count, slots.GetItemCount(proto.ID)), out var inc);
-            var given = Exchange.Give(proto.ID, taken, inc);
+            var given = Exchange.Give(proto.ID, taken, inc, out var incLeft);
             if (given < taken)
             {
-                slots.AddItem(proto.ID, taken - given, 0, out _);
+                slots.AddItem(proto.ID, taken - given, incLeft, out _);
             }
             return new { item = proto.name, moved = given, carried = player.package.GetItemCount(proto.ID), inMecha = Here.Contents(slots) };
         }
