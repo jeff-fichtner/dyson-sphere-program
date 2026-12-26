@@ -8,21 +8,21 @@ using UnityEngine;
 
 namespace Dsp.Live.Tools
 {
-    /// <summary>What happens in the game, from the game's own notices, and power and attacks from a look every second.</summary>
+    /// <summary>What happens in the game, from the game's own notices, and what it gives no notice of from a look every second.</summary>
     public static class EventTools
     {
         private const int Most = 2000;
         private const double LongestWait = 300;
 
-        private static readonly string[] Kinds = { "attack", "built", "destroyed", "enemy", "landed", "left", "mecha", "power", "removed", "research", "saved", "started", "vein" };
+        private static readonly string[] Kinds = { "attack", "built", "defence", "destroyed", "enemy", "landed", "left", "mecha", "power", "removed", "research", "saved", "started", "station", "vein" };
         private static readonly EventLog Log = new EventLog(Most);
         private static readonly Harmony Patches = new Harmony("dsp.live.events");
         private static Watch? _watch;
 
-        [LiveTool("events", "What happened in the game since you last asked: things built, removed or destroyed, research done, power short or back, Dark Fog attacks, enemies killed, veins run out, planets landed on or left, the mecha destroyed, the game saved or started. The first call starts the record. Pass the answer's next as after the next time; with kinds, that passes over the others, and otherKindsPassedOver says how many.")]
+        [LiveTool("events", "What happened in the game since you last asked: things built, removed or destroyed, research done, grids short of power or fed again, buildings off the grid, without power, fuel or ammunition, stations run out of an item, Dark Fog attacks from the ground and from space, relays and seeds on their way in, enemies killed, veins run out, planets landed on or left, the mecha destroyed or whole again, the game saved or started. The first call starts the record. wait answers as soon as the next one happens, so that nothing needs to ask again and again. Pass the answer's next as after the next time; with kinds, that passes over the others, and otherKindsPassedOver says how many.")]
         public static IEnumerator Events(
             [Arg("The next of the answer before; 0 for everything recorded")] int after = 0,
-            [Arg("Only these kinds: attack, built, destroyed, enemy, landed, left, mecha, power, removed, research, saved, started, vein")] string[]? kinds = null,
+            [Arg("Only these kinds: attack, built, defence, destroyed, enemy, landed, left, mecha, power, removed, research, saved, started, station, vein")] string[]? kinds = null,
             [Arg("The most events to show")] int limit = 100,
             [Arg("Wait up to this many seconds, at most 300, for something to happen")] double wait = 0)
         {
@@ -97,27 +97,23 @@ namespace Dsp.Live.Tools
             Log.Add(GameMain.gameTick / TicksPerHour, kind, what);
         }
 
-        private static string On(int planetId)
-        {
-            var planet = GameMain.galaxy?.PlanetById(planetId);
-            return planet == null ? $"planet {planetId}" : $"{planet.displayName} ({planet.id})";
-        }
-
         /// <summary>The notices the game gives its own scenario, tutorial and achievements.</summary>
         private static class Notices
         {
+            private static readonly HashSet<(EBroadcastVocal What, int Enemy)> Coming = new HashSet<(EBroadcastVocal What, int Enemy)>();
+
             [HarmonyPostfix]
             [HarmonyPatch(typeof(GameScenarioLogic), nameof(GameScenarioLogic.NotifyOnBuild))]
             private static void Built(int planetId, int itemId)
             {
-                Add("built", $"{Here.ItemName(itemId)} on {On(planetId)}");
+                Add("built", $"{Here.ItemName(itemId)} on {Lookout.On(planetId)}");
             }
 
             [HarmonyPostfix]
             [HarmonyPatch(typeof(GameScenarioLogic), nameof(GameScenarioLogic.NotifyOnDismantleEntity))]
             private static void Removed(int planetId, int protoId)
             {
-                Add("removed", $"{Here.ItemName(protoId)} on {On(planetId)}");
+                Add("removed", $"{Here.ItemName(protoId)} on {Lookout.On(planetId)}");
             }
 
             /// <summary>A building that is destroyed leaves a plan to build it again, which says what it was.</summary>
@@ -126,7 +122,7 @@ namespace Dsp.Live.Tools
             private static void Destroyed(PlanetFactory __instance, int newPrebuildId)
             {
                 var what = newPrebuildId > 0 ? Here.ItemName(__instance.prebuildPool[newPrebuildId].protoId) : "A building";
-                Add("destroyed", $"{what} on {On(__instance.planetId)}");
+                Add("destroyed", $"{what} on {Lookout.On(__instance.planetId)}");
             }
 
             [HarmonyPostfix]
@@ -151,13 +147,30 @@ namespace Dsp.Live.Tools
                 Add("enemy", "A Dark Fog unit or building was destroyed");
             }
 
+            /// <summary>The game says this again and again while one comes nearer; it is told once.</summary>
+            [HarmonyPostfix]
+            [HarmonyPatch(typeof(WarningSystem), nameof(WarningSystem.Broadcast), typeof(EBroadcastVocal), typeof(int), typeof(int), typeof(int))]
+            private static void DarkFogComes(EBroadcastVocal vocal, int astroId, int context)
+            {
+                lock (Coming)
+                {
+                    if (vocal is not (EBroadcastVocal.LandingRelay or EBroadcastVocal.ApproachingSeed) || !Coming.Add((vocal, context)))
+                    {
+                        return;
+                    }
+                }
+                Add("attack", vocal == EBroadcastVocal.LandingRelay
+                    ? $"A Dark Fog relay station is about to land on {Lookout.On(astroId)}"
+                    : $"A Dark Fog seed is on its way to {GameMain.galaxy.StarById(astroId / 100)?.displayName ?? "a star"}");
+            }
+
             [HarmonyPostfix]
             [HarmonyPatch(typeof(CustomCharts), nameof(CustomCharts.NotifyOnVeinExhausted))]
             private static void VeinRanOut(int planetAstroId, int veinGroupIndex)
             {
                 var groups = GameMain.galaxy.PlanetById(planetAstroId)?.factory?.veinGroups;
                 var ore = groups != null && veinGroupIndex > 0 && veinGroupIndex < groups.Length ? LDB.veins.Select((int)groups[veinGroupIndex].type)?.name : null;
-                Add("vein", $"{ore ?? "A vein"} ran out on {On(planetAstroId)}, group {veinGroupIndex}");
+                Add("vein", $"{ore ?? "A vein"} ran out on {Lookout.On(planetAstroId)}, group {veinGroupIndex}");
             }
 
             [HarmonyPostfix]
@@ -172,21 +185,20 @@ namespace Dsp.Live.Tools
             private static void Started()
             {
                 Log.Begin();
+                lock (Coming)
+                {
+                    Coming.Clear();
+                }
                 Add("started", GameMain.gameName);
             }
         }
 
-        /// <summary>Looks at what the game gives no notice of: a grid that can't feed its machines, a base that sends units, and which planet the player is on.</summary>
+        /// <summary>Looks round the running game every second.</summary>
         private sealed class Watch : MonoBehaviour
         {
             private const float Seconds = 1;
 
-            private readonly HashSet<(int Planet, int Network)> _short = new HashSet<(int Planet, int Network)>();
-            private readonly HashSet<(int Planet, int Base)> _attacking = new HashSet<(int Planet, int Base)>();
-            private GameData? _data;
-
-            /// <summary>The planet the player walks or flies on; 0 out in space.</summary>
-            private int? _on;
+            private readonly Lookout _lookout = new Lookout(Add);
             private float _next;
 
             private void Update()
@@ -196,78 +208,9 @@ namespace Dsp.Live.Tools
                     return;
                 }
                 _next = Time.realtimeSinceStartup + Seconds;
-                if (GameMain.data != _data)
+                if (GameMain.data != null && !DSPGame.IsMenuDemo && GameMain.isRunning)
                 {
-                    _data = GameMain.data;
-                    _short.Clear();
-                    _attacking.Clear();
-                    _on = null;
-                }
-                if (_data == null || DSPGame.IsMenuDemo || !GameMain.isRunning)
-                {
-                    return;
-                }
-                LookAtThePlayer(_data);
-                for (var i = 0; i < _data.factoryCount; i++)
-                {
-                    LookAtPower(_data.factories[i]);
-                    LookAtBases(_data.factories[i]);
-                }
-            }
-
-            private void LookAtThePlayer(GameData data)
-            {
-                var on = data.mainPlayer.movementState < EMovementState.Sail ? data.localPlanet?.id ?? 0 : 0;
-                if (_on is int before && before != on)
-                {
-                    if (before > 0)
-                    {
-                        Add("left", On(before));
-                    }
-                    if (on > 0)
-                    {
-                        Add("landed", On(on));
-                    }
-                }
-                _on = on;
-            }
-
-            private void LookAtPower(PlanetFactory factory)
-            {
-                const double Enough = 0.999;
-                var power = factory.powerSystem;
-                for (var id = 1; id < power.netCursor; id++)
-                {
-                    var net = power.netPool[id];
-                    var key = (factory.planetId, id);
-                    var isShort = net != null && net.id == id && net.energyRequired > 0 && net.consumerRatio < Enough;
-                    if (isShort && _short.Add(key))
-                    {
-                        Add("power", $"Short on {On(factory.planetId)}, network {id}: {net!.consumerRatio * 100:0}% of what is needed");
-                    }
-                    else if (!isShort && _short.Remove(key))
-                    {
-                        Add("power", $"Enough again on {On(factory.planetId)}, network {id}");
-                    }
-                }
-            }
-
-            private void LookAtBases(PlanetFactory factory)
-            {
-                var bases = factory.enemySystem.bases;
-                for (var id = 1; id < bases.cursor; id++)
-                {
-                    var one = bases.buffer[id];
-                    var key = (factory.planetId, id);
-                    var isAttacking = one != null && one.id == id && one.hasAssaultingUnit;
-                    if (isAttacking && _attacking.Add(key))
-                    {
-                        Add("attack", $"Dark Fog base {id} on {On(factory.planetId)} sends units");
-                    }
-                    else if (!isAttacking && _attacking.Remove(key))
-                    {
-                        Add("attack", $"The attack from Dark Fog base {id} on {On(factory.planetId)} is over");
-                    }
+                    _lookout.Look(GameMain.data);
                 }
             }
         }

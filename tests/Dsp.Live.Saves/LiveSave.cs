@@ -15,6 +15,8 @@ public sealed class LiveSave : IDisposable
 {
     private readonly LoadedGame _game;
     private readonly ToolCatalog _tools;
+    private readonly Action<GameData> _lookout;
+    private readonly List<string> _told = [];
     private PlanetUnderfoot _underfoot;
 
     /// <param name="save">A save file, which is only read.</param>
@@ -29,6 +31,7 @@ public sealed class LiveSave : IDisposable
         DysonSphereSegmentRenderer.frameProtoCount = 3;
         _game = LoadedGame.Open(save);
         _tools = ToolCatalog.From(tools);
+        _lookout = Lookout(tools);
         Screens.Show();
         GameMain.gameScenario = new GameScenarioLogic(_game.Data);
         _underfoot = Stand(planet);
@@ -43,6 +46,15 @@ public sealed class LiveSave : IDisposable
         var text = answer.Data is null ? "null" : McpEndpoint.Write(answer.Data);
         RefuseErrors($"run {tool}");
         return text;
+    }
+
+    /// <summary>What is different since the look before, as the events tool tells it: a line for each, its kind first.</summary>
+    public string[] Look()
+    {
+        _told.Clear();
+        _lookout.Invoke(_game.Data);
+        RefuseErrors("look for events");
+        return _told.ToArray();
     }
 
     /// <summary>Goes on to another planet.</summary>
@@ -72,6 +84,13 @@ public sealed class LiveSave : IDisposable
         _tools.Unload();
         _underfoot.Dispose();
         UnityLog.Take();
+    }
+
+    private Action<GameData> Lookout(Assembly tools)
+    {
+        var lookout = tools.GetType("Dsp.Live.Tools.Lookout", true)!;
+        Action<string, string> tell = (kind, what) => _told.Add($"{kind}: {what}");
+        return lookout.GetMethod("Look")!.CreateDelegate<Action<GameData>>(Activator.CreateInstance(lookout, tell));
     }
 
     private PlanetUnderfoot Stand(int planet)
