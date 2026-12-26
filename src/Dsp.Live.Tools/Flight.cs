@@ -40,6 +40,18 @@ namespace Dsp.Live.Tools
         /// <summary>How high it flies while it gets away from one.</summary>
         private const float PassingAltitude = 40;
 
+        /// <summary>Warping isn't worth a warper below this distance, in metres: ten minutes of flight at 250 metres a second.</summary>
+        public const double LeastWarpMetres = 150000;
+
+        /// <summary>The warp ends this far above the destination at the latest, in metres.</summary>
+        private const double WarpEndMetres = 4000;
+
+        /// <summary>How far off its course the mecha may look when it starts to warp, as a cosine: about one degree.</summary>
+        private const double Aimed = 0.9998;
+
+        /// <summary>The course keeps this many radii of a star away from its centre.</summary>
+        private const double StarRadii = 4;
+
         private static readonly Harmony Patches = new Harmony("dsp.live.flight");
 
         private static Flight? _instance;
@@ -47,6 +59,8 @@ namespace Dsp.Live.Tools
         private PlanetData _destination = null!;
         private double _topSpeed;
         private bool _landing;
+        private bool _warp;
+        private string? _noWarp;
         private float _height;
         private int _stepsAtHeight;
         private int _stepsAside;
@@ -76,6 +90,15 @@ namespace Dsp.Live.Tools
             }
         }
 
+        /// <summary>Why the mecha doesn't warp although it should; null when nothing is in the way.</summary>
+        public string? NoWarp
+        {
+            get
+            {
+                return _noWarp;
+            }
+        }
+
         public double MetresLeft
         {
             get
@@ -84,7 +107,7 @@ namespace Dsp.Live.Tools
             }
         }
 
-        public static void Depart(PlanetData destination, double topSpeed)
+        public static void Depart(PlanetData destination, double topSpeed, bool warp = false)
         {
             Stop();
             var holder = new GameObject("Dsp.Live flight");
@@ -92,6 +115,7 @@ namespace Dsp.Live.Tools
             _instance = holder.AddComponent<Flight>();
             _instance._destination = destination;
             _instance._topSpeed = topSpeed;
+            _instance._warp = warp;
             Patches.PatchAll(typeof(Controls));
         }
 
@@ -114,6 +138,10 @@ namespace Dsp.Live.Tools
         {
             if (_instance != null)
             {
+                if (GameMain.mainPlayer is { } player)
+                {
+                    player.warpCommand = false;
+                }
                 Patches.UnpatchSelf();
                 Destroy(_instance.gameObject);
                 _instance = null;
@@ -247,9 +275,48 @@ namespace Dsp.Live.Tools
                 return;
             }
             SinceInput.SetValue(sail, 1.0);
+            if (_warp)
+            {
+                Warp(player);
+            }
             var change = CourseChange(player, sail.max_acc / StepsPerSecond);
             sail.UseSailEnergy(ref change, 1);
             player.uVelocity += change;
+        }
+
+        /// <summary>
+        /// Goes into warp once the mecha is out of every planet's reach and looks along its course, with the game's
+        /// own conditions and costs, and ends it in time. The game ends it by itself too, close to a planet ahead.
+        /// </summary>
+        private void Warp(Player player)
+        {
+            var sail = player.controller.actionSail;
+            var mecha = player.mecha;
+            if (player.warping)
+            {
+                if (player.warpCommand && (_landing || MetresLeft < WarpEndMetres + (sail.currentWarpSpeed / 10)))
+                {
+                    player.warpCommand = false;
+                }
+                return;
+            }
+            if (_landing || player.planetData != null || GameMain.localPlanet != null || MetresLeft < LeastWarpMetres)
+            {
+                return;
+            }
+            var ahead = (VectorLF3)(player.uRotation * Vector3.forward);
+            if (VectorLF3.Dot(ahead, Course(player)) < Aimed)
+            {
+                return;
+            }
+            _noWarp = mecha.coreEnergy <= mecha.warpStartPowerPerSpeed * (double)mecha.maxWarpSpeed ? "The mecha has too little energy to warp"
+                : !mecha.HasWarper() && !(mecha.autoReplenishWarper && mecha.AutoReplenishWarper()) ? "The mecha has no Space Warper"
+                : null;
+            if (_noWarp == null && mecha.UseWarper())
+            {
+                player.warpCommand = true;
+                VFAudio.Create("warp-begin", player.transform, Vector3.zero, true);
+            }
         }
 
         /// <summary>Holds the key for full thrust, looking away from the planet, while the mecha leaves it.</summary>
@@ -289,10 +356,39 @@ namespace Dsp.Live.Tools
         private VectorLF3 CourseChange(Player player, double most)
         {
             var altitude = MetresLeft;
-            var direction = AwayFromGround(player, (_destination.uPosition - player.uPosition).normalized);
+            var direction = Course(player);
             var braking = Math.Sqrt(2 * most * StepsPerSecond * BrakingShare * Math.Max(altitude - SpaceAltitude / 2, 0));
-            var change = Speed(_destination) + direction * Math.Min(_topSpeed, braking + 10) - player.uVelocity;
+
+            // A warp goes where the mecha looks, which follows its speed: the planet's own must not turn it away.
+            var along = player.warping || (_warp && altitude > LeastWarpMetres) ? VectorLF3.zero : Speed(_destination);
+            var change = along + direction * Math.Min(_topSpeed, braking + 10) - player.uVelocity;
             return change.magnitude > most ? change.normalized * most : change;
+        }
+
+        private VectorLF3 Course(Player player)
+        {
+            var direction = AwayFromGround(player, (_destination.uPosition - player.uPosition).normalized);
+            direction = AroundStar(player, GameMain.localStar, direction);
+            return _destination.star == GameMain.localStar ? direction : AroundStar(player, _destination.star, direction);
+        }
+
+        /// <summary>Bends the course around a star that lies before the destination.</summary>
+        private VectorLF3 AroundStar(Player player, StarData? star, VectorLF3 direction)
+        {
+            if (star == null)
+            {
+                return direction;
+            }
+            var toStar = star.uPosition - player.uPosition;
+            var ahead = VectorLF3.Dot(toStar, direction);
+            var clear = Math.Min(star.physicsRadius * StarRadii, (_destination.uPosition - star.uPosition).magnitude * 0.8);
+            var aside = (direction * ahead) - toStar;
+            if (ahead <= 0 || ahead > (_destination.uPosition - player.uPosition).magnitude || aside.magnitude >= clear)
+            {
+                return direction;
+            }
+            var outward = aside.magnitude > 1 ? aside.normalized : VectorLF3.Cross(direction, new VectorLF3(0, 1, 0)).normalized;
+            return (toStar + (outward * clear * 1.1)).normalized;
         }
 
         /// <summary>Bends the course outward while it would lead through the planet the mecha is leaving.</summary>
