@@ -258,7 +258,7 @@ public sealed class ChoreTool : BuildTool_Click
     /// <summary>Another kind of building, or one more or less.</summary>
     private void Choose()
     {
-        if (_work != null || _shown == null)
+        if (_work != null || _shown is not { Elsewhere: false })
         {
             return;
         }

@@ -99,10 +99,12 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
             .ToList();
     }
 
-    public Kind Tower()
+    /// <param name="forLaunchers">Only one that reaches a launcher from where the game lets it stand: a wireless tower doesn't.</param>
+    public Kind Tower(bool forLaunchers)
     {
         return Towers
             .Select(id => Kind(LDB.items.Select(id)))
+            .Where(k => !forLaunchers || k.Powers > k.FromLaunchers + 1)
             .OrderByDescending(k => k.Carried > 0)
             .First();
     }
@@ -299,7 +301,7 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         {
             return clearances;
         }
-        void Add(int model, Vector3 at)
+        void Add(int model, Vector3 at, Quaternion turn)
         {
             var other = PlanetFactory.PrefabDescByModelIndex[model];
             if (other == null || (at - _player.position).magnitude > _player.mecha.buildArea + Beyond)
@@ -309,6 +311,17 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
             if (desc.isVeinCollector && other.isStation && !other.isVeinCollector)
             {
                 clearances.Add(new Clearance { At = Of(at), Distance = other.isStellarStation ? 29.1 : 25.1 });
+            }
+            // The game measures an advanced miner's distance from 10 m behind its middle.
+            if (desc.isEjector && other.isVeinCollector)
+            {
+                clearances.Add(new Clearance { At = Of(at - (turn * Vector3.forward * 10)), Distance = 14.7 });
+                return;
+            }
+            if (desc.isVeinCollector && other.isEjector)
+            {
+                clearances.Add(new Clearance { At = Of(at), Distance = 14.7, Behind = 10 });
+                return;
             }
             var apart = desc.isEjector ? FromLaunchers(other, at.magnitude - _planet.realRadius) : other.isEjector ? away : 0;
             if (apart > 0)
@@ -320,14 +333,14 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         {
             if (factory.entityPool[i].id == i)
             {
-                Add(factory.entityPool[i].modelIndex, factory.entityPool[i].pos);
+                Add(factory.entityPool[i].modelIndex, factory.entityPool[i].pos, factory.entityPool[i].rot);
             }
         }
         for (var i = 1; i < factory.prebuildCursor; i++)
         {
             if (factory.prebuildPool[i].id == i)
             {
-                Add(factory.prebuildPool[i].modelIndex, factory.prebuildPool[i].pos);
+                Add(factory.prebuildPool[i].modelIndex, factory.prebuildPool[i].pos, factory.prebuildPool[i].rot);
             }
         }
         return clearances;

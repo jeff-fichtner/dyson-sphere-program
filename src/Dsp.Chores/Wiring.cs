@@ -30,6 +30,9 @@ internal sealed class Wiring
     /// <summary>How far apart the places looked at for a tower are, in metres.</summary>
     private const double Step = 2;
 
+    /// <summary>The same for a second look, where the first finds none: between launchers the places are less than a metre wide.</summary>
+    private const double FineStep = 0.5;
+
     /// <summary>A little less than the game allows, for the rounding on its side.</summary>
     private const double Margin = 0.3;
 
@@ -109,8 +112,7 @@ internal sealed class Wiring
                 break;
             }
             var places = open.Select(n => n.At).ToList();
-            // Between launchers the places a tower may stand are less than a metre wide.
-            if ((Best(places, Step) ?? Best(places, Step / 4)) is { } next)
+            if ((Best(places, Step) ?? Best(places, FineStep)) is { } next)
             {
                 Put(next);
                 _loose.Add(NodeOf(next));
@@ -130,7 +132,7 @@ internal sealed class Wiring
         Spot? best = null;
         var most = 0;
         var shortest = 0.0;
-        foreach (var at in open.Take(Together).SelectMany(o => Around(o, _tower.Powers - Margin, step)))
+        foreach (var at in open.Take(Together).SelectMany(o => Around(o, _tower.Powers - Margin, step)).Distinct())
         {
             var powers = open.Count(o => o.To(at) < _tower.Powers - Margin);
             if (powers < most)
@@ -207,7 +209,7 @@ internal sealed class Wiring
         var end = from;
         while (end.At.To(to.At) >= Math.Max(end.Connects, to.Connects) - Margin)
         {
-            if (_inLines + line.Count == LongestLine || Toward(end, to, line) is not { } next)
+            if (_inLines + line.Count == LongestLine || (Toward(end, to, line, Step) ?? Toward(end, to, line, FineStep)) is not { } next)
             {
                 return null;
             }
@@ -218,10 +220,10 @@ internal sealed class Wiring
     }
 
     /// <summary>The next tower of a line: as far on as a line reaches, and beside the straight way where that is taken.</summary>
-    private Spot? Toward(Node from, Node to, List<Spot> line)
+    private Spot? Toward(Node from, Node to, List<Spot> line, double step)
     {
         var reach = Math.Max(from.Connects, _tower.Connects) - Margin;
-        return Around(from.At, reach, Step)
+        return Around(from.At, reach, step)
             .Where(at => at.To(to.At) < from.At.To(to.At) - Step)
             .OrderBy(at => at.To(to.At))
             .Select(at => new Spot(_tower, at, Turn.Standing(at, 0)))

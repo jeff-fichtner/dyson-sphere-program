@@ -140,7 +140,7 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         {
             return true;
         }
-        return Build(chore, spots) && refused == 0;
+        return Build(chore, spots, lines.Any(l => l.StartsWith("Power: ", StringComparison.Ordinal))) && refused == 0;
     }
 
     private Recorded Record(Vec at)
@@ -166,7 +166,7 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
             Grid = ground.Grid.Where(n => n.At.To(at) < 150).ToList(),
             Veins = ((List<Vein>)Read("Veins", (object)To(at))).Where(v => Near(v.At)).ToList(),
             Drill = ((List<Drill>)Read("Drills")).FirstOrDefault(),
-            Tower = (Kind)Read("Tower"),
+            Tower = (Kind)Read("Tower", true),
             Houses = ((List<House>)Read("Houses")).Where(h => Near(h.At)).ToList(),
             Guards = (List<Guard>)Read("Guards"),
             Guns = (List<Gun>)Read("Guns"),
@@ -180,11 +180,16 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
     private void Give(int item, int count)
     {
         data.mainPlayer.package.SetSize(Math.Max((int)data.mainPlayer.package.size, 200));
-        data.mainPlayer.TryAddItemToPackage(item, count, 0, false, 0, false);
+        int given = data.mainPlayer.TryAddItemToPackage(item, count, 0, false, 0, false);
+        if (given != count)
+        {
+            throw new InvalidOperationException($"The player took {given} of {count} of item {item}");
+        }
     }
 
     /// <summary>The player is given what is missing, the tool places, and the game builds.</summary>
-    private bool Build(string chore, List<Spot> spots)
+    /// <param name="lit">Whether the text says that everything gets power.</param>
+    private bool Build(string chore, List<Spot> spots, bool lit)
     {
         foreach (var kind in spots.GroupBy(s => s.Kind.Item))
         {
@@ -227,7 +232,7 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         }
         var blocked = Blocked(built);
         Console.WriteLine($"      the game planned {plans.Count} of {spots.Count} and built {built.Count}; {powered} of {needy} have power{(veins.Count > 0 ? $"; veins for each miner: {string.Join(" ", veins)}" : "")}; what stood is {(same ? "unchanged" : "CHANGED")}{(blocked > 0 ? $"; {blocked} TOO NEAR to a launcher" : "")}");
-        return same && blocked == 0 && plans.Count == spots.Count && built.Count == spots.Count;
+        return same && blocked == 0 && (!lit || powered == needy) && plans.Count == spots.Count && built.Count == spots.Count;
     }
 
     /// <summary>How many of the new buildings a player couldn't have placed one by one, because a launcher stands too near.</summary>
@@ -242,9 +247,14 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
                 return false;
             }
             Vec half = Of(desc.buildCollider.ext);
-            var apart = (bool)desc.isEjector ? 10.6 : 7.2 + Math.Sqrt((half.X * half.X) + (half.Z * half.Z));
-            Vec at = Of(_factory.entityPool[id].pos);
-            return launchers.Any(l => l != id && at.To(Of(_factory.entityPool[l].pos)) < apart);
+            var from = Of(_factory.entityPool[id].pos);
+            if ((bool)desc.isVeinCollector)
+            {
+                Vec forward = Of(_factory.entityPool[id].rot * To(new Vec(0, 0, 1)));
+                from -= forward * 10;
+            }
+            var apart = (bool)desc.isVeinCollector ? 14.6 : (bool)desc.isEjector ? 10.6 : 7.2 + Math.Sqrt((half.X * half.X) + (half.Z * half.Z));
+            return launchers.Any(l => l != id && from.To(Of(_factory.entityPool[l].pos)) < apart);
         });
     }
 

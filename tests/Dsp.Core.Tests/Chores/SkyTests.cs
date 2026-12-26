@@ -111,8 +111,8 @@ public class SkyTests
         var angle = 60 / _place.Radius;
         var player = ((up * Math.Cos(angle)) + (north * Math.Sin(angle))) * _place.Radius;
 
-        Assert.Contains("They stand 60 m south of you", Words.Of(plan, player, _place.Radius));
-        Assert.DoesNotContain(Words.Of(plan, at, _place.Radius), l => l.StartsWith("They stand", StringComparison.Ordinal));
+        Assert.Contains("The nearest stands 60 m south of you", Words.Of(plan, player, _place.Radius));
+        Assert.DoesNotContain(Words.Of(plan, at, _place.Radius), l => l.StartsWith("The nearest stands", StringComparison.Ordinal));
     }
 
     [Fact]

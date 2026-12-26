@@ -96,7 +96,7 @@ public sealed class Reckoning
             return Nothing("Research a miner first");
         }
         var ground = facts.Ground();
-        var tower = facts.Tower();
+        var tower = facts.Tower(false);
         return new Reckoning(ground, drills.Count, (kind, limit) =>
         {
             var plan = Miners.Plan(ground, veins, patch, drills[kind], tower, limit);
@@ -119,7 +119,7 @@ public sealed class Reckoning
         }
         var ground = facts.Ground();
         var guards = facts.Guards();
-        var tower = facts.Tower();
+        var tower = facts.Tower(false);
         return new Reckoning(ground, guns.Count, (kind, limit) =>
         {
             var plan = Turrets.Plan(ground, outpost, guards, threat, guns[kind], tower, limit);
@@ -140,7 +140,7 @@ public sealed class Reckoning
             return Nothing("The Dyson swarm has no orbit to shoot at: add one in its editor");
         }
         var ground = facts.Ground();
-        var tower = facts.Tower();
+        var tower = facts.Tower(launches);
         return new Reckoning(ground, 1, (_, limit) =>
         {
             var plan = SkyWork.Plan(ground, sky, dish, at, tower, limit ?? Math.Min(Many, Math.Max(1, dish.Kind.Carried)));

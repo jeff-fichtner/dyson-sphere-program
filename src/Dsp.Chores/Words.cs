@@ -100,10 +100,10 @@ public static class Words
             var least = Percent(plan.Shares.Min());
             var most = Percent(plan.Shares.Max());
             lines.Add($"{plan.Dishes.Count} {plan.Dish.Kind.Name}: {(least == most ? most : $"{least} to {most}")} {works}, in the long run{(plan.Orbit != null ? $", at swarm orbit {plan.Orbit.Id}" : "")}");
-            var middle = plan.Dishes.Aggregate(default(Vec), (sum, d) => sum + d.At).Unit * radius;
-            if (middle.To(player) >= RightHere)
+            var nearest = plan.Dishes.OrderBy(d => d.At.To(player)).First().At;
+            if (nearest.To(player) >= RightHere)
             {
-                lines.Add($"They stand {Way(player, middle, radius)}");
+                lines.Add($"The nearest stands {Way(player, nearest, radius)}");
             }
             lines.Add($"At this moment {(plan.WorkNow == plan.Dishes.Count ? "all work" : plan.WorkNow == 0 ? "none works: the sky turns" : $"{plan.WorkNow} work")}");
         }

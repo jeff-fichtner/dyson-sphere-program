@@ -19,7 +19,7 @@ what you lack. Then:
   that only it would need, and the best places are paid for first. Until there is something to see, the key does nothing.
 - **Tab** shows another kind: the advanced miner, or another turret.
 - **+** and **-** show one more or one fewer.
-- Where there is nothing to do, it looks again wherever you point next.
+- Where there is no ore, no building to guard, or a miner on every vein already, it looks again wherever you point next.
 - **Esc** or the **right mouse button** puts it away, as with the game's own tools.
 
 It keeps to the rules you build by: your reach, what you carry, the game's own check of every place, and drones that do the work.
@@ -40,7 +40,7 @@ count for nothing here: they slow what comes and kill none of it. Neither do tur
 **Launchers and receivers.** It works out the sky over every place in your reach from the planet's tilt, day and orbit, at 2,500 moments
 over 200 of the longest rounds in the system. A launcher counts as working when the swarm's orbit stands between 5° and 60° above
 the horizon and no planet is in the way; it is set to the orbit it reaches the longest. A receiver counts with its strength, without a lens. The
-best places can lie out of sight at the edge of your reach: it says how far off they stand and which way. It also says how good the best
+best places can lie out of sight at the edge of your reach: then it says how far off the nearest stands and which way. It also says how good the best
 place on the whole planet is, and which way that lies. Towers keep the distance from launchers that the game wants, so in a crowded place
 one or two can stay without power; the text counts them.
 

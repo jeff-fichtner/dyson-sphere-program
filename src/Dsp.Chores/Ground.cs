@@ -42,6 +42,9 @@ public sealed class Clearance
     public Vec At { get; set; }
 
     public double Distance { get; set; }
+
+    /// <summary>How far behind the building's middle the distance is measured from, in metres.</summary>
+    public double Behind { get; set; }
 }
 
 /// <summary>A power line's end that stands and has power.</summary>
@@ -149,7 +152,7 @@ internal sealed class Site
     public bool Takes(Spot spot)
     {
         return _ground.InReach(spot.At)
-            && !spot.Kind.Clearances.Any(c => c.At.To(spot.At) < c.Distance)
+            && !spot.Kind.Clearances.Any(c => c.At.To(spot.At + (spot.Turn * new Vec(0, 0, -c.Behind))) < c.Distance)
             && !_launchers.Any(l => l.To(spot.At) < spot.Kind.FromLaunchers)
             && !_ground.Refused.Any(r => r.Kind.Item == spot.Kind.Item && r.At.To(spot.At) < Shunned)
             && spot.Kind.Feet.All(f => _ground.Dry(spot.At + (spot.Turn * f)))
