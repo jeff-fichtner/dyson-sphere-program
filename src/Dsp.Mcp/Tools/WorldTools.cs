@@ -338,9 +338,9 @@ public sealed class WorldTools(GameContext context)
 
     [McpServerTool(Name = "resources", ReadOnly = true, Idempotent = true)]
     [Description("What each scanned planet in a save holds: its vein groups by kind (iron, copper, stone, coal, oil, the rare " +
-        "veins), how many veins and how much ore is left (crude oil as oil a second). Planets are named by their place in " +
-        "the galaxy: star number and planet number. Saves made before save data version 13 don't keep scanned planets, " +
-        "and say so.")]
+        "veins), how many veins and how much ore is left when it was saved (crude oil as oil a second). Planets are named by their place in " +
+        "the galaxy: star number and planet number. Saves made before save data version 13 don't keep scanned planets: " +
+        "they show the planets with a factory, and say so.")]
     public string Resources(
         [Description("A save's name as list_saves shows it, or \"newest\".")] string save = "newest",
         [Description("Only this item or vein kind, by name (for example \"Iron Ore\" or \"Kimberlite Ore\").")] string? item = null,
@@ -349,10 +349,20 @@ public sealed class WorldTools(GameContext context)
         return GameContext.Answer(() =>
         {
             var data = context.Data;
-            var progress = context.Progress(save);
+            var path = context.SavePath(save);
+            var complete = Dsp.Core.Saves.SaveHeaderReader.Read(path).Complete;
+            var progress = context.SaveReader.Read(path, withFactories: complete);
+            var held = progress.VeinsNow();
+            var note = (scansKept: progress.Header.Galaxy!.DataVersion >= 13, complete) switch
+            {
+                (true, true) => null,
+                (true, false) => "The game didn't finish writing this save, so its factories can't be read: a planet with a factory shows what its veins held when it was scanned",
+                (false, true) => "This save was made before saves kept scanned planets, so only planets with a factory are shown; the game scans the rest again on load",
+                (false, false) => "This save was made before saves kept scanned planets, and the game didn't finish writing it, so its factories can't be read either",
+            };
             var veins = data.Veins.ToDictionary(v => v.Type);
             int? onlyItem = item is null ? null : data.FindItem(item).Id;
-            var planets = progress.ScannedPlanets
+            var planets = held
                 .Where(p => star is null || p.Key / 100 == star)
                 .OrderBy(p => p.Key)
                 .Select(p => new
@@ -376,7 +386,7 @@ public sealed class WorldTools(GameContext context)
                 })
                 .Where(p => p.veins.Count > 0)
                 .ToList();
-            var totals = progress.ScannedPlanets
+            var totals = held
                 .Where(p => star is null || p.Key / 100 == star)
                 .SelectMany(p => p.Value)
                 .Where(g => g.Type != 0 && (onlyItem is null || (veins.TryGetValue(g.Type, out var v) && v.MiningItem == onlyItem)))
@@ -384,7 +394,7 @@ public sealed class WorldTools(GameContext context)
                 .Select(g => new
                 {
                     kind = veins.TryGetValue(g.Key, out var v) ? data.ItemName(v.MiningItem) : $"[vein type {g.Key}]",
-                    planets = progress.ScannedPlanets.Count(p => p.Value.Any(x => x.Type == g.Key)),
+                    planets = held.Count(p => p.Value.Any(x => x.Type == g.Key)),
                     veins = g.Sum(x => x.Count),
                     amount = g.Key == CrudeOilVein ? (long?)null : g.Sum(x => x.Amount),
                     oilPerSecond = g.Key == CrudeOilVein ? Math.Round(g.Sum(x => x.Amount) * OilPerSecondPerAmount, 2) : (double?)null,
@@ -396,7 +406,7 @@ public sealed class WorldTools(GameContext context)
                 gameBuild = data.GameVersion,
                 save = GameTools.SaveLabel(progress),
                 scannedPlanets = progress.ScannedPlanets.Count,
-                note = progress.Header.Galaxy!.DataVersion < 13 ? "This save was made before saves kept scanned planets; the game scans them again on load" : null,
+                note,
                 totals,
                 planets,
             };

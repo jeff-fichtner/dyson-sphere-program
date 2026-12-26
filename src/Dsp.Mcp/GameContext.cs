@@ -10,7 +10,8 @@ namespace Dsp.Mcp;
 /// <summary>This machine's settings and the installed game's data, shared by every tool.</summary>
 public sealed class GameContext(Settings settings)
 {
-    private readonly Lazy<GameData> _data = new(() => GameDataStore.Load(settings));
+    /// <summary>A load that fails is tried again the next time the data is needed, which the other modes of Lazy don't do.</summary>
+    private readonly Lazy<GameData> _data = new(() => GameDataStore.Load(settings), LazyThreadSafetyMode.PublicationOnly);
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Blueprint> _previews = new(StringComparer.Ordinal);
     private int _previewCount;
 

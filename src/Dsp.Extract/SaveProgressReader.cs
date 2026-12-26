@@ -6,11 +6,11 @@ namespace Dsp.Extract;
 
 /// <summary>
 /// A save read as far as its production statistics: its research (unlocked recipes, each research's
-/// state, what is being researched), the upgrades research has raised, every scanned planet's veins,
-/// and what all its factories made and used. <see cref="Power"/> holds energy in joules over the same
-/// windows as the items: generated as made, consumed as used. Read with factories, it also holds
-/// every planet's factory (<see cref="Built"/>) and what the player carries (<see cref="Carried"/>:
-/// the inventory and the logistics package).
+/// state, what is being researched), the upgrades research has raised, every scanned planet's veins
+/// as the scan found them, and what all its factories made and used. <see cref="Power"/> holds
+/// energy in joules over the same windows as the items: generated as made, consumed as used. Read
+/// with factories, it also holds every planet's factory (<see cref="Built"/>) and what the player
+/// carries (<see cref="Carried"/>: the inventory and the logistics package).
 /// </summary>
 public sealed record SaveProgress(
     SaveHeader Header,
@@ -21,12 +21,28 @@ public sealed record SaveProgress(
     int CurrentResearch,
     IReadOnlyList<int> ResearchQueue,
     SaveUpgrades Upgrades,
-    IReadOnlyDictionary<int, IReadOnlyList<ScannedVeinGroup>> ScannedPlanets,
+    IReadOnlyDictionary<int, IReadOnlyList<VeinGroup>> ScannedPlanets,
     IReadOnlyDictionary<int, ItemFlow> Production,
     int Factories,
     ItemFlow Power,
     IReadOnlyList<SavedFactory>? Built = null,
-    IReadOnlyDictionary<int, long>? Carried = null);
+    IReadOnlyDictionary<int, long>? Carried = null)
+{
+    /// <summary>
+    /// What each planet's veins hold now, by planet id. A scan keeps the amounts of the moment it was
+    /// made, and only a factory's mining changes them, so a planet with a factory is counted from its
+    /// factory when the save was read with factories.
+    /// </summary>
+    public IReadOnlyDictionary<int, IReadOnlyList<VeinGroup>> VeinsNow()
+    {
+        var planets = ScannedPlanets.ToDictionary(p => p.Key, p => p.Value);
+        foreach (var factory in Built ?? [])
+        {
+            planets[factory.PlanetId] = factory.Veins;
+        }
+        return planets;
+    }
+}
 
 /// <summary>
 /// One item's production statistics over all factories, as the game keeps them: how many were made
@@ -53,9 +69,8 @@ public sealed record SaveUpgrades(
     long UniverseMatrixPointsUploaded,
     bool MissionAccomplished);
 
-/// <summary>A group of veins on a scanned planet: the vein type, how many veins, what they hold, and where.</summary>
-public sealed record ScannedVeinGroup(int Type, int Count, long Amount, float X, float Y, float Z);
-
+/// <summary>A group of veins: the vein type, how many veins, and what they hold.</summary>
+public sealed record VeinGroup(int Type, int Count, long Amount);
 
 /// <summary>
 /// Reads a save as far as its research history, past the achievements and preferences that come
@@ -493,10 +508,10 @@ public sealed partial class SaveProgressReader
     }
 
     /// <summary>The galaxy's runtime block: each scanned planet's vein groups, then each planet's vegetation flag.</summary>
-    private static Dictionary<int, IReadOnlyList<ScannedVeinGroup>> ReadScannedPlanets(BinaryReader r, string save)
+    private static Dictionary<int, IReadOnlyList<VeinGroup>> ReadScannedPlanets(BinaryReader r, string save)
     {
         var version = r.ReadInt32();
-        var planets = new Dictionary<int, IReadOnlyList<ScannedVeinGroup>>();
+        var planets = new Dictionary<int, IReadOnlyList<VeinGroup>>();
         for (var guard = 0; ; guard++)
         {
             var astroId = r.ReadInt32();
@@ -514,15 +529,15 @@ public sealed partial class SaveProgressReader
                 r.ReadSingle();
             }
             var groupCount = Count(r, save, "vein groups");
-            var groups = new List<ScannedVeinGroup>();
+            var groups = new List<VeinGroup>();
             for (var i = 1; i < groupCount; i++)
             {
                 r.ReadInt32();
                 var type = r.ReadInt32();
-                var (x, y, z) = (r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
+                Skip(r, 3 * 4);
                 var count = r.ReadInt32();
                 var amount = r.ReadInt64();
-                groups.Add(new ScannedVeinGroup(type, count, amount, x, y, z));
+                groups.Add(new VeinGroup(type, count, amount));
             }
             planets[astroId] = groups;
         }
