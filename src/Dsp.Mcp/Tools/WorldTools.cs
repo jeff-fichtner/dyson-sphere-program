@@ -384,7 +384,7 @@ public sealed class WorldTools(GameContext context)
                 .Select(g => new
                 {
                     kind = veins.TryGetValue(g.Key, out var v) ? data.ItemName(v.MiningItem) : $"[vein type {g.Key}]",
-                    planets = progress.ScannedPlanets.Count(p => p.Value.Any(x => x.Type == g.Key)),
+                    planets = progress.ScannedPlanets.Count(p => (star is null || p.Key / 100 == star) && p.Value.Any(x => x.Type == g.Key)),
                     veins = g.Sum(x => x.Count),
                     amount = g.Key == CrudeOilVein ? (long?)null : g.Sum(x => x.Amount),
                     oilPerSecond = g.Key == CrudeOilVein ? Math.Round(g.Sum(x => x.Amount) * OilPerSecondPerAmount, 2) : (double?)null,
