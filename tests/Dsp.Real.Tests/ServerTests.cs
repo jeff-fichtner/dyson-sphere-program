@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 using Dsp.Core.Saves;
+using Dsp.Extract;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 
@@ -41,14 +42,19 @@ public sealed class ServerFixture : IAsyncLifetime
 
     public async ValueTask InitializeAsync()
     {
+        Client = await Start(Environment());
+    }
+
+    public static Task<McpClient> Start(Dictionary<string, string?> environment)
+    {
         var transport = new StdioClientTransport(new StdioClientTransportOptions
         {
             Name = "dsp",
             Command = "dotnet",
             Arguments = [ServerDll],
-            EnvironmentVariables = Environment(),
+            EnvironmentVariables = environment,
         });
-        Client = await McpClient.CreateAsync(transport);
+        return McpClient.CreateAsync(transport);
     }
 
     public async ValueTask DisposeAsync()
@@ -308,6 +314,54 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
         Assert.Equal("Iron Ore", iron.GetProperty("kind").GetString());
         Assert.True(iron.GetProperty("veins").GetInt32() > 0);
         Assert.All(json.GetProperty("planets").EnumerateArray(), p => Assert.All(p.GetProperty("veins").EnumerateArray(), v => Assert.Equal("Iron Ore", v.GetProperty("kind").GetString())));
+    }
+
+    [Fact]
+    public async Task Resources_OnAPlanetWithAFactory_ShowsWhatItsVeinsHoldNow()
+    {
+        var inspector = new SaveInspector(SaveProgressReader.For(Machine.Settings.Install, Machine.Fresh), Machine.Fresh);
+        var now = inspector.Save(Machine.SaveWithMachines).Planets
+            .Select(p => (p.Planet, Groups: inspector.Veins(Machine.SaveWithMachines, p.Planet)))
+            .Where(p => p.Groups.Count > 0)
+            .ToList();
+        Assert.NotEmpty(now);
+
+        var (isError, json, text) = await Call("resources", new() { ["save"] = SaveWithMachines() });
+
+        Assert.False(isError, text);
+        var shown = json.GetProperty("planets").EnumerateArray().ToDictionary(p => p.GetProperty("planet").GetInt32());
+        Assert.All(now, p => Assert.Equal(
+            p.Groups
+                .Where(g => g.OilPerSecond is null)
+                .GroupBy(g => g.Item)
+                .OrderBy(g => g.Key, StringComparer.Ordinal)
+                .Select(g => (g.Key, g.Count(), g.Sum(x => x.Veins), g.Sum(x => x.Amount))),
+            shown[p.Planet].GetProperty("veins").EnumerateArray()
+                .Where(v => v.TryGetProperty("amount", out _))
+                .Select(v => (v.GetProperty("kind").GetString()!, v.GetProperty("groups").GetInt32(), v.GetProperty("veins").GetInt32(), v.GetProperty("amount").GetInt64()))));
+    }
+
+    [Fact]
+    public async Task TwoServers_ExtractingTheSameGameAtOnce_BothAnswer()
+    {
+        var folder = Directory.CreateTempSubdirectory("dsp-data-");
+        try
+        {
+            var environment = ServerFixture.Environment();
+            environment["DSP_GAME_DATA"] = folder.FullName;
+            await using var first = await ServerFixture.Start(environment);
+            await using var second = await ServerFixture.Start(environment);
+            var arguments = new Dictionary<string, object?> { ["query"] = "Iron Ingot" };
+
+            var answers = await Task.WhenAll(new[] { first, second }
+                .Select(s => s.CallToolAsync("lookup", arguments, cancellationToken: TestContext.Current.CancellationToken).AsTask()));
+
+            Assert.All(answers, a => Assert.False(a.IsError == true, string.Concat(a.Content.OfType<TextContentBlock>().Select(t => t.Text))));
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
     }
 
     [Fact]

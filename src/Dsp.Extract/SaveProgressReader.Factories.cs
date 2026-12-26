@@ -4,7 +4,7 @@ namespace Dsp.Extract;
 /// One planet's factory as a save holds it: the buildings standing on it (by the item each is
 /// built from), the buildings still planned but not built, each production machine's recipe, and
 /// the planet's own production statistics (items made and used, power generated and used), and
-/// what its storage boxes and tanks (<see cref="Stored"/>) and logistics stations hold.
+/// what its storage boxes and tanks (<see cref="Stored"/>), logistics stations and veins hold.
 /// </summary>
 public sealed record SavedFactory(
     int PlanetId,
@@ -14,7 +14,8 @@ public sealed record SavedFactory(
     IReadOnlyDictionary<int, ItemFlow> Production,
     ItemFlow Power,
     IReadOnlyDictionary<int, long> Stored,
-    IReadOnlyDictionary<int, long> InStations);
+    IReadOnlyDictionary<int, long> InStations,
+    IReadOnlyList<VeinGroup> Veins);
 
 /// <summary>
 /// A production machine on a planet: the item it is built from and the recipe it is set to (0 for
@@ -100,7 +101,7 @@ public sealed partial class SaveProgressReader
         }
         SkipPool(r, where, "plants", SkipVege, anim: false);
         start = stream.Position;
-        SkipPool(r, where, "veins", SkipVein, anim: true);
+        var veins = ReadVeins(r, where);
         map.Add(SavePartKind.Veins, start, stream.Position, planetId, version);
         if (version >= 8)
         {
@@ -131,7 +132,7 @@ public sealed partial class SaveProgressReader
         {
             SkipDigital(r, where);
         }
-        return new SavedFactory(planetId, buildings, planned, machines, flows.Items, flows.Power, stored, inStations);
+        return new SavedFactory(planetId, buildings, planned, machines, flows.Items, flows.Power, stored, inStations, veins);
     }
 
     private void SkipHashSystem(BinaryReader r, string where)
@@ -482,19 +483,26 @@ public sealed partial class SaveProgressReader
         }
     }
 
-    private static void SkipVein(BinaryReader r)
+    /// <summary>The vein pool, added up by vein group. A vein mined empty is gone: its slot has id 0.</summary>
+    internal static IReadOnlyList<VeinGroup> ReadVeins(BinaryReader r, string where)
     {
-        var version = r.ReadByte();
-        Skip(r, 4 + 2 + 2 + 2 + 4 + 4 + (3 * 4));
-        if (version >= 1)
+        var groups = new SortedDictionary<int, VeinGroup>();
+        SkipPool(r, where, "veins", x =>
         {
-            r.ReadInt32();
-        }
-        Skip(r, 5 * 4);
-        if (version >= 1)
-        {
-            r.ReadInt32();
-        }
+            var version = x.ReadByte();
+            var id = x.ReadInt32();
+            var type = x.ReadInt16();
+            x.ReadInt16();
+            var group = x.ReadInt16();
+            var amount = x.ReadInt32();
+            Skip(x, 4 + (3 * 4) + ((version >= 1 ? 7 : 5) * 4));
+            if (id != 0)
+            {
+                var sum = groups.GetValueOrDefault(group) ?? new VeinGroup(type, 0, 0);
+                groups[group] = sum with { Count = sum.Count + 1, Amount = sum.Amount + amount };
+            }
+        }, anim: true);
+        return [.. groups.Values];
     }
 
     private static void SkipRuin(BinaryReader r)
