@@ -24,6 +24,9 @@ public sealed class LiveSave : IDisposable
     {
         DeepProfiler.watchEnabled = false;
         UnityLog.Take();
+        // The game counts these as it loads the pictures of a Dyson sphere's nodes and frames.
+        DysonSphereSegmentRenderer.nodeProtoCount = 1;
+        DysonSphereSegmentRenderer.frameProtoCount = 3;
         _game = LoadedGame.Open(save);
         _tools = ToolCatalog.From(tools);
         Screens.Show();

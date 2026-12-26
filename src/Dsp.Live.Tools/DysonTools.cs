@@ -8,10 +8,15 @@ namespace Dsp.Live.Tools
     /// <summary>Dyson spheres and swarms: what flies round a star, and where launched sails go.</summary>
     public static class DysonTools
     {
-        [LiveTool("dyson", "The Dyson sphere and swarm of a star: sails on each orbit, layers with their nodes, what it generates and what the ray receivers ask of it.")]
-        public static object Dyson([Arg("The star's id; the one the player is at when left out")] int star = 0)
+        [LiveTool("dyson", "The Dyson sphere and swarm of a star: sails on each orbit, layers with their nodes, what it generates and what the ray receivers ask of it. With a layer, each of its nodes, frames and shells.")]
+        public static object Dyson([Arg("The star's id; the one the player is at when left out")] int star = 0,
+            [Arg("A layer, to see all that is on it")] int layer = 0)
         {
             var sphere = Sphere(star);
+            if (layer != 0)
+            {
+                return SphereTools.Whole(sphere, layer);
+            }
             return new
             {
                 star = sphere.starData.displayName,
@@ -22,10 +27,10 @@ namespace Dsp.Live.Tools
                 orbits = Enumerable
                     .Range(1, sphere.swarm.orbitCursor - 1)
                     .Where(sphere.swarm.OrbitExist)
-                    .Select(i => new { orbit = i, sphere.swarm.orbits[i].radius, sails = sphere.swarm.SailCountOnOrbit(i), enabled = sphere.swarm.OrbitEnabled(i) }),
+                    .Select(i => SphereTools.SeenOrbit(sphere.swarm, i)),
                 layers = sphere.layersSorted
                     .Where(l => l != null && l.id > 0)
-                    .Select(l => new { layer = l.id, radius = l.orbitRadius, nodes = l.nodeCount, frames = l.frameCount, shells = l.shellCount }),
+                    .Select(SphereTools.Seen),
             };
         }
 
@@ -44,7 +49,7 @@ namespace Dsp.Live.Tools
             var swarm = sphere.swarm;
             if (orbit == 0)
             {
-                orbit = swarm.NewOrbit(radius ?? sphere.defOrbitRadius, Quaternion.Euler(tilt, turn, 0));
+                orbit = SphereTools.AddOrbit(sphere, radius, Quaternion.Euler(tilt, turn, 0));
             }
             else if (!swarm.OrbitExist(orbit))
             {
@@ -96,7 +101,8 @@ namespace Dsp.Live.Tools
             return new { makes = photons ? "critical photons" : "power", receivers = set.Count };
         }
 
-        private static DysonSphere Sphere(int star)
+        /// <summary>The sphere round a star, which the game makes at the first need.</summary>
+        internal static DysonSphere Sphere(int star)
         {
             var data = Here.Data;
             var of = star == 0 ? data.localStar : data.galaxy.StarById(star);
