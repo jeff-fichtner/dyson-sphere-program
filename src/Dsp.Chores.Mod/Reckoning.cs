@@ -85,6 +85,11 @@ public sealed class Reckoning
         {
             return Nothing("Point at an ore patch", true);
         }
+        var ore = LDB.items.Select(veins.First(v => v.Patch == patch).Ore).name;
+        if (veins.Where(v => v.Patch == patch).All(v => v.Mined))
+        {
+            return Nothing(Words.AllMined(ore, veins.Count(v => v.Patch == patch)), true);
+        }
         var drills = facts.Drills();
         if (drills.Count == 0)
         {
@@ -92,7 +97,6 @@ public sealed class Reckoning
         }
         var ground = facts.Ground();
         var tower = facts.Tower();
-        var ore = LDB.items.Select(veins.First(v => v.Patch == patch).Ore).name;
         return new Reckoning(ground, drills.Count, (kind, limit) =>
         {
             var plan = Miners.Plan(ground, veins, patch, drills[kind], tower, limit);

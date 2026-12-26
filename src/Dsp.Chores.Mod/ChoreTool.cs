@@ -148,6 +148,8 @@ public sealed class ChoreTool : BuildTool_Click
 
     protected override void _OnOpen()
     {
+        // The game hides its label of the ore under the cursor while something is built, but not one the cursor is on.
+        UIRoot.instance.uiGame.veinDetail.cursorNode._Close();
     }
 
     protected override void _OnClose()
@@ -344,7 +346,7 @@ public sealed class ChoreTool : BuildTool_Click
         {
             keys.Add("Trying the places…");
         }
-        if (_reckoning!.Kinds > 1)
+        if (_reckoning!.Kinds > 1 && !_shown!.Elsewhere)
         {
             keys.Add("Tab for another kind");
         }
@@ -358,7 +360,7 @@ public sealed class ChoreTool : BuildTool_Click
 
     private void Say(IEnumerable<string> lines, int state)
     {
-        actionBuild.model.cursorText = string.Join("\r\n", lines);
+        actionBuild.model.cursorText = string.Join("\r\n", lines.SelectMany(Words.Wrap));
         actionBuild.model.cursorState = state;
         UICursor.SetCursor(state < 0 ? ECursor.Ban : ECursor.Default);
     }

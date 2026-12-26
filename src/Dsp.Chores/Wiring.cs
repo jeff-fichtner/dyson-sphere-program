@@ -108,7 +108,9 @@ internal sealed class Wiring
             {
                 break;
             }
-            if (Best(open.Select(n => n.At).ToList()) is { } next)
+            var places = open.Select(n => n.At).ToList();
+            // Between launchers the places a tower may stand are less than a metre wide.
+            if ((Best(places, Step) ?? Best(places, Step / 4)) is { } next)
             {
                 Put(next);
                 _loose.Add(NodeOf(next));
@@ -123,12 +125,12 @@ internal sealed class Wiring
     }
 
     /// <summary>The place for a tower that powers the most of what has none.</summary>
-    private Spot? Best(List<Vec> open)
+    private Spot? Best(List<Vec> open, double step)
     {
         Spot? best = null;
         var most = 0;
         var shortest = 0.0;
-        foreach (var at in open.Take(Together).SelectMany(o => Around(o, _tower.Powers - Margin)))
+        foreach (var at in open.Take(Together).SelectMany(o => Around(o, _tower.Powers - Margin, step)))
         {
             var powers = open.Count(o => o.To(at) < _tower.Powers - Margin);
             if (powers < most)
@@ -219,7 +221,7 @@ internal sealed class Wiring
     private Spot? Toward(Node from, Node to, List<Spot> line)
     {
         var reach = Math.Max(from.Connects, _tower.Connects) - Margin;
-        return Around(from.At, reach)
+        return Around(from.At, reach, Step)
             .Where(at => at.To(to.At) < from.At.To(to.At) - Step)
             .OrderBy(at => at.To(to.At))
             .Select(at => new Spot(_tower, at, Turn.Standing(at, 0)))
@@ -241,15 +243,15 @@ internal sealed class Wiring
         _site.Add(spot);
     }
 
-    private IEnumerable<Vec> Around(Vec middle, double far)
+    private IEnumerable<Vec> Around(Vec middle, double far, double step)
     {
         var flat = new Flat(middle, _ground.Radius);
-        var steps = (int)(far / Step);
+        var steps = (int)(far / step);
         for (var i = -steps; i <= steps; i++)
         {
             for (var j = -steps; j <= steps; j++)
             {
-                var at = _ground.Snap(flat.At(i * Step, j * Step));
+                var at = _ground.Snap(flat.At(i * step, j * step));
                 if (at.To(middle) < far)
                 {
                     yield return at;

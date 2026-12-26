@@ -24,6 +24,11 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         Call("_Init", (object)data);
         Call("SetFactoryReferences");
         var targets = Targets(chore, all);
+        // As many launchers and receivers are shown as the player carries.
+        if (chore is "Launchers" or "Receivers")
+        {
+            Give(chore == "Launchers" ? 2311 : 2208, 20);
+        }
         if (record != null && targets.Count > 0)
         {
             Record(targets[^1].At).Write(record);
@@ -172,13 +177,18 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         };
     }
 
+    private void Give(int item, int count)
+    {
+        data.mainPlayer.package.SetSize(Math.Max((int)data.mainPlayer.package.size, 200));
+        data.mainPlayer.TryAddItemToPackage(item, count, 0, false, 0, false);
+    }
+
     /// <summary>The player is given what is missing, the tool places, and the game builds.</summary>
     private bool Build(string chore, List<Spot> spots)
     {
         foreach (var kind in spots.GroupBy(s => s.Kind.Item))
         {
-            data.mainPlayer.package.SetSize(Math.Max((int)data.mainPlayer.package.size, 200));
-            data.mainPlayer.TryAddItemToPackage(kind.Key, kind.Count(), 0, false, 0, false);
+            Give(kind.Key, kind.Count());
         }
         Settle();
         Call("Check");
@@ -215,8 +225,27 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
                 veins.Add((int)_factory.factorySystem.minerPool[entity.minerId].veinCount);
             }
         }
-        Console.WriteLine($"      the game planned {plans.Count} of {spots.Count} and built {built.Count}; {powered} of {needy} have power{(veins.Count > 0 ? $"; veins for each miner: {string.Join(" ", veins)}" : "")}; what stood is {(same ? "unchanged" : "CHANGED")}");
-        return same && plans.Count == spots.Count && built.Count == spots.Count;
+        var blocked = Blocked(built);
+        Console.WriteLine($"      the game planned {plans.Count} of {spots.Count} and built {built.Count}; {powered} of {needy} have power{(veins.Count > 0 ? $"; veins for each miner: {string.Join(" ", veins)}" : "")}; what stood is {(same ? "unchanged" : "CHANGED")}{(blocked > 0 ? $"; {blocked} TOO NEAR to a launcher" : "")}");
+        return same && blocked == 0 && plans.Count == spots.Count && built.Count == spots.Count;
+    }
+
+    /// <summary>How many of the new buildings a player couldn't have placed one by one, because a launcher stands too near.</summary>
+    private int Blocked(List<int> built)
+    {
+        var launchers = Entities().Where(id => _factory.entityPool[id].ejectorId > 0).ToList();
+        return built.Count(id =>
+        {
+            var desc = Items.Select((int)_factory.entityPool[id].protoId).prefabDesc;
+            if ((bool)desc.isInserter || 0.2 + (double)desc.cullingHeight <= 4.9)
+            {
+                return false;
+            }
+            Vec half = Of(desc.buildCollider.ext);
+            var apart = (bool)desc.isEjector ? 10.6 : 7.2 + Math.Sqrt((half.X * half.X) + (half.Z * half.Z));
+            Vec at = Of(_factory.entityPool[id].pos);
+            return launchers.Any(l => l != id && at.To(Of(_factory.entityPool[l].pos)) < apart);
+        });
     }
 
     private void Show(object outcome)

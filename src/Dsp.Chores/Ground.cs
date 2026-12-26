@@ -28,6 +28,12 @@ public sealed class Kind
     /// <summary>Places the game keeps this building away from, each with its distance.</summary>
     public List<Clearance> Clearances { get; set; } = [];
 
+    /// <summary>Whether it shoots sails.</summary>
+    public bool Launches { get; set; }
+
+    /// <summary>How far the game keeps it from launchers, in metres; 0 when they shoot over it.</summary>
+    public double FromLaunchers { get; set; }
+
     public double Reach => Rooms.Count == 0 ? 0 : Rooms.Max(r => r.Centre.Length + r.Reach);
 }
 
@@ -100,6 +106,9 @@ internal sealed class Site
     private readonly Dictionary<(int, int, int), List<Room>> _cells = [];
     private readonly List<Room> _large = [];
 
+    /// <summary>The launchers planned here; those that stand are among the clearances.</summary>
+    private readonly List<Vec> _launchers = [];
+
     public Site(Ground ground)
     {
         _ground = ground;
@@ -114,6 +123,10 @@ internal sealed class Site
         foreach (var room in spot.Kind.Rooms)
         {
             Add(room.At(spot.At, spot.Turn));
+        }
+        if (spot.Kind.Launches)
+        {
+            _launchers.Add(spot.At);
         }
     }
 
@@ -137,6 +150,7 @@ internal sealed class Site
     {
         return _ground.InReach(spot.At)
             && !spot.Kind.Clearances.Any(c => c.At.To(spot.At) < c.Distance)
+            && !_launchers.Any(l => l.To(spot.At) < spot.Kind.FromLaunchers)
             && !_ground.Refused.Any(r => r.Kind.Item == spot.Kind.Item && r.At.To(spot.At) < Shunned)
             && spot.Kind.Feet.All(f => _ground.Dry(spot.At + (spot.Turn * f)))
             && Free(spot);

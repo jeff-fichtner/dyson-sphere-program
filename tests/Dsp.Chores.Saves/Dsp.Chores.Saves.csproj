@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <Compile Include="..\Dsp.Core.Tests\Chores\Recorded.cs" Link="Recorded.cs" />
+    <None Include="heights.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

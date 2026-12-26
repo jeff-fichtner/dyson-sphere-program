@@ -59,6 +59,16 @@ public class SkyTests
             [new Node { At = launchers.Wires.Towers[0].At, Connects = 22.5, Powers = 10.5 }], launchers.Dishes, launchers.Wires.Towers.Skip(1));
     }
 
+    /// <summary>The game wants a tower 7.2 m and half its own width from a launcher, and doesn't hold a plan to it against itself.</summary>
+    [Fact]
+    public void TowersKeepOutOfTheWayOfTheLaunchersTheyServe()
+    {
+        var plan = Plan(_place.Launcher!, 20);
+
+        Assert.All(plan.Dishes, d => Assert.Contains(plan.Wires.Towers, t => t.At.To(d.At) < _place.Tower!.Powers));
+        Assert.All(plan.Wires.Towers, t => Assert.All(plan.Dishes, d => Assert.True(d.At.To(t.At) > 7.63)));
+    }
+
     /// <summary>On a planet that stands upright the sun never leaves the poles' horizon, and is up for half of the day everywhere else.</summary>
     [Fact]
     public void OnAnUprightPlanetAReceiverWorksHalfTheTime()
@@ -89,6 +99,34 @@ public class SkyTests
 
         Assert.Matches(@"^2 EM-Rail Ejector: \d+%( to \d+%)? of the time it can shoot, in the long run, at swarm orbit \d$", lines[0]);
         Assert.Contains(lines, l => l.StartsWith("Best on this planet: ", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void ItTellsWhereTheyStandWhenThatIsOutOfSight()
+    {
+        var plan = Plan(_place.Receiver!, 1);
+        var at = plan.Dishes[0].At;
+        var up = at.Unit;
+        var north = (new Vec(0, 1, 0) - (up * up.Y)).Unit;
+        var angle = 60 / _place.Radius;
+        var player = ((up * Math.Cos(angle)) + (north * Math.Sin(angle))) * _place.Radius;
+
+        Assert.Contains("They stand 60 m south of you", Words.Of(plan, player, _place.Radius));
+        Assert.DoesNotContain(Words.Of(plan, at, _place.Radius), l => l.StartsWith("They stand", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void ALongLineIsBrokenBetweenWords()
+    {
+        var line = "Ammunition: you carry none. It fires Superalloy Ammo Box, Titanium Ammo Box, Magnum Ammo Box, by hand or from a belt under it";
+
+        var broken = Words.Wrap(line).ToList();
+
+        Assert.Equal(2, broken.Count);
+        Assert.All(broken, l => Assert.True(l.Length <= 72));
+        Assert.Equal(line, string.Join(' ', broken));
+        Assert.Equal(["Esc cancels"], Words.Wrap("Esc cancels"));
+        Assert.Equal([new string('m', 100)], Words.Wrap(new string('m', 100)));
     }
 
     [Fact]

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.Loader;
+using System.Text.Json;
 using Dsp.Chores;
 using Dsp.Core.Tests.Chores;
 using Dsp.Extract;
@@ -37,6 +38,8 @@ var open = parts.GetType("Dsp.GameCode.LoadedGame")!.GetMethod("Open")!;
 var mod = context.LoadFromAssemblyPath(Path.GetFullPath(words[1]));
 var game = context.LoadFromAssemblyName(new AssemblyName("Assembly-CSharp"));
 game.GetType("DeepProfiler")!.GetField("watchEnabled")!.SetValue(null, false);
+// Outside the game the buildings' models aren't loaded, and with them the height that the ejectors' rule goes by.
+var heights = JsonSerializer.Deserialize<Dictionary<int, float>>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "heights.json")))!;
 
 var failed = false;
 foreach (var save in words.Skip(2))
@@ -51,6 +54,11 @@ foreach (var save in words.Skip(2))
         {
             Console.WriteLine("  in space");
             break;
+        }
+        dynamic items = game.GetType("LDB")!.GetProperty("items")!.GetValue(null)!;
+        foreach (var (item, height) in heights)
+        {
+            items.Select(item).prefabDesc.cullingHeight = height;
         }
         var bench = new Bench(parts, mod, game, data);
         failed |= !bench.Run(chore, all, texts, records == null ? null : Path.Combine(records, $"{chore.ToLowerInvariant()}.json"));

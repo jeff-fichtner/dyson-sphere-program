@@ -14,6 +14,9 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
     /// <summary>What is higher than this stands in the way of an ejector, in metres.</summary>
     private const float Tall = 4.9f;
 
+    /// <summary>How high over the planet's surface buildings stand, in metres.</summary>
+    private const float OnGround = 0.2f;
+
     /// <summary>The level from which a hive attacks from space; the guide warns of it from the same one.</summary>
     private const int HiveLevel = 5;
 
@@ -230,8 +233,8 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
             Launches = launches,
             Pivot = item.prefabDesc.ejectorPivotY,
             Muzzle = item.prefabDesc.ejectorMuzzleY,
-            // The game wants 10.6 m between ejectors; receivers touch at 9.4. The rest is for the building grid, and a belt.
-            Apart = launches ? 11.5 : 10,
+            // The game wants 10.6 m between ejectors; receivers touch at 9.4. The rest is for the building grid, a belt, and the towers between them.
+            Apart = launches ? 12 : 10,
         };
     }
 
@@ -270,6 +273,8 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
             Carried = Carried(item.ID),
             Known = data.history.ItemUnlocked(item.ID),
             Clearances = Clearances(desc),
+            Launches = desc.isEjector,
+            FromLaunchers = FromLaunchers(desc, OnGround),
         };
     }
 
@@ -289,7 +294,8 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         {
             clearances.Add(new Clearance { At = Of(_planet.birthPoint), Distance = 3.8 + Wide(desc) });
         }
-        if (!desc.isEjector && !desc.isVeinCollector && Height(desc) <= Tall)
+        var away = FromLaunchers(desc, OnGround);
+        if (!desc.isVeinCollector && away == 0)
         {
             return clearances;
         }
@@ -304,9 +310,10 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
             {
                 clearances.Add(new Clearance { At = Of(at), Distance = other.isStellarStation ? 29.1 : 25.1 });
             }
-            if (desc.isEjector ? Height(other) > Tall : other.isEjector && Height(desc) > Tall)
+            var apart = desc.isEjector ? FromLaunchers(other, at.magnitude - _planet.realRadius) : other.isEjector ? away : 0;
+            if (apart > 0)
             {
-                clearances.Add(new Clearance { At = Of(at), Distance = other.isEjector && desc.isEjector ? 10.7 : 7.3 + Wide(desc.isEjector ? other : desc) });
+                clearances.Add(new Clearance { At = Of(at), Distance = apart });
             }
         }
         for (var i = 1; i < factory.entityCursor; i++)
@@ -326,9 +333,15 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         return clearances;
     }
 
-    private static float Height(PrefabDesc desc)
+    /// <summary>How far the game keeps a building from ejectors, a little more for the rounding on its side; 0 when it is low.</summary>
+    /// <param name="floor">How high over the planet's surface it stands, in metres.</param>
+    private static double FromLaunchers(PrefabDesc desc, float floor)
     {
-        return desc.isBelt || desc.isInserter ? 0 : Math.Max(desc.cullingHeight, desc.buildCollider.pos.y + desc.buildCollider.ext.y);
+        if (desc.isEjector)
+        {
+            return 10.7;
+        }
+        return !desc.isInserter && floor + desc.cullingHeight > Tall ? 7.3 + Wide(desc) : 0;
     }
 
     private static float Wide(PrefabDesc desc)

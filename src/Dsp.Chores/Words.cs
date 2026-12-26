@@ -5,13 +5,35 @@ namespace Dsp.Chores;
 /// <summary>What a plan says at the cursor: what it brings, what it costs, and what is missing.</summary>
 public static class Words
 {
+    /// <summary>How many letters fit in a line beside the cursor: a bit less than a third of the screen.</summary>
+    private const int Wide = 72;
+
+    /// <summary>What is nearer to the player than this needs no direction, in metres.</summary>
+    private const double RightHere = 40;
+
+    /// <summary>Breaks a line that is too long to read beside the cursor.</summary>
+    public static IEnumerable<string> Wrap(string line)
+    {
+        while (line.Length > Wide && line.LastIndexOf(' ', Wide) is > 0 and var end)
+        {
+            yield return line.Substring(0, end);
+            line = line.Substring(end + 1);
+        }
+        yield return line;
+    }
+
+    public static string AllMined(string ore, int veins)
+    {
+        return $"{ore}: all {veins} veins have miners already";
+    }
+
     public static List<string> Of(MinerPlan plan, string ore)
     {
         var free = plan.Veins - plan.MinedVeins;
         var lines = new List<string>();
         if (free == 0)
         {
-            lines.Add($"{ore}: all {plan.Veins} veins have miners already");
+            lines.Add(AllMined(ore, plan.Veins));
             return lines;
         }
         if (plan.Miners.Count == 0)
@@ -78,6 +100,11 @@ public static class Words
             var least = Percent(plan.Shares.Min());
             var most = Percent(plan.Shares.Max());
             lines.Add($"{plan.Dishes.Count} {plan.Dish.Kind.Name}: {(least == most ? most : $"{least} to {most}")} {works}, in the long run{(plan.Orbit != null ? $", at swarm orbit {plan.Orbit.Id}" : "")}");
+            var middle = plan.Dishes.Aggregate(default(Vec), (sum, d) => sum + d.At).Unit * radius;
+            if (middle.To(player) >= RightHere)
+            {
+                lines.Add($"They stand {Way(player, middle, radius)}");
+            }
             lines.Add($"At this moment {(plan.WorkNow == plan.Dishes.Count ? "all work" : plan.WorkNow == 0 ? "none works: the sky turns" : $"{plan.WorkNow} work")}");
         }
         if (plan.Best > 0)
@@ -163,7 +190,7 @@ public static class Words
     {
         var (east, north) = new Flat(from, radius).Of(to);
         var far = Math.Sqrt((east * east) + (north * north));
-        if (far < 40)
+        if (far < RightHere)
         {
             return "right here";
         }
