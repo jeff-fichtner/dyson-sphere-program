@@ -6,10 +6,10 @@ in the game.
 
 **F8** shortens it to the titles, then hides it, then brings it back.
 
-It sits at the top left, under the research queue and beside the list of Dark Fog bases, and moves aside with that list; while the
-game's attack alarm shows, it drops below that. The
-mouse goes through it and the game's windows open over it. It is gone while the tech tree, star map, dashboard, Dyson editor
-or menu is open, while you lay a blueprint, on the combat screen, and when the mecha is down.
+It sits at the top left, under the research queue and beside the list of Dark Fog bases, and moves aside with that list.
+While the game's attack alarm shows, it goes below it, as far as the build bar leaves room. The mouse goes through it and the
+game's windows open over it. It is gone while the tech tree, star map, dashboard, Dyson editor or menu is open, while you lay
+a blueprint, on the combat screen, and when the mecha is down.
 
 ## How it chooses
 Every five seconds it looks over the factory and goes through these, in this order. It shows the best of each before a second of any.
