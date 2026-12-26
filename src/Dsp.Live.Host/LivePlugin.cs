@@ -94,7 +94,7 @@ namespace Dsp.Live.Host
 
         /// <summary>
         /// A game with a documents folder of its own is a test game: nothing that is tried in it reaches the
-        /// Steam account it runs on (achievements, leaderboards) or the game's own server (the Milky Way and
+        /// Steam account it runs on (achievements, leaderboards, cloud files) or the game's own server (the Milky Way and
         /// its reports), whatever the options say. The game still counts achievements in its own folder.
         /// </summary>
         [HarmonyPatch]
@@ -111,7 +111,12 @@ namespace Dsp.Live.Host
                     : toServer
                         .Append(AccessTools.Method(typeof(STEAMX), nameof(STEAMX.UploadScoreToLeaderboard)))
                         .Append(AccessTools.Method(typeof(SteamAchievementManager), nameof(SteamAchievementManager.UnlockAchievement)))
-                        .Append(AccessTools.Method(typeof(SteamAchievementManager), nameof(SteamAchievementManager.SetAchievementProgress)));
+                        .Append(AccessTools.Method(typeof(SteamAchievementManager), nameof(SteamAchievementManager.SetAchievementProgress)))
+                        .Append(AccessTools.Method(typeof(SteamAchievementManager), nameof(SteamAchievementManager.ResetAllAchievement)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.WriteGameSave)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.WritePropertyToCloud)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.DeleteAllCloudFiles)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.ForceEnableClou)));
             }
 
             /// <summary>A method that says whether it sent something then says no.</summary>

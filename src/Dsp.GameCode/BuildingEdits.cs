@@ -111,7 +111,9 @@ internal static class BuildingEdits
         GameMain.gameScenario = new GameScenarioLogic(ground.Game);
         try
         {
+            var labels = joined.ConvertAll(j => LabelOf(factory, j.coverObjId));
             placer.CreatePrebuilds();
+            labels.ForEach(putBack => putBack());
             var plans = Plans(factory).Except(plansBefore).ToList();
             // The game leaves out what it finds no connection for, such as a sorter with nothing at one end.
             var leftOut = placer.Placed.Where(p => p.coverObjId == 0 && p.objId == 0).ToList();
@@ -148,6 +150,21 @@ internal static class BuildingEdits
         {
             return Grouped(ground.Planet.id, joined, "joined", (count, ids) => (null, new { count, ids }));
         }
+    }
+
+    /// <summary>
+    /// What puts a belt's icon and number back: the game gives a belt that is joined those of the
+    /// blueprint's belt, or none.
+    /// </summary>
+    private static Action LabelOf(PlanetFactory factory, int belt)
+    {
+        if (belt > 0)
+        {
+            var sign = factory.entitySignPool[belt];
+            return () => factory.entitySignPool[belt] = sign;
+        }
+        var (parameters, count) = (factory.prebuildPool[-belt].parameters?.ToArray(), factory.prebuildPool[-belt].paramCount);
+        return () => (factory.prebuildPool[-belt].parameters, factory.prebuildPool[-belt].paramCount) = (parameters, count);
     }
 
     private static void Hold(Player player, int item, int count, int inc)

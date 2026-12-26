@@ -50,11 +50,29 @@ public sealed partial class SaveEditor
         var inspector = new SaveInspector(reader, data);
         var (from, to) = (SaveCopy.Open(reader, source), SaveCopy.Open(reader, unedited));
         var had = inspector.Save(from);
-        RefuseUnlike("the player, what they carry or the research", OfTheSave(had), OfTheSave(inspector.Save(to)));
+        RefuseUnlike("the player, what they carry, the research or how much is built", OfTheSave(had), OfTheSave(inspector.Save(to)));
+        RefuseForgotten(from.Part<HistoryPart>(SavePartKind.History), to.Part<HistoryPart>(SavePartKind.History));
         foreach (var planet in had.Planets.Select(p => p.Planet))
         {
             RefuseUnlike($"the veins of planet {planet}", OfTheSave(inspector.Veins(from, planet)), OfTheSave(inspector.Veins(to, planet)));
             RefuseUnlike($"the buildings of planet {planet}", inspector.Buildings(from, planet, null, null), inspector.Buildings(to, planet, null, null));
+        }
+    }
+
+    /// <summary>The game drops a technology its own tables don't know, and adds the ones it has that the save lacks. Technology 0 stands for none.</summary>
+    private void RefuseForgotten(HistoryPart had, HistoryPart has)
+    {
+        var research = had.Research.Where(r => r.Id != 0).Select(State).Except(has.Research.Select(State)).Select(r => data.TechsById.TryGetValue(r.Id, out var tech) ? tech.Name : $"technology {r.Id}");
+        var recipes = had.Recipes.Except(has.Recipes).Select(r => $"recipe {data.RecipeName(r)}");
+        var forgotten = research.Concat(recipes).ToList();
+        if (forgotten.Count > 0)
+        {
+            throw new InvalidOperationException($"The game's code doesn't give back the research as the save has it ({string.Join(", ", forgotten)}), so the save wasn't written");
+        }
+
+        static (int Id, bool Unlocked, int Level, long HashDone) State(ResearchRecord r)
+        {
+            return (r.Id, r.Unlocked, r.Level, r.HashDone);
         }
     }
 
@@ -89,10 +107,12 @@ public sealed partial class SaveEditor
                 return number;
             }
             var veins = old.Part<VeinsPart>(SavePartKind.Veins, planet).Records.Where(v => v.Id != 0 && v.Group == number).Select(v => v.Id).ToHashSet();
-            var same = now.Part<VeinsPart>(SavePartKind.Veins, planet).Records.FirstOrDefault(v => veins.Contains(v.Id));
-            return same is not null || veins.Count == 0
-                ? same?.Group ?? number
-                : throw new KeyNotFoundException($"Vein group {number} on planet {planet} is gone after the edits before this one");
+            if (veins.Count == 0)
+            {
+                throw NoVeinGroup(planet, number);
+            }
+            return now.Part<VeinsPart>(SavePartKind.Veins, planet).Records.FirstOrDefault(v => veins.Contains(v.Id))?.Group
+                ?? throw new KeyNotFoundException($"Vein group {number} on planet {planet} is gone after the edits before this one");
         }
     }
 

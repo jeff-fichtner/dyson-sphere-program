@@ -206,6 +206,8 @@ internal sealed class EntitySign
     private float _number;
     private byte[] _place = [];
 
+    public float Number => _number;
+
     public byte IconKind
     {
         get => (byte)(_iconKind & ~HasNumber);

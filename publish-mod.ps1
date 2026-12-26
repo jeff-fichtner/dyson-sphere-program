@@ -11,6 +11,15 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# The game reads these from its settings while it runs in a folder of its own, so they are written in full.
+if ($BepInEx)
+{
+    $BepInEx = [IO.Path]::GetFullPath($BepInEx, $PWD.Path)
+}
+if ($DocumentsFolder)
+{
+    $DocumentsFolder = [IO.Path]::GetFullPath($DocumentsFolder, $PWD.Path)
+}
 Set-Location $PSScriptRoot
 . ./read-env.ps1
 

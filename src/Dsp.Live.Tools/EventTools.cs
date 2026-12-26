@@ -19,7 +19,7 @@ namespace Dsp.Live.Tools
         private static readonly Harmony Patches = new Harmony("dsp.live.events");
         private static Watch? _watch;
 
-        [LiveTool("events", "What happened in the game since you last asked: things built, removed or destroyed, research done, power short or back, Dark Fog attacks, enemies killed, veins run out, planets landed on or left, the mecha destroyed, the game saved or started. The first call starts the record. Pass the answer's next as after the next time.")]
+        [LiveTool("events", "What happened in the game since you last asked: things built, removed or destroyed, research done, power short or back, Dark Fog attacks, enemies killed, veins run out, planets landed on or left, the mecha destroyed, the game saved or started. The first call starts the record. Pass the answer's next as after the next time; with kinds, that passes over the others, and otherKindsPassedOver says how many.")]
         public static IEnumerator Events(
             [Arg("The next of the answer before; 0 for everything recorded")] int after = 0,
             [Arg("Only these kinds: attack, built, destroyed, enemy, landed, left, mecha, power, removed, research, saved, started, vein")] string[]? kinds = null,
@@ -53,6 +53,7 @@ namespace Dsp.Live.Tools
                 next = page.Next,
                 more = page.More,
                 lost = page.Lost,
+                otherKindsPassedOver = page.PassedOver,
                 recordStartsNow,
             });
         }
@@ -74,10 +75,19 @@ namespace Dsp.Live.Tools
             {
                 return false;
             }
+            try
+            {
+                Patches.PatchAll(typeof(Notices));
+            }
+            catch (Exception)
+            {
+                // A record with only some of its notices would leave things out without a word.
+                Patches.UnpatchSelf();
+                throw;
+            }
             var holder = new GameObject("Dsp.Live events");
             UnityEngine.Object.DontDestroyOnLoad(holder);
             _watch = holder.AddComponent<Watch>();
-            Patches.PatchAll(typeof(Notices));
             return true;
         }
 
@@ -161,6 +171,7 @@ namespace Dsp.Live.Tools
             [HarmonyPatch(typeof(GameScenarioLogic), nameof(GameScenarioLogic.NotifyOnGameBegin))]
             private static void Started()
             {
+                Log.Begin();
                 Add("started", GameMain.gameName);
             }
         }

@@ -347,6 +347,116 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         Assert.Equal(Amount, changed.Amount);
         Assert.Equal(groups.Count - 1, after.Count);
         Assert.Equal(groups.Skip(1).SkipLast(1).Select(v => v.Amount), after.SkipLast(1).Select(v => v.Amount));
+        var refused = Assert.Throws<KeyNotFoundException>(() => Edit(withGap, Add(planet, latitude, longitude), new SaveEdit { Kind = SaveEditKind.Veins, Planet = planet, VeinGroup = gone.VeinGroup, Amount = Amount }));
+        Assert.Contains($"no vein group {gone.VeinGroup}", refused.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("research", "the research as")]
+    [InlineData("recipe", "recipe ")]
+    [InlineData("veins", "the veins of")]
+    [InlineData("building", "how much is built")]
+    public void WhatTheGamesCodeLoses_KeepsTheCopyFromBeingWritten(string lost, string named)
+    {
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var turbine = _inspector.Buildings(Save, planet, Data.FindItem("Wind Turbine").Id, null)[0].Id;
+        var done = SaveCopy.Open(Reader, Save).Part<HistoryPart>(SavePartKind.History).Research.First(r => r.Id != 0 && r.Unlocked).Id;
+        var editor = new SaveEditor(Reader, Data, () => new Forgetful(GameCode.For(Machine.Settings.Install), copy =>
+        {
+            switch (lost)
+            {
+                case "research":
+                    copy.Part<HistoryPart>(SavePartKind.History).Research.RemoveAll(r => r.Id == done);
+                    break;
+                case "recipe":
+                    var history = copy.Part<HistoryPart>(SavePartKind.History);
+                    history.Recipes = history.Recipes[1..];
+                    break;
+                case "veins":
+                    copy.Part<VeinsPart>(SavePartKind.Veins, planet).Records.First(v => v.Id != 0).Amount--;
+                    break;
+                default:
+                    copy.Part<EntitiesPart>(SavePartKind.Entities, planet).EntityAt(turbine)!.Id = 0;
+                    break;
+            }
+        }));
+
+        var error = Assert.Throws<InvalidOperationException>(() => editor.Apply(Save, Path.Combine(_folder, "lost.dsv"), [Add(planet, latitude, longitude)]));
+
+        output.WriteLine(error.Message);
+        Assert.Contains("doesn't give back", error.Message, StringComparison.Ordinal);
+        Assert.Contains(named, error.Message, StringComparison.Ordinal);
+        Assert.Empty(Directory.EnumerateFiles(_folder));
+    }
+
+    /// <summary>The game's code, but every save it writes has lost something.</summary>
+    private sealed class Forgetful(IGameCode game, Action<SaveCopy> lose) : IGameCode
+    {
+        public IReadOnlyList<SaveChange> Rewrite(string source, string target, IReadOnlyList<GameEdit> edits)
+        {
+            var whole = target + ".whole";
+            var changes = game.Rewrite(source, whole, edits);
+            var copy = SaveCopy.Open(Reader, whole);
+            lose(copy);
+            copy.Write(target);
+            File.Delete(whole);
+            return changes;
+        }
+    }
+
+    [Fact]
+    public void ABeltThatIsJoined_KeepsItsLabel()
+    {
+        const int Copper = 1104;
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var library = Core.Blueprints.BlueprintCodec.Parse(File.ReadAllText(Path.Combine(Machine.Settings.RepoBlueprints, "library", "Assembler 12 mk3.txt")));
+        var belt = library.Buildings.First(b => b.ItemId is > 2000 and < 2010).ItemId;
+        library.Buildings = [.. library.Buildings.Where(b => b.ItemId == belt).Take(3)];
+        for (var i = 0; i < 3; i++)
+        {
+            var b = library.Buildings[i];
+            (b.Index, b.X, b.X2, b.Y, b.Y2, b.Z, b.Z2) = (i, i, i, 0, 0, 0, 0);
+            (b.InputObjIndex, b.OutputObjIndex, b.OutputToSlot) = (-1, i < 2 ? i + 1 : -1, 1);
+            b.Parameters = i == 2 ? [Copper, 7] : [];
+        }
+        (library.DragBoxSizeX, library.DragBoxSizeY, library.CursorOffsetX, library.CursorOffsetY) = (3, 1, 1, 0);
+        (library.Areas[0].Width, library.Areas[0].Height) = (3, 1);
+        var labelled = Core.Blueprints.BlueprintCodec.Write(library);
+        library.Buildings[2].Parameters = [];
+        var bare = Core.Blueprints.BlueprintCodec.Write(library);
+        var had = Belts(Save);
+
+        var first = Edit(Save, Line(labelled, latitude, longitude) with { Within = 60 });
+        var end = Assert.Single(Belts(first.Path).ExceptBy(had.Select(b => b.Id), b => b.Id), b => Sign(first.Path, b.Id).Icon == Copper);
+        var second = Edit(first.Path, Line(bare, end.Latitude, end.Longitude));
+
+        Assert.Contains(second.Changes, c => c.What == "joined");
+        Assert.Equal(had.Count + 5, Belts(second.Path).Count);
+        Assert.Equal(7, Label(first.Path).Number);
+        Assert.Equal(Label(first.Path), Label(second.Path));
+
+        SaveEdit Line(string text, double at, double along)
+        {
+            return new SaveEdit { Kind = SaveEditKind.Add, Planet = planet, Latitude = at, Longitude = along, Blueprint = text };
+        }
+
+        IReadOnlyList<BuildingView> Belts(string path)
+        {
+            return _inspector.Buildings(path, planet, belt, null);
+        }
+
+        EntitySign Sign(string path, int id)
+        {
+            return SaveCopy.Open(Reader, path).Part<EntitiesPart>(SavePartKind.Entities, planet).EntityAt(id)!.Sign;
+        }
+
+        (int Icon, byte Kind, float Number) Label(string path)
+        {
+            var sign = Sign(path, end.Id);
+            return (sign.Icon, sign.IconKind, sign.Number);
+        }
     }
 
     /// <summary>A server that stays running mustn't keep Steam from updating the game.</summary>

@@ -31,7 +31,35 @@ public class EventLogTests
 
         var page = _log.After(0, Any, 10);
 
-        Assert.Equal([("Belt", 2), ("Sorter", 1)], page.Events.Select(e => (e.What, e.Times)));
+        Assert.Equal([("Sorter", 1, 1), ("Belt", 2, 2)], page.Events.Select(e => (e.What, e.Times, e.Hour)));
+        Assert.Equal((2, 0), (page.Next, page.Lost));
+    }
+
+    [Fact]
+    public void TheLastWordOnSomething_IsHowItIsNow()
+    {
+        _log.Add(1, "built", "Belt");
+        var next = _log.After(0, Any, 10).Next;
+        _log.Add(1, "power", "short");
+        _log.Add(2, "power", "enough");
+        _log.Add(3, "power", "short");
+
+        var first = _log.After(next, Any, 1);
+        var second = _log.After(first.Next, Any, 1);
+
+        Assert.Equal("enough", Assert.Single(first.Events).What);
+        Assert.Equal("short", Assert.Single(second.Events).What);
+        Assert.False(second.More);
+    }
+
+    [Fact]
+    public void WhatHappensInAnotherGame_IsNotCountedWithWhatCameBefore()
+    {
+        _log.Add(5, "built", "Belt");
+        _log.Begin();
+        _log.Add(1, "built", "Belt");
+
+        Assert.Equal([5, 1], _log.After(0, Any, 10).Events.Select(e => e.Hour));
     }
 
     [Fact]
@@ -78,7 +106,9 @@ public class EventLogTests
         _log.Add(1, "attack", "b");
 
         Assert.True(_log.HasAfter(0, ["attack"]));
-        Assert.Equal("b", Assert.Single(_log.After(0, ["attack"], 10).Events).What);
+        var page = _log.After(0, ["attack"], 10);
+        Assert.Equal("b", Assert.Single(page.Events).What);
+        Assert.Equal(1, page.PassedOver);
     }
 
     /// <summary>New tools in a running game start a new log.</summary>

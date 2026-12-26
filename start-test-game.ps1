@@ -31,6 +31,22 @@ if (-not $settings.documentsFolder)
 {
     throw "$settingsFile names no documentsFolder, so this game would use the player's own saves; publish the mod with -DocumentsFolder"
 }
+foreach ($name in 'port', 'token', 'toolsFolder')
+{
+    if (-not $settings.$name)
+    {
+        throw "$settingsFile has no $name, so the mod wouldn't start; publish it again"
+    }
+}
+# The game takes a relative folder from where it runs, not from here.
+if (-not [IO.Path]::IsPathFullyQualified($settings.documentsFolder))
+{
+    throw "documentsFolder in $settingsFile is not a full path: '$($settings.documentsFolder)'; publish the mod again"
+}
+if ([IO.Path]::GetFullPath($settings.documentsFolder).TrimEnd('\', '/') -eq [Environment]::GetFolderPath('MyDocuments').TrimEnd('\', '/'))
+{
+    throw "documentsFolder in $settingsFile is the player's own Documents folder; publish the mod with another one"
+}
 $address = "http://127.0.0.1:$($settings.port)"
 
 function Test-Answering
@@ -110,47 +126,58 @@ function Invoke-Tool([string]$Name, $Arguments)
     $problem = $answer.error.message ?? ($answer.result.isError ? $answer.result.content[0].text : $null)
     if ($problem)
     {
-        throw "The game runs (process $($started.Id)) but $Name didn't work: $problem"
+        throw "$Name didn't work in the game (process $($started.Id)): $problem"
     }
     return $answer.result.content[0].text
 }
 
 $log = Join-Path $Folder 'unity.log'
-# Started outside Steam, the game closes unless it is told its number there.
-$steam = @{ SteamAppId = '1366540'; SteamGameId = '1366540' }
-$started = Start-Process $game -PassThru -Environment $steam -WorkingDirectory (Split-Path $game) -ArgumentList @(
+# Started outside Steam, the game closes unless it is told its number there. The mod reads the settings checked above.
+$surroundings = @{ SteamAppId = '1366540'; SteamGameId = '1366540'; DSP_LIVE_CONFIG = $settingsFile }
+$started = Start-Process $game -PassThru -Environment $surroundings -WorkingDirectory (Split-Path $game) -ArgumentList @(
     '--doorstop-enable', 'true', '--doorstop-target', "`"$loader`"",
     '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '720', '-logFile', "`"$log`"")
-$started.PriorityClass = 'BelowNormal'
-$started.Id | Set-Content (Join-Path $Folder 'pid.txt')
-
-$end = (Get-Date).AddSeconds($WaitSeconds)
-while (-not (Test-Answering))
+$proven = $false
+try
 {
-    if ($started.HasExited)
+    $started.PriorityClass = 'BelowNormal'
+    $started.Id | Set-Content (Join-Path $Folder 'pid.txt')
+
+    $end = (Get-Date).AddSeconds($WaitSeconds)
+    while (-not (Test-Answering))
     {
-        throw "The game closed while it was starting; $log says why"
-    }
-    if ((Get-Date) -gt $end)
-    {
-        throw "The game (process $($started.Id)) runs, but its live control didn't answer within $WaitSeconds seconds; $log and BepInEx/LogOutput.log say why"
+        if ($started.HasExited)
+        {
+            throw "The game closed while it was starting; $log says why"
+        }
+        if ((Get-Date) -gt $end)
+        {
+            throw "The game's live control didn't answer within $WaitSeconds seconds, so the game was stopped; $log and BepInEx/LogOutput.log say why"
+        }
+        Move-Behind
+        Start-Sleep -Milliseconds 500
     }
     Move-Behind
-    Start-Sleep -Milliseconds 500
-}
-Move-Behind
 
-if (-not (Invoke-RestMethod "$address/health").nothingGoesOut)
-{
-    Stop-Process -Id $started.Id
-    throw "The mod in $Folder would let this game report to the player's Steam account and the Milky Way, so the game was stopped; publish the mod again"
+    if (-not (Invoke-RestMethod "$address/health").nothingGoesOut)
+    {
+        throw "The mod in $Folder would let this game report to the player's Steam account and the Milky Way, so the game was stopped; publish the mod again"
+    }
+    $used = (Invoke-Tool 'get_value' @{ path = 'GameConfig.gameSaveFolder' } | ConvertFrom-Json).value
+    $own = Join-Path $documents 'Save'
+    if (-not $used -or [IO.Path]::GetFullPath($used).TrimEnd('\', '/') -ne [IO.Path]::GetFullPath($own).TrimEnd('\', '/'))
+    {
+        throw "The game keeps its saves in '$used' and not in $own, so it was stopped before it loaded one"
+    }
+    $proven = $true
 }
-$used = (Invoke-Tool 'get_value' @{ path = 'GameConfig.gameSaveFolder' } | ConvertFrom-Json).value
-$own = Join-Path $documents 'Save'
-if (-not $used -or [IO.Path]::GetFullPath($used).TrimEnd('\', '/') -ne [IO.Path]::GetFullPath($own).TrimEnd('\', '/'))
+finally
 {
-    Stop-Process -Id $started.Id
-    throw "The game keeps its saves in '$used' and not in $own, so it was stopped before it loaded one"
+    # Until it is proven to keep to itself, the game may be on the player's own saves and account.
+    if (-not $proven -and -not $started.HasExited)
+    {
+        Stop-Process -Id $started.Id
+    }
 }
 
 if ($Save)
