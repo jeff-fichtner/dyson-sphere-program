@@ -95,10 +95,6 @@ public sealed partial class SaveProgressReader
                 Skip(r, plants * 8);
             }
         }
-        if (version >= 8)
-        {
-            SkipItemChecklist(r, save);
-        }
         if (version >= 4)
         {
             start = stream.Position;
@@ -108,6 +104,10 @@ public sealed partial class SaveProgressReader
         else
         {
             r.ReadInt32();
+        }
+        if (version >= 8)
+        {
+            SkipItemChecklist(r, save);
         }
         return carried;
     }

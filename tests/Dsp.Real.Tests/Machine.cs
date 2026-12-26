@@ -27,6 +27,12 @@ internal static class Machine
     /// <summary>The smallest complete save with a building of every kind an edit works on, holding something.</summary>
     public static string SaveWithEveryKind => LazySaveWithEveryKind.Value;
 
+    /// <summary>For an editor whose edits don't need the game's code: using it fails the test.</summary>
+    public static IGameCode NoGameCode()
+    {
+        throw new InvalidOperationException("This edit shouldn't need the game's own code");
+    }
+
     private static string FindSaveWithEveryKind()
     {
         var inspector = new SaveInspector(SaveProgressReader.For(Settings.Install, Fresh), Fresh);

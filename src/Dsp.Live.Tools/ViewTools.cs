@@ -6,7 +6,7 @@ namespace Dsp.Live.Tools
 {
     public static class ViewTools
     {
-        [LiveTool("screenshot", "A picture of what the player sees, with the game's windows, or of the world alone, or of a place on the planet the player is on, seen from the air.")]
+        [LiveTool("screenshot", "A picture of what the player sees, with the game's windows, or of the world alone, or of a place on the planet the player is on, seen from the air. The game draws machines only near the player, so stand close to what the picture is of.")]
         public static IEnumerator Screenshot(
             [Arg("The world alone, without the game's windows")] bool worldOnly = false,
             [Arg("Its width in pixels")] int width = 1280,

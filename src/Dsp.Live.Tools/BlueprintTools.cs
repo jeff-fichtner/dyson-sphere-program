@@ -74,9 +74,11 @@ namespace Dsp.Live.Tools
                 {
                     problem = g.Key,
                     count = g.Count(),
+                    // Read now: the paster takes its previews back before the answer is written.
                     first = g
                         .Take(3)
-                        .Select(p => new { latitude = Here.Latitude(p.lpos), longitude = Here.Longitude(p.lpos) }),
+                        .Select(p => new { latitude = Here.Latitude(p.lpos), longitude = Here.Longitude(p.lpos) })
+                        .ToList(),
                 })
                 .ToList();
             var needs = previews

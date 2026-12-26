@@ -14,7 +14,7 @@ public class SaveEditTests(ITestOutputHelper output) : IDisposable
     private static readonly GameData Data = Machine.Fresh;
     private static readonly SaveProgressReader Reader = SaveProgressReader.For(Machine.Settings.Install, Data);
 
-    private readonly SaveEditor _editor = new(Reader, Data);
+    private readonly SaveEditor _editor = new(Reader, Data, Machine.NoGameCode);
     private readonly SaveInspector _inspector = new(Reader, Data);
     private readonly string _folder = Directory.CreateDirectory(Path.Combine(Machine.Settings.EditedSaves, $"test-{Guid.NewGuid():N}")).FullName;
 
