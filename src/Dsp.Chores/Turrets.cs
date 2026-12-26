@@ -186,24 +186,35 @@ public static class Turrets
         var most = limit ?? int.MaxValue;
         var gap = gun.Range * Gap;
 
+        void Put(Spot spot)
+        {
+            plan.Turrets.Add(spot);
+            land.Add(spot);
+            guards.Add(new Guard { At = spot.At, Range = gun.Range });
+        }
+
         // The first one stands towards the nearest base; each next one goes where the ring is most open.
         var toward = plan.Nearest?.At ?? middle;
         var open = ring.Where(ground.InReach).ToList();
         plan.Far = ring.Count - open.Count;
-        while (plan.Turrets.Count < most && open.Count > 0)
+        void Close(double widest)
         {
-            var (at, away) = Openest(open, guards, toward);
-            if (limit == null && away < gap)
+            while (plan.Turrets.Count < most && open.Count > 0)
             {
-                break;
+                var (at, away) = Openest(open, guards, toward);
+                if (away < widest)
+                {
+                    break;
+                }
+                open.Remove(at);
+                if (Stand(ground, land, gun, at, middle) is { } spot)
+                {
+                    Put(spot);
+                }
             }
-            open.Remove(at);
-            if (Stand(ground, land, gun, at, middle) is not { } spot)
-            {
-                continue;
-            }
-            Put(spot);
         }
+
+        Close(gap);
         // What the ring is too wide to cover gets a turret in its midst.
         while (plan.Turrets.Count < most && outpost.Where(h => !Covered(h.At, guards)).ToList() is { Count: > 0 } bare)
         {
@@ -221,11 +232,10 @@ public static class Turrets
             Put(spot);
         }
 
-        void Put(Spot spot)
+        if (limit != null)
         {
-            plan.Turrets.Add(spot);
-            land.Add(spot);
-            guards.Add(new Guard { At = spot.At, Range = gun.Range });
+            // More than it takes was asked for: they make the ring closer.
+            Close(0);
         }
 
         var before = guards.Take(plan.Standing).ToList();

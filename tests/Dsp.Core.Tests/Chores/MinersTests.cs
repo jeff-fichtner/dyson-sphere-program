@@ -75,6 +75,47 @@ public class MinersTests
     }
 
     [Fact]
+    public void AMinerWithNoRoomForATowerLeavesTheOthersTheirPower()
+    {
+        _patch.Grid.RemoveAll(n => n.At.To(_patch.Pointed) < 30);
+        var hemmedIn = Plan().Miners[0];
+        _patch.Tower!.Clearances.Add(new Clearance { At = hemmedIn.At, Distance = _patch.Tower.Powers });
+
+        var plan = Plan();
+
+        Assert.InRange(plan.Wires.Dark, 1, plan.Miners.Count - 1);
+        Assert.Contains(Words.Of(plan, "Coal"), l => l == $"Power for {3 - plan.Wires.Dark} of 3: no tower can be set for the rest");
+        var lit = plan.Miners.Where(m => m.At.To(hemmedIn.At) > 0.1).Take(3 - plan.Wires.Dark);
+        MinersTests.AssertPowered(_patch.Grid, lit, plan.Wires.Towers);
+    }
+
+    [Fact]
+    public void ALineThatCannotReachTheGridIsNotBegun()
+    {
+        var far = new Node { At = Turn.About(Vec.Up, 16) * _patch.Pointed, Connects = 22.5, Powers = 10.5 };
+        _patch.Grid = [far];
+        _patch.Tower!.Clearances.Add(new Clearance { At = far.At, Distance = 25 });
+
+        var plan = Plan();
+
+        Assert.Equal(plan.Miners.Count, plan.Wires.Dark);
+        Assert.StartsWith("No power: the nearest grid is", Words.Of(plan, "Coal")[2]);
+        Assert.All(plan.Wires.Towers, t => Assert.Contains(plan.Miners, m => m.At.To(t.At) < t.Kind.Powers));
+    }
+
+    [Fact]
+    public void TheMinersThatAreCarriedDoWithTheFirstTowers()
+    {
+        _patch.Grid.RemoveAll(n => n.At.To(_patch.Pointed) < 30);
+        _patch.Drill!.Kind.Carried = 1;
+
+        var plan = Plan();
+
+        AssertPowered(_patch.Grid, plan.Miners.Take(1), plan.Wires.Towers.Take(plan.Wires.ForCarried));
+        AssertPowered(_patch.Grid, plan.Miners, plan.Wires.Towers);
+    }
+
+    [Fact]
     public void MinedVeinsAreLeftToTheirMiners()
     {
         var free = _patch.Veins.Where(v => v.Patch == Pointed).OrderBy(v => v.At.X).Take(6).ToList();

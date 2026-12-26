@@ -27,16 +27,20 @@ public sealed class ChoreTool : BuildTool_Click
     private int _rounds;
     private int _shownTicks;
     private bool _place;
+    private Vector3 _aimed;
 
     /// <summary>What the preview says, without the game around it.</summary>
     public IReadOnlyList<string> Lines => _shown?.Lines ?? [];
 
-    /// <summary>The key was pressed: it shows the chore, or places what it shows.</summary>
+    /// <summary>Whether the places shown are tried, and the key places them.</summary>
+    private bool Settled => _shown != null && _work == null && _rounds >= Rounds;
+
+    /// <summary>The key was pressed: it shows the chore, or places what it shows. Before there is something to see it does nothing.</summary>
     public void Press(Chore chore)
     {
         if (active && _chore == chore)
         {
-            _place = true;
+            _place = Settled;
             return;
         }
         // The game puts what is in the hand back into the inventory, as it does when a building is put away.
@@ -108,6 +112,15 @@ public sealed class ChoreTool : BuildTool_Click
         Refresh();
         CheckBuildConditions();
         Uncover();
+        if (buildPreviews.Take(_shown!.Count).All(p => p.condition == EBuildCondition.Ok))
+        {
+            return;
+        }
+        // A tower that only serves what the player doesn't carry stays out with it.
+        foreach (var tower in buildPreviews.Skip(_shown.ForCarried).Where(p => p.condition == EBuildCondition.Ok))
+        {
+            tower.condition = EBuildCondition.NotEnoughItem;
+        }
     }
 
     /// <summary>
@@ -165,6 +178,7 @@ public sealed class ChoreTool : BuildTool_Click
             Say(["Point at the ground"], -1);
             return;
         }
+        Follow();
         Choose();
         if (_work is { IsCompleted: true } done)
         {
@@ -199,9 +213,8 @@ public sealed class ChoreTool : BuildTool_Click
         UpdateGizmos(actionBuild.model);
 
         var ready = buildPreviews.Count(p => p.condition == EBuildCondition.Ok);
-        var settled = _work == null && _rounds >= Rounds;
-        Say([.. _shown.Lines, .. Refusals(), Keys(ready, settled)], ready > 0 ? 0 : -1);
-        if (_place && settled)
+        Say([.. _shown.Lines, .. Refusals(), Keys(ready, Settled)], ready > 0 ? 0 : -1);
+        if (_place && Settled)
         {
             _place = false;
             Place(ready);
@@ -218,8 +231,26 @@ public sealed class ChoreTool : BuildTool_Click
             return false;
         }
         Aim(castGroundPos);
+        _aimed = castGroundPos;
+        _rounds = 0;
         Start();
         return true;
+    }
+
+    /// <summary>While there is nothing to do where the player points, it looks again wherever they point next.</summary>
+    private void Follow()
+    {
+        // A few looks a second are enough, and only where the cursor has moved to.
+        if (_shown is not { Elsewhere: true } || _work != null || _shownTicks < 10)
+        {
+            return;
+        }
+        _shownTicks = 0;
+        UpdateRaycast();
+        if (castGround && (castGroundPos - _aimed).sqrMagnitude > 1)
+        {
+            Find();
+        }
     }
 
     /// <summary>Another kind of building, or one more or less.</summary>
@@ -309,7 +340,7 @@ public sealed class ChoreTool : BuildTool_Click
         {
             keys.Add($"{ChoresPlugin.KeyOf(_chore)} places {(ready == buildPreviews.Count ? "all" : $"the {ready} you have")}");
         }
-        else if (!settled)
+        else if (!settled && !_shown!.Elsewhere)
         {
             keys.Add("Trying the places…");
         }

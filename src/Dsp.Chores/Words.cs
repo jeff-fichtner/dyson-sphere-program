@@ -87,7 +87,7 @@ public static class Words
         if (plan.Dishes.Count > 0)
         {
             lines.Add(Cost(plan.Dishes.Concat(plan.Wires.Towers)));
-            lines.Add(plan.Dish.Launches || plan.Wires.Connected ? Power(plan.Wires) : $"They reach no grid: {Nearest(plan.Wires)}");
+            lines.Add(plan.Dish.Launches || plan.Wires.Dark < plan.Wires.Needy ? Power(plan.Wires) : $"They reach no grid: {Nearest(plan.Wires)}");
         }
         return lines;
     }
@@ -122,7 +122,9 @@ public static class Words
         {
             return wires.Towers.Count == 0 ? "Power: the grid reaches there" : "Power: the towers join it to the grid";
         }
-        return $"No power: {Nearest(wires)}";
+        return wires.Dark == wires.Needy
+            ? $"No power: {Nearest(wires)}"
+            : $"Power for {wires.Needy - wires.Dark} of {wires.Needy}: no tower can be set for the rest";
     }
 
     private static string Nearest(Wires wires)

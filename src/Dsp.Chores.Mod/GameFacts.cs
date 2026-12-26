@@ -19,8 +19,11 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
 
     private static readonly int[] Towers = [ProtoIds.TeslaTower, ProtoIds.Substation, ProtoIds.WirelessTower];
 
-    /// <summary>The order that decides between turrets that serve as well: lasers need no ammunition, missiles reach the farthest.</summary>
-    private static readonly int[] TurretItems = [ProtoIds.Laser, ProtoIds.Missile, ProtoIds.Gauss, ProtoIds.Implosion, ProtoIds.SrPlasma, ProtoIds.Jammer];
+    /// <summary>
+    /// The order that decides between turrets that serve as well: lasers need no ammunition, missiles reach the farthest. The jammer is
+    /// none of them: it only slows what comes.
+    /// </summary>
+    private static readonly int[] TurretItems = [ProtoIds.Laser, ProtoIds.Missile, ProtoIds.Gauss, ProtoIds.Implosion, ProtoIds.SrPlasma];
 
     private readonly PlanetData _planet = factory.planet;
     private readonly Player _player = data.mainPlayer;
@@ -143,13 +146,14 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         return houses;
     }
 
+    /// <summary>The turrets that can kill, standing or planned; destroyed ones guard nothing until they are built again.</summary>
     public List<Guard> Guards()
     {
         var guards = new List<Guard>();
         void Add(int model, Vector3 at)
         {
             var desc = PlanetFactory.PrefabDescByModelIndex[model];
-            if (desc is { isTurret: true, turretMaxAttackRange: > 0 })
+            if (desc is { isTurret: true, turretMaxAttackRange: > 0 } && desc.turretType != ETurretType.Disturb)
             {
                 guards.Add(new Guard { At = Of(at), Range = desc.turretMaxAttackRange });
             }
@@ -163,7 +167,7 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         }
         for (var i = 1; i < factory.prebuildCursor; i++)
         {
-            if (factory.prebuildPool[i].id == i)
+            if (factory.prebuildPool[i].id == i && !factory.prebuildPool[i].isDestroyed)
             {
                 Add(factory.prebuildPool[i].modelIndex, factory.prebuildPool[i].pos);
             }
@@ -274,7 +278,10 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         return _player.package.GetItemCount(item) + (_player.inhandItemId == item ? _player.inhandItemCount : 0);
     }
 
-    /// <summary>What the game keeps this building away from: an ejector from what is tall, what is tall from ejectors, and all from the landing capsule.</summary>
+    /// <summary>
+    /// What the game keeps this building away from: an ejector from what is tall, what is tall from ejectors, an advanced miner from
+    /// logistics stations, and all from the landing capsule.
+    /// </summary>
     private List<Clearance> Clearances(PrefabDesc desc)
     {
         var clearances = new List<Clearance>();
@@ -282,7 +289,7 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         {
             clearances.Add(new Clearance { At = Of(_planet.birthPoint), Distance = 3.8 + Wide(desc) });
         }
-        if (!desc.isEjector && Height(desc) <= Tall)
+        if (!desc.isEjector && !desc.isVeinCollector && Height(desc) <= Tall)
         {
             return clearances;
         }
@@ -293,7 +300,11 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
             {
                 return;
             }
-            if (desc.isEjector ? Height(other) > Tall : other.isEjector)
+            if (desc.isVeinCollector && other.isStation && !other.isVeinCollector)
+            {
+                clearances.Add(new Clearance { At = Of(at), Distance = other.isStellarStation ? 29.1 : 25.1 });
+            }
+            if (desc.isEjector ? Height(other) > Tall : other.isEjector && Height(desc) > Tall)
             {
                 clearances.Add(new Clearance { At = Of(at), Distance = other.isEjector && desc.isEjector ? 10.7 : 7.3 + Wide(desc.isEjector ? other : desc) });
             }
@@ -405,7 +416,8 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         for (var n = 1; n < power.netCursor; n++)
         {
             var net = power.netPool[n];
-            if (net == null || net.id != n || net.generators.Count == 0)
+            // Exchangers that give out what accumulators hold feed a grid as generators do.
+            if (net == null || net.id != n || (net.generators.Count == 0 && !net.exchangers.Any(e => power.excPool[e].targetState < 0)))
             {
                 continue;
             }
@@ -424,7 +436,7 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         for (var i = 1; i < factory.prebuildCursor; i++)
         {
             ref var plan = ref factory.prebuildPool[i];
-            var desc = plan.id == i ? PlanetFactory.PrefabDescByModelIndex[plan.modelIndex] : null;
+            var desc = plan.id == i && !plan.isDestroyed ? PlanetFactory.PrefabDescByModelIndex[plan.modelIndex] : null;
             if (desc != null && desc.isPowerNode)
             {
                 planned.Add(new Node { At = Of(plan.pos.normalized * Level), Connects = desc.powerConnectDistance, Powers = desc.powerCoverRadius });
@@ -452,7 +464,7 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         for (var i = 1; i < factory.prebuildCursor; i++)
         {
             ref var plan = ref factory.prebuildPool[i];
-            var desc = plan.id == i ? PlanetFactory.PrefabDescByModelIndex[plan.modelIndex] : null;
+            var desc = plan.id == i && !plan.isDestroyed ? PlanetFactory.PrefabDescByModelIndex[plan.modelIndex] : null;
             if (desc != null && desc.veinMiner && plan.parameters != null)
             {
                 // The advanced one keeps its settings as a station before its veins.
@@ -491,7 +503,6 @@ internal sealed class GameFacts(GameData data, PlanetFactory factory)
         public const int Laser = 3002;
         public const int Implosion = 3003;
         public const int Missile = 3005;
-        public const int Jammer = 3006;
         public const int SrPlasma = 3010;
     }
 }

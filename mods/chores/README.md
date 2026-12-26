@@ -15,7 +15,8 @@ While a category of the build menu is open, these keys pick its buildings, as th
 The first press shows it the way the game shows what you are about to build, and says at the cursor what it brings, what it costs and
 what you lack. Then:
 
-- **the same key** places it, as plans for your drones. What you can't pay for stays out, and the best places are paid for first.
+- **the same key** places it, as plans for your drones. What you can't pay for stays out, with the towers
+  that only it would need, and the best places are paid for first. Until there is something to see, the key does nothing.
 - **Tab** shows another kind: the advanced miner, or another turret.
 - **+** and **-** show one more or one fewer.
 - **Esc** or the **right mouse button** puts it away, as with the game's own tools.
@@ -32,7 +33,8 @@ foundation don't count.
 **Turrets.** An outpost is the buildings that stand close together, up to 60 m from the one you point at; a large factory is guarded a
 part at a time. The first turret goes to the side of the nearest Dark Fog base, the next ones wherever the ring is most open, until
 neighbours cover each other. Turrets that stand already count. The kind is one you carry, that hits what threatens the planet,
-and that you have ammunition for; lasers, which need none, go before missiles, and missiles before Gauss turrets.
+and that you have ammunition for; lasers, which need none, go before missiles, and missiles before Gauss turrets. Jammers
+count for nothing here: they slow what comes and kill none of it. Neither do turrets that lie destroyed.
 
 **Launchers and receivers.** It works out the sky over every place in your reach from the planet's tilt, day and orbit, at 2,500 moments
 over 200 of the longest rounds in the system. A launcher counts as working when the swarm's orbit stands between 5° and 60° above

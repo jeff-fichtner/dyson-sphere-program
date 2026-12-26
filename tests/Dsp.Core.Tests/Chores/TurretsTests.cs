@@ -95,6 +95,45 @@ public class TurretsTests
     }
 
     [Fact]
+    public void TowersForTurretsThatAreNotCarriedComeAfterTheOthers()
+    {
+        Gauss.Kind.Carried = 2;
+
+        var plan = Plan(Gauss);
+
+        Assert.True(plan.Wires.ForCarried < plan.Wires.Towers.Count);
+        MinersTests.AssertPowered(_place.Grid, plan.Turrets.Take(2), plan.Wires.Towers.Take(plan.Wires.ForCarried));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void OneMoreTurretNeverGuardsLess(int more)
+    {
+        // An outpost so wide that the ring doesn't reach its middle.
+        var flat = Turn.Standing(_place.Pointed, 0);
+        var houses = Enumerable.Range(-7, 15)
+            .SelectMany(i => Enumerable.Range(-7, 15).Select(j => new Vec(i * 8, 0, j * 8)))
+            .Where(at => at.Length < 57)
+            .Select(at => new House { At = (_place.Pointed + (flat * at)).Unit * _place.Radius, Size = 2 })
+            .ToList();
+        var ground = new Ground { Radius = _place.Radius, Player = _place.Pointed, Reach = 200 };
+        TurretPlan Round(int? limit)
+        {
+            return Turrets.Plan(ground, houses, [], new Threat(), Gauss, _place.Tower!, limit);
+        }
+        var plain = Round(null);
+        Assert.Equal(houses.Count, plain.Guarded);
+
+        var asked = Round(plain.Turrets.Count + more);
+
+        Assert.Equal(plain.Turrets.Count + more, asked.Turrets.Count);
+        Assert.True(asked.Guarded >= (more < 0 ? Round(plain.Turrets.Count + more - 1).Guarded : houses.Count));
+    }
+
+    [Fact]
     public void ALonelyBuildingFarOffIsNoPartOfTheOutpost()
     {
         var far = new House { At = Turn.About(Vec.Up, 14) * _place.Pointed, Size = 1 };
