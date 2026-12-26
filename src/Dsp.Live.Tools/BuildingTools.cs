@@ -135,19 +135,32 @@ namespace Dsp.Live.Tools
             return results;
         }
 
-        [LiveTool("set_recipe", "Sets what assemblers, smelters, refineries, chemical plants, colliders and labs make; \"research\" sets labs to research. What they hold goes back to the player.")]
+        [LiveTool("set_recipe", "Sets what assemblers, smelters, refineries, chemical plants, colliders and labs make; \"research\" sets labs to research, an empty name clears the recipe. What they hold goes back to the player.")]
         public static object SetRecipe(
             [Arg("Ids from buildings")] int[] ids,
-            [Arg("The recipe's name or id, or \"research\"")] string recipe,
+            [Arg("The recipe's name or id, \"research\", or empty for none")] string recipe,
             [Arg("The planet's id; the one the player is on when left out")] int planet = 0)
         {
             var factory = Here.Factory(planet);
             var system = factory.factorySystem;
             var research = string.Equals(recipe, "research", StringComparison.OrdinalIgnoreCase);
-            var recipeId = research ? 0 : Here.Recipe(recipe).ID;
+            var proto = research || recipe.Length == 0 ? null : Here.Recipe(recipe);
+            var recipeId = proto?.ID ?? 0;
+            if (proto != null && !Here.Data.history.RecipeUnlocked(recipeId))
+            {
+                throw new ToolException($"{proto.name} isn't researched yet");
+            }
             foreach (var id in ids)
             {
                 CheckEntity(factory, id);
+                var made = LDB.items.Select(factory.entityPool[id].protoId).prefabDesc;
+                if (proto != null && proto.Type != (made.isLab ? ERecipeType.Research : made.assemblerRecipeType))
+                {
+                    throw new ToolException($"{Here.ItemName(factory.entityPool[id].protoId)} {id} doesn't make {proto.name}");
+                }
+            }
+            foreach (var id in ids)
+            {
                 var entity = factory.entityPool[id];
                 if (entity.labId > 0)
                 {
@@ -182,13 +195,15 @@ namespace Dsp.Live.Tools
             [Arg("The planet's id; the one the player is on when left out")] int planet = 0)
         {
             var factory = Here.Factory(planet);
-            CheckEntity(factory, id);
-            var station = factory.entityPool[id].stationId;
-            if (station == 0)
-            {
-                throw new ToolException($"{id} isn't a logistics station");
-            }
+            var of = LogisticsTools.Of(factory, id);
+            var station = of.id;
             var itemId = item.Length == 0 ? 0 : Here.Item(item).ID;
+            Exchange.Within("slot", slot, 0, of.storage.Length - 1);
+            var other = Array.FindIndex(of.storage, s => itemId > 0 && s.itemId == itemId);
+            if (other >= 0 && other != slot)
+            {
+                throw new ToolException($"Slot {other} has {Here.ItemName(itemId)} already; a station keeps an item in one slot");
+            }
             factory.transport.SetStationStorage(station, slot, itemId, max, Logic(onPlanet), Logic(betweenPlanets), Here.Player);
             return ObjectView.Of(factory.transport.stationPool[station].storage, 2, 10);
         }
@@ -233,6 +248,19 @@ namespace Dsp.Live.Tools
             if (id <= 0 || id >= factory.entityCursor || factory.entityPool[id].id != id)
             {
                 throw new ToolException($"There is no building {id} on {factory.planet.displayName}");
+            }
+        }
+
+        /// <summary>Refuses what is neither a building nor, below zero, one that waits to be built.</summary>
+        internal static void CheckObject(PlanetFactory factory, int id)
+        {
+            if (id >= 0)
+            {
+                CheckEntity(factory, id);
+            }
+            else if (-id >= factory.prebuildCursor || factory.prebuildPool[-id].id != -id)
+            {
+                throw new ToolException($"Nothing waits to be built as {id} on {factory.planet.displayName}");
             }
         }
 

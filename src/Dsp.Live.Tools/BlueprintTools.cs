@@ -42,6 +42,174 @@ namespace Dsp.Live.Tools
             return Build(blueprint, latitude, longitude, 0, checkOnly, instant);
         }
 
+        [LiveTool("save_blueprint", "Copies buildings on the planet the player is on into a new blueprint, as the game's copy tool does: all in an area, or those named. Returns its text; with a file it is saved for the game too.")]
+        public static object SaveBlueprint(
+            [Arg("The buildings by id, from buildings; or leave it out and give an area")] int[]? ids = null,
+            [Arg("The area's southern edge, in degrees")] double? latitude = null,
+            [Arg("Its western edge")] double? longitude = null,
+            [Arg("Its northern edge")] double? toLatitude = null,
+            [Arg("Its eastern edge; the area goes east from the western one")] double? toLongitude = null,
+            [Arg("True copies the area's foundation too")] bool foundation = false,
+            [Arg("The blueprint's title")] string title = "",
+            [Arg("What it is for")] string description = "",
+            [Arg("Where to save it inside the game's blueprint folder, such as Smelting/Iron.txt; never over an existing one")] string? file = null)
+        {
+            const double FullTurn = 360;
+            const double HalfTurn = 180;
+            const double LongitudeSteps = 1000;
+            var factory = Here.LocalFactory();
+            int[] chosen;
+            uint[]? ground = null;
+            if (foundation && ids != null)
+            {
+                throw new ToolException("Foundation is copied by area, not by ids");
+            }
+            if (ids != null)
+            {
+                foreach (var id in ids)
+                {
+                    BuildingTools.CheckObject(factory, id);
+                }
+                chosen = ids
+                    .Distinct()
+                    .ToArray();
+            }
+            else
+            {
+                if (latitude == null || longitude == null || toLatitude == null || toLongitude == null)
+                {
+                    throw new ToolException("Give ids, or all four edges of an area");
+                }
+                var width = Turn(toLongitude.Value - longitude.Value);
+                chosen = Enumerable
+                    .Range(1, Math.Max(0, factory.entityCursor - 1))
+                    .Where(i => factory.entityPool[i].id == i && Inside(factory.entityPool[i].pos))
+                    .ToArray();
+                ground = foundation ? Foundation(factory, (north, east) => north >= latitude && north <= toLatitude && Turn(east - longitude.Value) <= width) : null;
+
+                bool Inside(Vector3 at)
+                {
+                    var north = Here.Latitude(at);
+                    return north >= latitude && north <= toLatitude && Turn(Here.Longitude(at) - longitude.Value) <= width;
+                }
+            }
+            var hasFoundation = ground?.Any(cells => cells != 0) == true;
+            if (chosen.Length == 0 && !hasFoundation)
+            {
+                throw new ToolException(foundation ? "There is no building and no foundation there" : "There is no building there");
+            }
+            var build = BuildingTools.Builder(factory);
+            build.blueprintCopyTool.SetFactoryReferences();
+            var broken = chosen
+                .Where(id => !build.blueprintCopyTool.CheckInserterDataLegal(id))
+                .ToList();
+            if (broken.Count > 0)
+            {
+                throw new ToolException($"The game can't copy these sorters, because what they reach has moved: {string.Join(", ", broken)}");
+            }
+
+            // The blueprint is cut open at a meridian, which must run through the widest gap in what is copied.
+            var edges = hasFoundation
+                ? new[] { Mathf.Repeat((float)longitude!.Value, (float)FullTurn), Mathf.Repeat((float)toLongitude!.Value, (float)FullTurn) }
+                : new float[0];
+            var turns = chosen
+                .Select(id => Mathf.Repeat(BlueprintUtils.GetLongitudeRad((id > 0 ? factory.entityPool[id].pos : factory.prebuildPool[-id].pos).normalized) * Mathf.Rad2Deg, (float)FullTurn))
+                .OrderBy(t => t)
+                .ToList();
+            var gap = hasFoundation
+                ? (From: (double)edges[1], Width: Turn(edges[0] - edges[1]))
+                : turns
+                    .Select((from, i) => (From: (double)from, Width: i + 1 < turns.Count ? turns[i + 1] - from : turns[0] + FullTurn - from))
+                    .OrderByDescending(g => g.Width)
+                    .First();
+            var step = FullTurn / LongitudeSteps;
+            var cut = Math.Round((gap.From + (gap.Width / 2)) / step) * step;
+            cut = Turn(cut + HalfTurn) - HalfTurn;
+            var blueprint = BlueprintData.CreateNew();
+            BlueprintUtils.GenerateBlueprintData(blueprint, factory.planet, build.planetAux, chosen, chosen.Length, (float)(cut * Math.PI / HalfTurn), ground, hasFoundation);
+            blueprint.CheckBuildingData();
+            if (BlueprintData.IsNullOrEmpty(blueprint))
+            {
+                throw new ToolException("The game made no blueprint of these buildings");
+            }
+            blueprint.shortDesc = title.Length > 0 ? title : "Blueprint";
+            blueprint.desc = description;
+            blueprint.layout = EIconLayout.OneIcon;
+            blueprint.icon0 = blueprint.buildings
+                .GroupBy(b => (int)b.itemId)
+                .OrderByDescending(g => g.Count())
+                .FirstOrDefault()?.Key ?? PlatformSystem.REFORM_ID;
+            string? saved = null;
+            if (file != null)
+            {
+                saved = NewFile(file);
+                Directory.CreateDirectory(Path.GetDirectoryName(saved)!);
+                if (!blueprint.SaveBlueprintData(saved, out var problem))
+                {
+                    throw new ToolException($"The game couldn't save the blueprint: {problem?.Message}");
+                }
+            }
+            return new
+            {
+                buildings = Here.Count(blueprint.buildings.Select(b => ((int)b.itemId, 1))),
+                foundation = hasFoundation,
+                file = saved,
+                text = blueprint.ToBase64String(),
+            };
+
+            static double Turn(double degrees)
+            {
+                return ((degrees % FullTurn) + FullTurn) % FullTurn;
+            }
+        }
+
+        /// <summary>The cells of a planet's grid that carry foundation and lie inside an area, one bit each, as the game's copy tool marks them.</summary>
+        private static uint[] Foundation(PlanetFactory factory, Func<double, double, bool> inside)
+        {
+            const int CellsPerSegment = 5;
+            const int Bits = 32;
+            const double FullTurn = 360;
+            var platform = factory.platformSystem;
+            var segments = platform.segment;
+            var width = PlanetGrid.DetermineLongitudeSegmentCount(0, segments) * CellsPerSegment;
+            var rows = segments * CellsPerSegment / 2;
+            var cells = new uint[(width * rows / Bits) + 1];
+            if (platform.reformData == null)
+            {
+                return cells;
+            }
+
+            // Rows go north from the equator first, then south from it; the cells of a row go the same way, east first.
+            for (var row = 0; row < rows; row++)
+            {
+                var away = row % (rows / 2);
+                var latitude = (away + 0.5) * FullTurn / (segments * CellsPerSegment) * (row < rows / 2 ? 1 : -1);
+                var count = PlanetGrid.DetermineLongitudeSegmentCount(away / CellsPerSegment, segments) * CellsPerSegment;
+                for (var cell = 0; cell < count; cell++)
+                {
+                    var longitude = ((cell % (count / 2)) + 0.5) * FullTurn / count * (cell < count / 2 ? 1 : -1);
+                    if (inside(latitude, longitude) && platform.IsTerrainReformed(platform.GetReformType(platform.GetReformIndex(cell, row))))
+                    {
+                        var bit = (row * width) + cell;
+                        cells[bit / Bits] |= 1u << (bit % Bits);
+                    }
+                }
+            }
+            return cells;
+        }
+
+        /// <summary>A path inside the game's blueprint folder where nothing is yet.</summary>
+        private static string NewFile(string file)
+        {
+            var folder = Path.GetFullPath(GameConfig.blueprintFolder);
+            var path = Path.GetFullPath(Path.Combine(folder, file.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) ? file : file + ".txt"));
+            if (!path.StartsWith(folder.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ToolException("The file must be inside the game's blueprint folder");
+            }
+            return File.Exists(path) ? throw new ToolException($"There is a blueprint {file} already") : path;
+        }
+
         [LiveTool("construction", "What still waits to be built on the planet the player is on: how many of each building, and which items are missing for it. Can finish it all at once.")]
         public static object Construction([Arg("Finish everything that waits, without drones or the items it costs")] bool finishNow = false)
         {

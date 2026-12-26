@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Dsp.Live.Protocol;
 
@@ -45,6 +46,55 @@ namespace Dsp.Live.Tools
                 history.EnqueueTech(tech.ID);
             }
             return new { queue = history.techQueue.Where(t => t > 0).Select(t => Progress(history, t)) };
+        }
+
+        [LiveTool("research_queue", "Changes the research queue: takes research out, puts it in another order, pauses it, or lets it go on.")]
+        public static object ResearchQueue(
+            [Arg("Names or ids to take out; what needs them goes too")] string[]? remove = null,
+            [Arg("Names or ids that come first, in this order")] string[]? first = null,
+            [Arg("True pauses all research, false lets it go on")] bool? pause = null)
+        {
+            var history = Here.Data.history;
+            foreach (var tech in remove ?? Array.Empty<string>())
+            {
+                history.RemoveTechInQueue(Place(history, tech));
+            }
+            if (first != null)
+            {
+                var order = first
+                    .Select(tech => Place(history, tech))
+                    .Concat(Enumerable.Range(0, history.techQueue.Length))
+                    .Distinct()
+                    .ToArray();
+                var queue = order.Select(i => history.techQueue[i]).ToArray();
+                for (var i = 0; i < queue.Length; i++)
+                {
+                    var early = queue[i] == 0
+                        ? 0
+                        : queue.Skip(i + 1).FirstOrDefault(later => later > 0 && LDB.techs.Select(queue[i]).PreTechs.Concat(LDB.techs.Select(queue[i]).PreTechsImplicit).Contains(later));
+                    if (early > 0)
+                    {
+                        throw new ToolException($"{LDB.techs.Select(queue[i]).name} needs {LDB.techs.Select(early).name} first");
+                    }
+                }
+                history.SortTechQueue(order);
+            }
+            if (pause == true)
+            {
+                history.PauseTechQueue();
+            }
+            else if (pause == false)
+            {
+                history.ResumeTechQueue();
+            }
+            return new { paused = history.currentTech == 0 && history.techQueue[0] > 0, queue = history.techQueue.Where(t => t > 0).Select(t => Progress(history, t)) };
+        }
+
+        /// <summary>Where research stands in the queue. Levels of one research share a name, so the queue is asked first.</summary>
+        private static int Place(GameHistoryData history, string nameOrId)
+        {
+            var at = Array.FindIndex(history.techQueue, id => id > 0 && (id.ToString() == nameOrId || string.Equals(LDB.techs.Select(id).name, nameOrId, StringComparison.OrdinalIgnoreCase)));
+            return at >= 0 ? at : throw new ToolException($"{Here.Tech(nameOrId).name} isn't in the queue");
         }
 
         [LiveTool("unlock_research", "Completes research at once, without its cost, and gives what it unlocks.")]

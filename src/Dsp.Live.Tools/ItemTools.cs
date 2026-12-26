@@ -61,7 +61,7 @@ namespace Dsp.Live.Tools
             return new { item = proto.name, moved = accepted, carried = player.package.GetItemCount(proto.ID), inMecha = Here.Contents(slots) };
         }
 
-        private static StorageComponent MechaSlots(Mecha mecha, ItemProto proto)
+        internal static StorageComponent MechaSlots(Mecha mecha, ItemProto proto)
         {
             if (proto.ID == Mecha.WARPER_ITEMID)
             {

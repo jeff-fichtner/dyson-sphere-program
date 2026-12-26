@@ -33,7 +33,8 @@ public sealed class LiveSave : IDisposable
         _tools = ToolCatalog.From(tools);
         _lookout = Lookout(tools);
         Screens.Show();
-        GameMain.gameScenario = new GameScenarioLogic(_game.Data);
+        AccountData.me = _game.Data.account;
+        GameMain.gameScenario = new GameScenarioLogic(_game.Data) { propertyLogic = new PropertyLogic() };
         _underfoot = Stand(planet);
         RefuseErrors("load the save");
     }
