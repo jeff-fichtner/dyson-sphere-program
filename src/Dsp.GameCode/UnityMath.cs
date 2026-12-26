@@ -96,6 +96,20 @@ public static class UnityMath
         ret = Mix(a, MathF.Sin(angle * (1 - t)) / sine, end, MathF.Sin(angle * t) / sine);
     }
 
+    /// <summary>The turns about z, x and y, in that order, that make a rotation. Straight up or down the turn about z counts as none.</summary>
+    [StandsInFor("UnityEngine.Quaternion", "Internal_ToEulerRad_Injected")]
+    public static void ToEuler(ref Quaternion rotation, out Vector3 ret)
+    {
+        const double Pole = 0.999999;
+        var (x, y, z, w) = ((double)rotation.x, (double)rotation.y, (double)rotation.z, (double)rotation.w);
+        var up = Math.Clamp(2 * ((w * x) - (y * z)), -1, 1);
+        var isPole = Math.Abs(up) > Pole;
+        var about = isPole
+            ? (Y: Math.Atan2(2 * ((w * y) - (x * z)), 1 - (2 * ((y * y) + (z * z)))), Z: 0.0)
+            : (Y: Math.Atan2(2 * ((x * z) + (w * y)), 1 - (2 * ((x * x) + (y * y)))), Z: Math.Atan2(2 * ((x * y) + (w * z)), 1 - (2 * ((x * x) + (z * z)))));
+        ret = new Vector3((float)Math.Asin(up), (float)about.Y, (float)about.Z);
+    }
+
     /// <summary>Angles in radians, turned about z, then x, then y.</summary>
     [StandsInFor("UnityEngine.Quaternion", "Internal_FromEulerRad_Injected")]
     public static void FromEuler(ref Vector3 euler, out Quaternion ret)

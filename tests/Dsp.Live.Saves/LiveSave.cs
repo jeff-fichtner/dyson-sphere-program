@@ -26,8 +26,8 @@ public sealed class LiveSave : IDisposable
         UnityLog.Take();
         _game = LoadedGame.Open(save);
         _tools = ToolCatalog.From(tools);
-        Screens.Show(_game.Data);
-        Hidden.Set(typeof(GameMain), null, nameof(GameMain.gameScenario), new GameScenarioLogic(_game.Data));
+        Screens.Show();
+        GameMain.gameScenario = new GameScenarioLogic(_game.Data);
         _underfoot = Stand(planet);
         RefuseErrors("load the save");
     }

@@ -193,12 +193,9 @@ namespace Dsp.Live.Tools
 
         private void ForgetBelts()
         {
-            var found = (int[])BeltsFound.GetValue(this);
+            var found = Private.Get<int[]>(this, typeof(BuildTool_Addon), "potentialBeltCursorArray");
             Array.Clear(found, 0, found.Length);
         }
-
-        private static readonly System.Reflection.FieldInfo BeltsFound = HarmonyLib.AccessTools.Field(typeof(BuildTool_Addon), "potentialBeltCursorArray")
-            ?? throw new MissingFieldException(nameof(BuildTool_Addon), "potentialBeltCursorArray");
 
         private void PointAt(int id)
         {

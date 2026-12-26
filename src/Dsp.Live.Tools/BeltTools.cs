@@ -10,13 +10,13 @@ namespace Dsp.Live.Tools
     /// <summary>Conveyor belts and sorters, laid one at a time by the tools a player lays them with.</summary>
     public static class BeltTools
     {
-        private static readonly string[] Routes = { "any", "one way first", "other way first", "straight" };
+        private static readonly string[] Routes = { "any", "east or west first", "north or south first", "straight" };
 
         [LiveTool("belt", "Lays a conveyor belt on the planet the player is on, as dragging one by hand does: from place to place along the grid, out of and into machines, stations, splitters and other belts, and up and down. The game checks every piece; construction drones build it from what the player carries, within the mecha's reach. A first or last place on top of a belt joins up with it.")]
         public static object Belt(
             [Arg("The belt's item name or id")] string item,
             [Arg("Where it goes, in the direction the items flow: two places or more. Each is {latitude, longitude} in degrees with an optional height above the ground, 0 to 60 steps of 1.33 metres; the first and the last can be {id} of a building or a belt instead, below zero for one that waits to be built. With an id, latitude and longitude say which end of a spray coater or the like is meant")] JArray path,
-            [Arg("How it turns between two places on the grid: any takes the first way the game accepts; one way first, other way first, or straight across the grid")] string route = "any",
+            [Arg("How it turns between two places on the grid: any takes the first way the game accepts; east or west first, north or south first, or straight across the grid")] string route = "any",
             [Arg("Degrees the belt leans over at its end, in steps of 15, from -180 to 180")] int tilt = 0,
             [Arg("For a belt out of a logistics station: the item it takes out")] string? takes = null,
             [Arg("Only check it, build nothing")] bool checkOnly = false,

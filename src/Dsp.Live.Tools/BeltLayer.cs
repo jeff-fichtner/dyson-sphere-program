@@ -68,25 +68,17 @@ namespace Dsp.Live.Tools
             for (var i = 1; i < places.Count; i++)
             {
                 var options = way == 0 ? new[] { 1, 2, 3 } : new[] { way };
-                var isGood = false;
-                foreach (var option in options)
+                var isLast = i == places.Count - 1;
+                var best = options
+                    .Select(o => (Way: o, Wrong: TryFreely(places[i], o, isLast)))
+                    .OrderBy(o => o.Wrong)
+                    .First()
+                    .Way;
+                if (TryFreely(places[i], best, isLast) > 0)
                 {
-                    tmpPackage = Hands.Copy(player.package);
-                    tmpInhandId = handItem.ID;
-                    tmpInhandCount = Most;
-                    isGood = Try(places[i], option, i == places.Count - 1);
-                    if (isGood)
-                    {
-                        ways.Add(option);
-                        break;
-                    }
-                }
-                if (!isGood)
-                {
-                    // The last way tried stands for the stretch.
-                    ways.Add(options[options.Length - 1]);
                     wrong.AddRange(buildPreviews.Select(Kept));
                 }
+                ways.Add(best);
                 var isOpen = i > 1;
                 pieces += buildPreviews.Count - (isOpen ? 1 : 0);
                 needed += buildPreviews.Count(p => p.coverObjId == 0 || p.willRemoveCover) - (isOpen ? 1 : 0);
@@ -94,7 +86,7 @@ namespace Dsp.Live.Tools
                 {
                     ends.Add(End(buildPreviews[0], startObjectId));
                 }
-                if (i == places.Count - 1 && buildPreviews.Count > 0)
+                if (isLast && buildPreviews.Count > 0)
                 {
                     ends.Add(End(buildPreviews[buildPreviews.Count - 1], castObjectId));
                 }
@@ -163,6 +155,17 @@ namespace Dsp.Live.Tools
             startTarget = cursorTarget;
             startTilt = tilt;
             startNearestAddonAreaIdx = 0;
+        }
+
+        /// <summary>Checks a stretch with as many belts to hand as it takes; returns how many pieces the game objects to.</summary>
+        private int TryFreely(BeltPlace place, int way, bool isLast)
+        {
+            tmpPackage = Hands.Copy(player.package);
+            tmpInhandId = handItem.ID;
+            tmpInhandCount = Most;
+            var isGood = Try(place, way, isLast);
+            var wrong = buildPreviews.Count(p => p.condition != EBuildCondition.Ok);
+            return isGood ? 0 : Math.Max(wrong, 1);
         }
 
         private bool Try(BeltPlace place, int way, bool isLast)

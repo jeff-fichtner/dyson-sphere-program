@@ -30,7 +30,9 @@ namespace Dsp.Live.Tools
         public object Place(PlanetFactory of, Vector3? aim, bool checkOnly, bool instant)
         {
             var between = (GetObjectPose(startObjectId).position + castObjectPos) * 0.5f;
-            var accepted = Aims(aim ?? between, aim == null).Any(Try);
+            var aims = Aims(aim ?? between, aim == null).ToList();
+            // When no place will do, what the game says of the first one is the answer.
+            var accepted = aims.Any(Try) || Try(aims[0]);
             var objections = Previews.Objections(buildPreviews);
             var sorter = buildPreviews.FirstOrDefault();
             var place = sorter == null
