@@ -356,17 +356,28 @@ namespace Dsp.Live.Tools
             var distributor = transport.dispenserPool[number];
             var playerMode = player == null ? distributor.playerMode : Exchange.Named<EPlayerDeliveryMode>("player", player);
             var boxMode = boxes == null ? distributor.storageMode : Exchange.Named<EStorageDeliveryMode>("boxes", boxes);
-            if (string.Equals(item, "everything", StringComparison.OrdinalIgnoreCase))
+            var isEverything = string.Equals(item, "everything", StringComparison.OrdinalIgnoreCase);
+            var isGuess = string.Equals(item, "guess", StringComparison.OrdinalIgnoreCase);
+            var itemId = isEverything || isGuess || string.IsNullOrEmpty(item) ? 0 : Here.Item(item!).ID;
+            if (chargeMW is double asked)
+            {
+                var standard = LDB.items.Select(factory.entityPool[id].protoId).prefabDesc.workEnergyPerTick * TicksPerSecond / 1e6;
+                Exchange.Within("chargeMW", asked, standard / 2, standard * 5);
+            }
+            if (isEverything)
             {
                 if ((player != null && playerMode != EPlayerDeliveryMode.Recycle) || (boxes != null && boxMode != EStorageDeliveryMode.None))
                 {
                     throw new ToolException("To take everything it recycles from the player only");
                 }
-                transport.SetDispenserFilter(number, Everything);
                 playerMode = EPlayerDeliveryMode.Recycle;
                 boxMode = EStorageDeliveryMode.None;
             }
-            else if (string.Equals(item, "guess", StringComparison.OrdinalIgnoreCase))
+            if (bots is int wanted)
+            {
+                distributor.idleCourierCount = Carriers(Bot, distributor.idleCourierCount, distributor.workCourierCount, wanted, distributor.workCourierDatas.Length, "bots");
+            }
+            if (isGuess)
             {
                 transport.SetDispenserFilter(number, 0);
                 distributor.GuessFilter(factory);
@@ -374,14 +385,10 @@ namespace Dsp.Live.Tools
             }
             else if (item != null)
             {
-                transport.SetDispenserFilter(number, item.Length == 0 ? 0 : Here.Item(item).ID);
+                transport.SetDispenserFilter(number, isEverything ? Everything : itemId);
             }
             transport.SetDispenserPlayerDeliveryMode(number, playerMode);
             transport.SetDispenserStorageDeliveryMode(number, boxMode);
-            if (bots is int wanted)
-            {
-                distributor.idleCourierCount = Carriers(Bot, distributor.idleCourierCount, distributor.workCourierCount, wanted, distributor.workCourierDatas.Length, "bots");
-            }
             if (refillBots is bool isRefilled)
             {
                 distributor.courierAutoReplenish = isRefilled;
@@ -389,8 +396,6 @@ namespace Dsp.Live.Tools
             }
             if (chargeMW is double megawatts)
             {
-                var standard = LDB.items.Select(factory.entityPool[id].protoId).prefabDesc.workEnergyPerTick * TicksPerSecond / 1e6;
-                Exchange.Within("chargeMW", megawatts, standard / 2, standard * 5);
                 factory.powerSystem.consumerPool[distributor.pcId].workEnergyPerTick = (long)((megawatts * 1e6 / TicksPerSecond) + 0.5);
             }
             if (takeHeld)
