@@ -98,6 +98,24 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
         Assert.Equal(_inspector.Save(added.Path).Inventory, _inspector.Save(removed.Path).Inventory);
     }
 
+    [Fact]
+    public void WhatAPlanTakesAndABuildingGivesBack_IsTold()
+    {
+        const string Machine = "Assembling Machine Mk.I";
+        var planet = _inspector.Save(Save).Player!.Planet;
+        var (latitude, longitude) = FreePlace(planet);
+        var had = Machines(Save, planet).Select(b => b.Id).ToHashSet();
+        var carrying = Edit(Save, new SaveEdit { Kind = SaveEditKind.Items, Holder = "inventory", Item = Machine, Amount = 5 });
+
+        var planned = Edit(carrying.Path, Add(planet, latitude, longitude) with { Planned = true });
+        Assert.Equal(4, _inspector.Save(planned.Path).Inventory[Machine]);
+
+        var added = Edit(carrying.Path, Add(planet, latitude, longitude));
+        var building = Assert.Single(Machines(added.Path, planet), b => !had.Contains(b.Id));
+        var removed = Edit(added.Path, new SaveEdit { Kind = SaveEditKind.Remove, Planet = planet, BuildingIds = [building.Id] });
+        Assert.Equal(6, _inspector.Save(removed.Path).Inventory[Machine]);
+    }
+
     /// <summary>The game's own tool would give the machine that stands the new one's settings.</summary>
     [Fact]
     public void AMachineAskedForWhereOneStands_LeavesThatOneAlone()
@@ -403,11 +421,31 @@ public class WorldEditTests(ITestOutputHelper output) : IDisposable
             output.WriteLine($"{change.Where}: {change.What} {change.Old} -> {change.New}");
         }
         Assert.NotEmpty(edited.Changes);
+        AssertTellsWhatWasTakenOrGiven(edited, _inspector.Save(source), _inspector.Save(edited.Path));
         Assert.True(SaveHeaderReader.Read(edited.Path).Complete);
         var again = Path.Combine(_folder, "read-by-the-game.dsv");
         GameCode.For(Machine.Settings.Install).Rewrite(edited.Path, again, []);
         File.Delete(again);
         return edited;
+    }
+
+    private static void AssertTellsWhatWasTakenOrGiven(EditedSave edited, SaveView before, SaveView after)
+    {
+        foreach (var item in before.Inventory.Keys.Union(after.Inventory.Keys))
+        {
+            Told("inventory", item, before.Inventory.GetValueOrDefault(item), after.Inventory.GetValueOrDefault(item));
+        }
+        Told("player", "Soil Pile", before.Soil, after.Soil);
+
+        void Told(string where, string what, long old, long now)
+        {
+            if (old != now)
+            {
+                var last = edited.Changes.LastOrDefault(c => c.Where == where && c.What.StartsWith(what, StringComparison.Ordinal));
+                Assert.True(last is not null, $"The edit doesn't tell that {what} went from {old} to {now}");
+                Assert.Equal(now, Convert.ToInt64(last.New, System.Globalization.CultureInfo.InvariantCulture));
+            }
+        }
     }
 
     /// <summary>A copy of a save with something in it no edit makes.</summary>

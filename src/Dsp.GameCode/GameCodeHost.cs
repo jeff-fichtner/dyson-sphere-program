@@ -48,11 +48,43 @@ public sealed class GameCodeHost : IGameCode
     {
         try
         {
+            var had = Carried(game.mainPlayer);
             Make(game, edit, changes);
+            changes.AddRange(TakenOrGiven(had, Carried(game.mainPlayer)));
         }
         catch (Exception e) when (e is not (InvalidOperationException or ArgumentException or KeyNotFoundException))
         {
             throw new InvalidOperationException($"The game's code stopped in {e.TargetSite?.DeclaringType?.Name}.{e.TargetSite?.Name} ({e.Message}), so nothing was written", e);
+        }
+    }
+
+    /// <summary>Building takes the items of what is only planned, taking down gives items back, and levelling the ground yields or costs soil.</summary>
+    private static IEnumerable<SaveChange> TakenOrGiven(Dictionary<(string Where, string What), long> had, Dictionary<(string Where, string What), long> has)
+    {
+        foreach (var thing in had.Keys.Union(has.Keys))
+        {
+            var (old, now) = (had.GetValueOrDefault(thing), has.GetValueOrDefault(thing));
+            if (old != now)
+            {
+                yield return new SaveChange(thing.Where, thing.What, old, now);
+            }
+        }
+    }
+
+    private static Dictionary<(string Where, string What), long> Carried(Player player)
+    {
+        var carried = new Dictionary<(string Where, string What), long> { [("player", "Soil Pile")] = player.sandCount };
+        Count("inventory", player.package.grids.Select(g => (g.itemId, g.count)));
+        Count("logistics", player.deliveryPackage.grids.Select(g => (g.itemId, g.count)));
+        return carried;
+
+        void Count(string where, IEnumerable<(int Item, int Count)> slots)
+        {
+            foreach (var (item, count) in slots.Where(s => s.Item > 0))
+            {
+                var thing = (where, LDB.items.Select(item).name);
+                carried[thing] = carried.GetValueOrDefault(thing) + count;
+            }
         }
     }
 

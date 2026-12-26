@@ -29,7 +29,9 @@ namespace Dsp.Live.Host
             _settings = LiveSettings.Load(folder);
             if (_settings.DocumentsFolder != null)
             {
-                new Harmony("dsp.live.documents").PatchAll(typeof(DocumentsFolder));
+                var own = new Harmony("dsp.live.documents");
+                own.PatchAll(typeof(DocumentsFolder));
+                own.PatchAll(typeof(NoSteamAchievements));
                 GameConfig.InitOverrideDocumentFolder();
             }
             // The tools answer while another window is in front.
@@ -75,6 +77,22 @@ namespace Dsp.Live.Host
                 ["tools"] = _tools!.Count,
                 ["loaded"] = _tools.Loaded,
             }.ToString(Newtonsoft.Json.Formatting.None);
+        }
+
+        /// <summary>
+        /// A game with a documents folder of its own is a test game: what is tried in it is no achievement of
+        /// the player whose Steam account it runs on. The game still counts them in its own folder.
+        /// </summary>
+        private static class NoSteamAchievements
+        {
+            [HarmonyPrefix]
+            [HarmonyPatch(typeof(SteamAchievementManager), nameof(SteamAchievementManager.UnlockAchievement))]
+            [HarmonyPatch(typeof(SteamAchievementManager), nameof(SteamAchievementManager.SetAchievementProgress))]
+            private static bool Skip(ref bool __result)
+            {
+                __result = false;
+                return false;
+            }
         }
 
         /// <summary>Sends the game to the settings' documents folder whenever it works out its own.</summary>
