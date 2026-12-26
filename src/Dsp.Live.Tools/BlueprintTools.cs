@@ -67,20 +67,7 @@ namespace Dsp.Live.Tools
             paster.PutAt(blueprint, Here.Ground(factory.planet, latitude, longitude), turns);
             var accepted = paster.Check();
             var previews = paster.Placed;
-            var objections = previews
-                .Where(p => p.condition != EBuildCondition.Ok)
-                .GroupBy(p => $"{p.item.name}: {p.condition} ({p.conditionText})")
-                .Select(g => new
-                {
-                    problem = g.Key,
-                    count = g.Count(),
-                    // Read now: the paster takes its previews back before the answer is written.
-                    first = g
-                        .Take(3)
-                        .Select(p => new { latitude = Here.Latitude(p.lpos), longitude = Here.Longitude(p.lpos) })
-                        .ToList(),
-                })
-                .ToList();
+            var objections = Previews.Objections(previews);
             var needs = previews
                 .Where(p => p.coverObjId == 0 || p.willRemoveCover)
                 .GroupBy(p => p.item.ID)
@@ -144,7 +131,7 @@ namespace Dsp.Live.Tools
         }
 
         /// <summary>Completes construction orders and returns the new buildings' ids.</summary>
-        private static List<int> Finish(PlanetFactory factory, List<int> orders)
+        internal static List<int> Finish(PlanetFactory factory, List<int> orders)
         {
             var before = new HashSet<int>(Entities(factory));
             foreach (var id in orders)
@@ -164,7 +151,7 @@ namespace Dsp.Live.Tools
                 .ToList();
         }
 
-        private static List<int> Waiting(PlanetFactory factory)
+        internal static List<int> Waiting(PlanetFactory factory)
         {
             return Enumerable
                 .Range(1, factory.prebuildCursor - 1)
