@@ -6,7 +6,7 @@ namespace Dsp.Live.Tools
 {
     public static class ViewTools
     {
-        [LiveTool("screenshot", "A picture of what the player sees, with the game's windows, or of the world alone, or of a place on the planet the player is on, seen from the air. The game draws machines only near the player, so stand close to what the picture is of.")]
+        [LiveTool("screenshot", "A picture of what the player sees, with the game's windows, or of the world alone, or of a place on the planet the player is on, seen from the air.")]
         public static IEnumerator Screenshot(
             [Arg("The world alone, without the game's windows")] bool worldOnly = false,
             [Arg("Its width in pixels")] int width = 1280,
@@ -39,14 +39,26 @@ namespace Dsp.Live.Tools
             var target = RenderTexture.GetTemporary(width, Mathf.RoundToInt(width / camera.aspect), 24);
             var before = camera.targetTexture;
             var view = new Pose(camera.transform.position, camera.transform.rotation);
-            if (from != null)
+            try
             {
-                camera.transform.SetPositionAndRotation(from.Value.position, from.Value.rotation);
+                if (from != null)
+                {
+                    camera.transform.SetPositionAndRotation(from.Value.position, from.Value.rotation);
+                    // What is drawn was worked out for the player's view; the game's own screenshots do this again too.
+                    if (GameMain.localPlanet?.factoryLoaded == true)
+                    {
+                        GameMain.localPlanet.factoryModel.DrawInstancedBatches(camera, forceRender: true);
+                    }
+                    GameMain.data.spaceSector?.model.DrawInstancedBatches(camera, forceRender: true);
+                }
+                camera.targetTexture = target;
+                camera.Render();
             }
-            camera.targetTexture = target;
-            camera.Render();
-            camera.targetTexture = before;
-            camera.transform.SetPositionAndRotation(view.position, view.rotation);
+            finally
+            {
+                camera.targetTexture = before;
+                camera.transform.SetPositionAndRotation(view.position, view.rotation);
+            }
             return Read(target);
         }
 

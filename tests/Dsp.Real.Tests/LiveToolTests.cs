@@ -160,12 +160,35 @@ public partial class LiveToolTests(LiveSaveFixture save, ITestOutputHelper outpu
     {
         var orbit = Number(Call("swarm_orbit"), "orbit");
 
-        var tilted = Call("swarm_orbit", new { orbit, inclination = 30, open = false });
+        var tilted = Call("swarm_orbit", new { orbit, inclination = 30 });
+        // The game would take it away by itself.
+        save.Game.Refusal("swarm_orbit", new { orbit, inclination = 40, open = false });
+        var kept = Call("swarm_orbit", new { orbit, open = true });
         Call("swarm_orbit", new { orbit, remove = true });
 
         Assert.Equal(30, tilted["inclination"]!.GetValue<double>(), 1);
-        Assert.False(Flag(tilted, "enabled"));
+        Assert.Equal(30, kept["inclination"]!.GetValue<double>(), 1);
+        Assert.True(Flag(kept, "enabled"));
         save.Game.Refusal("swarm_orbit", new { orbit, inclination = 10 });
+    }
+
+    /// <summary>The game takes such an orbit away in its next frame, with whatever was changed on it.</summary>
+    [Fact]
+    public void AClosedSailOrbit_KeepsItsSailsUnlessItIsOpenedOrRemoved()
+    {
+        var orbit = Number(Call("swarm_orbit"), "orbit");
+        var star = Number(Call("get_value", new { path = "GameMain.localStar.index" }), "value");
+        var sails = $"GameMain.data.dysonSpheres[{star}].swarm.orbits[{orbit}].count";
+        Call("set_value", new { path = sails, value = 5 });
+
+        var closed = Call("swarm_orbit", new { orbit, open = false });
+        save.Game.Refusal("swarm_orbit", new { orbit, removeSails = true });
+        var opened = Call("swarm_orbit", new { orbit, removeSails = true, open = true });
+        Call("set_value", new { path = sails, value = 0 });
+        Call("swarm_orbit", new { orbit, remove = true, open = false });
+
+        Assert.False(Flag(closed, "enabled"));
+        Assert.True(Flag(opened, "enabled"));
     }
 
     [Fact]
@@ -223,6 +246,20 @@ public partial class LiveToolTests(LiveSaveFixture save, ITestOutputHelper outpu
         var copy = Call("save_blueprint", new { ids = new[] { beacon } });
 
         Assert.Single(copy["buildings"]!.AsObject());
+    }
+
+    [Fact]
+    public void AMarkersWord_HasNoMoreLettersThanTheGameDraws()
+    {
+        var (latitude, longitude) = save.Place();
+        var beacon = save.Build("Holo Beacon", latitude, longitude);
+
+        Call("marker", new { id = beacon, word = "HI" });
+        save.Game.Refusal("marker", new { id = beacon, name = "Other", word = "HEY" });
+
+        var now = Call("marker", new { id = beacon });
+        Assert.Equal("HI", (string?)now["word"]);
+        Assert.NotEqual("Other", (string?)now["name"]);
     }
 
     [Fact]

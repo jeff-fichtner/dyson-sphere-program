@@ -294,7 +294,7 @@ namespace Dsp.Live.Tools
             [Arg("Its radius in metres; as it was, or the standard one, when left out. Moved clear of the planets' orbits, as the editor does")] double? radius = null,
             [Arg("How far it tilts, in degrees; as it was, or 0, when left out")] double? inclination = null,
             [Arg("The longitude of its ascending node, in degrees; as it was, or 0, when left out")] double? longitude = null,
-            [Arg("False closes it to new sails, true opens it; the first orbit stays open")] bool? open = null,
+            [Arg("False closes it to new sails, true opens it; the first orbit stays open, and one without sails can only be removed")] bool? open = null,
             [Arg("Removes its sails, which are lost")] bool removeSails = false,
             [Arg("Removes the orbit")] bool remove = false,
             [Arg("The star's id; the one the player is at when left out")] int star = 0)
@@ -316,6 +316,12 @@ namespace Dsp.Live.Tools
             if (orbit == 1 && (open == false || remove))
             {
                 throw new ToolException("The game keeps the first orbit open");
+            }
+            var closed = !(open ?? swarm.OrbitEnabled(orbit));
+            var empty = removeSails || swarm.SailCountOnOrbit(orbit) == 0;
+            if (closed && empty && !remove)
+            {
+                throw new ToolException($"The game takes a closed orbit without sails away by itself: remove orbit {orbit}, or have it open");
             }
             if (removeSails)
             {

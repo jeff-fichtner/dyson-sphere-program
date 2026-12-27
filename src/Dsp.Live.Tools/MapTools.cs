@@ -162,7 +162,7 @@ namespace Dsp.Live.Tools
         public static object Marker(
             [Arg("The beacon's id, from buildings")] int id,
             [Arg("Its name")] string? name = null,
-            [Arg("The word it shows")] string? word = null,
+            [Arg("The one or two characters it shows")] string? word = null,
             [Arg("Its note")] string? note = null,
             [Arg("Its tags")] string[]? tags = null,
             [Arg("Its sign: an item's name or a sign's number; empty for none")] string? icon = null,
@@ -177,6 +177,8 @@ namespace Dsp.Live.Tools
             const double Lowest = 5;
             const double Highest = 37.5;
             const double Widest = 5;
+            // The game draws them from a list of two.
+            const int MostLetters = 2;
             var factory = Here.Factory(planet);
             var number = MachineTools.Part(factory, id, e => e.markerId, "a beacon");
             var marker = factory.digitalSystem.markers.buffer[number];
@@ -186,6 +188,10 @@ namespace Dsp.Live.Tools
             if (colour is int c)
             {
                 Exchange.Within("colour", c, byte.MinValue, byte.MaxValue);
+            }
+            if (word?.Length > MostLetters)
+            {
+                throw new ToolException($"A beacon shows at most {MostLetters} characters, and \"{word}\" has {word.Length}");
             }
             if (height is double h)
             {
