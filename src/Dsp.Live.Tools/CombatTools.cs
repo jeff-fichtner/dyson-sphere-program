@@ -126,11 +126,12 @@ namespace Dsp.Live.Tools
             yield return new Answer(new { chargedPercent = Math.Round(reached * Percent), shieldPercent = Math.Round(mecha.energyShieldPercentage * Percent) });
         }
 
-        [LiveTool("throw_bomb", "Throws one bomb from the mecha's bomb slot at a place on the planet it is on. Needs combat mode.")]
+        [LiveTool("throw_bomb", "Throws one bomb from the mecha's bomb slot at a place on the planet it is on, charged as far as the way there needs. Needs combat mode.")]
         public static object ThrowBomb(
             [Arg("Latitude in degrees, north positive")] double latitude,
             [Arg("Longitude in degrees, east positive")] double longitude)
         {
+            const double NearEnough = 5;
             var player = Here.Player;
             var mecha = player.mecha;
             var fight = player.controller.actionCombat;
@@ -149,22 +150,67 @@ namespace Dsp.Live.Tools
             }
             var target = Here.Ground(planet, latitude, longitude);
             var before = Here.Contents(mecha.bombStorage);
+            var (speed, lands) = BombThrow(player, fight, target);
+            var miss = Vector3.Distance(lands, target);
+            if (miss > NearEnough)
+            {
+                throw new ToolException($"That is too far to throw: it is {Here.Distance(target, player.position):0} metres away, and even a full charge misses it by {miss:0}. Go nearer");
+            }
+            var place = mecha.skillBombingUCenter;
+            fight.Bombing(ref speed, ref place, GameMain.gameTick);
+            return new
+            {
+                threw = before.Keys.First(),
+                left = Here.Contents(mecha.bombStorage),
+                metres = Here.Distance(target, player.position),
+                lands = new { latitude = Here.Latitude(lands), longitude = Here.Longitude(lands), metresOff = Math.Round(miss, 1) },
+            };
+        }
+
+        /// <summary>
+        /// The throw that comes down nearest to a place, and where it does. The game aims by the mouse and by how long its
+        /// button is held, and shows the bomb's path ahead; this goes through the charges and asks the game for each path.
+        /// </summary>
+        private static (VectorLF3 Speed, Vector3 Lands) BombThrow(Player player, PlayerAction_Combat fight, Vector3 target)
+        {
+            const int FullCharge = 75;
+            var combat = typeof(PlayerAction_Combat);
             var controller = player.controller;
-            var (ray, direction) = (controller.aimRay, controller.aimRayUDir);
+            var place = player.mecha.skillBombingUCenter;
+            var best = (Speed: VectorLF3.zero, Lands: Vector3.zero);
+            var least = float.MaxValue;
+            var (ray, direction, charge, average) = (controller.aimRay, controller.aimRayUDir, fight.bombChargeTick, fight.playerUVelAverage);
+            var isActive = player.mecha.bombActive;
+            var wasActive = fight.isBombActive;
             try
             {
-                Vector3 from = mecha.skillBombingLCenter;
-                controller.aimRay = new Ray(from, (target - from).normalized);
+                // From straight above, no hill and no horizon lies before the place.
+                controller.aimRay = new Ray(target * 2, -target.normalized);
                 controller.aimRayUDir = Maths.QRotateLF(Here.Data.relativeRot, controller.aimRay.direction);
-                var speed = (VectorLF3)Private.Call(fight, typeof(PlayerAction_Combat), "CalculateBombInitialVelocity")!;
-                var place = mecha.skillBombingUCenter;
-                fight.Bombing(ref speed, ref place, GameMain.gameTick);
+                // The game keeps the mecha's own speed, which a bomb starts with, only while bombs are the weapon in hand.
+                fight.playerUVelAverage = player.uVelocity;
+                player.mecha.bombActive = true;
+                fight.isBombActive = true;
+                for (var i = 0; i <= FullCharge; i++)
+                {
+                    fight.bombChargeTick = i;
+                    var speed = (VectorLF3)Private.Call(fight, combat, "CalculateBombInitialVelocity")!;
+                    Private.Call(fight, combat, "CalculateBombCurvePoints", speed, place, GameMain.gameTick);
+                    Vector3 lands = fight.curvePoints[fight.curvePointsCursor - 1];
+                    var miss = Vector3.Distance(lands, target);
+                    if (miss < least)
+                    {
+                        (best, least) = ((speed, lands), miss);
+                    }
+                }
             }
             finally
             {
-                (controller.aimRay, controller.aimRayUDir) = (ray, direction);
+                (controller.aimRay, controller.aimRayUDir, fight.bombChargeTick, fight.playerUVelAverage) = (ray, direction, charge, average);
+                player.mecha.bombActive = isActive;
+                fight.isBombActive = wasActive;
             }
-            return new { threw = before.Keys.FirstOrDefault(), left = Here.Contents(mecha.bombStorage), metres = Here.Distance(target, player.position) };
+            return best;
         }
 
         [LiveTool("fleet", "The mecha's combat drone fleets on the ground and in space: which fighters they hold, launching them, sending them, and calling them back. Without a fleet it shows all. What is left out stays.")]
@@ -340,7 +386,7 @@ namespace Dsp.Live.Tools
                             .Where(l => l.Can)
                             .ToDictionary(l => l.Name, l => Priorities[l.Priority]),
                         ammo = turret.itemId > 0 ? new { item = Here.ItemName(turret.itemId), count = (int)turret.itemCount } : null,
-                        supernova = turret.inSupernova,
+                        supernova = Phase(turret),
                     };
                 })
                 .ToList();
@@ -365,48 +411,47 @@ namespace Dsp.Live.Tools
             var numbers = ids?.Select(id => MachineTools.Part(factory, id, e => e.turretId, "a turret")).ToList()
                 ?? Enumerable.Range(1, Math.Max(0, defence.turrets.cursor - 1)).Where(i => buffer[i].id == i && (all || buffer[i].group == group)).ToList();
             var ready = numbers
-                .Where(n => Power(n) >= LeastPower && buffer[n].canStartSupernova && buffer[n].type != ETurretType.Disturb)
+                .Where(n => Power(n) >= LeastPower && HasAmmo(buffer[n]) && buffer[n].canStartSupernova && buffer[n].type != ETurretType.Disturb)
                 .ToList();
             if (!stop && ready.Count == 0)
             {
-                throw new ToolException("None of these turrets can: they need a grid with at least 30 percent of its power, and a pause after the last time");
+                throw new ToolException("None of these turrets can: they need ammunition, a grid with at least 30 percent of its power, and a pause after the last time");
             }
-            if (ids != null)
+            foreach (var number in stop ? numbers : ready)
             {
-                foreach (var number in stop ? numbers : ready)
+                if (stop)
                 {
-                    if (stop)
-                    {
-                        buffer[number].CancelSupernova();
-                    }
-                    else
-                    {
-                        buffer[number].SetSupernova();
-                    }
+                    buffer[number].CancelSupernova();
+                }
+                else
+                {
+                    buffer[number].SetSupernova();
                 }
             }
-            else if (all && stop)
+            return new
             {
-                defence.CancelGlobalTurretSupernova();
-            }
-            else if (all)
+                turrets = numbers.Count,
+                supernova = numbers
+                    .GroupBy(n => Phase(buffer[n]))
+                    .ToDictionary(g => g.Key, g => g.Count()),
+            };
+
+            // Without any the game stops the supernova in its next step.
+            static bool HasAmmo(TurretComponent turret)
             {
-                defence.SetGlobalTurretsSupernova();
+                return turret.bulletCount > 0 || turret.itemCount > 0;
             }
-            else if (stop)
-            {
-                defence.CancelGroupTurretSupernova(group);
-            }
-            else
-            {
-                defence.SetGroupTurretsSupernova(group);
-            }
-            return new { turrets = numbers.Count, inSupernova = numbers.Count(n => buffer[n].inSupernova) };
 
             float Power(int number)
             {
                 return factory.powerSystem.networkServes[factory.powerSystem.consumerPool[buffer[number].pcId].networkId];
             }
+        }
+
+        /// <summary>How far a turret's supernova is: it charges for 4 seconds, shoots harder for 5, and can't start another for 10 after that.</summary>
+        private static string Phase(TurretComponent turret)
+        {
+            return turret.supernovaCharging ? "charging" : turret.supernovaBursting ? "on" : turret.supernovaOnCD ? "resting" : "off";
         }
 
         [LiveTool("battle_base", "Sets a Battlefield Analysis Base: its charging power, its construction drones, its fighters, and what it picks up. What is left out stays; without any, only shows it. Its storage is box.")]

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Dsp.Live.Protocol;
 
@@ -34,6 +35,10 @@ namespace Dsp.Live.Tools
             {
                 throw new ToolException($"{tech.name} can't be bought");
             }
+            if (history.TechUnlocked(tech.ID))
+            {
+                throw new ToolException($"{tech.name} is done already");
+            }
             if (!history.HasPreTechUnlocked(tech.ID))
             {
                 throw new ToolException($"{tech.name} needs other research first");
@@ -66,6 +71,8 @@ namespace Dsp.Live.Tools
             var cost = new int[PropertySystem.matrixIds.Length];
             cost[kind] = count;
             Metadata.Check(cost, 1, spendMetadata, DSPGame.propertySystem.GetItemAvaliableProperty);
+            var bought = item.Length == 0 ? PropertySystem.matrixIds.Where(i => i != WhiteMatrix).ToList() : new List<int> { id };
+            var had = bought.ToDictionary(i => i, Carried);
             if (item.Length == 0)
             {
                 DSPGame.propertySystem.Realize6006AsVariousMatrixToInventory(seed, count);
@@ -74,7 +81,18 @@ namespace Dsp.Live.Tools
             {
                 DSPGame.propertySystem.RealizePropertyToInventory(seed, id, count);
             }
-            return new { carried = PropertySystem.matrixIds.ToDictionary(Here.ItemName, Here.Player.package.GetItemCount) };
+            return new
+            {
+                carried = PropertySystem.matrixIds.ToDictionary(Here.ItemName, Carried),
+                noRoomSoDropped = Here.Count(bought.Select(i => (i, had[i] + count - Carried(i)))),
+            };
+        }
+
+        /// <summary>The game puts what doesn't fit into the inventory into the logistics slots, and drops the rest.</summary>
+        private static int Carried(int item)
+        {
+            var player = Here.Player;
+            return player.package.GetItemCount(item) + (player.deliveryPackage.unlocked ? player.deliveryPackage.GetItemCount(item) : 0);
         }
 
         [LiveTool("dark_fog_truce", "Buys a truce with the Dark Fog, or ends one. The game sells it at the communicator near the first star; it spends the player's account's metadata.")]
@@ -183,7 +201,7 @@ namespace Dsp.Live.Tools
             var communicator = GameMain.gameScenario?.doodadManager?.dfCommunicator;
             if (communicator == null || communicator.protoId == 0 || data.localStar?.id != data.galaxy.birthStarId || (communicator.uPosition - data.mainPlayer.uPosition).magnitude > Reach)
             {
-                throw new ToolException($"The mecha must be within {Reach} metres of the Dark Fog's communicator, in space near the first star; point_to shows the way there");
+                throw new ToolException($"The mecha must be within {Reach} metres of the Dark Fog's communicator, in space near the first star; fly_to flies there");
             }
         }
 

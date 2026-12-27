@@ -57,20 +57,25 @@ namespace Dsp.Live.Tools
             yield return new Answer(new { planet = player.planetId, arrived = player.planetId == planet, movement = player.movementState });
         }
 
-        [LiveTool("fly_to", "Flies the mecha to another planet on its own engines and energy, lands on the near side, and answers at once. Call it again without a planet to see how the flight goes.")]
+        [LiveTool("fly_to", "Flies the mecha on its own engines and energy, and answers at once: to another planet, where it lands on the near side, or to the Dark Fog's communicator, where it stays in space beside it. Call it again without either to see how the flight goes.")]
         public static object FlyTo(
             [Arg("The planet's id; left out, only tells how the flight is going")] int planet = 0,
             [Arg("Highest speed, in metres per second; more costs more energy")] double speed = 250,
             [Arg("True warps when the planet is far enough, for one Space Warper a time and much energy; the Drive Engine must be researched far enough")] bool warp = false,
-            [Arg("Give up the flight and land on the planet below")] bool stop = false)
+            [Arg("Give up the flight and land on the planet below")] bool stop = false,
+            [Arg("True flies to the communicator, where truces are bought, instead of to a planet")] bool communicator = false)
         {
             var player = Here.Player;
             if (stop)
             {
                 Flight.Land();
             }
-            else if (planet != 0)
+            else if (planet != 0 || communicator)
             {
+                if (planet != 0 && communicator)
+                {
+                    throw new ToolException("Say one of: planet or communicator");
+                }
                 if (player.mecha.thrusterLevel < 2)
                 {
                     throw new ToolException("The mecha can't leave a planet before Drive Engine level 2 is researched");
@@ -83,12 +88,20 @@ namespace Dsp.Live.Tools
                 {
                     throw new ToolException("The mecha has no Space Warper; put_in_mecha loads some");
                 }
-                Flight.Depart(Here.Planet(planet), Math.Min(speed, player.controller.actionSail.maxSailSpeed), warp);
+                var most = Math.Min(speed, player.controller.actionSail.maxSailSpeed);
+                if (communicator)
+                {
+                    Flight.Depart(MapTools.Communicator(), most, warp);
+                }
+                else
+                {
+                    Flight.Depart(Here.Planet(planet), most, warp);
+                }
             }
             var flight = Flight.Current;
             return new
             {
-                flyingTo = flight?.Destination.displayName,
+                flyingTo = flight?.Destination,
                 landing = flight?.Landing,
                 metresLeft = flight?.MetresLeft,
                 warping = player.warping,

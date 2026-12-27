@@ -90,12 +90,7 @@ namespace Dsp.Live.Tools
             var navigation = Here.Player.navigation;
             if (communicator)
             {
-                var there = GameMain.gameScenario?.doodadManager?.dfCommunicator;
-                if (there == null || there.protoId == 0)
-                {
-                    throw new ToolException("This game has no communicator");
-                }
-                navigation.indicatorDoodadObjId = there.objId;
+                navigation.indicatorDoodadObjId = Communicator().objId;
             }
             else
             {
@@ -105,6 +100,13 @@ namespace Dsp.Live.Tools
                     : 0;
             }
             return new { pointsTo = navigation.indicatorAstroId > 0 ? navigation.indicatorAstroId : (int?)null, communicator = navigation.indicatorDoodadObjId > 0 };
+        }
+
+        /// <summary>What the Dark Fog talks to the player through; it circles the first star.</summary>
+        internal static DoodadData Communicator()
+        {
+            var there = GameMain.gameScenario?.doodadManager?.dfCommunicator;
+            return there == null || there.protoId == 0 ? throw new ToolException("This game has no communicator") : there;
         }
 
         [LiveTool("note", "Reads or writes the note on a planet or a star, as in the star map. Without a text it shows all notes; an empty text removes the note.")]

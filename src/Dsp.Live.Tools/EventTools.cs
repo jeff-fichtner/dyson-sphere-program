@@ -176,9 +176,13 @@ namespace Dsp.Live.Tools
             [HarmonyPatch(typeof(CustomCharts), nameof(CustomCharts.NotifyOnVeinExhausted))]
             private static void VeinRanOut(int planetAstroId, int veinGroupIndex)
             {
-                var groups = GameMain.galaxy.PlanetById(planetAstroId)?.factory?.veinGroups;
-                var ore = groups != null && veinGroupIndex > 0 && veinGroupIndex < groups.Length ? LDB.veins.Select((int)groups[veinGroupIndex].type)?.name : null;
-                Add("vein", $"{ore ?? "A vein"} ran out on {Lookout.On(planetAstroId)}, group {veinGroupIndex}");
+                var factory = GameMain.galaxy.PlanetById(planetAstroId).factory;
+                var ore = LDB.veins.Select((int)factory.veinGroups[veinGroupIndex].type).name;
+                var left = factory.veinPool
+                    .Take(factory.veinCursor)
+                    .Count(v => v.id > 0 && v.groupIndex == veinGroupIndex && v.amount > 0);
+                var which = left == 0 ? "The last vein" : "A vein";
+                Add("vein", $"{which} of patch {veinGroupIndex} on {Lookout.On(planetAstroId)} ran out: {ore}, {left} left in it");
             }
 
             [HarmonyPostfix]
