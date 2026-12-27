@@ -64,6 +64,7 @@ public sealed class LiveSaveFixture : IDisposable
             {
                 var near = Game.Call("buildings", new { latitude, longitude, within = FreeMetres, limit = 1 });
                 if (near["shown"] is JsonArray { Count: 0 }
+                    && Fits("Interstellar Logistics Station", latitude, longitude)
                     && Fits("Depot Mk.I", latitude, longitude)
                     && Fits("Depot Mk.I", latitude, longitude + 4)
                     && Fits("Depot Mk.I", latitude + 3, longitude))
