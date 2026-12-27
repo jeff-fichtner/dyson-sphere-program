@@ -10,9 +10,9 @@ The sections follow the Satisfactory live mod's checklist (`../satisfactory/mods
 so the two games cover the same bases. The items are this game's own. How the mod is
 built is in [decisions.md](../decisions.md).
 
-Status: **works** (tested live), **tried** (run in the game's own code on a copy of a save, not yet seen in the
-running game), **exists** (in the mod, neither yet), **partly** (what is missing is named), **missing**.
-[live-control-gaps.md](live-control-gaps.md) says tool by tool how far each was tried. The live tests ran first in a hidden test game (`publish-mod.ps1` with a
+Status: **works** (tested live), **tried** (run in the game's own code on a copy of a save), **exists** (in the mod, neither yet), **partly** (what is missing is named), **missing**.
+[live-control-gaps.md](live-control-gaps.md) says tool by tool how far each was tried, and which of the tried ones have since
+been seen in a running test game. The live tests ran first in a hidden test game (`publish-mod.ps1` with a
 folder of its own), then through a whole playthrough on 2026-12-16
 ([plans/ai-1-run.md](../plans/ai-1-run.md)). Where the offline tools already read
 the same thing from a save, the item says so: a save shows the game as it was when saved, the
