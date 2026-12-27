@@ -14,6 +14,7 @@ How each was tried:
 - **game**: used in a running test game by the steps of [`try-live-tools.ps1`](../try-live-tools.ps1), which starts one
   on a copy of a save. What it did was read back or seen in a picture; **called** says that only its answer was. A step also
   fails when the game itself reports an error meanwhile.
+- **by hand**: used in a running test game, but by no step.
 - **test**: an automated test runs the tool in the game's own code on a copy of a real save
   (`tests/Dsp.Real.Tests`).
 - **save**: tried by hand the same way: what it changed was read back, and what it must refuse was asked for.
@@ -86,7 +87,7 @@ How each was tried:
 | What a player does | Tool | Tried |
 |---|---|---|
 | A turret's group, targets and phase | `turret` | save |
-| Overloads turrets | `supernova` | game (some turrets and a group, started and stopped), all of a planet's by hand in the game |
+| Overloads turrets | `supernova` | game (some turrets and a group, started and stopped), by hand (all of a planet's) |
 | A Battlefield Analysis Base's power, drones, fighters and what it picks up | `battle_base` | save |
 | Combat mode, and which weapons fire by themselves | `fight` | save, called in the game |
 | Throws a bomb; sets off the shield burst | `throw_bomb`, `shield_burst` | game (explosive units at 10, 30 and 60 metres; how near they came down was measured by hand) |
@@ -113,7 +114,7 @@ only with `spendMetadata: true`.
 | Notes on planets and stars | `note` | test, game |
 | Pins something on the screen, shows the way to it | `pin`, `point_to` | save, game (the way shown; pinning called), to the communicator read |
 | Flies to the Dark Fog's communicator and stays beside it | `fly_to` with `communicator` | game |
-| Flies to a gas giant and stays above it | `fly_to` | by hand in the game: the steps get there by `fast_travel` |
+| Flies to a gas giant and stays above it | `fly_to` | by hand; the steps get there by `fast_travel` |
 | Shows where an ore lies | `highlight_ore` | save, called in the game |
 | Sets a Holo Beacon | `marker` | test, game |
 

@@ -57,12 +57,12 @@ namespace Dsp.Live.Tools
             yield return new Answer(new { planet = player.planetId, arrived = player.planetId == planet, movement = player.movementState });
         }
 
-        [LiveTool("fly_to", "Flies the mecha on its own engines and energy, and answers at once: to another planet, where it lands on the near side, or to the Dark Fog's communicator, where it stays in space beside it. Call it again without either to see how the flight goes.")]
+        [LiveTool("fly_to", "Flies the mecha on its own engines and energy, and answers at once: to another planet, where it lands on the near side (above a gas giant it stays in the air), or to the Dark Fog's communicator, where it stays in space beside it until the next flight or stop. Call it again without either to see how the flight goes.")]
         public static object FlyTo(
             [Arg("The planet's id; left out, only tells how the flight is going")] int planet = 0,
             [Arg("Highest speed, in metres per second; more costs more energy")] double speed = 250,
             [Arg("True warps when the planet is far enough, for one Space Warper a time and much energy; the Drive Engine must be researched far enough")] bool warp = false,
-            [Arg("Give up the flight and land on the planet below")] bool stop = false,
+            [Arg("Give up the flight and land on the planet below; in space the mecha is left drifting")] bool stop = false,
             [Arg("True flies to the communicator, where truces are bought, instead of to a planet")] bool communicator = false)
         {
             var player = Here.Player;
@@ -103,6 +103,7 @@ namespace Dsp.Live.Tools
             {
                 flyingTo = flight?.Destination,
                 landing = flight?.Landing,
+                beside = flight?.Beside,
                 metresLeft = flight?.MetresLeft,
                 warping = player.warping,
                 warpersLeft = player.mecha.warpStorage?.GetItemCount(ItemProto.kWarperId),

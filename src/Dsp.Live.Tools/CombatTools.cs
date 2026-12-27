@@ -154,7 +154,7 @@ namespace Dsp.Live.Tools
             var miss = Vector3.Distance(lands, target);
             if (miss > NearEnough)
             {
-                throw new ToolException($"That is too far to throw: it is {Here.Distance(target, player.position):0} metres away, and even a full charge misses it by {miss:0}. Go nearer");
+                throw new ToolException($"No throw gets there: the place is {Here.Distance(target, player.position):0} metres away, and the best one lands {miss:0} metres from it. Go nearer, and lower when the mecha flies");
             }
             var place = mecha.skillBombingUCenter;
             fight.Bombing(ref speed, ref place, GameMain.gameTick);
@@ -176,6 +176,8 @@ namespace Dsp.Live.Tools
             const int FullCharge = 75;
             var combat = typeof(PlayerAction_Combat);
             var controller = player.controller;
+            // The game reads the player's state once a step, and none comes in a pause.
+            Private.Call(fight, combat, "CollectStates", GameMain.gameTick);
             var place = player.mecha.skillBombingUCenter;
             var best = (Speed: VectorLF3.zero, Lands: Vector3.zero);
             var least = float.MaxValue;
@@ -186,7 +188,8 @@ namespace Dsp.Live.Tools
             {
                 // From straight above, no hill and no horizon lies before the place.
                 controller.aimRay = new Ray(target * 2, -target.normalized);
-                controller.aimRayUDir = Maths.QRotateLF(Here.Data.relativeRot, controller.aimRay.direction);
+                // This one counts only high above the ground, and from the mecha.
+                controller.aimRayUDir = Maths.QRotateLF(Here.Data.relativeRot, (target - (Vector3)player.mecha.skillBombingLCenter).normalized);
                 // The game keeps the mecha's own speed, which a bomb starts with, only while bombs are the weapon in hand.
                 fight.playerUVelAverage = player.uVelocity;
                 player.mecha.bombActive = true;
@@ -203,6 +206,8 @@ namespace Dsp.Live.Tools
                         (best, least) = ((speed, lands), miss);
                     }
                 }
+                // The throw puts its mark on the ground at the end of the path that was asked for last.
+                Private.Call(fight, combat, "CalculateBombCurvePoints", best.Speed, place, GameMain.gameTick);
             }
             finally
             {
@@ -410,12 +415,19 @@ namespace Dsp.Live.Tools
             }
             var numbers = ids?.Select(id => MachineTools.Part(factory, id, e => e.turretId, "a turret")).ToList()
                 ?? Enumerable.Range(1, Math.Max(0, defence.turrets.cursor - 1)).Where(i => buffer[i].id == i && (all || buffer[i].group == group)).ToList();
+            if (numbers.Count == 0)
+            {
+                throw new ToolException("There are no such turrets on the planet");
+            }
             var ready = numbers
-                .Where(n => Power(n) >= LeastPower && HasAmmo(buffer[n]) && buffer[n].canStartSupernova && buffer[n].type != ETurretType.Disturb)
+                .Where(n => Against(n) == null)
                 .ToList();
             if (!stop && ready.Count == 0)
             {
-                throw new ToolException("None of these turrets can: they need ammunition, a grid with at least 30 percent of its power, and a pause after the last time");
+                var reasons = numbers
+                    .GroupBy(Against)
+                    .Select(g => $"{g.Count()} {g.Key}");
+                throw new ToolException($"None of these {numbers.Count} turrets can: {string.Join(", ", reasons)}");
             }
             foreach (var number in stop ? numbers : ready)
             {
@@ -436,10 +448,15 @@ namespace Dsp.Live.Tools
                     .ToDictionary(g => g.Key, g => g.Count()),
             };
 
-            // Without any the game stops the supernova in its next step.
-            static bool HasAmmo(TurretComponent turret)
+            // What keeps a turret from it. Without ammunition or power the game stops a supernova in its next step.
+            string? Against(int number)
             {
-                return turret.bulletCount > 0 || turret.itemCount > 0;
+                var turret = buffer[number];
+                return turret.type == ETurretType.Disturb ? "without a supernova"
+                    : turret.bulletCount == 0 && turret.itemCount == 0 ? "without ammunition"
+                    : Power(number) < LeastPower ? "on a grid with less than 30 percent of its power"
+                    : !turret.canStartSupernova ? "in one or resting after it"
+                    : null;
             }
 
             float Power(int number)

@@ -52,7 +52,7 @@ namespace Dsp.Live.Tools
         /// <summary>The course keeps this many radii of a star away from its centre.</summary>
         private const double StarRadii = 4;
 
-        /// <summary>The flight to the communicator ends this near to it, with its speed. The game deals with the player within 500 metres.</summary>
+        /// <summary>How near the mecha stays to the communicator. The game deals with the player within 500 metres.</summary>
         private const double BesideMetres = 250;
 
         private static readonly Harmony Patches = new Harmony("dsp.live.flight");
@@ -86,6 +86,15 @@ namespace Dsp.Live.Tools
             get
             {
                 return _planet?.displayName ?? "the Dark Fog's communicator";
+            }
+        }
+
+        /// <summary>Whether the mecha is at the communicator, whose speed the flight then keeps it at.</summary>
+        public bool Beside
+        {
+            get
+            {
+                return _communicator != null && !GameMain.mainPlayer.warping && MetresLeft < 0;
             }
         }
 
@@ -137,7 +146,7 @@ namespace Dsp.Live.Tools
             Start(topSpeed, warp)._planet = destination;
         }
 
-        /// <summary>Flies to the communicator and leaves the mecha beside it, in space.</summary>
+        /// <summary>Flies to the communicator and keeps the mecha beside it, in space.</summary>
         public static void Depart(DoodadData communicator, double topSpeed, bool warp)
         {
             var flight = Start(topSpeed, warp);
@@ -159,18 +168,25 @@ namespace Dsp.Live.Tools
             return _instance;
         }
 
-        /// <summary>Gives up and lands gently on the planet the mecha is over.</summary>
+        /// <summary>Gives up and lands gently on the planet the mecha is over; in space, where there is none, it only gives up.</summary>
         public static void Land()
         {
-            if (_instance == null)
+            if (GameMain.localPlanet != null)
             {
-                if (GameMain.localPlanet == null)
+                if (_instance == null)
                 {
-                    throw new ToolException("There is no planet below to land on; name one to fly to");
+                    Depart(GameMain.localPlanet, 0);
                 }
-                Depart(GameMain.localPlanet, 0);
+                _instance!._landing = true;
             }
-            _instance!._landing = true;
+            else if (_instance != null)
+            {
+                Stop();
+            }
+            else
+            {
+                throw new ToolException("There is no planet below to land on; name one to fly to");
+            }
         }
 
         [LiveUnload]
@@ -210,7 +226,7 @@ namespace Dsp.Live.Tools
                 case EMovementState.Sail when _landing && player.planetData is { } ground && HeightAbove(ground, player) < SpaceAltitude * 2.5:
                     GoOver(player, EMovementState.Fly);
                     break;
-                case EMovementState.Sail when _communicator != null && !player.warping && MetresLeft < 0:
+                case EMovementState.Sail when Beside:
                     StayBeside(player);
                     break;
                 case EMovementState.Sail:
@@ -326,18 +342,20 @@ namespace Dsp.Live.Tools
             player.controller.movementStateInFrame = state;
         }
 
-        /// <summary>Takes on the communicator's speed, which keeps the mecha beside it, and ends the flight.</summary>
+        /// <summary>
+        /// Keeps the mecha at the communicator's speed. The star pulls the mecha harder than the communicator's orbit
+        /// allows for, so left alone it drifts away within minutes. The player's own steering ends it.
+        /// </summary>
         private void StayBeside(Player player)
         {
-            const double Same = 0.5;
-            var sail = player.controller.actionSail;
-            SinceInput.SetValue(sail, 1.0);
-            var change = GoalSpeed() - player.uVelocity;
-            if (change.magnitude < Same)
+            if (player.controller.input0 != Vector4.zero || player.controller.input1 != Vector4.zero)
             {
                 Stop();
                 return;
             }
+            var sail = player.controller.actionSail;
+            SinceInput.SetValue(sail, 1.0);
+            var change = GoalSpeed() - player.uVelocity;
             var most = sail.max_acc / StepsPerSecond;
             change = change.magnitude > most ? change.normalized * most : change;
             sail.UseSailEnergy(ref change, 1);

@@ -198,8 +198,8 @@ namespace Dsp.Live.Tools
             {
                 throw new ToolException("This game has no Dark Fog");
             }
-            var communicator = GameMain.gameScenario?.doodadManager?.dfCommunicator;
-            if (communicator == null || communicator.protoId == 0 || data.localStar?.id != data.galaxy.birthStarId || (communicator.uPosition - data.mainPlayer.uPosition).magnitude > Reach)
+            var communicator = MapTools.Communicator();
+            if (data.localStar?.id != data.galaxy.birthStarId || (communicator.uPosition - data.mainPlayer.uPosition).magnitude > Reach)
             {
                 throw new ToolException($"The mecha must be within {Reach} metres of the Dark Fog's communicator, in space near the first star; fly_to flies there");
             }

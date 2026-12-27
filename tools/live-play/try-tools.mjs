@@ -400,9 +400,12 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await call("give_items", { item: "Explosive Unit", count: 4 });
         await call("put_in_mecha", { item: "Explosive Unit", count: 4 });
         await call("fight", { combat: true });
+        let bombs = (await call("fight")).bombs["Explosive Unit"];
         for (const metres of [10, 30, 60]) {
           const thrown = await call("throw_bomb", at(metres));
           must(thrown.lands.metresOff < 5, text(thrown));
+          bombs -= 1;
+          must((thrown.left["Explosive Unit"] ?? 0) === bombs, text(thrown));
           evidence(thrown);
           await sleep(metres === 30 ? 300 : 1500);
           if (metres === 30) {
@@ -420,7 +423,8 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         const [latitude, longitude] = await place();
         const id = await build("Gauss Turret", latitude, longitude);
         await power(latitude, longitude + 3);
-        evidence(await refuses("supernova", { ids: [id] }));
+        const refusal = await refuses("supernova", { ids: [id] });
+        must(refusal.includes("without ammunition"), refusal);
         await call("give_items", { item: "Magnum Ammo Box", count: 10 });
         await call("load", { ids: [id], item: "Magnum Ammo Box", count: 10 });
         const phase = async () => (await call("turret", { ids: [id] }))[0].supernova;
@@ -549,20 +553,26 @@ export function stepsWith({ call, sleep, picture, evidence }) {
       async run() {
         await giveMetadata();
         const pay = { pay: "Electromagnetic Matrix", count: 60 };
-        evidence(await refuses("dark_fog_truce", { ...pay, spendMetadata: true }));
+        if ((await call("game_state")).player.planet) {
+          evidence(await refuses("dark_fog_truce", { ...pay, spendMetadata: true }));
+        }
         await call("fly_to", { communicator: true, speed: 2000 });
         await until("the arrival at the communicator", 900, async () => {
           const flight = await call("fly_to");
           must(flight.alive, "the mecha was destroyed on the way");
-          return !flight.flyingTo;
+          return flight.beside;
         });
         await refuses("dark_fog_truce", pay);
+        const blue = async () => (await call("metadata")).has["Electromagnetic Matrix"];
+        const before = await blue();
         const bought = await call("dark_fog_truce", { ...pay, spendMetadata: true });
         must(bought.minutesLeft > 0, text(bought));
+        must((await blue()) === before - pay.count, "it cost something else than it said");
         evidence(bought);
-        await sleep(20000);
+        await sleep(60000);
+        const { beside, metresLeft } = await call("fly_to");
+        must(beside, `the mecha drifted off: ${metresLeft} metres too far`);
         await picture("communicator");
-        // It is still beside it, or this is refused.
         const ended = await call("dark_fog_truce", { end: true });
         must(ended.minutesLeft === 0, text(ended));
         const more = await call("dark_fog_aggressiveness", { change: "more", spendMetadata: true });
@@ -628,7 +638,8 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await travel(giant.id);
         const { player } = await call("game_state");
         const spot = { item: "Orbital Collector", longitude: player.longitude, instant: true };
-        evidence(await call("build", { ...spot, latitude: 10 }));
+        const aside = await call("build", { ...spot, latitude: 10, checkOnly: true });
+        must(!aside.accepted && text(aside.objections).includes("BuildInEquator"), text(aside));
         evidence(await refuses("build", { ...spot, item: DEPOT, latitude: 0 }));
         const id = await build(spot.item, 0, spot.longitude);
         const collected = async () => (await call("station", { id })).items;

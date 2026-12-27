@@ -335,7 +335,7 @@ namespace Dsp.Live.Tools
         }
 
         /// <summary>The game lets the player hold a building only over the kind of planet it is made for, and no blueprint over a gas giant.</summary>
-        private static void CheckGround(PlanetData planet, BlueprintData blueprint)
+        internal static void CheckGround(PlanetData planet, BlueprintData blueprint)
         {
             var overGas = planet.type == EPlanetType.Gas;
             if (overGas && blueprint.buildings.Length > 1)
