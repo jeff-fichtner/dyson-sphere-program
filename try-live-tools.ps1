@@ -63,6 +63,11 @@ finally
             $game | Stop-Process
         }
     }
+    # The next start writes this log anew.
+    if ((Test-Path $results) -and (Test-Path (Join-Path $Folder 'unity.log')))
+    {
+        Copy-Item (Join-Path $Folder 'unity.log') $results
+    }
 }
 Write-Host "Results: $results"
 exit $code

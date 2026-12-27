@@ -20,7 +20,7 @@ function must(condition, what) {
 
 const text = (value) => JSON.stringify(value);
 
-/** The steps. `time` marks those that need the game to run; the others also work on a save without the game. */
+/** The steps. `time` marks those that need the game to run or its windows; the others also work on a save without the game. */
 export function stepsWith({ call, sleep, picture, evidence }) {
   const places = freePlaces(call);
   const place = async () => {
@@ -32,6 +32,11 @@ export function stepsWith({ call, sleep, picture, evidence }) {
     const answer = await call("build", { item, latitude, longitude, instant: true, ...more });
     must(answer.accepted, text(answer));
     return answer.built[0];
+  };
+  /** A tower with a turbine beside it. */
+  const power = async (latitude, longitude) => {
+    await build("Tesla Tower", latitude, longitude);
+    await build("Wind Turbine", latitude, longitude + 1.4);
   };
   const refuses = async (tool, args) => {
     let answer;
@@ -98,15 +103,13 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         const [latitude, longitude] = await place();
         const from = await build(DEPOT, latitude, longitude);
         const to = await build(DEPOT, latitude + 1.6, longitude);
-        const tower = await call("build", { item: "Tesla Tower", latitude, longitude: longitude + 1.6, instant: true });
-        const turbine = await call("build", { item: "Wind Turbine", latitude, longitude: longitude + 3, instant: true });
-        must(tower.accepted && turbine.accepted, text([tower, turbine]));
+        await power(latitude, longitude + 1.6);
         await call("give_items", { item: "Iron Ore", count: 50 });
         await call("put_in_building", { id: from, item: "Iron Ore", count: 50 });
         const put = await call("sorter", { item: SORTER, from, to, filter: "Iron Ore", instant: true });
         must(put.accepted, text(put));
         await until("ore in the second box", 60, async () => (await call("take_from_building", { id: to, item: "Iron Ore", count: 1 })).taken > 0);
-        await picture("sorter", latitude, longitude);
+        await picture("sorter", latitude, longitude, { distance: 20, heading: 60 });
       },
     },
     {
@@ -120,19 +123,27 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await call("box", { id: box, openSlots: 10 });
         await call("copy_settings", { from: box, to: [other] });
         must((await call("box", { id: other })).openSlots === 10, "the setting wasn't copied");
-        await picture("stack", latitude, longitude);
+        await picture("stack", latitude, longitude, { distance: 30, tilt: 20 });
       },
     },
     {
       name: "ground",
       async run() {
         const [latitude, longitude] = await place();
-        const restored = await call("foundation", { latitude, longitude, size: 8, restore: true, instant: true });
-        await picture("ground-own-shape", latitude, longitude);
+        const covered = async () =>
+          (await call("save_blueprint", { latitude: latitude - 1, longitude: longitude - 1, toLatitude: latitude + 1, toLongitude: longitude + 5, foundation: true })).foundation;
+        // A blueprint needs a building to copy; it stands beside the foundation, which stays where a building is on it.
+        await build(DEPOT, latitude, longitude + 4);
+        // Foundation of the player's own could lie here.
+        await call("foundation", { latitude, longitude: longitude + 2, size: 10, restore: true, instant: true });
+        must(!(await covered()), "there is foundation here already, out of the brush's reach");
         const laid = await call("foundation", { latitude, longitude, size: 8, style: 2, colour: 3, instant: true });
-        must(laid.done, text(laid));
-        evidence({ restored, laid });
+        must(laid.done && (await covered()), text(laid));
         await picture("ground-foundation", latitude, longitude);
+        const restored = await call("foundation", { latitude, longitude, size: 8, restore: true, instant: true });
+        must(restored.done && !(await covered()), text(restored));
+        evidence({ laid, restored });
+        await picture("ground-own-shape", latitude, longitude);
       },
     },
     {
@@ -143,7 +154,7 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await call("give_items", { item: "Logistics Drone", count: 5 });
         await call("set_station_item", { id, slot: 0, item: "Iron Ore", max: 1000, onPlanet: "Supply" });
         const now = await call("station", { id, name: "Try", drones: 5, droneRange: 90 });
-        must(now.drones.idle === 5 && now.name === "Try", text(now));
+        must(now.drones.idle === 5 && now.name === "Try" && now.drones.range === 90, text(now));
         evidence(await refuses("set_station_item", { id, slot: 1, item: "Iron Ore", max: 100, onPlanet: "Supply" }));
         const belt = await call("belt", { item: BELT, path: [{ id }, { latitude: latitude - 5, longitude }], takes: "Iron Ore", instant: true });
         must(belt.accepted, text(belt));
@@ -164,7 +175,7 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         const after = await nextEvent();
         const left = (await call("station", { id: mine.id })).items[0].count;
         await call("station_stock", { id: mine.id, item: "Iron Ore", count: -left });
-        evidence(await event(after, "station", "Iron Ore"));
+        evidence(await event(after, "station", `${mine.id} on`));
       },
     },
     {
@@ -178,7 +189,7 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         const now = (await call("building", { id: piece })).connections;
         must(text(before) !== text(now), text(now));
         await call("belt_sign", { id: piece, icon: "Iron Ore", number: 12 });
-        await picture("belt-sign", latitude, longitude);
+        await picture("belt-sign", latitude, longitude, { distance: 20 });
       },
     },
     {
@@ -215,6 +226,7 @@ export function stepsWith({ call, sleep, picture, evidence }) {
     },
     {
       name: "dyson-sphere",
+      time: true,
       async run() {
         await call("unlock_research", { names: ["Dyson Sphere Stress System"], withPrerequisites: true });
         const { layer } = await call("dyson_layer");
@@ -231,38 +243,56 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         const { layer: second } = await call("dyson_layer");
         evidence(await call("dyson_blueprint", { kind: "layer", layer: second, code: code.code }));
         await refuses("dyson_layer", { layer, remove: true });
+        await call("call_function", { path: "UIRoot.instance.uiGame.OpenDysonEditor" });
+        await sleep(3000);
+        await picture("dyson-sphere");
+        await call("call_function", { path: "UIRoot.instance.uiGame.ShutDysonEditorImmediately" });
         const { orbit } = await call("swarm_orbit", {});
-        await call("swarm_orbit", { orbit, inclination: 30 });
+        const turned = await call("swarm_orbit", { orbit, inclination: 30 });
+        must(Math.abs(turned.inclination - 30) < 0.1, text(turned));
+        await refuses("swarm_orbit", { orbit, open: false });
         await call("swarm_orbit", { orbit, remove: true });
+        await refuses("swarm_orbit", { orbit, inclination: 10 });
       },
     },
     {
       name: "map",
+      time: true,
       async run() {
-        const { id: planet, name } = await call("planet");
+        const { id: planet } = await call("planet");
+        const { name } = await call("rename", { planet, name: "" });
         must((await call("rename", { planet, name: "Try" })).name === "Try", "the planet kept its name");
         must((await call("rename", { planet, name: "" })).name === name, "the planet didn't get its own name back");
-        await call("note", { planet, text: "Mind the gap", reminder: true });
+        must((await call("note", { planet, text: "Mind the gap", reminder: true })).some((n) => n.planet === planet && n.text === "Mind the gap"), "the note wasn't kept");
         await call("pin", { pin: "Show", planet });
         await call("highlight_ore", { ore: "Iron" });
         await call("point_to", { planet });
+        await call("call_function", { path: "UIRoot.instance.uiGame.OpenStarmapWithCurrentLocation" });
+        await sleep(3000);
         await picture("map-notes");
+        await call("call_function", { path: "UIRoot.instance.uiGame.ShutAllFullScreens" });
         await call("point_to");
         const [latitude, longitude] = await place();
         const id = await build("Holo Beacon", latitude, longitude);
-        evidence(await call("marker", { id, name: "Try", word: "HERE", icon: "Iron Ore", height: 20, radius: 3, visibility: "LocalPlanet" }));
-        await picture("beacon", latitude, longitude);
+        // Without power it shows nothing.
+        await power(latitude, longitude + 1.6);
+        evidence(await call("marker", { id, name: "Try", word: "HI", icon: "Iron Ore", height: 20, radius: 3, visibility: "LocalPlanet" }));
+        await sleep(3000);
+        await picture("beacon", latitude, longitude, { distance: 40, tilt: 10 });
       },
     },
     {
       name: "mecha",
       async run() {
         await call("give_items", { item: "Iron Ore", count: 40 });
-        evidence(await call("litter", { item: "Iron Ore", drop: 40 }));
+        const dropped = await call("litter", { item: "Iron Ore", drop: 40 });
+        must(dropped.dropped === 40 && dropped.lying["Iron Ore"] >= 40, text(dropped));
         await picture("litter");
-        await call("litter", { removeAll: true });
+        const cleared = await call("litter", { removeAll: true });
+        must(!cleared.lying["Iron Ore"], text(cleared));
         evidence(await call("mecha", { drones: false }));
-        await call("mecha", { drones: true, shieldSpeed: 3 });
+        const working = await call("mecha", { drones: true, shieldSpeed: 3 });
+        must(working.drones.working && working.shield.speed === 3, text(working));
         await call("arrange_inventory", { sort: true });
         evidence(await call("logistics_slot"));
         evidence(await call("metadata"));
@@ -280,8 +310,9 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await call("fleet", { fleet: 0, order: "launch" });
         await sleep(4000);
         const { player } = await call("game_state");
-        await call("fleet", { latitude: player.latitude + 5, longitude: player.longitude });
+        await call("fleet", { latitude: player.latitude - 5, longitude: player.longitude });
         await sleep(4000);
+        // In the player's own view, where the game frames the fleet.
         await picture("fleet");
         await call("fleet", { fleet: 0, order: "recall" });
         await until("the fleet's return", 60, async () => !(await call("fleet")).ground.fleets[0].out);
@@ -346,7 +377,8 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await call("new_game", { seed: 12345678, stars: 32, sandbox: true, aggressiveness: "Rampage", startLevel: 3 });
         const fog = await call("dark_fog");
         must(fog.aggressiveness === "Rampage", text(fog));
-        evidence(await call("sandbox", { energy: true, soil: true, buildAtOnce: 50 }));
+        const eased = await call("sandbox", { energy: true, soil: true, buildAtOnce: 50 });
+        must(eased.energy && eased.soil && eased.buildAtOnce === 50, text(eased));
         const home = (await call("game_state")).player.planet.id;
         const other = (await call("stars", { limit: 1 }))[0].planets.find((p) => p.id !== home && p.type !== "Gas Giant");
         const arrived = await call("fast_travel", { planet: other.id });
@@ -410,6 +442,32 @@ async function* freePlaces(call) {
   }
 }
 
+/**
+ * Gives a function that tells the errors the game has written to its log since it was last asked: what the game shows
+ * its red box for, in the game's own words or with the error's name in front.
+ */
+export function errorsIn(log) {
+  let seen = 0;
+  return () => {
+    const all = fs.readFileSync(log);
+    // A line that is still being written is read next time.
+    const end = all.lastIndexOf("\n") + 1;
+    const lines = all.subarray(seen, end).toString("utf8").split(/\r?\n/);
+    seen = end;
+    // The game shows no error that has an input field anywhere in its stack.
+    const stackAfter = (i) => {
+      const from = lines.slice(i + 1);
+      const stop = from.findIndex((l) => l.trim() === "");
+      return from.slice(0, stop < 0 ? undefined : stop).join(" ");
+    };
+    return lines.flatMap((line, i) => {
+      const isError = /^(?:[\w.+`]+)?Exception(?::|$)|The game errored in frame|[\w.]+Exception: /.test(line) && !line.startsWith("  at ");
+      const told = `${line} ${lines[i + 1] ?? ""}`;
+      return isError && !/InputField|\[DoNotAlert\]/.test(`${line} ${stackAfter(i)}`) ? [told.replace(/frame \[\d+\]/, "a frame").replace(/\s+/g, " ").slice(0, 300)] : [];
+    });
+  };
+}
+
 async function main() {
   const [folder, ...only] = process.argv.slice(2);
   must(folder, "name a folder for the results");
@@ -417,9 +475,14 @@ async function main() {
   const { call, sleep, log } = await import("./live.mjs");
   fs.mkdirSync(folder, { recursive: true });
   const results = [];
+  const gameErrors = errorsIn(path.join(path.dirname(process.env.DSP_LIVE_SETTINGS), "../../../unity.log"));
   let current;
-  const picture = async (name, latitude, longitude) => {
-    const { picture: bytes } = await call("screenshot", latitude === undefined ? {} : { latitude, longitude, worldOnly: true });
+  const picture = async (name, latitude, longitude, view = {}) => {
+    if (latitude === undefined && (await call("get_value", { path: "UIRoot.instance.uiGame.researchResultTip.active" })).value) {
+      // The notice of a finished research stays open over everything until it is closed.
+      await call("call_function", { path: "UIRoot.instance.uiGame.researchResultTip._Close" });
+    }
+    const { picture: bytes } = await call("screenshot", latitude === undefined ? {} : { latitude, longitude, worldOnly: true, ...view });
     const file = `${name}.jpg`;
     fs.writeFileSync(path.join(folder, file), bytes);
     current.pictures.push(file);
@@ -428,18 +491,59 @@ async function main() {
   for (const name of only) {
     must(steps.some((s) => s.name === name), `there is no step ${name}; there are ${steps.map((s) => s.name).join(", ")}`);
   }
+  let ticksBefore = 0;
+  /** Failures of the simulation since last asked. The game stops writing them after 100 frames, but goes on counting; a loaded game counts from 0. */
+  const failedTicks = async () => {
+    if (!(await call("game_state")).open) {
+      // The main menu has no simulation.
+      ticksBefore = 0;
+      return 0;
+    }
+    const now = (await call("get_value", { path: "GameMain.logic.threadController.threadManager.totalErrorCount" })).value;
+    const more = now < ticksBefore ? now : now - ticksBefore;
+    ticksBefore = now;
+    return more;
+  };
+  await failedTicks();
+  const earlier = gameErrors();
+  if (earlier.length > 0) {
+    log("before the first step the game wrote:", [...new Set(earlier)].join("; "));
+    // Its red box would lie over the pictures.
+    await call("call_function", { path: "UIFatalErrorTip.ClearError" });
+  }
   for (const step of steps.filter((s) => only.length === 0 || only.includes(s.name))) {
     current = { step: step.name, works: false, pictures: [], evidence: [] };
     results.push(current);
     try {
       await step.run();
+      await sleep(500);
       current.works = true;
-      log("works ", step.name);
     } catch (error) {
       current.problem = error.message;
-      log("FAILED", step.name, error.message);
     }
+    const errors = gameErrors();
+    let inTicks = 0;
+    let answers = true;
+    try {
+      inTicks = await failedTicks();
+      if (errors.length > 0 || inTicks > 0) {
+        // Its red box would lie over the next pictures.
+        await call("call_function", { path: "UIFatalErrorTip.ClearError" });
+      }
+    } catch (error) {
+      answers = false;
+      current.works = false;
+      current.problem = [current.problem, `the game no longer answers: ${error.message}`].filter(Boolean).join("; ");
+    }
+    if (errors.length > 0 || inTicks > 0) {
+      current.works = false;
+      current.problem = [current.problem, `the game itself failed: ${[...new Set(errors)].join("; ")} (${inTicks} times in its simulation)`].filter(Boolean).join("; ");
+    }
+    log(current.works ? "works " : "FAILED", step.name, current.problem ?? "");
     fs.writeFileSync(path.join(folder, "results.json"), JSON.stringify(results, null, 2));
+    if (!answers) {
+      break;
+    }
   }
   const failed = results.filter((r) => !r.works);
   log(`${results.length - failed.length} of ${results.length} steps work; ${path.join(folder, "results.json")} has the evidence`);
