@@ -201,6 +201,24 @@ public class MinersTests
         Assert.Equal(["Coal: too far away to build at. Walk closer"], Words.Of(plan, "Coal"));
     }
 
+    /// <summary>The nearer one is less than a line past the reach, but no tower in reach comes near enough.</summary>
+    [Theory]
+    [InlineData(23)]
+    [InlineData(22)]
+    public void AGridOnTheFarSideOfThePatchAsksToWalkCloser(double degrees)
+    {
+        var grid = new Node { At = Turn.About(Vec.Up, degrees) * _patch.Pointed, Connects = 22.5, Powers = 10.5 };
+        _patch.Grid = [grid];
+        var ground = _patch.Ground();
+        ground.Player = Turn.About(Vec.Up, -degrees) * _patch.Pointed;
+
+        var plan = Miners.Plan(ground, _patch.Veins, Pointed, _patch.Drill!, _patch.Tower!);
+
+        Assert.NotEmpty(plan.Miners);
+        Assert.True(grid.At.To(ground.Player) > ground.Reach);
+        Assert.EndsWith("m away, out of reach from here: walk closer", Words.Of(plan, "Coal")[2]);
+    }
+
     [Fact]
     public void NoPatchIsFoundWhereNoneIs()
     {

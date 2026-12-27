@@ -125,6 +125,7 @@ public class SkyTests
         Assert.Equal(2, broken.Count);
         Assert.All(broken, l => Assert.True(l.Length <= 72));
         Assert.Equal(line, string.Join(' ', broken));
+        Assert.True(Math.Abs(broken[0].Length - broken[1].Length) <= 12);
         Assert.Equal(["Esc cancels"], Words.Wrap("Esc cancels"));
         Assert.Equal([new string('m', 100)], Words.Wrap(new string('m', 100)));
     }

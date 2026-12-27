@@ -19,6 +19,9 @@ public sealed class Wires
 
     /// <summary>How far the nearest power is from the plan, in metres; none on this planet when it has no value.</summary>
     public double? Away { get; internal set; }
+
+    /// <summary>Whether that power is near the plan, but stands where the player can't build.</summary>
+    public bool PlayerTooFar { get; internal set; }
 }
 
 /// <summary>Brings power to what is planned, with towers from the nearest grid.</summary>
@@ -76,7 +79,11 @@ internal sealed class Wiring
         {
             return wires;
         }
-        wires.Away = ground.Grid.Count == 0 ? null : all.Min(s => ground.Grid.Min(n => n.At.To(s.At)));
+        if (ground.Grid.OrderBy(n => all.Min(s => n.At.To(s.At))).FirstOrDefault() is { } nearest)
+        {
+            wires.Away = all.Min(s => nearest.At.To(s.At));
+            wires.PlayerTooFar = wires.Away < ground.Reach && nearest.At.To(ground.Player) > ground.Reach;
+        }
 
         var wiring = new Wiring(ground, site, tower);
         var nodes = carriers.Select(NodeOf).ToList();

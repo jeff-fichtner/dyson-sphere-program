@@ -23,6 +23,7 @@ public sealed class ChoresPlugin : BaseUnityPlugin
         [Chore.Receivers] = KeyCode.F4,
     };
 
+    private readonly CursorText _text = new();
     private ChoreTool? _tool;
     private bool _broken;
 
@@ -33,13 +34,23 @@ public sealed class ChoresPlugin : BaseUnityPlugin
 
     private void Update()
     {
+        Guarded(Work);
+    }
+
+    private void LateUpdate()
+    {
+        Guarded(() => _text.Place(_tool is { active: true }));
+    }
+
+    private void Guarded(Action part)
+    {
         if (_broken)
         {
             return;
         }
         try
         {
-            Work();
+            part();
         }
         catch (Exception e)
         {
