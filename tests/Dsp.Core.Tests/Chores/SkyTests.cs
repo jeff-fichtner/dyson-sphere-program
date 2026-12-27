@@ -69,6 +69,42 @@ public class SkyTests
         Assert.All(plan.Wires.Towers, t => Assert.All(plan.Dishes, d => Assert.True(d.At.To(t.At) > 7.63)));
     }
 
+    /// <summary>All the ground is taken but the tower's own place and a gap of half a metre, too small for a coarse look.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(40)]
+    [InlineData(80)]
+    public void ALineToTheGridGoesThroughASmallGap(int way)
+    {
+        var tower = Plan(_place.Launcher!, 1).Wires.Towers.Single().At;
+        var up = tower.Unit;
+        var ahead = Turn.About(up, way) * (new Vec(0, 1, 0) - (up * up.Y)).Unit;
+        var aside = Turn.About(up, 90) * ahead;
+        Vec Beyond(double metres, double beside)
+        {
+            return (tower + (ahead * metres) + (aside * beside)).Unit * tower.Length;
+        }
+        var gap = Beyond(20, 0);
+        _place.Grid = [new Node { At = Beyond(41, 0), Connects = 22.5, Powers = 10.5 }];
+        for (var metres = -30; metres <= 60; metres += 2)
+        {
+            for (var beside = -40; beside <= 40; beside += 2)
+            {
+                var at = Beyond(metres, beside);
+                var room = Math.Min(at.To(tower), at.To(gap)) - 0.5;
+                if (room > 0.5)
+                {
+                    _place.Tower!.Clearances.Add(new Clearance { At = at, Distance = Math.Min(room, 4) });
+                }
+            }
+        }
+
+        var plan = Plan(_place.Launcher!, 1);
+
+        Assert.True(plan.Wires.Connected);
+        Assert.Contains(plan.Wires.Towers, t => t.At.To(gap) < 1);
+    }
+
     /// <summary>On a planet that stands upright the sun never leaves the poles' horizon, and is up for half of the day everywhere else.</summary>
     [Fact]
     public void OnAnUprightPlanetAReceiverWorksHalfTheTime()
@@ -125,6 +161,7 @@ public class SkyTests
         Assert.Equal(2, broken.Count);
         Assert.All(broken, l => Assert.True(l.Length <= 72));
         Assert.Equal(line, string.Join(' ', broken));
+        Assert.True(Math.Abs(broken[0].Length - broken[1].Length) <= 12);
         Assert.Equal(["Esc cancels"], Words.Wrap("Esc cancels"));
         Assert.Equal([new string('m', 100)], Words.Wrap(new string('m', 100)));
     }

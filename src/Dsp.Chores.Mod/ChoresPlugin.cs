@@ -23,6 +23,7 @@ public sealed class ChoresPlugin : BaseUnityPlugin
         [Chore.Receivers] = KeyCode.F4,
     };
 
+    private readonly CursorText _text = new();
     private ChoreTool? _tool;
     private bool _broken;
 
@@ -33,18 +34,39 @@ public sealed class ChoresPlugin : BaseUnityPlugin
 
     private void Update()
     {
+        Guarded(Work);
+    }
+
+    private void LateUpdate()
+    {
+        Guarded(PlaceText);
+    }
+
+    private void PlaceText()
+    {
+        var shows = _tool is { active: true };
+        // A paused game leaves its text where it is.
+        if (!shows || !GameMain.isPaused)
+        {
+            _text.Place(shows);
+        }
+    }
+
+    private void Guarded(Action part)
+    {
         if (_broken)
         {
             return;
         }
         try
         {
-            Work();
+            part();
         }
         catch (Exception e)
         {
             // Without its tool there is nothing left to do: the mod steps aside, and the game goes on.
             _broken = true;
+            _text.Hide();
             Logger.LogError($"The chores stop for this session: {e}");
         }
     }

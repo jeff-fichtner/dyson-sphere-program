@@ -99,7 +99,7 @@ public class MinersTests
         var plan = Plan();
 
         Assert.Equal(plan.Miners.Count, plan.Wires.Dark);
-        Assert.StartsWith("No power: the nearest grid is", Words.Of(plan, "Coal")[2]);
+        Assert.Matches(@"^No power: the nearest grid is \d+ m away$", Words.Of(plan, "Coal")[2]);
         Assert.All(plan.Wires.Towers, t => Assert.Contains(plan.Miners, m => m.At.To(t.At) < t.Kind.Powers));
     }
 
@@ -199,6 +199,53 @@ public class MinersTests
         var plan = Miners.Plan(ground, _patch.Veins, Pointed, _patch.Drill!, _patch.Tower!);
 
         Assert.Equal(["Coal: too far away to build at. Walk closer"], Words.Of(plan, "Coal"));
+    }
+
+    /// <summary>The nearer one is less than a line past the reach, but no tower in reach comes near enough.</summary>
+    [Theory]
+    [InlineData(23)]
+    [InlineData(22)]
+    public void AGridOnTheFarSideOfThePatchAsksToWalkCloser(double degrees)
+    {
+        var grid = new Node { At = Turn.About(Vec.Up, degrees) * _patch.Pointed, Connects = 22.5, Powers = 10.5 };
+        _patch.Grid = [grid];
+        var ground = _patch.Ground();
+        ground.Player = Turn.About(Vec.Up, -degrees) * _patch.Pointed;
+
+        var plan = Miners.Plan(ground, _patch.Veins, Pointed, _patch.Drill!, _patch.Tower!);
+
+        Assert.NotEmpty(plan.Miners);
+        Assert.True(grid.At.To(ground.Player) > ground.Reach);
+        Assert.EndsWith("m away, out of reach from here: walk closer", Words.Of(plan, "Coal")[2]);
+    }
+
+    [Theory]
+    [InlineData(110, true)]
+    [InlineData(150, false)]
+    public void FromThePatchItAsksToWalkCloserOnlyToAGridALineCanSpan(double metres, bool walk)
+    {
+        var up = _patch.Pointed.Unit;
+        var north = (Vec.Up - (up * up.Y)).Unit;
+        var angle = metres / _patch.Radius;
+        _patch.Grid = [new Node { At = ((up * Math.Cos(angle)) + (north * Math.Sin(angle))) * _patch.Radius, Connects = 22.5, Powers = 10.5 }];
+
+        var plan = Plan();
+
+        Assert.Equal(plan.Miners.Count, plan.Wires.Dark);
+        Assert.Equal(walk, Words.Of(plan, "Coal")[2].EndsWith("walk closer", StringComparison.Ordinal));
+    }
+
+    /// <summary>The game measures an advanced miner's distance to a launcher from a point behind the miner's middle.</summary>
+    [Fact]
+    public void AClearanceCanCountFromBehindTheMiddle()
+    {
+        _patch.Drill!.Kind.Clearances.Add(new Clearance { At = _patch.Pointed, Distance = 14.7, Behind = 10 });
+
+        var plan = Plan();
+
+        Assert.NotEmpty(plan.Miners);
+        Assert.All(plan.Miners, m => Assert.True((m.At + (m.Turn * new Vec(0, 0, -10))).To(_patch.Pointed) >= 14.7));
+        Assert.Contains(plan.Miners, m => m.At.To(_patch.Pointed) < 14.7);
     }
 
     [Fact]

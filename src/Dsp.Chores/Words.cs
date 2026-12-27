@@ -11,15 +11,31 @@ public static class Words
     /// <summary>What is nearer to the player than this needs no direction, in metres.</summary>
     private const double RightHere = 40;
 
-    /// <summary>Breaks a line that is too long to read beside the cursor.</summary>
-    public static IEnumerable<string> Wrap(string line)
+    /// <summary>Breaks a line that is too long to read beside the cursor into as few as fit, about equally long.</summary>
+    public static List<string> Wrap(string line)
     {
-        while (line.Length > Wide && line.LastIndexOf(' ', Wide) is > 0 and var end)
+        var fewest = Break(line, Wide);
+        for (var wide = line.Length / fewest.Count; wide < Wide; wide++)
         {
-            yield return line.Substring(0, end);
+            var even = Break(line, wide);
+            if (even.Count == fewest.Count)
+            {
+                return even;
+            }
+        }
+        return fewest;
+    }
+
+    private static List<string> Break(string line, int wide)
+    {
+        var lines = new List<string>();
+        while (line.Length > wide && line.LastIndexOf(' ', wide) is > 0 and var end)
+        {
+            lines.Add(line.Substring(0, end));
             line = line.Substring(end + 1);
         }
-        yield return line;
+        lines.Add(line);
+        return lines;
     }
 
     public static string AllMined(string ore, int veins)
@@ -156,7 +172,9 @@ public static class Words
 
     private static string Nearest(Wires wires)
     {
-        return wires.Away is { } away ? $"the nearest grid is {away:0} m away" : "this planet has no grid yet";
+        return wires.Away is { } away
+            ? $"the nearest grid is {away:0} m away{(wires.PlayerTooFar ? ", out of reach from here: walk closer" : "")}"
+            : "this planet has no grid yet";
     }
 
     private static string Danger(TurretPlan plan, Threat threat)

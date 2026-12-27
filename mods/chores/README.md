@@ -46,9 +46,10 @@ one or two can stay without power; the text counts them.
 
 ## What to know
 - Turrets come without ammunition: put it in by hand, or run a belt under them. Without power they do nothing.
-- Power is brought by towers from the nearest grid, as long as they stay in your reach. Otherwise it says how far the grid is. Towers
-  you have planned count as if they stood. It doesn't look at whether the grid has power to spare.
-- The towers are Tesla Towers unless you carry none and do carry satellite substations or wireless towers.
+- Power is brought by towers from the nearest grid, as long as they stay in your reach. Otherwise it says how far the grid is, and to
+  walk closer when that would do. Towers you have planned count as if they stood. It doesn't look at whether the grid has power to spare.
+- The towers are Tesla Towers unless you carry none and do carry satellite substations or wireless towers. Launchers get no wireless
+  towers: those can't stand near enough to power them.
 - The share of the time a launcher or receiver works is right to about two in a hundred, for the long run. On a planet with a long year
   it can be better or worse for hours.
 
