@@ -17,6 +17,9 @@ public static class Beside
     /// </summary>
     public static (double Left, double Top) Cursor(double x, double y, double width, double height, double screenWidth, double screenHeight)
     {
+        // The cursor can be outside the window.
+        x = Math.Max(0, Math.Min(x, screenWidth));
+        y = Math.Max(0, Math.Min(y, screenHeight));
         var left = x + Gap;
         if (left + width > screenWidth - Edge)
         {

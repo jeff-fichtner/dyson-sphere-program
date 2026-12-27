@@ -20,7 +20,7 @@ public sealed class Wires
     /// <summary>How far the nearest power is from the plan, in metres; none on this planet when it has no value.</summary>
     public double? Away { get; internal set; }
 
-    /// <summary>Whether that power is near the plan, but stands where the player can't build.</summary>
+    /// <summary>Whether that power stands where the player can't build, but near enough that they could from between the two.</summary>
     public bool PlayerTooFar { get; internal set; }
 }
 
@@ -38,6 +38,9 @@ internal sealed class Wiring
 
     /// <summary>A little less than the game allows, for the rounding on its side.</summary>
     private const double Margin = 0.3;
+
+    /// <summary>How many times the player's reach a line may span: from its middle both ends are in reach, with room to spare.</summary>
+    private const double NearEnough = 1.5;
 
     /// <summary>How many buildings without power are looked round at once for a tower's place.</summary>
     private const int Together = 6;
@@ -82,7 +85,7 @@ internal sealed class Wiring
         if (ground.Grid.OrderBy(n => all.Min(s => n.At.To(s.At))).FirstOrDefault() is { } nearest)
         {
             wires.Away = all.Min(s => nearest.At.To(s.At));
-            wires.PlayerTooFar = wires.Away < ground.Reach && nearest.At.To(ground.Player) > ground.Reach;
+            wires.PlayerTooFar = wires.Away < NearEnough * ground.Reach && nearest.At.To(ground.Player) > ground.Reach;
         }
 
         var wiring = new Wiring(ground, site, tower);

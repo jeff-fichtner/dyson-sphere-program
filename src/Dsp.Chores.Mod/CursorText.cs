@@ -22,10 +22,7 @@ internal sealed class CursorText
         var text = tips.buildCursorTextComp;
         if (!shows || string.IsNullOrEmpty(text.text))
         {
-            if (_ground != null)
-            {
-                _ground.gameObject.SetActive(false);
-            }
+            Hide();
             return;
         }
         if (_ground == null)
@@ -45,6 +42,15 @@ internal sealed class CursorText
         ground.anchoredPosition = corner + new Vector2(-Margin, Margin);
         ground.sizeDelta = size + new Vector2(2 * Margin, 2 * Margin);
         _ground.gameObject.SetActive(true);
+    }
+
+    /// <summary>Takes the dark ground away; the words are the game's.</summary>
+    public void Hide()
+    {
+        if (_ground != null)
+        {
+            _ground.gameObject.SetActive(false);
+        }
     }
 
     private static Image Ground(Text text)

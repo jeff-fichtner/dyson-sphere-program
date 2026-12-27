@@ -13,6 +13,11 @@ public class BesideTests
     [InlineData(600, 700, 620, 708)]
     // At the bottom edge.
     [InlineData(600, 0, 620, 170)]
+    // Outside the window on each side.
+    [InlineData(1400, 300, 960, 470)]
+    [InlineData(-50, 300, 20, 470)]
+    [InlineData(600, 800, 620, 708)]
+    [InlineData(600, -90, 620, 170)]
     public void TheTextIsWholeOnTheScreenAndBesideTheCursor(double x, double y, double left, double top)
     {
         Assert.Equal((left, top), Beside.Cursor(x, y, 300, 150, 1280, 720));

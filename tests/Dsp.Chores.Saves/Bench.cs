@@ -219,11 +219,14 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         foreach (var id in built)
         {
             var entity = _factory.entityPool[id];
-            if (entity.powerConId > 0)
+            // A receiver is no consumer: it joins the grid as a tower does.
+            if (entity.powerConId > 0 || entity.powerGenId > 0)
             {
                 needy++;
-                int net = _factory.powerSystem.consumerPool[entity.powerConId].networkId;
-                powered += net > 0 && _factory.powerSystem.netPool[net].generators.Count > 0 ? 1 : 0;
+                int net = entity.powerConId > 0
+                    ? _factory.powerSystem.consumerPool[entity.powerConId].networkId
+                    : _factory.powerSystem.nodePool[entity.powerNodeId].networkId;
+                powered += net > 0 && Fed(net, built) ? 1 : 0;
             }
             if (entity.minerId > 0)
             {
@@ -233,6 +236,27 @@ internal sealed class Bench(Assembly parts, Assembly mod, Assembly game, dynamic
         var blocked = Blocked(built);
         Console.WriteLine($"      the game planned {plans.Count} of {spots.Count} and built {built.Count}; {powered} of {needy} have power{(veins.Count > 0 ? $"; veins for each miner: {string.Join(" ", veins)}" : "")}; what stood is {(same ? "unchanged" : "CHANGED")}{(blocked > 0 ? $"; {blocked} TOO NEAR to a launcher" : "")}");
         return same && blocked == 0 && (!lit || powered == needy) && plans.Count == spots.Count && built.Count == spots.Count;
+    }
+
+    /// <summary>Whether something that stood before feeds a grid: a generator, or an exchanger that gives out what accumulators hold.</summary>
+    private bool Fed(int net, List<int> built)
+    {
+        var power = _factory.powerSystem;
+        foreach (int generator in power.netPool[net].generators)
+        {
+            if (!built.Contains((int)power.genPool[generator].entityId))
+            {
+                return true;
+            }
+        }
+        foreach (int exchanger in power.netPool[net].exchangers)
+        {
+            if ((double)power.excPool[exchanger].targetState < 0)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     /// <summary>How many of the new buildings a player couldn't have placed one by one, because a launcher stands too near.</summary>
