@@ -24,14 +24,15 @@ How each was tried:
 
 | What a player does | Tool | Tried |
 |---|---|---|
-| Hears of an attack from the ground or from space, relays and seeds on their way | `events` | game (an attack from the ground, asked for by hand: no step waits for one), the rest read |
+| Hears of an attack from the ground or from space, relays and seeds on their way | `events` | game (a hive's attack, a relay and a seed; an attack from the ground, asked for by hand: no step waits for one) |
 | Hears of a building off the grid, without power, fuel or ammunition, and of that being over | `events` | test, game (off the grid) |
 | Hears of a station that has run dry, or has the item again | `events` | save, game (run dry) |
-| Hears of a building built, removed or destroyed, research done, the mecha destroyed or whole again, a vein run out | `events` | game, but the mecha whole again and a vein run out read |
+| Hears of a building built, removed or destroyed, research done, the mecha destroyed or whole again, a vein run out | `events` | game, but the mecha whole again read |
 | Waits for the next one | `events` with `wait` and `kinds` | game |
 | Lays a belt from place to place, up and down, tilted, from and into buildings | `belt` | test (level, and out of a station), game (the same, by drones and at once), the rest save |
 | Puts a sorter between two buildings or belts | `sorter` | test, game |
 | Places one building, or one onto another | `build`, `put_on` | test, game |
+| Builds orbital collectors above a gas giant's equator | `build` | game |
 | Levels ground, lays foundation in a style and colour, buries veins, keeps plants, gives the ground its shape back | `foundation` | test (laying, its cost, the own shape), game (style, colour, the own shape), veins save, plants read |
 | Fills the pit of a destroyed Dark Fog base | `foundation` | read |
 | Covers a whole planet, or uncovers it (a sandbox button) | `whole_planet_foundation` | test |
@@ -45,13 +46,13 @@ How each was tried:
 
 | What a player does | Tool | Tried |
 |---|---|---|
-| A station's name, drones, vessels, warpers, refill, charging power, ranges, loads, warp distance, stack size, priority and groups of its routes, orbital collectors, an advanced miner's speed | `station` | test and game (name, drones, drone range), test (loads), the rest save, but collectors and mining speed read |
+| A station's name, drones, vessels, warpers, refill, charging power, ranges, loads, warp distance, stack size, priority and groups of its routes, orbital collectors, an advanced miner's speed | `station` | test and game (name, drones, drone range), game (routes, taking from orbital collectors), test (loads), the rest save, but mining speed read |
 | A station's slot: refuses an item another slot has, as the window does | `set_station_item` | test, game |
 | Moves items into and out of a station's slot by hand | `station_stock` | save, game |
 | Which item a belt out of a station carries | `station_output`, `belt` with `takes` | test, game (`belt` with `takes`) |
-| Routes between two stations, planets or stars | `logistics_route` | read |
+| Routes between two stations, planets or stars | `logistics_route` | game (between two stations: a vessel leaves only once there is one; between planets: added and taken away), between stars read |
 | A distributor's item, delivery to the player and other boxes, bots, refill, charging power, held-up items; it guesses the item from the box | `distributor` | save |
-| Carriers on their way, with their load | `carriers` | save |
+| Carriers on their way, with their load | `carriers` | save, game (vessels) |
 | Copies one building's settings onto others | `copy_settings` | test, game |
 | Extra products or more speed; the alarm of one building | `machine` | save |
 | Takes a recipe away; only recipes that the machine can make and that are researched | `set_recipe` | test |
@@ -85,13 +86,13 @@ How each was tried:
 | What a player does | Tool | Tried |
 |---|---|---|
 | A turret's group, targets and phase | `turret` | save |
-| Overloads turrets | `supernova` | read (its refusals and stopping: save) |
+| Overloads turrets | `supernova` | game (some turrets and a group, started and stopped), all of a planet's by hand in the game |
 | A Battlefield Analysis Base's power, drones, fighters and what it picks up | `battle_base` | save |
 | Combat mode, and which weapons fire by themselves | `fight` | save, called in the game |
-| Throws a bomb; sets off the shield burst | `throw_bomb`, `shield_burst` | `shield_burst` game, `throw_bomb` read |
+| Throws a bomb; sets off the shield burst | `throw_bomb`, `shield_burst` | game (explosive units at 10, 30 and 60 metres; how near they came down was measured by hand) |
 | Fleets: their fighters and formation, launched, sent, called back | `fleet` | save, game (launched, sent to a place, called back) |
 | Sees hives, bases, their level and threat, and the rules in force | `dark_fog` | save, game |
-| A truce; more or less aggressive | `dark_fog_truce`, `dark_fog_aggressiveness` | read (their refusals: save) |
+| A truce; more or less aggressive | `dark_fog_truce`, `dark_fog_aggressiveness` | game |
 | The game's list of warnings, on every planet | `alarms` | save, called in the game |
 
 ## Research and metadata
@@ -99,7 +100,7 @@ How each was tried:
 | What a player does | Tool | Tried |
 |---|---|---|
 | Takes research out of the queue, changes the order, pauses | `research_queue` | test (taking out), the rest save |
-| Sees metadata, pays research with it, turns it into items | `metadata`, `buy_research`, `metadata_to_items` | seeing it test and game, spending it read (the refusal to spend unasked: test) |
+| Sees metadata, pays research with it, turns it into items | `metadata`, `buy_research`, `metadata_to_items` | game, with metadata made up for the test game's own account; the refusal to spend unasked also test |
 
 Metadata belongs to the player's account and not to a save, so every tool that can spend it does so
 only with `spendMetadata: true`.
@@ -111,6 +112,8 @@ only with `spendMetadata: true`.
 | Names planets, stars and buildings | `rename`, `name_building` | test, game (a planet), buildings save |
 | Notes on planets and stars | `note` | test, game |
 | Pins something on the screen, shows the way to it | `pin`, `point_to` | save, game (the way shown; pinning called), to the communicator read |
+| Flies to the Dark Fog's communicator and stays beside it | `fly_to` with `communicator` | game |
+| Flies to a gas giant and stays above it | `fly_to` | by hand in the game: the steps get there by `fast_travel` |
 | Shows where an ore lies | `highlight_ore` | save, called in the game |
 | Sets a Holo Beacon | `marker` | test, game |
 

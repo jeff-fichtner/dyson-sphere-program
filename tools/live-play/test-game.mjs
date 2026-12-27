@@ -45,4 +45,8 @@ export async function proveTestGame() {
   if (!saves || !same(saves, path.join(live.documentsFolder, "Dyson Sphere Program/Save"))) {
     refuse("the game that answers keeps its saves elsewhere");
   }
+  const { value: account } = await call("get_value", { path: "GameConfig.propertyFolder" });
+  if (!account || !same(account, path.join(live.documentsFolder, "Dyson Sphere Program/Property"))) {
+    refuse("the game that answers spends the player's metadata");
+  }
 }

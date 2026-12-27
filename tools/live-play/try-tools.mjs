@@ -78,6 +78,69 @@ export function stepsWith({ call, sleep, picture, evidence }) {
       return page.events.find((e) => e.what.includes(words));
     });
   };
+  const value = async (path, more = {}) => (await call("get_value", { path, ...more })).value;
+  const set = (path, value) => call("set_value", { path, value });
+  /** Metadata as another cluster would have earned it: the game doesn't let a save spend its own. The account is the test game's. */
+  const giveMetadata = async () => {
+    const otherCluster = 1;
+    for (let matrix = 6001; matrix <= 6006; matrix++) {
+      await call("call_function", { path: "DSPGame.propertySystem.AddItemProduction", arguments: [otherCluster, matrix, 5000] });
+    }
+  };
+  /** The path of the hive at the star the player is at. */
+  const hive = async () => {
+    const { star } = (await call("game_state")).player;
+    const path = `GameMain.data.spaceSector.dfHives[${star.id - 1}]`;
+    must((await call("dark_fog", { star: star.id })).hives.length > 0, "the Dark Fog has no hive at this star");
+    return path;
+  };
+  /** Puts one of a hive's ships in space this far from a body, on the side away from the star. */
+  const putShip = async (enemy, body, metres) => {
+    const at = await value(`${body}.uPos`);
+    const { star } = (await call("game_state")).player;
+    const sun = await value(`GameMain.galaxy.StarById(${star.id}).uPosition`);
+    const away = Math.hypot(at.x - sun.x, at.y - sun.y, at.z - sun.z);
+    const further = (from, to) => to + ((to - from) * metres) / away;
+    await set(`GameMain.data.spaceSector.enemyPool[${enemy}].pos`, [further(sun.x, at.x), further(sun.y, at.y), further(sun.z, at.z)]);
+  };
+  /** The sandbox game's first planet, and the planets round its star. */
+  const sandbox = async () => {
+    must((await call("game_state")).galaxy.sandbox, "sandbox-game has to run first");
+    const home = await value("GameMain.galaxy.birthPlanetId");
+    const { planets } = (await call("stars", { limit: 100 })).find((s) => s.planets.some((p) => p.id === home));
+    return { home, planets };
+  };
+  const travel = async (planet) => {
+    if ((await call("game_state")).player.planet?.id !== planet) {
+      const arrived = await call("fast_travel", { planet });
+      must(arrived.arrived, text(arrived));
+    }
+  };
+  /** An interstellar station with vessels and full of energy, with 1000 of what it supplies. */
+  const chargedStation = async (item, betweenPlanets) => {
+    const tower = "Interstellar Logistics Station";
+    let id;
+    // Stations keep a distance from each other.
+    for await (const [latitude, longitude] of freePlaces(call)) {
+      if ((await call("build", { item: tower, latitude, longitude, checkOnly: true })).accepted) {
+        id = await build(tower, latitude, longitude);
+        break;
+      }
+    }
+    must(id, "the planet has no place for a station near the player");
+    await call("give_items", { item: "Interstellar Logistics Vessel", count: 5 });
+    await call("station", { id, vessels: 5 });
+    await call("set_station_item", { id, slot: 0, item, max: 5000, onPlanet: "None", betweenPlanets });
+    if (betweenPlanets === "Supply") {
+      await call("give_items", { item, count: 1000 });
+      await call("station_stock", { id, item, count: 1000 });
+    }
+    const factory = "GameMain.localPlanet.factory";
+    const pool = `${factory}.transport.stationPool[${await value(`${factory}.entityPool[${id}].stationId`)}]`;
+    // Charging it takes minutes, and a power plant.
+    await set(`${pool}.energy`, await value(`${pool}.energyMax`));
+    return id;
+  };
   const built = async (seconds = 120) =>
     until("the drones' work", seconds, async () => Object.keys((await call("construction")).waiting).length === 0);
 
@@ -329,6 +392,146 @@ export function stepsWith({ call, sleep, picture, evidence }) {
       },
     },
     {
+      name: "bombs",
+      time: true,
+      async run() {
+        const { player } = await call("game_state");
+        const at = (metres) => ({ latitude: player.latitude + (player.latitude > 0 ? -1 : 1) * (metres / 200) * (180 / Math.PI), longitude: player.longitude });
+        await call("give_items", { item: "Explosive Unit", count: 4 });
+        await call("put_in_mecha", { item: "Explosive Unit", count: 4 });
+        await call("fight", { combat: true });
+        for (const metres of [10, 30, 60]) {
+          const thrown = await call("throw_bomb", at(metres));
+          must(thrown.lands.metresOff < 5, text(thrown));
+          evidence(thrown);
+          await sleep(metres === 30 ? 300 : 1500);
+          if (metres === 30) {
+            await picture("bomb");
+          }
+        }
+        evidence(await refuses("throw_bomb", at(150)));
+        await call("fight", { combat: false });
+      },
+    },
+    {
+      name: "supernova",
+      time: true,
+      async run() {
+        const [latitude, longitude] = await place();
+        const id = await build("Gauss Turret", latitude, longitude);
+        await power(latitude, longitude + 3);
+        evidence(await refuses("supernova", { ids: [id] }));
+        await call("give_items", { item: "Magnum Ammo Box", count: 10 });
+        await call("load", { ids: [id], item: "Magnum Ammo Box", count: 10 });
+        const phase = async () => (await call("turret", { ids: [id] }))[0].supernova;
+        evidence(await call("supernova", { ids: [id] }));
+        const seen = [await phase()];
+        await until("the end of the supernova", 40, async () => {
+          const now = await phase();
+          if (now !== seen.at(-1)) {
+            seen.push(now);
+            if (now === "on") {
+              await picture("supernova", latitude, longitude, { distance: 20 });
+            }
+          }
+          return now === "off";
+        });
+        must(text(seen) === text(["charging", "on", "resting", "off"]), text(seen));
+        await call("turret", { ids: [id], group: 9 });
+        const group = await call("supernova", { group: 9 });
+        must(group.supernova.charging > 0, text(group));
+        const stopped = await call("supernova", { group: 9, stop: true });
+        must(!stopped.supernova.charging, text(stopped));
+      },
+    },
+    {
+      name: "vein-runs-out",
+      time: true,
+      async run() {
+        const miner = (await call("buildings", { item: "Mining Machine", limit: 1 })).shown[0];
+        must(miner, "the planet has no Mining Machine");
+        const factory = "GameMain.localPlanet.factory";
+        const number = await value(`${factory}.entityPool[${miner.id}].minerId`);
+        const vein = (await value(`${factory}.factorySystem.minerPool[${number}].veins`))[0];
+        const after = await nextEvent();
+        await set(`${factory}.veinPool[${vein}].amount`, 3);
+        evidence(await event(after, "vein", "run out soon"));
+        evidence(await event(after, "vein", " ran out: ", 90));
+      },
+    },
+    {
+      name: "metadata",
+      async run() {
+        await giveMetadata();
+        const has = async () => (await call("metadata")).has;
+        const before = await has();
+        evidence(await refuses("metadata_to_items", { item: "Energy Matrix", count: 10 }));
+        const taken = await call("metadata_to_items", { item: "Energy Matrix", count: 10, spendMetadata: true });
+        evidence(taken);
+        await call("metadata_to_items", { item: "", count: 4, spendMetadata: true });
+        const after = await has();
+        must(after["Energy Matrix"] === before["Energy Matrix"] - 10, text([before, after]));
+        must(after["Universe Matrix"] === before["Universe Matrix"] - 4, text([before, after]));
+        const { next } = await call("research");
+        const cheap = next.find((r) => Object.values(r.cost).every((count) => count < 1000));
+        must(cheap, "no research is cheap enough");
+        await refuses("buy_research", { name: String(cheap.id) });
+        const bought = await call("buy_research", { name: String(cheap.id), spendMetadata: true });
+        must(bought.bought, text(bought));
+        evidence(bought);
+      },
+    },
+    {
+      name: "hive-attacks",
+      time: true,
+      async run() {
+        const at = await hive();
+        const after = await nextEvent();
+        await set(`${at}.evolve.threat`, await value(`${at}.evolve.maxThreat`));
+        evidence(await event(after, "attack", "sends ships"));
+        await picture("hive-attacks");
+      },
+    },
+    {
+      name: "relay-lands",
+      time: true,
+      async run() {
+        const at = await hive();
+        must((await value(`${at}.idleRelayCount`)) > 0, "every relay of the hive is out");
+        const relay = `${at}.relays.buffer[${await value(`${at}.idleRelayIds[0]`)}]`;
+        const after = await nextEvent();
+        must((await call("call_function", { path: `${relay}.TryDispatchFromHive` })).returned, "the relay didn't set out");
+        // It leaves its dock, then needs minutes for the way; this puts it near the end of it.
+        await until("the relay's departure", 90, async () => (await value(`${relay}.stage`)) === 0);
+        // The game gives notice only of a planet with buildings, and the relay may have picked another.
+        const planet = (await call("game_state")).player.planet.id;
+        await set(`${relay}.targetAstroId`, planet);
+        await putShip(await value(`${relay}.enemyId`), `GameMain.galaxy.astrosData[${planet}]`, 35000);
+        evidence(await event(after, "attack", "relay station is about to land"));
+      },
+    },
+    {
+      name: "seed-arrives",
+      time: true,
+      async run() {
+        const target = await value(`${await hive()}.hiveAstroId`);
+        const { star } = (await call("game_state")).player;
+        const other = (await call("dark_fog")).hives.find((h) => h.star !== star.id);
+        must(other, "the Dark Fog has no hive at another star");
+        const from = `GameMain.data.spaceSector.dfHives[${other.star - 1}]`;
+        const before = await value(`${from}.tinders.cursor`);
+        const after = await nextEvent();
+        await call("call_function", { path: `${from}.AddTinderDeferred`, arguments: [0] });
+        await until("a new seed", 20, async () => (await value(`${from}.tinders.cursor`)) > before);
+        const seed = `${from}.tinders.buffer[${before}]`;
+        await call("call_function", { path: `${seed}.DispatchFromHive`, arguments: [{ path: "GameMain.data.spaceSector" }, target] });
+        await until("the seed's departure", 60, async () => (await value(`${seed}.stage`)) === 0);
+        // Between stars it is under way for an hour; the game gives notice 400 kilometres before the hive.
+        await putShip(await value(`${seed}.enemyId`), `GameMain.data.spaceSector.astros[${target - 1000000}]`, 410000);
+        evidence(await event(after, "attack", "seed is on its way"));
+      },
+    },
+    {
       name: "save-and-load",
       time: true,
       async run() {
@@ -338,6 +541,34 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await sleep(3000);
         const now = (await call("buildings")).count;
         must(now === before, `${before} buildings were saved and ${now} came back`);
+      },
+    },
+    {
+      name: "truce",
+      time: true,
+      async run() {
+        await giveMetadata();
+        const pay = { pay: "Electromagnetic Matrix", count: 60 };
+        evidence(await refuses("dark_fog_truce", { ...pay, spendMetadata: true }));
+        await call("fly_to", { communicator: true, speed: 2000 });
+        await until("the arrival at the communicator", 900, async () => {
+          const flight = await call("fly_to");
+          must(flight.alive, "the mecha was destroyed on the way");
+          return !flight.flyingTo;
+        });
+        await refuses("dark_fog_truce", pay);
+        const bought = await call("dark_fog_truce", { ...pay, spendMetadata: true });
+        must(bought.minutesLeft > 0, text(bought));
+        evidence(bought);
+        await sleep(20000);
+        await picture("communicator");
+        // It is still beside it, or this is refused.
+        const ended = await call("dark_fog_truce", { end: true });
+        must(ended.minutesLeft === 0, text(ended));
+        const more = await call("dark_fog_aggressiveness", { change: "more", spendMetadata: true });
+        const less = await call("dark_fog_aggressiveness", { change: "less", spendMetadata: true });
+        must(less.aggressiveness === more.was, text([more, less]));
+        evidence([more, less]);
       },
     },
     {
@@ -353,7 +584,7 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         await call("put_in_mecha", { item: "Space Warper", count: 10 });
         const { planet, star } = (await call("game_state")).player;
         const target = (await call("stars", { limit: 3, from: star.id })).find((s) => s.id !== star.id).planets.find((p) => p.type !== "Gas Giant");
-        evidence({ from: planet.name, to: target });
+        evidence({ from: planet?.name ?? star.name, to: target });
         await call("fly_to", { planet: target.id, warp: true, speed: 1000 });
         let warped = false;
         await until("the landing at another star", 1200, async () => {
@@ -384,6 +615,71 @@ export function stepsWith({ call, sleep, picture, evidence }) {
         const arrived = await call("fast_travel", { planet: other.id });
         must(arrived.arrived, text(arrived));
         await picture("fast-travel");
+      },
+    },
+    {
+      name: "orbital-collectors",
+      time: true,
+      async run() {
+        const { home, planets } = await sandbox();
+        const giant = planets.find((p) => p.type === "Gas Giant" || p.type === "Ice Giant");
+        must(giant, "the first star has no gas giant");
+        await call("unlock_research", { names: ["Interstellar Logistics System", "Gas Giants Exploitation"], withPrerequisites: true });
+        await travel(giant.id);
+        const { player } = await call("game_state");
+        const spot = { item: "Orbital Collector", longitude: player.longitude, instant: true };
+        evidence(await call("build", { ...spot, latitude: 10 }));
+        evidence(await refuses("build", { ...spot, item: DEPOT, latitude: 0 }));
+        const id = await build(spot.item, 0, spot.longitude);
+        const collected = async () => (await call("station", { id })).items;
+        await until("the first of what it collects", 60, async () => (await collected()).every((i) => i.count > 0));
+        const [first] = await collected();
+        evidence(await collected());
+        await picture("collector", 0, spot.longitude, { distance: 120, tilt: 30 });
+        // Enough for a vessel's load; collecting it takes hours.
+        const factory = "GameMain.localPlanet.factory";
+        const number = await value(`${factory}.entityPool[${id}].stationId`);
+        await set(`${factory}.transport.stationPool[${number}].storage[0].count`, 2000);
+
+        await travel(home);
+        const station = await chargedStation(first.item, "Demand");
+        await call("station", { id: station, fromCollectors: false });
+        await sleep(15000);
+        const underWay = async () => (await call("carriers", { id: station })).vessels;
+        must((await underWay()).length === 0, text(await underWay()));
+        await call("station", { id: station, fromCollectors: true });
+        evidence(await until("a vessel to the collector", 60, async () => (await underWay())[0]));
+      },
+    },
+    {
+      name: "station-routes",
+      time: true,
+      async run() {
+        const { home, planets } = await sandbox();
+        const other = planets.find((p) => p.id !== home && p.type !== "Gas Giant" && p.type !== "Ice Giant");
+        await call("unlock_research", { names: ["Interstellar Logistics System"], withPrerequisites: true });
+        await travel(home);
+        const from = await chargedStation("Iron Ore", "Supply");
+        await travel(other.id);
+        const to = await chargedStation("Iron Ore", "Demand");
+        const settings = [{ id: from, planet: home }, { id: to, planet: other.id }];
+        const numbers = [];
+        for (const one of settings) {
+          numbers.push((await call("station", { ...one, routes: "Designated" })).interstellarNumber);
+        }
+        const underWay = async () => {
+          const all = await Promise.all(settings.map((one) => call("carriers", one)));
+          return all.flatMap((one) => one.vessels);
+        };
+        await sleep(15000);
+        must((await underWay()).length === 0, "a vessel left without a route");
+        const route = { between: "station", from: numbers[0], to: numbers[1] };
+        must((await call("logistics_route", route)).exists, "the route wasn't added");
+        evidence(await until("a vessel on the route", 60, async () => (await underWay())[0]));
+        must(!(await call("logistics_route", { ...route, remove: true })).exists, "the route wasn't taken away");
+        const planetRoute = { between: "planet", from: home, to: other.id, item: "Iron Ore" };
+        must((await call("logistics_route", planetRoute)).items.includes("Iron Ore"), "the planets' route wasn't added");
+        must((await call("logistics_route", { ...planetRoute, remove: true })).items.length === 0, "the planets' route wasn't taken away");
       },
     },
     {

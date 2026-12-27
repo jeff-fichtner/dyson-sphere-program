@@ -106,7 +106,7 @@ live control shows it as it is.
 - [ ] Logistics stations: each slot's item, supply or demand (local and remote), limits, drone
       and vessel ranges, minimum loads, warper use, how many drones and vessels; distributors'
       settings.
-      Tried (`station`, `set_station_item`, `station_stock`, `station_output`, `distributor`); `logistics_route` exists.
+      Tried (`station`, `set_station_item`, `station_stock`, `station_output`, `distributor`); `logistics_route` works.
 - [ ] Storage boxes: limit bars and filters; tank settings.
       Tried (`box`, `tank`).
 - [ ] Move items between the mecha and any box, machine or station, either way, any amount.
@@ -117,7 +117,7 @@ live control shows it as it is.
 - [ ] EM rail ejectors' and silos' orbit targets. Partly (`sail_orbit` works, with the game's automatic choice of orbit): no silos.
 - [ ] Defense: turret targets and modes, signal tower and shield settings, battlefield analysis
       base settings (what it picks up and builds).
-      Tried (`turret`, `battle_base`); `supernova` exists.
+      Tried (`turret`, `battle_base`); `supernova` works.
 - [ ] Copy one building's settings onto others, as the game's copy and paste of settings does.
       Tried (`copy_settings`).
 - [ ] Traffic monitors and speakers: their settings and alarms.
@@ -128,7 +128,7 @@ live control shows it as it is.
       Works for queueing (`queue_research`); taking out, order and pause tried (`research_queue`).
 - [ ] Labs: research or production mode, the matrix they make. Works (`set_recipe`).
 - [ ] Metadata: what is held, and paying research with it.
-      Seeing it tried (`metadata`); spending it exists (`buy_research`, `metadata_to_items`), only when the call says so.
+      Seeing it tried (`metadata`); spending it works (`buy_research`, `metadata_to_items`), only when the call says so.
 - [ ] The mission: universe matrix points uploaded, the end of the game. Missing.
 
 ## 5. The player
