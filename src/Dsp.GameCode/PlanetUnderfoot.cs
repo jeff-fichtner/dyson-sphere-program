@@ -149,12 +149,19 @@ internal sealed class PlanetUnderfoot : IDisposable
     /// <summary>What the game's tools ask the player's body for: who builds, and on which planet.</summary>
     private void GiveHands()
     {
+        if (DSPGame.propertySystem is null)
+        {
+            DSPGame.propertySystem = new PropertySystem();
+            DSPGame.propertySystem.Init();
+        }
         var controller = UnityObjects.Create<PlayerController>();
         controller.gameData = Game;
         controller.player = Player;
         controller.mecha = Player.mecha;
         Hidden.Set(typeof(Player), Player, nameof(Player.controller), controller);
         controller.actionInspect = new PlayerAction_Inspect { player = Player, controller = controller };
+        controller.actionPick = new PlayerAction_Pick { player = Player, controller = controller };
+        controller.actionPick.Init(Player);
         var hands = new PlayerAction_Build { player = Player, controller = controller };
         controller.actionBuild = hands;
         hands.gameData = Game;
@@ -167,6 +174,9 @@ internal sealed class PlanetUnderfoot : IDisposable
         }
         var none = new BuildTool_None();
         hands.noneTool = none;
+        hands.reformTool ??= new BuildTool_Reform();
+        hands.blueprintCopyTool = new BuildTool_BlueprintCopy();
+        Hidden.Set(typeof(BuildTool), hands.blueprintCopyTool, "actionBuild", hands);
         hands.tools = [none];
         none._Init(Game);
         hands.SetFactoryReferences();

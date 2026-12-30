@@ -37,7 +37,19 @@ namespace Dsp.Live.Host
                     var own = new Harmony("dsp.live.documents");
                     own.PatchAll(typeof(DocumentsFolder));
                     GameConfig.InitOverrideDocumentFolder();
-                    own.PatchAll(typeof(NothingGoesOut));
+                    var closed = new Harmony("dsp.live.closed");
+                    closed.PatchAll(typeof(NothingGoesOut));
+                    var ways = closed.GetPatchedMethods().Select(NameOf).OrderBy(name => name, StringComparer.Ordinal).ToList();
+                    Logger.LogInfo($"Nothing goes out of this test game. {ways.Count} ways out are closed: {string.Join(", ", ways)}");
+                    var told = new HashSet<MethodBase>();
+                    NothingGoesOut.Stopped = method =>
+                    {
+                        // Some are tried in every frame.
+                        if (told.Add(method))
+                        {
+                            Logger.LogInfo($"Kept in from now on: {NameOf(method)}");
+                        }
+                    };
                 }
                 catch (Exception)
                 {
@@ -63,6 +75,11 @@ namespace Dsp.Live.Host
             _server = new HttpServer(_settings.Port, _settings.Token, endpoint, Health, Logger);
             _server.Start();
             Logger.LogInfo($"Listening on http://127.0.0.1:{_settings.Port}/mcp");
+        }
+
+        private static string NameOf(MethodBase method)
+        {
+            return $"{method.DeclaringType!.Name}.{method.Name}";
         }
 
         private void Update()
@@ -100,6 +117,9 @@ namespace Dsp.Live.Host
         [HarmonyPatch]
         private static class NothingGoesOut
         {
+            /// <summary>Told of every call that would have sent or fetched something.</summary>
+            public static Action<MethodBase>? Stopped { get; set; }
+
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var toServer = typeof(MilkyWayWebClient)
@@ -120,8 +140,9 @@ namespace Dsp.Live.Host
             }
 
             /// <summary>A method that says whether it sent something then says no.</summary>
-            private static bool Prefix()
+            private static bool Prefix(MethodBase __originalMethod)
             {
+                Stopped?.Invoke(__originalMethod);
                 return false;
             }
         }

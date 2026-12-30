@@ -80,7 +80,13 @@ internal sealed class GameAssemblies : AssemblyLoadContext
             return LoadChanged(name.Name!);
         }
         var path = Path.Combine(_managed, name.Name + ".dll");
-        return _framework.Contains(name.Name!) || !File.Exists(path) ? null : LoadFromAssemblyPath(path);
+        if (_framework.Contains(name.Name!) || !File.Exists(path))
+        {
+            return null;
+        }
+        // Read into memory: a library loaded by its path stays open, which would keep Steam from updating the game.
+        using var library = new MemoryStream(File.ReadAllBytes(path));
+        return LoadFromStream(library);
     }
 
     private Assembly LoadChanged(string name)

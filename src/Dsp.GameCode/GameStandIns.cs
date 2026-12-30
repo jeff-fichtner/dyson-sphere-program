@@ -7,9 +7,21 @@ using UnityEngine;
 [assembly: DoesNothing("GameScenarioLogic", "NotifyBlueprintUsed")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnVeinReformed")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnRemovePit")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnDoReformOpt")]
+[assembly: DoesNothing("PropertySystem", "SaveToFile")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnAddTrash")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnPlanetNameChange")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnPlanDysonShell")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnUnlockRecipe")]
+[assembly: DoesNothing("GameScenarioLogic", "NotifyOnUnlockTech")]
 [assembly: DoesNothing("UICursor", "SetCursor")]
-[assembly: DoesNothing("DysonShell", "GenerateModelObjects")]
+[assembly: DoesNothing("VFInput", "*")]
+[assembly: DoesNothing("NearColliderLogic", "UpdateCursorNear")]
+[assembly: DoesNothing("UIBeltBuildTip", "*")]
+[assembly: DoesNothing("UIInserterBuildTip", "*")]
+[assembly: DoesNothing("DysonShell", "SetMaterialStaticVars")]
 [assembly: DoesNothing("PlanetATField", "RecalculatePhysicsShape")]
+[assembly: DoesNothing("PlanetFactory", "RenderLocalPlanetHeightmap")]
 [assembly: DoesNothing("FactoryModel", "*")]
 [assembly: DoesNothing("GameScenarioLogic", "NotifyOnBuild")]
 [assembly: DoesNothing("UIItemup", "Up")]
@@ -104,6 +116,19 @@ public static class GameStandIns
     public static VectorLF3 TargetOnPlayer(Mecha self)
     {
         return self.player.uPosition;
+    }
+
+    /// <summary>A shell's pictures, without which it only counts the sails that each of its nodes has drawn.</summary>
+    [StandsInFor("DysonShell", "GenerateModelObjects")]
+    public static void CountSails(DysonShell self)
+    {
+        self.nodecps ??= new int[self.nodes.Count + 1];
+    }
+
+    [StandsInFor("DysonShell", "SetProtoId")]
+    public static void SetStyle(DysonShell self, int _protoId)
+    {
+        self.protoId = _protoId;
     }
 
     [StandsInFor("Player", "SetAfterGameDataReady")]

@@ -2,4 +2,6 @@
   <Project Path="src/Dsp.Core/Dsp.Core.csproj" />
   <Project Path="src/Dsp.Extract/Dsp.Extract.csproj" />
   <Project Path="src/Dsp.GameCode/Dsp.GameCode.csproj" />
+  <Project Path="src/Dsp.Live.Protocol/Dsp.Live.Protocol.csproj" />
+  <Project Path="tests/Dsp.Live.Saves/Dsp.Live.Saves.csproj" />
 </Solution>

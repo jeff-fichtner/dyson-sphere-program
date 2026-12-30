@@ -33,10 +33,35 @@ namespace Dsp.Live.Tools
             yield return Place(player, target);
         }
 
+        [LiveTool("fast_travel", "Puts the player on another planet at once, as a right click in the star map does. Only in a sandbox game with its tools on.")]
+        public static IEnumerator FastTravel([Arg("The planet's id")] int planet)
+        {
+            const double Longest = 60;
+            var player = Here.Player;
+            var destination = Here.Planet(planet);
+            if (!GameMain.sandboxToolsEnabled)
+            {
+                throw new ToolException("This isn't a sandbox game with its tools on; fly_to flies there");
+            }
+            if (player.warping || !player.isAlive)
+            {
+                throw new ToolException("The mecha can't travel while it is warping or destroyed");
+            }
+            Flight.Stop();
+            player.controller.actionSail.StartFastTravelToPlanet(destination);
+            var end = Time.realtimeSinceStartup + Longest;
+            while (player.controller.actionSail.fastTravelling && Time.realtimeSinceStartup < end)
+            {
+                yield return null;
+            }
+            yield return new Answer(new { planet = player.planetId, arrived = player.planetId == planet, movement = player.movementState });
+        }
+
         [LiveTool("fly_to", "Flies the mecha to another planet on its own engines and energy, lands on the near side, and answers at once. Call it again without a planet to see how the flight goes.")]
         public static object FlyTo(
             [Arg("The planet's id; left out, only tells how the flight is going")] int planet = 0,
             [Arg("Highest speed, in metres per second; more costs more energy")] double speed = 250,
+            [Arg("True warps when the planet is far enough, for one Space Warper a time and much energy; the Drive Engine must be researched far enough")] bool warp = false,
             [Arg("Give up the flight and land on the planet below")] bool stop = false)
         {
             var player = Here.Player;
@@ -50,7 +75,15 @@ namespace Dsp.Live.Tools
                 {
                     throw new ToolException("The mecha can't leave a planet before Drive Engine level 2 is researched");
                 }
-                Flight.Depart(Here.Planet(planet), Math.Min(speed, player.controller.actionSail.maxSailSpeed));
+                if (warp && player.mecha.thrusterLevel < 3)
+                {
+                    throw new ToolException("The mecha can't warp before its Drive Engine is researched far enough for it");
+                }
+                if (warp && !player.mecha.HasWarper() && !(player.mecha.autoReplenishWarper && player.package.GetItemCount(ItemProto.kWarperId) > 0))
+                {
+                    throw new ToolException("The mecha has no Space Warper; put_in_mecha loads some");
+                }
+                Flight.Depart(Here.Planet(planet), Math.Min(speed, player.controller.actionSail.maxSailSpeed), warp);
             }
             var flight = Flight.Current;
             return new
@@ -58,6 +91,9 @@ namespace Dsp.Live.Tools
                 flyingTo = flight?.Destination.displayName,
                 landing = flight?.Landing,
                 metresLeft = flight?.MetresLeft,
+                warping = player.warping,
+                warpersLeft = player.mecha.warpStorage?.GetItemCount(ItemProto.kWarperId),
+                noWarpBecause = flight?.NoWarp,
                 metresFromGround = player.planetData == null ? null : (double?)((player.uPosition - player.planetData.uPosition).magnitude - player.planetData.realRadius),
                 planet = player.planetId,
                 movement = player.movementState,

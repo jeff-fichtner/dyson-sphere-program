@@ -21,6 +21,10 @@
     <Compile Include="..\Dsp.Live.Tools\BlueprintPaster.cs" Link="BlueprintPaster.cs" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dsp.Live.Saves" />
+  </ItemGroup>
+
   <Target Name="RequireGame" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="'$(DSP_INSTALL)' == ''" Text="DSP_INSTALL is not set: it is the game's install folder (see .env.example)" />
     <Error Condition="!Exists('$(GameLibraries)/Assembly-CSharp.dll')" Text="DSP_INSTALL has no game in it: $(DSP_INSTALL)" />

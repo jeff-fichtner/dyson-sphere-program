@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Dsp.Live.Protocol;
 
@@ -45,6 +47,88 @@ namespace Dsp.Live.Tools
                 history.EnqueueTech(tech.ID);
             }
             return new { queue = history.techQueue.Where(t => t > 0).Select(t => Progress(history, t)) };
+        }
+
+        [LiveTool("research_queue", "Changes the research queue: takes research out, puts it in another order, pauses it, or lets it go on.")]
+        public static object ResearchQueue(
+            [Arg("Names or ids to take out; what needs them goes too")] string[]? remove = null,
+            [Arg("Names or ids that come first, in this order")] string[]? first = null,
+            [Arg("True pauses all research, false lets it go on")] bool? pause = null)
+        {
+            var history = Here.Data.history;
+            var gone = Queued(remove);
+            var leading = Queued(first);
+            var lost = new HashSet<int>(gone);
+            var rest = new List<int>();
+            foreach (var tech in history.techQueue.Where(t => t > 0))
+            {
+                // The queue has everything after what it needs.
+                if (lost.Contains(tech) || Needs(tech).Any(lost.Contains))
+                {
+                    lost.Add(tech);
+                }
+                else
+                {
+                    rest.Add(tech);
+                }
+            }
+            var planned = leading.Where(rest.Contains).Concat(rest).Distinct().ToList();
+            for (var i = 0; i < planned.Count; i++)
+            {
+                var early = planned.Skip(i + 1).FirstOrDefault(Needs(planned[i]).Contains);
+                if (early > 0)
+                {
+                    throw new ToolException($"{LDB.techs.Select(planned[i]).name} needs {LDB.techs.Select(early).name} first");
+                }
+            }
+            foreach (var tech in gone)
+            {
+                // What needs research that goes has gone with it.
+                if (Array.IndexOf(history.techQueue, tech) is var at && at >= 0)
+                {
+                    history.RemoveTechInQueue(at);
+                }
+            }
+            if (first != null)
+            {
+                var order = leading
+                    .Select(tech => Array.IndexOf(history.techQueue, tech))
+                    .Where(at => at >= 0)
+                    .Concat(Enumerable.Range(0, history.techQueue.Length))
+                    .Distinct()
+                    .ToArray();
+                history.SortTechQueue(order);
+            }
+            if (pause == true)
+            {
+                history.PauseTechQueue();
+            }
+            else if (pause == false)
+            {
+                history.ResumeTechQueue();
+            }
+            return new { paused = history.currentTech == 0 && history.techQueue[0] > 0, queue = history.techQueue.Where(t => t > 0).Select(t => Progress(history, t)) };
+
+            static List<int> Needs(int tech)
+            {
+                var proto = LDB.techs.Select(tech);
+                return proto.PreTechs.Concat(proto.PreTechsImplicit).ToList();
+            }
+
+            // All names are looked up before anything changes.
+            List<int> Queued(string[]? names)
+            {
+                return (names ?? Array.Empty<string>())
+                    .Select(name => history.techQueue[Place(history, name)])
+                    .ToList();
+            }
+        }
+
+        /// <summary>Where research stands in the queue. Levels of one research share a name, so the queue is asked first.</summary>
+        private static int Place(GameHistoryData history, string nameOrId)
+        {
+            var at = Array.FindIndex(history.techQueue, id => id > 0 && (id.ToString() == nameOrId || string.Equals(LDB.techs.Select(id).name, nameOrId, StringComparison.OrdinalIgnoreCase)));
+            return at >= 0 ? at : throw new ToolException($"{Here.Tech(nameOrId).name} isn't in the queue");
         }
 
         [LiveTool("unlock_research", "Completes research at once, without its cost, and gives what it unlocks.")]

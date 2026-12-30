@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The live mod's tools on a loaded save, without the game's window: the tools as they are built for the mod, the installed
+    game's own code under them (src/Dsp.GameCode). It builds against the game's files, so it needs DSP_INSTALL.
+  -->
+  <PropertyGroup>
+    <GameLibraries>$(DSP_INSTALL)/DSPGAME_Data/Managed</GameLibraries>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Dsp.GameCode\Dsp.GameCode.csproj" Private="false" />
+    <ProjectReference Include="..\..\src\Dsp.Live.Protocol\Dsp.Live.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(GameLibraries)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameLibraries)/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

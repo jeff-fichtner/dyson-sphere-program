@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Dsp.Live.Protocol;
+using UnityEngine;
 
 namespace Dsp.Live.Tools
 {
@@ -87,6 +88,112 @@ namespace Dsp.Live.Tools
                     planets = s.planets.Select(p => new { p.id, name = p.displayName, type = p.typeString, moonOf = p.orbitAroundPlanet?.id }),
                 })
                 .ToList();
+        }
+
+        [LiveTool("dark_fog", "The Dark Fog: its rules in this game, its hives in space with their level and threat, and its bases on planets with their place, level and what they are up to.")]
+        public static object DarkFog([Arg("Only around this star, by id")] int star = 0)
+        {
+            const double TicksPerMinute = 3600;
+            var data = Here.Data;
+            if (!data.gameDesc.isCombatMode)
+            {
+                return new { inThisGame = false };
+            }
+            var settings = data.history.combatSettings;
+            return new
+            {
+                inThisGame = true,
+                aggressiveness = settings.aggressiveLevel.ToString(),
+                difficulty = settings.difficulty,
+                truceMinutesLeft = Math.Round(data.history.dfTruceTimer / TicksPerMinute, 1),
+                hives = Hives()
+                    .Where(h => h.isAlive && (star == 0 || h.starData.id == star))
+                    .Select(h => new
+                    {
+                        id = h.hiveAstroId,
+                        name = h.displayName.Trim(),
+                        star = h.starData.id,
+                        starName = h.starData.displayName,
+                        h.evolve.level,
+                        threatPercent = Threat(h.evolve),
+                        attacksSoFar = h.evolve.waves,
+                        relays = h.relayCount,
+                        seeds = h.tinderCount,
+                        attacking = h.hasAssaultingUnit,
+                    }),
+                bases = data.factories
+                    .Take(data.factoryCount)
+                    .Where(f => star == 0 || f.planet.star.id == star)
+                    .SelectMany(f => f.enemySystem.bases.buffer
+                        .Take(f.enemySystem.bases.cursor)
+                        .Where(b => b != null && b.id > 0 && f.enemyPool[b.enemyId].id == b.enemyId)
+                        .Select(b => new
+                        {
+                            planet = f.planetId,
+                            enemy = b.enemyId,
+                            latitude = Here.Latitude((Vector3)f.enemyPool[b.enemyId].pos),
+                            longitude = Here.Longitude((Vector3)f.enemyPool[b.enemyId].pos),
+                            b.evolve.level,
+                            threatPercent = Threat(b.evolve),
+                            attacksSoFar = b.evolve.waves,
+                            hive = b.hiveAstroId,
+                            attacking = b.hasAssaultingUnit,
+                        })),
+            };
+        }
+
+        [LiveTool("alarms", "What the game warns about now, on every planet, as in its warning list: how many buildings have which problem, and where.")]
+        public static object Alarms([Arg("At most this many places of each kind")] int limit = 5)
+        {
+            var data = Here.Data;
+            var warnings = data.warningSystem;
+            return warnings.warningPool
+                .Take(warnings.warningCursor)
+                .Where(w => w.id > 0 && w.state > 0 && w.signalId > 0)
+                .GroupBy(w => w.signalId)
+                .OrderByDescending(g => g.Count())
+                .Select(g => new
+                {
+                    warning = LDB.signals.Select(g.Key)?.name ?? LDB.items.Select(g.Key)?.name ?? $"sign {g.Key}",
+                    count = g.Count(),
+                    places = g.Take(limit).Select(w =>
+                    {
+                        var factory = w.factoryId >= 0 && w.factoryId < data.factoryCount ? data.factories[w.factoryId] : null;
+                        return new
+                        {
+                            planet = factory?.planetId ?? w.astroId,
+                            building = factory != null && w.objectId > 0 ? w.objectId : (int?)null,
+                            item = factory != null && w.objectId > 0 && w.objectId < factory.entityCursor ? Here.ItemName(factory.entityPool[w.objectId].protoId) : null,
+                            about = w.detailId1 > 0 && LDB.items.Select(w.detailId1) != null ? Here.ItemName(w.detailId1) : null,
+                            latitude = Here.Latitude(w.localPos),
+                            longitude = Here.Longitude(w.localPos),
+                        };
+                    }),
+                })
+                .ToList();
+        }
+
+        /// <summary>A hive that is alive, by its id.</summary>
+        internal static EnemyDFHiveSystem Hive(int id)
+        {
+            return Hives().FirstOrDefault(h => h.hiveAstroId == id && h.isAlive)
+                ?? throw new ToolException($"There is no hive {id}; dark_fog lists them");
+        }
+
+        private static IEnumerable<EnemyDFHiveSystem> Hives()
+        {
+            foreach (var first in Here.Data.spaceSector.dfHives)
+            {
+                for (var hive = first; hive != null; hive = hive.nextSibling)
+                {
+                    yield return hive;
+                }
+            }
+        }
+
+        private static int Threat(EvolveData evolve)
+        {
+            return evolve.maxThreat > 0 ? (int)(100L * evolve.threat / evolve.maxThreat) : 0;
         }
 
         [LiveTool("planet", "One planet: its type, size, wind and sun, day length, and its ore by kind where the game has it scanned.")]

@@ -556,6 +556,22 @@ public sealed class ServerTests(ServerFixture server) : IClassFixture<ServerFixt
     }
 
     [Fact]
+    public async Task Resources_OfOneStar_CountsOnlyItsPlanets()
+    {
+        var (_, all, _) = await Call("resources", new() { ["save"] = "newest" });
+        var star = all.GetProperty("planets")[0].GetProperty("star").GetInt32();
+
+        var (isError, json, text) = await Call("resources", new() { ["save"] = "newest", ["star"] = star });
+
+        Assert.False(isError, text);
+        var planets = json.GetProperty("planets").EnumerateArray().ToList();
+        Assert.NotEmpty(json.GetProperty("totals").EnumerateArray());
+        Assert.All(json.GetProperty("totals").EnumerateArray(), total => Assert.Equal(
+            planets.Count(p => p.GetProperty("veins").EnumerateArray().Any(v => v.GetProperty("kind").GetString() == total.GetProperty("kind").GetString())),
+            total.GetProperty("planets").GetInt32()));
+    }
+
+    [Fact]
     public async Task AMissingSetting_StopsTheServerAtStartWithItsName()
     {
         var start = new ProcessStartInfo("dotnet", [ServerFixture.ServerDll])

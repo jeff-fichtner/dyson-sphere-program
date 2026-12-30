@@ -164,7 +164,8 @@ counting achievements for such a save. An edited copy can be marked that way; no
 A BepInEx plugin that serves MCP from inside the running game at
 `http://127.0.0.1:<DSP_LIVE_PORT>/mcp`, with `DSP_LIVE_TOKEN` as the bearer token; `/health` needs
 none. Its tools act at once and as asked. What it covers and what is missing is in
-[mods/live-control-checklist.md](mods/live-control-checklist.md).
+[mods/live-control-checklist.md](mods/live-control-checklist.md), and which tool does what a player can do in
+[mods/live-control-gaps.md](mods/live-control-gaps.md).
 
 ```
 pwsh ./publish-mod.ps1
@@ -187,6 +188,14 @@ pwsh ./start-test-game.ps1 -Folder <folder> -Save <save>
 `<folder>` holds a BepInEx of its own; saves go to `documents/Dyson Sphere Program/Save` in it. The game runs
 in a window behind the others, without sound. Achievements, leaderboards and the Milky Way get nothing from
 it. Steam has to be running, and shows the game as being played.
+
+```
+pwsh ./try-live-tools.ps1 -Save <save file>
+```
+
+does all of that with a copy of a save, tries the live tools one after another, and stops the game. It starts
+nothing while any program runs from a Steam library folder. What each step did is in
+`live-test/try-tools/results`. Without the game, `./check.ps1 -Real` runs many of the tools on a copy of a save.
 
 ## Checks
 
