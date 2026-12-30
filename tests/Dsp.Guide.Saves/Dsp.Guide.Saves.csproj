@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The guide on real saves, without the game: the mod's own reader looks at a save the installed game's code has loaded
+    (src/Dsp.GameCode). It needs the game's files, so it stands outside the solutions the check builds.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <GameCodeRepo Condition="'$(GameCodeRepo)' == ''">$(MSBuildThisFileDirectory)..\..</GameCodeRepo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Dsp.Guide\Dsp.Guide.csproj" />
+    <ProjectReference Include="$(GameCodeRepo)\src\Dsp.Extract\Dsp.Extract.csproj" />
+  </ItemGroup>
+
+  <Target Name="RequireGameCode" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameCodeRepo)\src\Dsp.GameCode\Dsp.GameCode.csproj')" Text="$(GameCodeRepo) has no src/Dsp.GameCode, which loads saves with the game's own code. Give a checkout that has it: -p:GameCodeRepo=&lt;folder&gt;" />
+  </Target>
+
+</Project>
