@@ -136,4 +136,5 @@ Cron jobs: `f587ef0d` and then `d4108a87` (started for item 7) were both deleted
   of 41 readable saves). Tools `inspect_save` and `edit_save` write a changed copy into the new required
   setting `DSP_EDITED_SAVE_DIR`: items, research, the queue, veins, building settings
   (extractor format 9). Research done by an edit gives the numbers the game itself saved, in every
-  save here. Moving the player and adding and removing buildings are left to the live mod (README, "Editing saves").
+  save here. Moving the player and adding and removing buildings are made by the game's own code, which
+  runs outside the game on a copy of the save (`src/Dsp.GameCode`, README, "Editing saves").

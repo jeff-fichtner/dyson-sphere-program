@@ -42,8 +42,17 @@ internal sealed record SavePartLocation(SavePartKind Kind, int Planet, long Star
 internal sealed class SaveMap
 {
     private readonly List<SavePartLocation> _parts = [];
+    private readonly List<long> _planetEnds = [];
 
     public IReadOnlyList<SavePartLocation> Parts => _parts;
+
+    /// <summary>Where each planet's factory ends, in the order the file holds them.</summary>
+    public IReadOnlyList<long> PlanetEnds => _planetEnds;
+
+    public void EndPlanet(long end)
+    {
+        _planetEnds.Add(end);
+    }
 
     public void Add(SavePartKind kind, long start, long end, int planet = 0, int detail = 0)
     {

@@ -27,6 +27,8 @@ internal sealed class SaveCopy
 
     public SaveMap Map { get; }
 
+    public long Length => _seen.Length;
+
     /// <summary>Reads the save in full, so a save the reader can't follow to its end is refused here.</summary>
     public static SaveCopy Open(SaveProgressReader reader, string path)
     {
@@ -120,6 +122,32 @@ internal sealed class SaveCopy
             throw new InvalidDataException("The new save goes on after the old one's end");
         }
         return compared;
+    }
+
+    /// <summary>Whether a stretch of this save holds the same bytes as one of another.</summary>
+    public bool SameBytes(long start, long end, SaveCopy other, long otherStart, long otherEnd)
+    {
+        if (end - start != otherEnd - otherStart)
+        {
+            return false;
+        }
+        using var own = OpenRead(_path);
+        using var theirs = OpenRead(other._path);
+        own.Position = start;
+        theirs.Position = otherStart;
+        var left = new byte[BlockBytes];
+        var right = new byte[BlockBytes];
+        while (own.Position < end)
+        {
+            var length = (int)Math.Min(BlockBytes, end - own.Position);
+            own.ReadExactly(left, 0, length);
+            theirs.ReadExactly(right, 0, length);
+            if (!left.AsSpan(0, length).SequenceEqual(right.AsSpan(0, length)))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void CopyUpTo(FileStream source, FileStream output, long end)

@@ -10,6 +10,11 @@ public sealed partial class SaveEditor
     /// <summary>A belt port of a station that lets items out.</summary>
     private const int PortOut = 1;
 
+    private static KeyNotFoundException NoVeinGroup(int planet, int number)
+    {
+        return new KeyNotFoundException($"Planet {planet} has no vein group {number}; inspect_save lists them");
+    }
+
     private void SetVeins(SaveCopy copy, SaveEdit edit, List<SaveChange> changes)
     {
         var planet = Need(edit.Planet, "planet", edit.Kind);
@@ -20,7 +25,7 @@ public sealed partial class SaveEditor
             .ToList();
         if (group.Count == 0)
         {
-            throw new KeyNotFoundException($"Planet {planet} has no vein group {number}; inspect_save lists them");
+            throw NoVeinGroup(planet, number);
         }
         if (amount < group.Count || amount > (long)group.Count * int.MaxValue)
         {
@@ -91,9 +96,9 @@ public sealed partial class SaveEditor
         }
         var recipe = edit.Recipe is null || IsNone(edit.Recipe) ? null : data.FindRecipe(edit.Recipe);
         var history = copy.Part<HistoryPart>(SavePartKind.History);
-        if (recipe is not null && !history.Recipes.Contains(recipe.Id))
+        if (recipe is not null)
         {
-            throw new InvalidOperationException($"{recipe.Name} isn't unlocked in this save{(recipe.UnlockedBy is int tech ? $"; {data.TechsById[tech].Name} unlocks it" : "")}");
+            RefuseLocked(history, recipe);
         }
         if (building.Component(EntityComponent.Assembler) is > 0 and var machineId)
         {

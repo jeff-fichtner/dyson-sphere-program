@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using BepInEx;
 using Dsp.Live.Protocol;
 using HarmonyLib;
@@ -29,8 +32,19 @@ namespace Dsp.Live.Host
             _settings = LiveSettings.Load(folder);
             if (_settings.DocumentsFolder != null)
             {
-                new Harmony("dsp.live.documents").PatchAll(typeof(DocumentsFolder));
-                GameConfig.InitOverrideDocumentFolder();
+                try
+                {
+                    var own = new Harmony("dsp.live.documents");
+                    own.PatchAll(typeof(DocumentsFolder));
+                    GameConfig.InitOverrideDocumentFolder();
+                    own.PatchAll(typeof(NothingGoesOut));
+                }
+                catch (Exception)
+                {
+                    // Without these a test game would work on the player's own saves and account.
+                    Application.Quit();
+                    throw;
+                }
             }
             // The tools answer while another window is in front.
             Application.runInBackground = true;
@@ -72,9 +86,44 @@ namespace Dsp.Live.Host
             return new JObject
             {
                 ["game"] = "Dyson Sphere Program",
+                ["nothingGoesOut"] = _settings!.DocumentsFolder != null,
                 ["tools"] = _tools!.Count,
                 ["loaded"] = _tools.Loaded,
             }.ToString(Newtonsoft.Json.Formatting.None);
+        }
+
+        /// <summary>
+        /// A game with a documents folder of its own is a test game: nothing that is tried in it reaches the
+        /// Steam account it runs on (achievements, leaderboards, cloud files) or the game's own server (the Milky Way and
+        /// its reports), whatever the options say. The game still counts achievements in its own folder.
+        /// </summary>
+        [HarmonyPatch]
+        private static class NothingGoesOut
+        {
+            private static IEnumerable<MethodBase> TargetMethods()
+            {
+                var toServer = typeof(MilkyWayWebClient)
+                    .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                    .Where(m => m.Name.StartsWith("Send", StringComparison.Ordinal))
+                    .ToList();
+                return toServer.Count == 0
+                    ? throw new MissingMethodException("MilkyWayWebClient sends nothing by name any more: the game has changed, so what a test game sends out has to be looked at again")
+                    : toServer
+                        .Append(AccessTools.Method(typeof(STEAMX), nameof(STEAMX.UploadScoreToLeaderboard)))
+                        .Append(AccessTools.Method(typeof(SteamAchievementManager), nameof(SteamAchievementManager.UnlockAchievement)))
+                        .Append(AccessTools.Method(typeof(SteamAchievementManager), nameof(SteamAchievementManager.SetAchievementProgress)))
+                        .Append(AccessTools.Method(typeof(SteamAchievementManager), nameof(SteamAchievementManager.ResetAllAchievement)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.WriteGameSave)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.WritePropertyToCloud)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.DeleteAllCloudFiles)))
+                        .Append(AccessTools.Method(typeof(SteamCloudSaveManager), nameof(SteamCloudSaveManager.ForceEnableClou)));
+            }
+
+            /// <summary>A method that says whether it sent something then says no.</summary>
+            private static bool Prefix()
+            {
+                return false;
+            }
         }
 
         /// <summary>Sends the game to the settings' documents folder whenever it works out its own.</summary>

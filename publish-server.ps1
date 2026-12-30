@@ -2,6 +2,7 @@
 # build they started with; a session started afterwards gets this one.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
+. ./read-env.ps1
 $staged = Join-Path $PSScriptRoot 'src/Dsp.Mcp/obj/publish'
 $server = Join-Path $PSScriptRoot 'server'
 if (Test-Path $staged)
@@ -12,6 +13,12 @@ dotnet publish src/Dsp.Mcp -c Release -o $staged --nologo -v q
 if ($LASTEXITCODE -ne 0)
 {
     Write-Host 'FAILED: publish'
+    exit $LASTEXITCODE
+}
+./build-game-code.ps1 -To $staged -Configuration Release
+if ($LASTEXITCODE -ne 0)
+{
+    Write-Host 'FAILED: build of the game code part'
     exit $LASTEXITCODE
 }
 
