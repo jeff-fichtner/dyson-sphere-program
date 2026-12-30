@@ -290,6 +290,7 @@ namespace Dsp.Live.Tools
                 throw new ToolException("The blueprint has no foundation");
             }
             var factory = Here.LocalFactory();
+            CheckGround(factory.planet, blueprint);
             BuildingTools.Builder(factory);
             using var paster = new BlueprintPaster();
             paster.PutAt(blueprint, Here.Ground(factory.planet, latitude, longitude), turns);
@@ -331,6 +332,23 @@ namespace Dsp.Live.Tools
                 ordered,
                 built,
             };
+        }
+
+        /// <summary>The game lets the player hold a building only over the kind of planet it is made for, and no blueprint over a gas giant.</summary>
+        internal static void CheckGround(PlanetData planet, BlueprintData blueprint)
+        {
+            var overGas = planet.type == EPlanetType.Gas;
+            if (overGas && blueprint.buildings.Length > 1)
+            {
+                throw new ToolException("The game puts no blueprints on a gas giant; build builds one building there");
+            }
+            var wrong = blueprint.buildings
+                .Select(b => LDB.items.Select(b.itemId))
+                .FirstOrDefault(i => i.BuildInGas != overGas);
+            if (wrong != null)
+            {
+                throw new ToolException(overGas ? $"{wrong.name} can't be built on a gas giant" : $"{wrong.name} is built only on gas giants");
+            }
         }
 
         /// <summary>A blueprint of one building.</summary>

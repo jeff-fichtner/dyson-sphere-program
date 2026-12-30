@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Dsp.Live.Tools
 {
     /// <summary>
-    /// Flies the mecha from planet to planet: steers its speed toward the destination each physics step, no
+    /// Flies the mecha to a planet or to the Dark Fog's communicator: steers its speed toward the destination each physics step, no
     /// harder than its thrusters allow, and pays for every change of speed through the game's own energy use.
     /// </summary>
     public sealed class Flight : MonoBehaviour
@@ -52,12 +52,19 @@ namespace Dsp.Live.Tools
         /// <summary>The course keeps this many radii of a star away from its centre.</summary>
         private const double StarRadii = 4;
 
+        /// <summary>How near the mecha stays to the communicator. The game deals with the player within 500 metres.</summary>
+        private const double BesideMetres = 250;
+
         private static readonly Harmony Patches = new Harmony("dsp.live.flight");
 
         private static Flight? _instance;
 
         private GameData _game = null!;
-        private PlanetData _destination = null!;
+        private PlanetData? _planet;
+        private DoodadData? _communicator;
+        private VectorLF3 _seenAt;
+        private long _seenTick;
+        private VectorLF3 _speedSeen;
         private double _topSpeed;
         private bool _landing;
         private bool _warp;
@@ -74,11 +81,20 @@ namespace Dsp.Live.Tools
             }
         }
 
-        public PlanetData Destination
+        public string Destination
         {
             get
             {
-                return _destination;
+                return _planet?.displayName ?? "the Dark Fog's communicator";
+            }
+        }
+
+        /// <summary>Whether the mecha is at the communicator, whose speed the flight then keeps it at.</summary>
+        public bool Beside
+        {
+            get
+            {
+                return _communicator != null && !GameMain.mainPlayer.warping && MetresLeft < 0;
             }
         }
 
@@ -104,35 +120,73 @@ namespace Dsp.Live.Tools
         {
             get
             {
-                return HeightAbove(_destination, GameMain.mainPlayer);
+                var player = GameMain.mainPlayer;
+                return _planet != null ? HeightAbove(_planet, player) : (player.uPosition - Goal).magnitude - BesideMetres;
+            }
+        }
+
+        private VectorLF3 Goal
+        {
+            get
+            {
+                return _planet?.uPosition ?? _communicator!.uPosition;
+            }
+        }
+
+        private StarData GoalStar
+        {
+            get
+            {
+                return _planet?.star ?? _communicator!.nearStar;
             }
         }
 
         public static void Depart(PlanetData destination, double topSpeed, bool warp = false)
+        {
+            Start(topSpeed, warp)._planet = destination;
+        }
+
+        /// <summary>Flies to the communicator and keeps the mecha beside it, in space.</summary>
+        public static void Depart(DoodadData communicator, double topSpeed, bool warp)
+        {
+            var flight = Start(topSpeed, warp);
+            flight._communicator = communicator;
+            flight._seenAt = communicator.uPosition;
+            flight._seenTick = GameMain.gameTick;
+        }
+
+        private static Flight Start(double topSpeed, bool warp)
         {
             Stop();
             var holder = new GameObject("Dsp.Live flight");
             DontDestroyOnLoad(holder);
             _instance = holder.AddComponent<Flight>();
             _instance._game = GameMain.data;
-            _instance._destination = destination;
             _instance._topSpeed = topSpeed;
             _instance._warp = warp;
             Patches.PatchAll(typeof(Controls));
+            return _instance;
         }
 
-        /// <summary>Gives up and lands gently on the planet the mecha is over.</summary>
+        /// <summary>Gives up and lands gently on the planet the mecha is over; in space, where there is none, it only gives up.</summary>
         public static void Land()
         {
-            if (_instance == null)
+            if (GameMain.localPlanet != null)
             {
-                if (GameMain.localPlanet == null)
+                if (_instance == null)
                 {
-                    throw new ToolException("There is no planet below to land on; name one to fly to");
+                    Depart(GameMain.localPlanet, 0);
                 }
-                Depart(GameMain.localPlanet, 0);
+                _instance!._landing = true;
             }
-            _instance!._landing = true;
+            else if (_instance != null)
+            {
+                Stop();
+            }
+            else
+            {
+                throw new ToolException("There is no planet below to land on; name one to fly to");
+            }
         }
 
         [LiveUnload]
@@ -163,7 +217,7 @@ namespace Dsp.Live.Tools
                 return;
             }
             var player = GameMain.mainPlayer;
-            if (player.planetData != null && (player.planetId == _destination.id || player.mecha.coreEnergy < player.mecha.coreEnergyCap * EnergyToLand))
+            if (player.planetData != null && (player.planetId == _planet?.id || player.mecha.coreEnergy < player.mecha.coreEnergyCap * EnergyToLand))
             {
                 _landing |= !OnGround(player) && HeightAbove(player.planetData, player) < SpaceAltitude * 2.5;
             }
@@ -172,8 +226,14 @@ namespace Dsp.Live.Tools
                 case EMovementState.Sail when _landing && player.planetData is { } ground && HeightAbove(ground, player) < SpaceAltitude * 2.5:
                     GoOver(player, EMovementState.Fly);
                     break;
+                case EMovementState.Sail when Beside:
+                    StayBeside(player);
+                    break;
                 case EMovementState.Sail:
                     Steer(player);
+                    break;
+                case EMovementState.Fly when _landing && HoversOverGas(player):
+                    Stop();
                     break;
                 case EMovementState.Fly when _landing && NearestBase(player) is { } enemy:
                     player.controller.actionFly.targetAltitude = PassingAltitude;
@@ -249,6 +309,13 @@ namespace Dsp.Live.Tools
             return player.movementState is EMovementState.Walk or EMovementState.Drift;
         }
 
+        /// <summary>A gas giant has no ground: the mecha stays in the air, no lower than 20 metres.</summary>
+        private static bool HoversOverGas(Player player)
+        {
+            const double Hover = 22;
+            return player.planetData.type == EPlanetType.Gas && HeightAbove(player.planetData, player) < Hover;
+        }
+
         private static double HeightAbove(PlanetData planet, Player player)
         {
             return (player.uPosition - planet.uPosition).magnitude - planet.realRadius;
@@ -273,6 +340,26 @@ namespace Dsp.Live.Tools
         {
             player.movementState = state;
             player.controller.movementStateInFrame = state;
+        }
+
+        /// <summary>
+        /// Keeps the mecha at the communicator's speed. The star pulls the mecha harder than the communicator's orbit
+        /// allows for, so left alone it drifts away within minutes. The player's own steering ends it.
+        /// </summary>
+        private void StayBeside(Player player)
+        {
+            if (player.controller.input0 != Vector4.zero || player.controller.input1 != Vector4.zero)
+            {
+                Stop();
+                return;
+            }
+            var sail = player.controller.actionSail;
+            SinceInput.SetValue(sail, 1.0);
+            var change = GoalSpeed() - player.uVelocity;
+            var most = sail.max_acc / StepsPerSecond;
+            change = change.magnitude > most ? change.normalized * most : change;
+            sail.UseSailEnergy(ref change, 1);
+            player.uVelocity += change;
         }
 
         private void Steer(Player player)
@@ -352,13 +439,24 @@ namespace Dsp.Live.Tools
         private bool Leaving(Player player)
         {
             return player.planetData != null
-                && player.planetId != _destination.id
+                && player.planetId != _planet?.id
                 && player.controller.universalGravity.magnitude > player.controller.actionSail.max_acc * 0.4;
         }
 
-        private static VectorLF3 Speed(PlanetData planet)
+        /// <summary>How the destination itself moves. The game tells it of planets; the communicator's is seen from one step to the next.</summary>
+        private VectorLF3 GoalSpeed()
         {
-            return (planet.uPositionNext - planet.uPosition) * StepsPerSecond;
+            if (_planet != null)
+            {
+                return (_planet.uPositionNext - _planet.uPosition) * StepsPerSecond;
+            }
+            var tick = GameMain.gameTick;
+            if (tick > _seenTick)
+            {
+                _speedSeen = (Goal - _seenAt) * (StepsPerSecond / (tick - _seenTick));
+                (_seenAt, _seenTick) = (Goal, tick);
+            }
+            return _speedSeen;
         }
 
         private VectorLF3 CourseChange(Player player, double most)
@@ -368,16 +466,16 @@ namespace Dsp.Live.Tools
             var braking = Math.Sqrt(2 * most * StepsPerSecond * BrakingShare * Math.Max(altitude - SpaceAltitude / 2, 0));
 
             // A warp goes where the mecha looks, which follows its speed: the planet's own must not turn it away.
-            var along = player.warping || (_warp && altitude > LeastWarpMetres) ? VectorLF3.zero : Speed(_destination);
+            var along = player.warping || (_warp && altitude > LeastWarpMetres) ? VectorLF3.zero : GoalSpeed();
             var change = along + direction * Math.Min(_topSpeed, braking + 10) - player.uVelocity;
             return change.magnitude > most ? change.normalized * most : change;
         }
 
         private VectorLF3 Course(Player player)
         {
-            var direction = AwayFromGround(player, (_destination.uPosition - player.uPosition).normalized);
+            var direction = AwayFromGround(player, (Goal - player.uPosition).normalized);
             direction = AroundStar(player, GameMain.localStar, direction);
-            return _destination.star == GameMain.localStar ? direction : AroundStar(player, _destination.star, direction);
+            return GoalStar == GameMain.localStar ? direction : AroundStar(player, GoalStar, direction);
         }
 
         /// <summary>Bends the course around a star that lies before the destination.</summary>
@@ -389,9 +487,9 @@ namespace Dsp.Live.Tools
             }
             var toStar = star.uPosition - player.uPosition;
             var ahead = VectorLF3.Dot(toStar, direction);
-            var clear = Math.Min(star.physicsRadius * StarRadii, (_destination.uPosition - star.uPosition).magnitude * 0.8);
+            var clear = Math.Min(star.physicsRadius * StarRadii, (Goal - star.uPosition).magnitude * 0.8);
             var aside = (direction * ahead) - toStar;
-            if (ahead <= 0 || ahead > (_destination.uPosition - player.uPosition).magnitude || aside.magnitude >= clear)
+            if (ahead <= 0 || ahead > (Goal - player.uPosition).magnitude || aside.magnitude >= clear)
             {
                 return direction;
             }
@@ -403,7 +501,7 @@ namespace Dsp.Live.Tools
         private VectorLF3 AwayFromGround(Player player, VectorLF3 direction)
         {
             var origin = player.planetData;
-            if (origin == null || origin == _destination)
+            if (origin == null || origin == _planet)
             {
                 return direction;
             }

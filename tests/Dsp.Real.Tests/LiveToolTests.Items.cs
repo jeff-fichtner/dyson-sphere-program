@@ -121,6 +121,37 @@ public partial class LiveToolTests
         }
     }
 
+    [Fact]
+    public void Metadata_IsNotSpentOnResearchThatIsDone()
+    {
+        Call("unlock_research", new { names = new[] { "Electromagnetism" } });
+
+        var refusal = save.Game.Refusal("buy_research", new { name = "Electromagnetism", spendMetadata = true });
+
+        Assert.Contains("done already", refusal, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Metadata_TellsWhatOfItsItemsFoundNoRoom()
+    {
+        const int BlueMatrix = 6001;
+        const long OtherSave = 1;
+        Call("remove_items", new { item = "Electromagnetic Matrix", count = int.MaxValue });
+        Call("give_items", new { item = "Stone", count = 100000 });
+        Call("call_function", new { path = "DSPGame.propertySystem.SetItemProduction", arguments = new object[] { OtherSave, BlueMatrix, 1000 } });
+        try
+        {
+            var taken = Call("metadata_to_items", new { item = "Electromagnetic Matrix", count = 6, spendMetadata = true });
+
+            Assert.Equal(6, Number(taken["noRoomSoDropped"]!, "Electromagnetic Matrix"));
+        }
+        finally
+        {
+            Call("call_function", new { path = "DSPGame.propertySystem.SetItemProduction", arguments = new object[] { OtherSave, BlueMatrix, 0 } });
+            Call("remove_items", new { item = "Stone", count = int.MaxValue });
+        }
+    }
+
     private int SoilGot()
     {
         const int SoilGotFeature = 2130001;

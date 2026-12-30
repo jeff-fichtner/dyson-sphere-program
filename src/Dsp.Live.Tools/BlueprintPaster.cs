@@ -32,6 +32,8 @@ namespace Dsp.Live.Tools
             blueprint = data;
             yaw = quarterTurns * 90f;
             castGroundPosSnapped = planet.aux.Snap(place, true);
+            // Orbital collectors stand only on the equator, which the game looks for here.
+            cursorTarget = castGroundPosSnapped;
             dotsSnapped[0] = BlueprintUtils.RecalculateCursorPos(castGroundPosSnapped, yaw, data, 0, segment);
             BlueprintUtils.SnapTropic(actionBuild, data, dotsSnapped, dotsCursor, yaw, segment);
             gratBoxCursor = BlueprintUtils.GenerateAreaGratBoxByBPData(data, bpGratBoxArr, bpGratBoxConditionArr, dotsSnapped, dotsCursor, yaw, segment);
@@ -54,7 +56,8 @@ namespace Dsp.Live.Tools
             }
             try
             {
-                if (!CheckBuildConditionsPrestage())
+                // Over a gas giant the game refuses every blueprint here, also one building, which a player may place by hand.
+                if (planet.type != EPlanetType.Gas && !CheckBuildConditionsPrestage())
                 {
                     return false;
                 }
@@ -83,6 +86,16 @@ namespace Dsp.Live.Tools
         private void Refresh(bool withFoundation)
         {
             BlueprintUtils.RefreshBuildPreview(planet, blueprint, bpPool, ref previewReform, withFoundation, dotsSnapped, dotsCursor, bpGratBoxConditionArr, yaw, false, segment);
+            if (planet.type == EPlanetType.Gas)
+            {
+                // Above the clouds, where the game's tool for single buildings puts what it builds.
+                const float Lift = 0.025f;
+                foreach (var preview in Placed)
+                {
+                    preview.lpos += preview.lpos.normalized * planet.realRadius * Lift;
+                    preview.lpos2 = preview.lpos;
+                }
+            }
         }
 
         protected override void _OnInit()

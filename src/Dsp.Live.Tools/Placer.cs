@@ -335,7 +335,9 @@ namespace Dsp.Live.Tools
         private bool TryBuild(ItemProto item, int recipe, Vector3 spot, float yaw, out int id)
         {
             id = 0;
-            _paster.PutAt(BlueprintTools.Single(item, recipe, yaw), spot, 0);
+            var blueprint = BlueprintTools.Single(item, recipe, yaw);
+            BlueprintTools.CheckGround(_factory.planet, blueprint);
+            _paster.PutAt(blueprint, spot, 0);
             if (!_paster.Check())
             {
                 foreach (var condition in _paster.Placed.Select(p => p.condition.ToString()).DefaultIfEmpty("none placed"))
