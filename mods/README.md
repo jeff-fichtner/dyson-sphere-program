@@ -9,4 +9,6 @@ https://thunderstore.io/c/dyson-sphere-program/
   `src/Dsp.Live.*`, described in the [README](../README.md).
 - The guide: a panel in the game with the three things to do now. What it does and how it chooses:
   [guide/README.md](guide/README.md); its code is in `src/Dsp.Guide*`.
+- The chores: keys that place miners, turrets, sail launchers and ray receivers. What they do and how they choose:
+  [chores/README.md](chores/README.md); their code is in `src/Dsp.Chores*`.
 - Code borrowed from other mods: [CREDITS.md](CREDITS.md).
